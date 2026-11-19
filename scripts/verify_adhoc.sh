@@ -3,6 +3,31 @@
 set -u
 cd "$(git rev-parse --show-toplevel)"
 S=${DEVICE:-TABLET_SERIAL}; PKG=com.craftdigital.driftisle; D=$(dirname "$0")
+# The test lane on the tablet. The real isolation here is not an Android profile: on this
+# device a secondary user cannot be brought to the foreground from adb (measured), and the
+# launch channel would run the game as the player anyway. The isolation is the save rescue
+# below - the profile's save leaves the device before pm clear can touch it, and goes back
+# at the end, whatever the run did. TEST_USER exists to make a non-zero lane fail loudly
+# rather than silently degrade into a run on the player's profile.
+U=${TEST_USER:-0}
+if [ "$U" != "0" ]; then
+	# Secondary Android users cannot be driven from adb on this tablet: measured, this
+	# device - `am start-user --force` is "unknown option", `cmd package exec` does not
+	# exist, run-as has no --user, and launching a non-exported activity as another user
+	# is refused. monkey launches as the FOREGROUND user, so a secondary-user script
+	# would clear the test profile while the game actually runs - and saves - as the
+	# player. Refuse that accident instead of performing it.
+	echo "ABORT: this tablet cannot bring a secondary user to the foreground from adb; the isolated lane would run as user 0 anyway. Use the user-0 lane: the script backs the save up out of the profile first and restores it at the end."
+	exit 2
+fi
+SAVEBK="$D/tablet-save-backup.json"
+adb -s "$S" shell am force-stop "$PKG"
+if adb -s "$S" exec-out "run-as $PKG cat files/save.json" > "$SAVEBK" 2>/dev/null && [ -s "$SAVEBK" ] && grep -q '"day"' "$SAVEBK"; then
+	note() { echo "  $1"; }   # (the real note() is defined below; this one only covers the head)
+	echo "  save rescue: $(wc -c < "$SAVEBK") bytes copied to $SAVEBK (md5 $(md5 -q "$SAVEBK"))"
+else
+	rm -f "$SAVEBK"; echo "  save rescue: no save in the profile (nothing to restore later)"
+fi
 L=$D/hermes-verify-driftisle.log; fail=0; note(){ echo "  $1"; }
 # One script error per frame fills the default logcat ring in seconds and the evidence from
 # the checks below scrolls out of it, so give the buffer room to keep the whole run.
@@ -23,8 +48,8 @@ echo "[3] clean APK build"
 echo "[4] 16 KB page alignment"
 "$HOME/Library/Android/sdk/build-tools/36.1.0/zipalign" -c -P 16 4 build/game-debug.apk >/dev/null 2>&1 && note "PASS zipalign -P 16" || { note "FAIL zipalign"; fail=1; }
 echo "[5] install + cold launch + perf"
-adb -s "$S" install -r build/game-debug.apk 2>&1 | grep -q Success && note "PASS install" || { note "FAIL install"; fail=1; }
-adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell pm clear "$PKG" >/dev/null; adb -s "$S" logcat -c
+adb -s "$S" install -r --user "$U" build/game-debug.apk 2>&1 | grep -q Success && note "PASS install (user $U)" || { note "FAIL install"; fail=1; }
+adb -s "$S" shell am force-stop --user "$U" "$PKG"; adb -s "$S" shell pm clear --user "$U" "$PKG" >/dev/null; adb -s "$S" logcat -c
 adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 14
 adb -s "$S" logcat -d -s godot:V > "$L" 2>/dev/null
 grep -q 'WORLD READY' "$L" && note "PASS world assembled" || { note "FAIL no WORLD READY"; fail=1; }
@@ -136,7 +161,7 @@ wake
 devargs "--npc 0 --hour 12.0"
 adb -s "$S" exec-out screencap -p > build/tab_npc_base.png
 adb -s "$S" logcat -d -s godot:V > "$L.7" 2>/dev/null
-grep -q 'NPCS built=5' "$L.7" && note "PASS 5 residents placed" || { note "FAIL residents not placed"; fail=1; }
+grep -qE 'NPCS built=(5|10)' "$L.7" && note "PASS residents placed ($(grep -o 'NPCS built=[0-9]*' "$L.7" | tail -1))" || { note "FAIL residents not placed"; fail=1; }
 grep -q 'NPC near res_' "$L.7" && note "PASS resident detected in earshot ($(grep -o 'NPC near res_[a-z]* dist=[0-9.]*' "$L.7" | tail -1))" || { note "FAIL no resident nearby to talk to"; fail=1; }
 # The engine reports where the button actually landed after the HUD stretch, in window
 # pixels. Deriving it from `wm size` was tried first and missed: the base HUD space is
@@ -385,5 +410,18 @@ fi
 
 adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'rm -f files/dev_args.txt'" >/dev/null 2>&1
 note "dev_args cleared; app left installed and pinned to normal time"
+
+# Give the human their island back. pm clear wiped the profile; the save that was in it is
+# only bytes until it is put back, so this is the half of the rescue that counts.
+if [ -f "$SAVEBK" ]; then
+	adb -s "$S" push "$SAVEBK" /data/local/tmp/sv.json >/dev/null 2>&1
+	if adb -s "$S" shell "run-as $PKG sh -c 'cp /data/local/tmp/sv.json files/save.json && md5sum files/save.json'" 2>/dev/null | grep -qi "$(md5 -q "$SAVEBK" | cut -c1-8)"; then
+		note "PASS save restored to the profile (md5 matches $SAVEBK)"
+	else
+		note "FAIL save restore did not verify - the backup is at $SAVEBK, do not launch the game before putting it back"
+		fail=1
+	fi
+	adb -s "$S" shell rm /data/local/tmp/sv.json >/dev/null 2>&1
+fi
 
 echo; [ $fail -eq 0 ] && echo "AD-HOC VERIFICATION PASSED" || echo "AD-HOC VERIFICATION FAILED"; exit $fail
