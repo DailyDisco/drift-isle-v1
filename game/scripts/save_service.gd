@@ -2,7 +2,23 @@ extends Node
 ## Versioned JSON save in user://. Autosaves a few seconds after each discovery,
 ## and immediately on Android pause / focus loss (world handles the notification).
 
-const PATH := "user://save.json"
+## The save lane. $VAR expansion does not exist in Godot 4 user:// paths (measured, not
+## remembered: it happily wrote a file named save_$DRIFT_SAVE.json), so the lane comes from
+## the process environment at call time. The shipped game sets no DRIFT_SAVE and gets the
+## lane "player", which is the same file the player has always had. Test lanes set it
+## (DRIFT_SAVE=dev, =trees, ...) because a desktop run writes the real save directory:
+## agents testing at once against one save.json is how player progress dies. On any host,
+## a test save and a player save must not be the same file.
+const LANE_DEFAULT := "player"
+const LEGACY_PATH := "user://save.json"
+
+static func lane() -> String:
+	var v := OS.get_environment("DRIFT_SAVE")
+	return v if v != "" else LANE_DEFAULT
+
+
+static func path() -> String:
+	return "user://save_%s.json" % lane()
 
 var found := {}
 var met := {}                     # harbor residents you have talked to
@@ -198,7 +214,7 @@ func save_now() -> void:
 		"time": game.world_time,
 		"day": game.day,
 	}
-	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	var f := FileAccess.open(path(), FileAccess.WRITE)
 	if f == null:
 		push_warning("Save failed: %s" % FileAccess.get_open_error())
 		return
@@ -207,9 +223,19 @@ func save_now() -> void:
 
 
 func load_game() -> bool:
-	if not FileAccess.file_exists(PATH):
-		return false
-	var f := FileAccess.open(PATH, FileAccess.READ)
+	if not FileAccess.file_exists(path()):
+		# One-time adoption of the pre-lane save, and only for the player lane: a test
+		# lane must never inherit the player's progress, but a player who has never seen
+		# this build must not lose their save either. The legacy file is kept, not eaten.
+		if lane() == LANE_DEFAULT and FileAccess.file_exists(LEGACY_PATH):
+			var src := FileAccess.open(LEGACY_PATH, FileAccess.READ)
+			var dst := FileAccess.open(path(), FileAccess.WRITE)
+			if src != null and dst != null:
+				dst.store_string(src.get_as_text())
+			print("SAVE adopted legacy save.json lane=%s" % lane())
+		else:
+			return false
+	var f := FileAccess.open(path(), FileAccess.READ)
 	if f == null:
 		return false
 	var data = JSON.parse_string(f.get_as_text())

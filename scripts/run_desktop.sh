@@ -7,6 +7,10 @@ G=${GODOT_BIN:-/opt/homebrew/bin/godot}
 userdir="$PWD/build/godot-user"
 mkdir -p build "$userdir"
 if [ "${SNAPSHOT:-0}" = "1" ]; then
+  # A scripted snapshot run is a TEST lane by definition: never write the lane the player
+  # or a human debug session uses. DRIFT_SAVE isolates the save file (see save_service.gd);
+  # without this line three agents snapshotting at once would share one save.
+  export DRIFT_SAVE="${DRIFT_SAVE:-dev}"
   shotsrc="$userdir/Drift Isle/shot.png"
   rm -f "$shotsrc" "$userdir/shot.png"
   "$G" --path game --font-support=disabled --user-dir "$userdir" -- ${EXTRA:---shot} >build/run.log 2>&1 &
