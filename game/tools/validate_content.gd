@@ -195,15 +195,13 @@ func _init() -> void:
 			errors += 1
 		res_regions[rreg] = int(res_regions.get(rreg, 0)) + 1
 
-		## Four lines of greeting is not a quest. The five harbour regulars predate the island's
-		## story rules and are grandfathered at three lines plus a journal note; every resident
-		## added since has to carry a two-to-four step story whose conditions the game can actually
-		## test, ending in a keepsake for the hut shelf and, usually, a gift.
+		## Four lines of greeting is not a quest. Every resident carries a two-to-four step story
+		## whose conditions the game can actually test, opening at at_start and ending in a
+		## keepsake for the hut shelf and, usually, a gift.
 		var steps: Array = r.get("steps", [])
 		if steps.size() == 0:
-			if lines.size() < 3:
-				printerr("FAIL %s: no story steps and only %d lines" % [rid, lines.size()])
-				errors += 1
+			printerr("FAIL %s: no story steps; every resident needs 2 to 4" % rid)
+			errors += 1
 		else:
 			if steps.size() < 2 or steps.size() > 4:
 				printerr("FAIL %s: %d steps; a story is 2 to 4 steps" % [rid, steps.size()])
@@ -216,6 +214,10 @@ func _init() -> void:
 					printerr("FAIL %s: step %d id '%s' empty or duplicated" % [rid, si + 1, sid])
 					errors += 1
 				sids[sid] = true
+				if si == 0 and String(st.get("condition", "")) != "at_start":
+					printerr("FAIL %s/%s: the first step must be at_start, got '%s'" % [
+						rid, sid, String(st.get("condition", ""))])
+					errors += 1
 				_check_condition(rid, sid, String(st.get("condition", "")), disc_ids, region_ids)
 				for slot in ["ask", "reply"]:
 					var arr: Array = st.get(slot, [])
