@@ -194,6 +194,10 @@ writes and then deletes that file, so a normal launch is never affected.
 - The distant sea is deliberately detail-free (a mirror), which looks flat in the high aerial dev
   view even though gameplay-distance water reads correctly.
 - Trees are cones and rocks are faceted primitives; no authored meshes.
+- Bloom is measured and rejected, not untried: `--glow` on the tablet costs 7 fps off a 55 gate
+  (56 to 56/49 median, same args, minutes apart) and takes the night star count from 881 blobs to 94
+  with the moon dissolving. Details and both frames in `docs/ITEM9-SPEC.md`; `--glow` stays in the
+  tree as the instrument that produced the number, off by default and untested by the gate.
 - A small white cube was seen floating at the foot of a discovery light shaft in the hollow. It is
   not built by the region code, it was not reproduced deliberately, and it is not fixed - it is an
   open visual question, recorded here so the next pass looks for it instead of assuming the region
@@ -422,3 +426,6 @@ bed - which is geometry judgement, not a check the gate can decide. `docs/ITEM9-
    Play Console internal track, then the 12-tester closed test (needs 14 days).
 8. Remaining art axis (authored trees, bloom worth paying for) is specified in
    `docs/ITEM9-SPEC.md`, including the measurement that has to happen before any bloom is enabled.
+   Update: the bloom half of that has since been measured on the tablet and rejected (56 to 49 fps
+   median, night stars 881 to 94), so what is left of item 9 is the authored-trees half and, if the
+   lamps still need a read, a cheap emissive sprite instead of glow.

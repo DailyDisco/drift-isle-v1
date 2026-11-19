@@ -14,6 +14,28 @@ finished. Nothing in this file is a claim about the current build beyond the mea
 - `docs/STATUS.md` lists both gaps plainly: no authored meshes, no bloom or SSAO, lantern and window
   lights stay dim at night.
 
+## Measured verdict, 2026-11-19: bloom is rejected on this renderer
+
+Done since this spec was written: `--glow` exists as a dev-only flag (`game/scenes/world.gd`, off
+unless asked for, never used by the shipped look) and `scripts/measure_glow.sh` measures it against
+the same `PERF` self-report and the same `check_frame.sh` the gate uses. Two runs on the tablet,
+minutes apart, identical arguments (`--lookmoon --hour 24.0`), one with `--glow` and one without:
+
+| night run, same args | fps samples | min fps | median fps | draw | VRAM | star blobs | moon blob px |
+|---|---|---|---|---|---|---|---|
+| no glow (control) | 19 | 44 | 56 | 117 | 218.8 MB | 881 | 850,801 |
+| glow on | 21 | 42 | 49 | 136 | 259.8 MB | 94 | 23,678 |
+
+`FRAMECHECK night` returns OK for the control and FAIL for the glow frame: the star count drops under
+the 100 the gate demands and the moon stops being a disc, dissolving into a wash that also lifts the
+zenith band until the horizon-to-zenith ramp is worthless. So bloom loses on both tests at once: 7 fps
+off a 55 gate, and the night sky - the thing that was just rebuilt - stops measuring as a night sky.
+Frames: `docs/tablet-night-noglow-control.jpg` and `docs/tablet-glow-on-night.jpg`.
+
+That settles the question this section was written to ask. Do not re-litigate it by turning glow on
+and squinting at it; if lamps still need a read, build the cheap emissive sprite described at the end
+of the old plan below and leave `Environment.glow_enabled` false.
+
 ## The bloom decision, and what has to be measured first
 
 Godot 4.7's Mobile backend has a reduced, downsample-based glow; the full Forward+ glow pipeline is

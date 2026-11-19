@@ -464,6 +464,22 @@ func _ready() -> void:
 		# drift-prone copy of where the content actually is.
 		_dev_at_anchor = "moor_tower"
 		_dev_tp = 0.9
+	if ua.has("--glow"):
+		# The bloom question in docs/ITEM9-SPEC.md is a measurement, not an opinion, and the only
+		# honest measurement is the game's own fps self-report with glow on. Off unless asked for,
+		# so the shipped look and the gate's numbers are untouched by this flag existing. Threshold
+		# 1.0 keeps it to things that already emit above 1.0 (lamps, the moon) instead of letting it
+		# milk the pale terrain and the sea.
+		env.glow_enabled = true
+		env.glow_normalized = true
+		env.glow_intensity = 0.35
+		env.glow_strength = 0.55
+		env.glow_bloom = 0.3
+		env.glow_hdr_threshold = 1.0
+		env.glow_hdr_scale = 0.6
+		env.glow_levels[0] = 0.6
+		env.glow_levels[1] = 0.3
+		print("GLOW enabled=1 intensity=0.35 strength=0.55 bloom=0.30 threshold=1.00")
 	if ua.has("--settingsreset"):
 		# The device gate leaves the tablet in a normal state for the next run and for a
 		# human, and proves the reset path works.
