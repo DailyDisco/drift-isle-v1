@@ -448,3 +448,43 @@ bed - which is geometry judgement, not a check the gate can decide. `docs/ITEM9-
    Update: the bloom half of that has since been measured on the tablet and rejected (56 to 49 fps
    median, night stars 881 to 94), so what is left of item 9 is the authored-trees half and, if the
    lamps still need a read, a cheap emissive sprite instead of glow.
+
+## Four-ability progression: swim and lantern (code complete, tablet proof pending)
+
+The plan's four abilities were climb and glide with gear in the world, and nothing else. This
+pass adds the other two as carried gear and the rules that make them matter.
+
+* **Snorkel / swimming.** Water depth is read from the height field, not from trigger volumes, so
+  every channel and reef on the island obeys one rule: waist-deep is walkable, deeper is either
+  swimming (with the snorkel) or being put back on the shore with a reason said out loud.
+  Swimming costs no stamina and floats the chest at a fixed line, so looking down at a reef is
+  what you are doing, not surviving. Nothing can drown you here.
+* **Lantern.** One warm short-range light, deliberately dim, that lights itself at dusk, in deep
+  water and under a roof of rock. No screen switch competing with the joystick.
+* **Finds can now require an ability** (`needs: "swim" | "lantern" | "climb" | "glide"`). The
+  requirement is tested before anything is recorded, and the player is told what they are missing
+  in the island's language, so a locked find teaches instead of frustrating.
+* **Saved state.** Gear, per-resident story steps and world flags now persist as new keys in the
+  same version-1 save. Old saves simply have none of them; a save from this build still loads in
+  an older game. Values are type-checked on load, as the settings already were.
+* **Six stamina capacity upgrades** (+12% each) exist as finds; a restored save cannot buy one
+  twice.
+* **`Atlas.region_pct(region)`** is the number the summit gate will read. It samples the fog mask
+  inside each region's disc and only counts a pixel when `region_at()` agrees it belongs there, so
+  overlapping discs cannot double-count ground.
+* **`survey_complete()`** (every region past 60% mapped, lantern in hand) is one function, read by
+  the summit gate, the boot report and the atlas footer, because a second copy of that rule is how
+  a gate gets quietly loosened.
+
+Evidence: `docs/evidence/progression-systems.txt` (validate green, survey percentage starting at
+zero and rising only where ground was walked, one `TRAVERSE deep-block` on the shore without the
+snorkel, one `TRAVERSE swim` at the float line with it, zero script errors).
+
+Bug worth remembering: the first version of the percentage compared fog pixels with an
+approximate colour match. RGBA8 quantises the parchment fill, so *every unread pixel counted as
+explored* and a brand-new save printed `mapped isle=100% moor=100% hollow=100%` - the summit gate
+would have been standing open. It now compares packed bytes against the fill pattern read back
+from the image, and `game/tools/depth_probe.gd` is the regression check.
+
+Not claimed: that a player can find the snorkel or swim a real route (the lake region does not
+exist yet), and nothing in this section has been run on the tablet.

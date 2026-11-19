@@ -275,6 +275,19 @@ void sky() {
 }
 "
 
+# Which finds need which ability, and what to say when the player is not ready. The hint is the
+# teaching: it names the missing thing in the island's language, not in mechanics.
+const NEEDED_HINTS := {
+	"swim": "Too deep to wade. Somewhere in the marsh, someone swims this channel regularly.",
+	"lantern": "Too dark to read anything here. A lit lamp would change that.",
+	"climb": "That rock is out of reach without climbing gloves.",
+	"glide": "The gap is wider than a jump, and a lot further down.",
+}
+const GEAR_IDS := ["gloves", "cloak", "snorkel", "lantern"]
+const SUMMIT_SURVEY := 0.6     # every region's atlas must pass this line before the peak opens
+
+var _deep_hint := 0.0
+var _need_hint := {}
 var player: CharacterBody3D
 var rig: Node3D
 var ui: CanvasLayer
@@ -314,6 +327,7 @@ var sun_dir_v := Vector3.UP
 var _dev_aim_moon := false
 var _dev_npc := -1
 var _dev_tp := 0.0
+var _dev_deep := 0.0
 var _dev_at_anchor := ""  # dev teleport onto a discoverable's own crystal
 var _dev_meet_all := false
 var _dev_journal := false
@@ -377,14 +391,31 @@ func _ready() -> void:
 			if crystals.has(id):
 				crystals[id].visible = false
 			player.grant(String(id))
+		# Gear is restored from its own key as well as from discoveries: a snorkel or a lantern
+		# handed over by a resident at the end of their story was never a discoverable, so the
+		# found list alone would leave the player back at the shore without it.
+		for id in SaveService.abil:
+			player.grant(String(id))
 		if SaveService.found_count() > 0:
 			ui.show_toast("Welcome back to Drift Isle.")
 	ui.set_base_map(_make_base_map())
 	ui.set_fog(Atlas.texture)
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
+	# After the save: this is the honest state of the run, and the ending gate reads the same
+	# numbers a moment later.
+	progression_report()
 	var ua := _dev_args()
 	if ua.has("--shot"):
 		_shot_at = 6.0
+	var gi := ua.find("--gear")
+	if gi >= 0 and gi + 1 < ua.size():
+		# Dev only: hand the player gear so the *systems* (deep water, dark caves, the summit
+		# gate) can be tested without replaying the island. It never proves a route is findable -
+		# the route checks in the gate do that by walking it with normal controls.
+		for g in String(ua[gi + 1]).split(","):
+			if g.strip_edges() != "":
+				SaveService.grant_ability(g.strip_edges())
+				player.grant(g.strip_edges())
 	var hi := ua.find("--hour")
 	if hi >= 0 and hi + 1 < ua.size():
 		_dev_hour = float(ua[hi + 1])
@@ -399,6 +430,10 @@ func _ready() -> void:
 		var tp := Island.snap_to_land(ax, az, 1.6, 26.0)
 		if not is_inf(tp.x):
 			player.global_position = tp + Vector3(0, 0.4, 0)
+	if ua.has("--deep"):
+		# Dev only: stand the player in open water, at a depth no shore snap would allow, so the
+		# wade/swim/turn-back rule can be exercised on its own before any lake exists to swim in.
+		_dev_deep = 0.9
 	# A/B switches for benchmarking the art pass: --skioff, --wateroff, --grassoff
 	# Tablets render at 2944x1840; a slightly softer 3D buffer buys frame headroom
 	# that matters more than crisp edges in a flat-shaded world.
@@ -702,9 +737,19 @@ func _build_content() -> void:
 func _on_content_body(body: Node3D, id: String) -> void:
 	if body != player:
 		return
+	# Some finds only exist for a player who can reach or read them: a reef under the lake, a
+	# painted ceiling in a cave. The requirement is checked before anything is recorded, and the
+	# reason is said out loud, so the player learns what they are missing instead of being gated in
+	# silence. mark_found() and grant() stay the only places progress is written.
+	var need := String(Island.entry_by_id(id).get("needs", ""))
+	if need != "" and not _ability_ready(need):
+		_hint_need(need)
+		return
 	if not SaveService.mark_found(id):
 		return
 	player.grant(id)
+	if GEAR_IDS.has(id) or String(id).begins_with("stamina_"):
+		SaveService.grant_ability(id)
 	if crystals.has(id):
 		crystals[id].visible = false
 	Atlas.stamp_landmark(anchors[id].x, anchors[id].z, Color(0.85, 0.32, 0.2, 1.0))
@@ -1317,6 +1362,15 @@ func _process(delta: float) -> void:
 			print("AIM moon=%s sun=%s pitch=%.2f yaw=%.2f fwd=%s" % [str(moon_dir), str(sun_dir_v),
 					rig.pitch, rig.yaw, str(-rig.cam.global_transform.basis.z)])
 	player.in_water = player.global_position.y < 0.35
+	# The lamp lights itself when the ground goes dark - dusk, deep water, or under a roof of rock.
+	# A touch switch competing with the joystick was the wrong trade on a screen this size.
+	player.set_lantern_lit(_lantern_wanted())
+	if player.blocked_deep and _deep_hint <= 0.0:
+		_deep_hint = 14.0
+		ui.show_toast("Too deep to wade from here. You would need a way to swim.")
+	_deep_hint = maxf(0.0, _deep_hint - delta)
+	for k in _need_hint.keys():
+		_need_hint[k] = maxf(0.0, float(_need_hint[k]) - delta)
 	player.cam_yaw = rig.get_yaw()
 	rig.target = player.global_position
 
@@ -1332,6 +1386,15 @@ func _process(delta: float) -> void:
 			var ap: Vector3 = anchors[_dev_at_anchor]
 			player.global_position = ap + Vector3(0.0, 0.6, 0.0)
 			print("DEVAT %s=%s" % [_dev_at_anchor, str(ap)])
+	if _dev_deep > 0.0:
+		# Held the same way as the other dev teleports. This one deliberately skips snap_to_land,
+		# because the point is to be standing where no shore would put you: under the surface.
+		_dev_deep -= delta
+		player.global_position = Vector3(0.0, -1.2, 150.0)
+		if Engine.get_frames_drawn() % 10 == 0:
+			print("DEVDEEP rem=%.2f pos=%s depth=%.2f swim=%d blocked=%d can_swim=%d" % [
+				_dev_deep, str(player.global_position), Island.depth(0.0, 150.0),
+				int(player.swimming), int(player.blocked_deep), int(player.can_swim)])
 	_update_residents(delta)
 	_update_region()
 	if _dev_talk and talk_res != null:
@@ -2058,6 +2121,59 @@ func _build_hollow() -> void:
 ## Region membership is checked every frame from the player's feet, because that is the only
 ## honest definition: no trigger volumes to place wrong, and it cannot disagree with the
 ## validator, which asks the same function.
+## What the player can do, and how much of each region they have mapped. Printed at boot and
+## again by the ending check, so a device test can prove the gate state without a debug command.
+func progression_report() -> void:
+	var parts := PackedStringArray()
+	for r in Island.REGIONS:
+		parts.append("%s=%.0f%%" % [String(r.id), 100.0 * Atlas.region_pct(String(r.id))])
+	print("PROGRESS abil=%d swim=%d lantern=%d climb=%d glide=%d mapped %s" % [
+		SaveService.ability_count(), int(player.can_swim), int(player.has_lantern),
+		int(player.can_climb), int(player.can_glide), " ".join(parts)])
+
+
+## The one rule the ending depends on: every region mapped past the survey line, and the lamp in
+## hand. Kept as a single function because the summit gate, the atlas footer and the boot report
+## all have to agree about it, and a second copy of the rule is how a gate gets quietly loosened.
+func survey_complete() -> bool:
+	for r in Island.REGIONS:
+		if Atlas.region_pct(String(r.id)) < SUMMIT_SURVEY:
+			return false
+	return player.has_lantern
+
+
+func _ability_ready(need: String) -> bool:
+	match need:
+		"swim":
+			return player.can_swim
+		"lantern":
+			return player.has_lantern
+		"climb":
+			return player.can_climb
+		"glide":
+			return player.can_glide
+	return true
+
+
+func _hint_need(need: String) -> void:
+	if float(_need_hint.get(need, 0.0)) > 0.0:
+		return
+	_need_hint[need] = 14.0
+	ui.show_toast(NEEDED_HINTS.get(need, "Not yet."))
+	print("GATE need=%s missing=1 at=%s" % [need, str(player.global_position)])
+
+
+func _lantern_wanted() -> bool:
+	if not player.has_lantern:
+		return false
+	var p: Vector3 = player.global_position
+	if Island.depth(p.x, p.z) > 0.2:
+		return true
+	if p.y < -1.0:
+		return true                      # under a roof: a cave floor is below the daylight line
+	return day_k < 0.34                  # dusk: the lamp earns its keep before it is properly dark
+
+
 func region_boot_report() -> void:
 	var parts := PackedStringArray()
 	for r in Island.REGIONS:

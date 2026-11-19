@@ -15,6 +15,14 @@ var settings := {
 	"reduced_motion": false,
 	"fps30": false,          # half rate: cooler, quieter, longer battery
 }
+# Progression that is neither a discovery nor a setting: which traversal gear is carried,
+# how far each resident's story has got, and world flags (the summit ending being the important
+# one). All three are dictionaries of booleans, added as new keys under the same version, so a
+# save written before they existed simply has none of them and loads with defaults, and a save
+# written by this build still loads in an older one, which ignores unknown keys.
+var abil := {}                  # gloves, cloak, snorkel, lantern -> true
+var quest := {}                 # "res_pell/fish_for_the_pot" -> true
+var flags := {}                 # "ending_seen" -> true
 var game = null                 # the world scene registers itself
 var _dirty := false
 var _t := 0.0
@@ -94,6 +102,68 @@ func is_found(id: String) -> bool:
 	return found.has(id)
 
 
+func _strdict(v) -> Dictionary:
+	## Only ever accept a dictionary of booleans from disk: a hand-edited or future-version save
+	## cannot put a string or a nested object where a flag belongs.
+	var out := {}
+	if typeof(v) != TYPE_DICTIONARY:
+		return out
+	for k in v.keys():
+		if typeof(v[k]) == TYPE_BOOL:
+			out[String(k)] = bool(v[k])
+	return out
+
+
+func has_ability(id: String) -> bool:
+	return bool(abil.get(id, false))
+
+
+func ability_count() -> int:
+	return abil.size()
+
+
+## Gear is granted by the thing that gives it - a discoverable or a resident at the end of their
+## story - never by a level number, so the log line names the id and a device test can assert the
+## exact moment swimming or lantern light became available.
+func grant_ability(id: String) -> bool:
+	if has_ability(id):
+		return false
+	abil[id] = true
+	print("ABIL grant=", id, " total=", abil.size())
+	request_save(0.5)
+	return true
+
+
+func step_done(key: String) -> bool:
+	return bool(quest.get(key, false))
+
+
+func complete_step(key: String) -> bool:
+	if step_done(key):
+		return false
+	quest[key] = true
+	print("QUEST step=", key, " total=", quest.size())
+	request_save(0.5)
+	return true
+
+
+func step_count() -> int:
+	return quest.size()
+
+
+func flag_on(name: String) -> bool:
+	return bool(flags.get(name, false))
+
+
+func set_flag(name: String) -> bool:
+	if flag_on(name):
+		return false
+	flags[name] = true
+	print("FLAG set=", name)
+	request_save(0.5)
+	return true
+
+
 func found_count() -> int:
 	return found.size()
 
@@ -120,6 +190,9 @@ func save_now() -> void:
 		"found": found,
 		"met": met,
 		"settings": settings,
+		"abil": abil,
+		"quest": quest,
+		"flags": flags,
 		"fog": Atlas.to_base64(),
 		"pos": [p.x, p.y, p.z],
 		"time": game.world_time,
@@ -154,6 +227,12 @@ func load_game() -> bool:
 			# float setting and crash the HUD at boot.
 			if st.has(k) and typeof(st[k]) == typeof(settings[k]):
 				settings[k] = st[k]
+	# Type-checked dicts, so an old save (no such keys) or a hand-edited one cannot put anything
+	# where a flag belongs. Old saves are expected and are not an error.
+	abil = _strdict(data.get("abil", {}))
+	quest = _strdict(data.get("quest", {}))
+	flags = _strdict(data.get("flags", {}))
+	print("PROGRESS loaded abil=%d quest=%d flags=%d" % [abil.size(), quest.size(), flags.size()])
 	apply_engine_settings()
 	report_settings("loaded")
 	Atlas.from_base64(String(data.get("fog", "")))

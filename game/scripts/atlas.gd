@@ -3,15 +3,25 @@ extends RefCounted
 ## The map you draw by walking: a fog-of-war mask over the baked base map.
 ## Starts as opaque parchment; walking punches clear circles. Stored in the save as PNG base64.
 
+const PARCHMENT := Color(0.90, 0.85, 0.72, 0.94)   # blank map: ground nobody has walked
+
 static var img: Image
 static var texture: ImageTexture
+static var blank := 0          # the exact packed bytes of "nobody has walked here yet"
+static var rev := 0            # fog revision: every reveal or stamp bumps it, so percentages
+static var cache := {}         # can be polled by the atlas panel without rescanning pixels
 
 
 static func ensure() -> void:
 	if img != null:
 		return
 	img = Image.create(Island.MAP_SIZE, Island.MAP_SIZE, false, Image.FORMAT_RGBA8)
-	img.fill(Color(0.90, 0.85, 0.72, 0.94))
+	img.fill(PARCHMENT)
+	# Calibrated, not assumed: an RGBA8 image quantises and may colour-manage the fill, so the
+	# byte pattern of a blank pixel is read back from the image itself rather than compared with
+	# the constant. Guessing this wrong makes every unread pixel look explored, which would hand
+	# over the summit gate - a percentage nobody earned.
+	blank = img.get_pixel(0, 0).to_rgba32()
 	texture = ImageTexture.create_from_image(img)
 
 
@@ -29,6 +39,8 @@ static func reveal_world(x: float, z: float, radius_m: float) -> void:
 				continue
 			img.set_pixel(px, py, Color(0.0, 0.0, 0.0, 0.0))
 	texture.update(img)
+	rev += 1
+	cache.clear()
 
 
 static func stamp_landmark(x: float, z: float, col: Color) -> void:
@@ -45,6 +57,49 @@ static func stamp_landmark(x: float, z: float, col: Color) -> void:
 				continue
 			img.set_pixel(px, py, col)
 	texture.update(img)
+	rev += 1
+	cache.clear()
+
+
+## How much of a region the player has actually seen, 0.0-1.0. Unrevealed ground is all one
+## parchment colour, so "seen" means "not that colour": walking punches transparent holes and
+## landmark stamps paint opaque marks, and both count. Pixels are only counted when region_at()
+## says they belong to this region, so a sample cannot be claimed twice.
+static func region_pct(region: String) -> float:
+	if cache.has(region):
+		return float(cache[region])
+	var pct := _region_pct_scan(region)
+	cache[region] = pct
+	return pct
+
+
+## Scan the fog mask for one region. The blank-map colour is compared as packed bytes, not with
+## an approximate colour match: an RGBA8 image quantises 0.90 to 230/255, and an approximate
+## compare calls the whole unread map "seen", which would hand the summit gate away for nothing.
+static func _region_pct_scan(region: String) -> float:
+	ensure()
+	var unseen := blank
+	var d: Dictionary = Island.region_disc(region)
+	var rr := float(d.r)
+	if rr <= 0.0:
+		return 0.0
+	var lo := Island.world_to_map(float(d.x) - rr, float(d.z) - rr)
+	var hi := Island.world_to_map(float(d.x) + rr, float(d.z) + rr)
+	var seen := 0
+	var total := 0
+	for py in range(maxi(lo.y, 0), mini(hi.y, Island.MAP_SIZE - 1) + 1):
+		for px in range(maxi(lo.x, 0), mini(hi.x, Island.MAP_SIZE - 1) + 1):
+			var w := Island.map_to_world((px + 0.5) / Island.MAP_SIZE, (py + 0.5) / Island.MAP_SIZE)
+			if Vector2(w.x - float(d.x), w.y - float(d.z)).length() > rr:
+				continue
+			if Island.region_at(w.x, w.y) != region:
+				continue
+			total += 1
+			if img.get_pixel(px, py).to_rgba32() != unseen:
+				seen += 1
+	if total == 0:
+		return 0.0
+	return float(seen) / float(total)
 
 
 static func to_base64() -> String:
@@ -61,3 +116,5 @@ static func from_base64(b64: String) -> void:
 		return
 	img.blit_rect(loaded, Rect2i(0, 0, Island.MAP_SIZE, Island.MAP_SIZE), Vector2i.ZERO)
 	texture.update(img)
+	rev += 1
+	cache.clear()

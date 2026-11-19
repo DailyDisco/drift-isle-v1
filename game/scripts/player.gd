@@ -17,6 +17,13 @@ const STAMINA_TO_START := 10.0
 const CLIMB_SPEED := 2.8
 const GLIDE_FALL := 2.3
 const GLIDE_FORWARD := 8.4
+const STAMINA_STEP := 0.12     # one swim-flask find buys +12% capacity, and six of them exist
+# Swimming. The snorkel is not a speed upgrade; it is the difference between crossing the lake and
+# reading what lies under it, versus standing in the shallows. It costs no stamina and nothing can
+# drown you here - without it the island simply refuses to let you past chest depth.
+const SWIM_SPEED := 3.6        # between a wade and a walk, so a lake crossing stays a slow read
+const SWIM_SURFACE := -0.18    # the chest floats here: head above, eyes able to look down
+const WADE_DEPTH := 0.85       # water deeper than this over your head stops a walk cold
 
 var ui_move := Vector2.ZERO      # from the touch joystick, camera space
 var ui_jump := false
@@ -26,14 +33,25 @@ var walk_phase := 0.0
 var moving := false
 var can_climb := false
 var can_glide := false
+var can_swim := false          # the snorkel: without it, chest-deep water is the end of the walk
 var stamina := STAMINA_MAX
 var climbing := false
 var gliding := false
+var swimming := false
+var has_lantern := false
+var blocked_deep := false      # true the frame the shoreline turned you back; the UI says why
+var stamina_max := STAMINA_MAX
 
 var _jump_buffer := 0.0
 var _jump_prev := false
 var _prev_climb := false
 var _prev_glide := false
+var _prev_swim := false
+var _prev_deep := false
+var _deep_log_t := 0.0
+var _lantern: OmniLight3D = null
+var _flasks := {}
+var _last_shore := Vector3.ZERO
 var _pivot: Node3D
 var _cape: MeshInstance3D
 
@@ -73,13 +91,67 @@ func _ready() -> void:
 
 
 func grant(id: String) -> void:
-	if id == "gloves":
+	# Gear arrives once and stays. Every discovery calls this, and a restored save calls it again
+	# for everything already found, so each branch is a rising edge: no double prints, and a flask
+	# counted on load cannot buy its capacity twice.
+	if id == "gloves" and not can_climb:
 		can_climb = true
-	if id == "cloak":
+		print("PLAYER gloves=1")
+	if id == "cloak" and not can_glide:
 		can_glide = true
+		print("PLAYER cloak=1")
+	if id == "snorkel" and not can_swim:
+		can_swim = true
+		print("PLAYER snorkel=1")
+	if id == "lantern" and not has_lantern:
+		has_lantern = true
+		_make_lantern()
+		print("PLAYER lantern=1")
+	if String(id).begins_with("stamina_") and not _flasks.has(id):
+		_flasks[id] = true
+		raise_stamina(STAMINA_STEP)
+
+
+## A capacity upgrade, not a refill: six flasks are hidden around the island and each one makes a
+## climb or a long glide possible that was not possible before.
+func raise_stamina(step: float) -> void:
+	stamina_max = minf(STAMINA_MAX * 1.8, stamina_max + STAMINA_MAX * step)
+	stamina = clampf(stamina, 0.0, stamina_max)
+	print("PLAYER flask=%d stamina_max=%d" % [_flasks.size(), int(stamina_max)])
+
+
+## The lantern is one warm, short-range light, and the only one the player carries. Deliberately
+## dim: this renderer is lit by the sun, and a carried sun would both cost frames and flatten the
+## caves it is meant to reveal.
+func _make_lantern() -> void:
+	if _lantern != null:
+		return
+	_lantern = OmniLight3D.new()
+	_lantern.name = "Lantern"
+	_lantern.light_energy = 1.35
+	_lantern.light_color = Color(1.0, 0.78, 0.45)
+	_lantern.light_indirect_energy = 0.5
+	_lantern.omni_range = 9.5
+	_lantern.omni_attenuation = 1.45
+	_lantern.shadow_enabled = false
+	_lantern.position = Vector3(0.45, 1.45, 0.35)
+	add_child(_lantern)
+
+
+## Lit means carried and burning. The world decides when - night, or a cave mouth - rather than
+## asking a player to fight a touch screen for a lamp switch while also trying to steer.
+func set_lantern_lit(on: bool) -> void:
+	if _lantern == null:
+		return
+	var want := on and has_lantern
+	if _lantern.visible == want:
+		return
+	_lantern.visible = want
+	print("LANTERN lit=%d" % (1 if want else 0))
 
 
 func _physics_process(delta: float) -> void:
+	_deep_log_t = maxf(0.0, _deep_log_t - delta)
 	var grounded := is_on_floor()
 	if not grounded:
 		velocity.y -= GRAVITY * delta
@@ -101,7 +173,7 @@ func _physics_process(delta: float) -> void:
 	var pushing := dir.length() > 0.25
 	var wall := pushing and Island.climbable(global_position + dir * 1.3)
 
-	climbing = can_climb and jump_held and wall and pushing and stamina > 0.0
+	climbing = can_climb and jump_held and wall and pushing and stamina > 0.0 and not swimming
 	if climbing:
 		_jump_buffer = 0.0
 		velocity.y = CLIMB_SPEED
@@ -128,11 +200,30 @@ func _physics_process(delta: float) -> void:
 	elif grounded and running and pushing:
 		stamina = maxf(0.0, stamina - STAMINA_RUN * delta)
 	else:
-		stamina = minf(STAMINA_MAX, stamina + (STAMINA_IDLE if not pushing else STAMINA_REGEN) * delta)
+		stamina = minf(stamina_max, stamina + (STAMINA_IDLE if not pushing else STAMINA_REGEN) * delta)
 
-	var speed := (RUN_SPEED if running else SPEED) * (WADE_SCALE if in_water else 1.0)
+	# Which of the three water states this is. Depth comes from the height field rather than a
+	# trigger volume, so any channel dug anywhere obeys the same rule as the lake: wade, or - with
+	# the snorkel - swim, or, without it, be turned back at the edge with a reason.
+	var deep := Island.depth(global_position.x, global_position.z) > WADE_DEPTH
+	swimming = deep and can_swim
+	if deep and not can_swim:
+		blocked_deep = true
+		velocity = Vector3.ZERO
+		global_position = _last_shore
+	else:
+		blocked_deep = false
+		if swimming:
+			# Buoyancy: the chest seeks the float line instead of sinking through it.
+			velocity.y = clampf((SWIM_SURFACE - global_position.y) * 5.0, -3.0, 3.0)
+		else:
+			_last_shore = global_position
+
+	var speed := (RUN_SPEED if running else SPEED) * (WADE_SCALE if in_water and not swimming else 1.0)
 	if gliding:
 		speed = GLIDE_FORWARD
+	if swimming:
+		speed = SWIM_SPEED
 	var target := dir * (speed * minf(v.length(), 1.0))
 	if not climbing:
 		velocity.x = move_toward(velocity.x, target.x, (14.0 if gliding else 55.0) * delta)
@@ -169,5 +260,15 @@ func _report_traversal() -> void:
 		print("TRAVERSE climb stam=%d at=%s" % [int(stamina), str(global_position)])
 	if gliding and not _prev_glide:
 		print("TRAVERSE glide stam=%d at=%s" % [int(stamina), str(global_position)])
+	if swimming and not _prev_swim:
+		print("TRAVERSE swim stam=%d at=%s" % [int(stamina), str(global_position)])
+	if blocked_deep and not _prev_deep and _deep_log_t <= 0.0:
+		# A player leaning on the stick flips this state every other frame, so the log line is
+		# rate-limited: one per second is a signal, sixty per second is a flood that pushes the
+		# device evidence out of the logcat ring.
+		_deep_log_t = 1.0
+		print("TRAVERSE deep-block at=%s" % str(global_position))
+	_prev_deep = blocked_deep
 	_prev_climb = climbing
 	_prev_glide = gliding
+	_prev_swim = swimming

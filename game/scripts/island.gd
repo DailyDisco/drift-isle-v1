@@ -122,6 +122,28 @@ static func region_at(x: float, z: float) -> String:
 	return "isle"
 
 
+## Every region as a bounding disc, for the atlas percentages and the ending rule ("every region
+## at least 60% mapped"). region_at() stays the only authority on membership: the disc is just the
+## area worth sampling, and a sample is only counted when region_at() agrees the pixel is in it, so
+## overlapping discs cannot quietly double-count the same ground.
+static func region_disc(id: String) -> Dictionary:
+	for r in REGIONS:
+		if String(r.id) == id:
+			return {"x": float(r.x), "z": float(r.z), "r": float(r.get("r", 40.0))}
+	return {"x": 0.0, "z": 0.0, "r": HALF}
+
+
+static func map_to_world(u: float, v: float) -> Vector2:
+	# The inverse of world_to_map(), so the atlas can ask "which region is this pixel in".
+	return Vector2(u * SIZE - HALF, v * SIZE - HALF)
+
+
+## How far below the waterline a point sits. Positive means under water; the lake and the sea
+## share one surface at y=0, so this is the only honest measure of depth on the island.
+static func depth(x: float, z: float) -> float:
+	return -height(x, z)
+
+
 static func region_name(id: String) -> String:
 	for r in REGIONS:
 		if String(r.id) == id:
@@ -136,6 +158,13 @@ static func region_blurb(region: String) -> String:
 		if String(r.id) == region:
 			return String(r.blurb)
 	return ""
+
+
+static func entry_by_id(id: String) -> Dictionary:
+	for e in DISCOVERABLES:
+		if String(e.id) == id:
+			return e
+	return {}
 
 
 static func region_count(region: String) -> int:
@@ -329,11 +358,11 @@ const DISCOVERABLES := [
 # Regions the journal and atlas know about. Membership is decided by region_at(), so a point can
 # only ever be in one region and the journal counts cannot double-count by accident.
 const REGIONS := [
-	{"id": "isle", "name": "Drift Isle", "x": 0.0, "z": 0.0,
+	{"id": "isle", "name": "Drift Isle", "x": 0.0, "z": 0.0, "r": 132.0,
 	"blurb": "Lighthouse, harbour, and the peak that watches both."},
-	{"id": "moor", "name": "Greydown Moor", "x": 95.0, "z": -85.0,
+	{"id": "moor", "name": "Greydown Moor", "x": 95.0, "z": -85.0, "r": MOOR_R,
 	"blurb": "Heather upland behind a single pass. Colder, quieter, older."},
-	{"id": "hollow", "name": "Wren Hollow", "x": -62.0, "z": 66.0,
+	{"id": "hollow", "name": "Wren Hollow", "x": -62.0, "z": 66.0, "r": HOLLOW_R,
 	"blurb": "A wet, wooded bowl with the island's only fresh water in the middle of it."},
 ]
 

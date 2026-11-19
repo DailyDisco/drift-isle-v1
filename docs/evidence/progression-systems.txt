@@ -1,0 +1,51 @@
+Increment: four-ability progression systems (snorkel, lantern, survey rule, persistent state)
+Date: 2026-11-19. Desktop Godot 4.7.2 on the dev machine; the tablet run for this increment is
+listed as pending in docs/STATUS.md. Nothing here was measured on the tablet.
+
+What changed
+  game/scripts/player.gd        swim state (float line, no stamina cost), deep-water turn-back
+                                without the snorkel, carried lantern light, six +12% stamina
+                                capacity upgrades, rate-limited traversal log lines
+  game/scripts/island.gd        region discs for survey sampling, Island.depth(), entry_by_id()
+  game/scripts/atlas.gd         Atlas.region_pct(region) over the fog mask, revision-cached,
+                                blank-pixel test calibrated from the image bytes
+  game/scripts/save_service.gd  abil / quest / flags dictionaries in the same version-1 save
+  game/scenes/world.gd          ability requirements on finds (NEEDED_HINTS), gear persistence,
+                                self-lighting lamp, survey_complete() as the single summit rule,
+                                progression_report(), dev flags --gear and --deep
+  game/tools/depth_probe.gd     headless probe: where the ground is deep, and does the survey
+                                percentage start at zero
+
+Commands
+  ./scripts/validate.sh
+  godot --headless --path game --script tools/depth_probe.gd
+  # save moved aside first so the run really starts with nothing carried
+  timeout 30 godot --path game -- --deep --look-forward            > build/swim_block.log
+  timeout 30 godot --path game -- --deep --gear snorkel --look-forward > build/swim_yes.log
+
+Result
+  validate_content: 61 entries (isle 20, moor 20, hollow 21), 5 residents, 0 errors
+  VALIDATE OK
+  PROBE blank=e5d8b7ef px00=e5d8b7ef pct_isle=0.000 pct_moor=0.000
+  PROBE after_reveal pct_isle=0.059 pct_moor=0.000
+  PROBE grid=7225 wet=3066 deep=2891
+  PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0%
+  TRAVERSE deep-block at=(104.0, 2.613334, 88.0)     # no snorkel: back on the harbour shore
+  PROGRESS loaded abil=0 quest=0 flags=0
+  ABIL grant=snorkel total=1
+  PLAYER snorkel=1
+  TRAVERSE swim stam=100 at=(0.0, -0.180113, 150.0)  # with it: floating at the surface line
+  block lines: 1  swim lines: 1  errors: 0 0
+
+Note on the percentage bug this fixed
+  An earlier draft compared fog pixels with Color.is_equal_approx(PARCHMENT). RGBA8 quantises
+  0.90 to 230/255, so every unread pixel counted as explored and progression_report() printed
+  "mapped isle=100% moor=100% hollow=100%" on a brand-new save: the summit gate would have been
+  open before the player walked anywhere. The test is now a byte comparison against the fill
+  pattern read back from the image itself, and the probe above is the regression check that it
+  starts at zero and only rises when ground is actually walked.
+
+Not yet proven (deliberately)
+  That a player can *find* the snorkel and walk a real swimming route: that needs the lake
+  region and is checked by walking it with normal controls, not by this dev teleport.
+  Tablet behaviour of the swim/lantern code (device proof pending).
