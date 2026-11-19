@@ -303,6 +303,14 @@ being a note that goes stale:
 - harbour, daytime, all effects on: **57-58 fps**, sampled twice per run (the boot `PERF` line and
   the daytime check after the sky relaunch), measured the same way on the moor build, the
   version-0.2 build and the three-region build. Target 55+, gate threshold 55.
+- **The daytime gate was raised from 50 to 55 on 2026-11-19, not loosened.** The contract says the
+  harbour holds at least 55 and the committed check was enforcing 50; observed values across the five
+  green runs before the change were 58, 56, 57, 58, 56, so the check now enforces the number the
+  contract names. Margin is 1 fps, which is written into the script comment along with the instruction
+  that a FAIL here is a regression to fix rather than a threshold to lower.
+- The boot `fps=` sample is **not** a performance gate: it is taken while the world is still streaming
+  in and only proves the engine is running (threshold 30). The harbour number the contract cares about
+  is check [12]. Both are labelled in `scripts/verify_adhoc.sh` so the two numbers cannot be confused.
 - The moor was not sampled separately: the contract names the harbour, and that is what the gate
   measures. What the region adds is build-time geometry (one more height field, static meshes from
   the existing kit), not per-frame work, so it is not expected to move the number - but that is an

@@ -1,0 +1,3 @@
+mode,stars,moon_area,zenith,horizon,glow_k,verdict
+control,stars=881,moon_area=850801,zenith=0.59922,horizon=0.53211,glow_k=0.89,OK,
+night2,stars=94,moon_area=23678,zenith=0.47995,horizon=0.466344,glow_k=0.97,FAIL,

@@ -1,0 +1,3 @@
+run,condition,n,min_fps,median_fps
+control,no-glow,19,44,56
+night2,glow,21,42,49

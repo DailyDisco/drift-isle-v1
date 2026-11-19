@@ -29,6 +29,10 @@ adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/n
 adb -s "$S" logcat -d -s godot:V > "$L" 2>/dev/null
 grep -q 'WORLD READY' "$L" && note "PASS world assembled" || { note "FAIL no WORLD READY"; fail=1; }
 grep -q 'SCALING' "$L" && note "PASS mobile 3D scaling active" || note "note: scaling line absent"
+# Not the performance gate: this sample is taken while the world is still streaming in, so it only
+# proves the engine is actually running. The harbour number the contract cares about is checked in
+# [12] against 55. Saying so here, because "PASS fps=57" above a 30 threshold reads as a weaker test
+# than it is if the two numbers are not labelled.
 FPS=$(grep -o 'fps=[0-9]*' "$L" | tail -1 | cut -d= -f2); [ "${FPS:-0}" -ge 30 ] && note "PASS fps=$FPS" || { note "FAIL fps=${FPS:-none}"; fail=1; }
 echo "[6] touch joystick moves the player"
 B=$(grep -o 'pos=[-0-9,]*' "$L" | tail -1 | cut -d= -f2)
@@ -117,7 +121,11 @@ devargs "--hour 12.0"
 adb -s "$S" logcat -d -s godot:V > "$L.6" 2>/dev/null
 adb -s "$S" exec-out screencap -p > build/tab_day_check.png
 DFPS=$(grep -o 'fps=[0-9]*' "$L.6" | tail -1 | cut -d= -f2)
-[ "${DFPS:-0}" -ge 50 ] && note "PASS day fps=$DFPS with the new sky" || { note "FAIL day fps=${DFPS:-none}"; fail=1; }
+# The contract says the harbour holds at least 55 fps, so the gate enforces 55 and not a number
+# chosen to be comfortably passed. Observed on this build, daytime harbour, five green runs in a
+# row: 58, 56, 57, 58, 56. That is a 1 fps margin, so a future FAIL here is a real regression to
+# fix, not a threshold to lower - the same trap the night-sky star count was nearly walked into.
+[ "${DFPS:-0}" -ge 55 ] && note "PASS day fps=$DFPS with the new sky" || { note "FAIL day fps=${DFPS:-none}"; fail=1; }
 ./scripts/check_frame.sh day build/tab_day_check.png | sed 's/^/  /' | sed 's/$/ (ramp + stars off)/'
 ./scripts/check_frame.sh day build/tab_day_check.png >/dev/null || { note "FAIL day frame regressed"; fail=1; }
 # Liveness of the panel, measured after the frames above were captured so the test drag cannot
