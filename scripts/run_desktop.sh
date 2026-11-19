@@ -7,14 +7,19 @@ G=${GODOT_BIN:-/opt/homebrew/bin/godot}
 userdir="$PWD/build/godot-user"
 mkdir -p build "$userdir"
 if [ "${SNAPSHOT:-0}" = "1" ]; then
-  rm -f "$userdir/shot.png"
+  shotsrc="$userdir/Drift Isle/shot.png"
+  rm -f "$shotsrc" "$userdir/shot.png"
   "$G" --path game --font-support=disabled --user-dir "$userdir" -- ${EXTRA:---shot} >build/run.log 2>&1 &
   pid=$!
   sleep "${WAIT:-12}"
   kill $pid 2>/dev/null || true
   wait $pid 2>/dev/null || true
-  if [ -f "$userdir/shot.png" ]; then
-    cp "$userdir/shot.png" build/shot.png
+  # Godot resolves user:// from its own app-data dir, so trust the path the game printed.
+  printed=$(grep -o 'SHOTSAVED .*' build/run.log | tail -1 | sed 's/^SHOTSAVED //; s/ err=.*$//')
+  if [ -n "$printed" ] && [ -f "$printed" ]; then shotsrc="$printed"; fi
+  if [ ! -f "$shotsrc" ] && [ -f "$userdir/shot.png" ]; then shotsrc="$userdir/shot.png"; fi
+  if [ -f "$shotsrc" ]; then
+    cp "$shotsrc" build/shot.png
     echo "SHOT=build/shot.png"
   else
     echo "SHOT=none"

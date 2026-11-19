@@ -24,6 +24,7 @@ var toast: Label
 var clock: Label
 var counter: Label
 var hint: Label
+var stam: ColorRect
 var completion: Label
 var _toast_tw: Tween
 var _hint_timer := 18.0
@@ -99,6 +100,16 @@ func _build_hud() -> void:
 	jb.button_down.connect(func(): world.player.ui_jump = true)
 	jb.button_up.connect(func(): world.player.ui_jump = false)
 	cluster.add_child(jb)
+
+	# Stamina: a thin band over the thumb cluster. Hidden while full so the HUD stays calm,
+	# warm amber as it drains, which is the only cue that climbing and gliding cost something.
+	stam = ColorRect.new()
+	stam.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	stam.position = Vector2(-620, -214)
+	stam.size = Vector2(426, 9)
+	stam.color = Color(0.96, 0.86, 0.58, 0.8)
+	stam.visible = false
+	root.add_child(stam)
 
 	# Top-left: clock + counter.
 	var info := VBoxContainer.new()
@@ -202,6 +213,11 @@ func hide_hint() -> void:
 
 
 func _process(delta: float) -> void:
+	if stam != null and world != null and world.player != null:
+		var k := clampf(world.player.stamina / 100.0, 0.0, 1.0)
+		stam.size = Vector2(426.0 * k, 9.0)
+		stam.color = Color(0.96, 0.86, 0.58, 0.8).lerp(Color(0.93, 0.44, 0.28, 0.92), 1.0 - k)
+		stam.visible = k < 0.995 or world.player.climbing or world.player.gliding
 	pad.queue_redraw()
 	preview_fog.queue_redraw()   # fog ImageTexture updates in place; force a repaint
 	if _hint_timer > 0.0:

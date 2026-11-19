@@ -68,6 +68,17 @@ static func snap_to_land(x: float, z: float, min_h: float, max_h: float) -> Vect
 	return Vector3(INF, 0.0, 0.0)
 
 
+## Cliff faces worth climbing: steep, and above the tideline. Cozy rule: the island
+## never blocks you for long, it just asks for the right gear.
+static func climbable(p: Vector3) -> bool:
+	if p.y < 1.2:
+		return false
+	var h := height(p.x, p.z)
+	if h - p.y > 2.6:
+		return false          # a sheer drop, not a face
+	return slope(p.x, p.z) > 0.80
+
+
 static func world_to_map(x: float, z: float) -> Vector2i:
 	var u := clampf((x + HALF) / SIZE, 0.0, 0.9999)
 	var v := clampf((z + HALF) / SIZE, 0.0, 0.9999)
@@ -107,6 +118,12 @@ const DISCOVERABLES := [
 	"text": "The grass here holds daylight and gives it back slowly, an hour after sunset."},
 	{"id": "bell", "name": "Harbor Bell", "cat": "Curios", "x": 95.0, "z": 105.0, "r": 5.0,
 	"text": "Rung twice a day: once for boats leaving, once for boats coming home. You can ring it too."},
+	{"id": "gloves", "name": "Climber's Gloves", "cat": "Curios", "x": 55.0, "z": -62.0, "r": 5.0,
+	"soft": "Hold JUMP against a cliff to climb it.",
+	"text": "Chalk-soft leather, sized exactly for you, which is a little strange. The cliffs look shorter now."},
+	{"id": "cloak", "name": "The Kite Cloak", "cat": "Curios", "x": -86.0, "z": 34.0, "r": 5.0,
+	"soft": "Hold JUMP in the air to glide.",
+	"text": "Light as a napkin, wide as a door, and clearly fond of wind. It pulls you toward the bluff."},
 	{"id": "rabbit_ash", "name": "Ash the Rabbit", "cat": "Creatures", "x": 70.0, "z": 60.0, "r": 3.0,
 	"text": "Grey as the path. Let you get all the way to one hop away, which for a rabbit is a hug."},
 	{"id": "rabbit_moss", "name": "Moss the Rabbit", "cat": "Creatures", "x": 10.0, "z": 20.0, "r": 3.0,

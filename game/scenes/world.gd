@@ -7,20 +7,122 @@ const ROCK_COUNT := 90
 const TUFT_COUNT := 420
 const FLOWER_COUNT := 150
 
+## Leaves and grass breathe. Per-instance phase comes from MultiMesh custom data,
+## so a whole forest costs one draw call and still does not move in lockstep.
+const FOLIAGE_SHADER := "
+shader_type spatial;
+uniform vec3 leaf = vec3(0.2, 0.42, 0.22);
+uniform float amp = 0.10;
+uniform float emis = 0.04;
+void vertex() {
+	float ph = INSTANCE_CUSTOM.r * 6.2831 + TIME * 1.35;
+	float k = smoothstep(0.0, 2.0, VERTEX.y) * amp;
+	VERTEX.x += sin(ph) * k;
+	VERTEX.z += cos(ph * 0.8) * k * 0.7;
+}
+void fragment() {
+	ALBEDO = leaf;
+	ROUGHNESS = 1.0;
+	METALLIC = 0.0;
+	EMISSION = leaf * emis;
+}
+"
+
 const WATER_SHADER := "
 shader_type spatial;
 render_mode blend_mix, cull_back;
 uniform float t = 0.0;
+uniform float day_k = 1.0;
+uniform sampler2D hmap : filter_linear;
+uniform vec3 shallow = vec3(0.22, 0.62, 0.58);
+uniform vec3 deep = vec3(0.03, 0.15, 0.30);
+uniform vec3 sky_col = vec3(0.60, 0.78, 0.92);
+varying vec3 wpos;
 void vertex() {
 	vec4 wp = MODEL_MATRIX * vec4(VERTEX, 1.0);
-	VERTEX.y += sin((wp.x + t * 1.3) * 0.35) * 0.16 + cos((wp.z - t) * 0.28) * 0.14;
+	// Long swells only: the near sea mesh is 37 m per quad, so anything shorter than
+	// about 150 m aliases into a checkerboard. Fine ripple lives in the normals.
+	VERTEX.y += sin((wp.x + t * 1.3) * 0.043) * 0.18 + cos((wp.z - t) * 0.036) * 0.15;
+	VERTEX.y += sin((wp.x * 0.6 - wp.z * 0.4) * 0.029 + t * 0.9) * 0.09;
+	wpos = wp.xyz;
 }
 void fragment() {
-	ALBEDO = vec3(0.10, 0.34, 0.46);
-	ROUGHNESS = 0.25;
+	// Depth comes from the island height map: bright translucent shallows, dark glassy
+	// open water, and a broken foam line that breathes along the shoreline.
+	float dist = length(VERTEX);
+	// Past ~110 m a calm sea is a mirror: keeping the ripple normals any finer than that
+	// just aliases into a lattice of sparkle dots.
+	float detail = 1.0 - smoothstep(25.0, 110.0, dist);
+	vec2 muv = (wpos.xz + 170.0) / 340.0;
+	float th = texture(hmap, clamp(muv, vec2(0.002), vec2(0.998))).r * 40.0 - 8.0;
+	float inside = step(0.0, muv.x) * step(muv.x, 1.0) * step(0.0, muv.y) * step(muv.y, 1.0);
+	th = mix(-8.0, th, inside);
+	float wd = max(0.0, -th);
+	// The height map is 8-bit, so the depth ramp would poster into contour bands;
+	// a sub-pixel hash dither keeps the shallows gradient smooth.
+	wd += (fract(sin(dot(floor(wpos.xz * 4.0), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.4;
+	wd = max(0.0, wd);
+	float shore = 1.0 - smoothstep(0.0, 1.7, wd);
+	float n1 = sin(wpos.x * 0.55 + t * 1.9) * cos(wpos.z * 0.50 - t * 1.5);
+	float n2 = sin(wpos.x * 1.70 - t * 2.6) * cos(wpos.z * 1.90 + t * 2.1);
+	NORMAL = normalize(vec3((n1 * 0.055 + n2 * 0.012) * detail, 1.0, (n2 * 0.055 + n1 * 0.012) * detail));
+	vec3 base = mix(shallow, deep, smoothstep(0.5, 13.0, wd));
+	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+	vec3 col = mix(base, sky_col, fres * 0.5);
+	float hsh = fract(sin(dot(floor(wpos.xz * 0.7), vec2(12.9898, 78.233))) * 43758.5453);
+	float fnoise = sin((wpos.x + wpos.z) * 1.5 + t * 2.3 + n2 * 3.2 + hsh * 6.2831) * 0.5 + 0.5;
+	// The crest term is the sparkle: it must fade with distance or it tiles the whole sea
+	// with a periodic dot lattice. The shoreline foam is geometry-bound, so it can stay.
+	float foam = shore * smoothstep(0.30, 0.85, fnoise);
+	foam += smoothstep(0.78, 1.0, n1 * 0.5 + 0.5) * (1.0 - shore) * 0.22 * detail;
+	foam = clamp(foam, 0.0, 0.85);
+	col = mix(col, vec3(0.93, 0.97, 0.97), foam);
+	col *= mix(vec3(0.20, 0.26, 0.40), vec3(1.0), day_k);
+	ALBEDO = col;
+	// Keep the glints coarse: tight specular on a big flat plane sparkles into dots.
+	ROUGHNESS = mix(0.20, 0.46, clamp(wd / 8.0, 0.0, 1.0));
+	SPECULAR = 0.18;
 	METALLIC = 0.0;
-	ALPHA = 0.62;
-	EMISSION = vec3(0.015, 0.05, 0.07);
+	ALPHA = clamp(mix(0.52, 0.92, smoothstep(0.2, 6.0, wd)) + foam * 0.35, 0.0, 1.0);
+	EMISSION = sky_col * 0.05 * (1.0 - shore) * day_k;
+}
+"
+
+## Fire reads at night because it ignores light and fog, and licks sideways on the wind.
+const FIRE_SHADER := "
+shader_type spatial;
+render_mode unshaded, fog_disabled;
+uniform vec3 flame = vec3(1.0, 0.62, 0.18);
+void vertex() {
+	float ph = TIME * 6.0;
+	float k = smoothstep(0.0, 0.9, VERTEX.y) * 0.18;
+	VERTEX.x += sin(ph + VERTEX.y * 4.0) * k;
+	VERTEX.z += cos(ph * 1.3) * k;
+	VERTEX.y *= 0.9 + 0.15 * sin(ph * 1.7);
+}
+void fragment() {
+	float tip = smoothstep(-0.8, 0.9, VERTEX.y);
+	ALBEDO = mix(vec3(1.0, 0.93, 0.55), flame, tip);
+	EMISSION = ALBEDO * 1.4;
+}
+"
+
+## Distant water is only ever a fog-tinted flat sheet, so it gets a near-free shader and
+## an opaque pass. The detailed layer stays small and local.
+const WATER_FAR_SHADER := "
+shader_type spatial;
+render_mode cull_back;
+uniform vec3 deep = vec3(0.03, 0.15, 0.30);
+uniform vec3 sky_col = vec3(0.60, 0.78, 0.92);
+uniform float day_k = 1.0;
+void fragment() {
+	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
+	vec3 col = mix(deep, sky_col, fres * 0.6);
+	col *= mix(vec3(0.20, 0.26, 0.40), vec3(1.0), day_k);
+	ALBEDO = col;
+	// No specular here: a single huge flat quad turns sun specular into a sparkle lattice.
+	ROUGHNESS = 1.0;
+	SPECULAR = 0.0;
 }
 "
 
@@ -31,6 +133,8 @@ var sun: DirectionalLight3D
 var sky_mat: ProceduralSkyMaterial
 var env: Environment
 var water_mat: ShaderMaterial
+var water_node: MeshInstance3D
+var water_far_mat: ShaderMaterial
 var blades: Node3D
 var fireflies: GPUParticles3D
 var beam_pivot: Node3D
@@ -51,6 +155,26 @@ var _perf_t := 0.0
 var _shot_at := -1.0
 var _done := false
 var _shot_done := false
+var clouds_a: MultiMeshInstance3D
+var cloud_mat_a: StandardMaterial3D
+var cloud_mat_b: StandardMaterial3D
+var clouds_b: MultiMeshInstance3D
+var stars: MultiMeshInstance3D
+var star_mat: StandardMaterial3D
+var sun_disc: MeshInstance3D
+var moon_disc: MeshInstance3D
+var birds: MultiMeshInstance3D
+var bird_paths := []
+var camp_flame: MeshInstance3D
+var camp_light: OmniLight3D
+var day_k := 1.0
+var glow_mats := []
+var _foliage_cache := {}
+var _demo_t := -1.0
+var _demo_on := false
+var _demo_phase := 0
+var _demo_y0 := 0.0
+var _demo_hold := 0.0
 
 
 func _ready() -> void:
@@ -63,6 +187,9 @@ func _ready() -> void:
 	_build_water()
 	_build_structures()
 	_build_props()
+	_build_sky()
+	_build_birds()
+	_build_campfire()
 	_build_fireflies()
 	_build_creatures()
 	_build_player()
@@ -74,6 +201,7 @@ func _ready() -> void:
 		for id in SaveService.found:
 			if crystals.has(id):
 				crystals[id].visible = false
+			player.grant(String(id))
 		if SaveService.found_count() > 0:
 			ui.show_toast("Welcome back to Drift Isle.")
 	ui.set_base_map(_make_base_map())
@@ -87,11 +215,50 @@ func _ready() -> void:
 		world_time = (float(ua[hi + 1]) - 8.0) / 24.0 * Island.DAY_SECONDS
 		if world_time < 0.0:
 			world_time += Island.DAY_SECONDS
+	# Accept both "--at 122,96" and "--at 122 96".
 	var ai := ua.find("--at")
-	if ai >= 0 and ai + 2 < ua.size():
-		var tp := Island.snap_to_land(float(ua[ai + 1]), float(ua[ai + 2]), 1.6, 26.0)
+	if ai >= 0 and ai + 1 < ua.size():
+		var parts := String(ua[ai + 1]).split(",")
+		var ax := float(parts[0])
+		var az := float(parts[1]) if parts.size() > 1 and ai + 2 < ua.size() else float(ua[ai + 2])
+		var tp := Island.snap_to_land(ax, az, 1.6, 26.0)
 		if not is_inf(tp.x):
 			player.global_position = tp + Vector3(0, 0.4, 0)
+	# A/B switches for benchmarking the art pass: --skioff, --wateroff, --grassoff
+	# Tablets render at 2944x1840; a slightly softer 3D buffer buys frame headroom
+	# that matters more than crisp edges in a flat-shaded world.
+	if OS.has_feature("mobile") and not ua.has("--fullres"):
+		var vp := get_viewport()
+		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+		vp.scaling_3d_scale = 0.78
+		print("SCALING fsr 0.78")
+	if ua.has("--cullback"):
+		Art.vc_mat().cull_mode = BaseMaterial3D.CULL_BACK
+		print("AB cullback")
+	if ua.has("--shadowoff"):
+		sun.shadow_enabled = false
+		print("AB shadowoff")
+	if ua.has("--skioff"):
+		for n in [clouds_a, clouds_b, stars, sun_disc, moon_disc, birds]:
+			if n != null:
+				n.visible = false
+		print("AB skioff")
+	if ua.has("--wateroff") and water_node != null:
+		water_node.visible = false
+		water_far_mat.render_priority = -50
+		print("AB wateroff")
+	if ua.has("--grassoff"):
+		for c in get_children():
+			if c is MultiMeshInstance3D and c.multimesh.instance_count < 500:
+				c.visible = false
+		print("AB grassoff")
+	if ua.has("--abilities"):
+		player.grant("gloves")
+		player.grant("cloak")
+		print("ABILITIES granted climb=%s glide=%s" % [str(player.can_climb), str(player.can_glide)])
+	if ua.has("--demo"):
+		_demo_t = 2.5
+		_demo_on = true
 	if OS.get_cmdline_user_args().has("--aerial"):
 		var c := Camera3D.new()
 		add_child(c)
@@ -130,16 +297,16 @@ func _build_env() -> void:
 
 # ---------------------------------------------------------------- terrain
 
-func _terrain_color(h: float, s: float) -> Color:
+func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color:
 	if h < -0.4:
-		return Color(0.13, 0.30, 0.38)
-	if h < 1.5:
-		return Color(0.87, 0.79, 0.58)
-	if s > 0.8 or h > 16.0:
-		return Color(0.48, 0.46, 0.45)
-	if h > 19.0:
-		return Color(0.90, 0.92, 0.95)
-	return Color(0.34, 0.52, 0.27).lerp(Color(0.23, 0.40, 0.23), clampf((h - 1.5) / 14.0, 0.0, 1.0))
+		return Color(0.16, 0.33, 0.40)          # sand below the waterline
+	var grass := Color(0.36, 0.55, 0.28).lerp(Color(0.22, 0.40, 0.22), clampf((h - 1.5) / 14.0, 0.0, 1.0))
+	var c := Color(0.90, 0.82, 0.60).lerp(grass, smoothstep(0.9, 2.7, h))
+	c = c.lerp(Color(0.50, 0.47, 0.45), smoothstep(0.55, 0.95, s))          # cliffs go rocky
+	c = c.lerp(Color(0.30, 0.34, 0.31), smoothstep(13.0, 19.5, h) * (1.0 - smoothstep(0.75, 1.05, s)))
+	c = c.lerp(Color(0.93, 0.95, 0.97), smoothstep(20.0, 24.5, h))          # snow on the peak
+	# A little mottling so large meadows do not read as one flat paint job.
+	return c.darkened(0.055 * (0.5 + 0.5 * sin(x * 0.31 + z * 0.17)))
 
 
 func _build_terrain() -> void:
@@ -165,7 +332,7 @@ func _build_terrain() -> void:
 				if n.y < 0.0:
 					n = -n
 				for p in [a, b, c]:
-					st.set_color(_terrain_color(p.y, Island.slope(p.x, p.z)))
+					st.set_color(_terrain_color(p.y, Island.slope(p.x, p.z), p.x, p.z))
 					st.set_normal(n)
 					st.add_vertex(p)
 	var mi := MeshInstance3D.new()
@@ -193,19 +360,48 @@ func _build_terrain() -> void:
 	add_child(sb)
 
 
+## One-byte-per-texel height map so the water shader can shade real depth.
+func _make_height_texture() -> ImageTexture:
+	var n := 256
+	var img := Image.create(n, n, false, Image.FORMAT_L8)
+	for j in n:
+		for i in n:
+			var x := -Island.HALF + (float(i) + 0.5) / float(n) * Island.SIZE
+			var z := -Island.HALF + (float(j) + 0.5) / float(n) * Island.SIZE
+			var b := int(clampf((Island.height(x, z) + 8.0) / 40.0, 0.0, 1.0) * 255.0)
+			img.set_pixel(i, j, Color8(b, b, b, 255))
+	return ImageTexture.create_from_image(img)
+
+
 func _build_water() -> void:
+	# Far sea first: opaque, reaches the horizon, costs one mix per pixel.
+	var fp := PlaneMesh.new()
+	fp.size = Vector2(9000, 9000)
+	fp.subdivide_width = 4
+	fp.subdivide_depth = 4
+	var fsh := Shader.new()
+	fsh.code = WATER_FAR_SHADER
+	water_far_mat = ShaderMaterial.new()
+	water_far_mat.shader = fsh
+	var fmi := MeshInstance3D.new()
+	fmi.mesh = fp
+	fmi.material_override = water_far_mat
+	fmi.position.y = -5.5
+	add_child(fmi)
+
 	var pm := PlaneMesh.new()
-	pm.size = Vector2(4000, 4000)
-	pm.subdivide_width = 48
-	pm.subdivide_depth = 48
+	pm.size = Vector2(2400, 2400)
+	pm.subdivide_width = 64
+	pm.subdivide_depth = 64
 	var sh := Shader.new()
 	sh.code = WATER_SHADER
 	water_mat = ShaderMaterial.new()
 	water_mat.shader = sh
-	var mi := MeshInstance3D.new()
-	mi.mesh = pm
-	mi.material_override = water_mat
-	add_child(mi)
+	water_mat.set_shader_parameter("hmap", _make_height_texture())
+	water_node = MeshInstance3D.new()
+	water_node.mesh = pm
+	water_node.material_override = water_mat
+	add_child(water_node)
 
 
 # ---------------------------------------------------------------- content
@@ -256,13 +452,15 @@ func _on_content_body(body: Node3D, id: String) -> void:
 		return
 	if not SaveService.mark_found(id):
 		return
+	player.grant(id)
 	if crystals.has(id):
 		crystals[id].visible = false
 	Atlas.stamp_landmark(anchors[id].x, anchors[id].z, Color(0.85, 0.32, 0.2, 1.0))
 	ui.hide_hint()
 	for e in Island.DISCOVERABLES:
 		if e.id == id:
-			ui.show_toast("Found: " + String(e.name))
+			var soft := String(e.get("soft", ""))
+			ui.show_toast("Found: " + String(e.name) + ("\n" + soft if soft != "" else ""))
 	if chime_player != null:
 		chime_player.play()
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
@@ -415,42 +613,244 @@ func _scatter_spots(count: int, hmin: float, hmax: float, smax: float, keep: flo
 	return spots
 
 
-func _multi_mesh(mesh: Mesh, mat: Material, spots: Array, y_add: float, shadows: bool) -> void:
+func _foliage_mat(col: Color, amp: float, emis: float = 0.04) -> ShaderMaterial:
+	var key := "%s|%.2f|%.2f" % [col.to_html(true), amp, emis]
+	if _foliage_cache.has(key):
+		return _foliage_cache[key]
+	var sh := Shader.new()
+	sh.code = FOLIAGE_SHADER
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("leaf", Vector3(col.r, col.g, col.b))
+	m.set_shader_parameter("amp", amp)
+	m.set_shader_parameter("emis", emis)
+	_foliage_cache[key] = m
+	return m
+
+
+func _multi_mesh(mesh: Mesh, mat: Material, spots: Array, y_add: float, shadows: bool,
+		sway: bool = false, colors: PackedColorArray = PackedColorArray()) -> MultiMeshInstance3D:
 	if spots.is_empty():
-		return
+		return null
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
+	if sway:
+		mm.use_custom_data = true     # per-instance sway phase, read as INSTANCE_CUSTOM
+	if colors.size() == spots.size():
+		mm.use_colors = true
 	mm.mesh = mesh
 	mm.instance_count = spots.size()
 	for i in spots.size():
 		var d: Dictionary = spots[i]
 		var b := Basis(Vector3.UP, float(d.yaw)).scaled(Vector3(d.s, d.s, d.s))
 		mm.set_instance_transform(i, Transform3D(b, Vector3(d.pos) + Vector3(0, y_add * float(d.s), 0)))
+		if sway:
+			var ph := fposmod(float(d.pos.x) * 0.137 + float(d.pos.z) * 0.211, 1.0)
+			mm.set_instance_custom_data(i, Color(ph, 0.0, 0.0, 1.0))
+		if colors.size() == spots.size():
+			mm.set_instance_color(i, colors[i])
 	var mmi := MultiMeshInstance3D.new()
 	mmi.multimesh = mm
+	mmi.material_override = mat   # without this every instanced prop renders default grey
 	mmi.cast_shadow = MeshInstance3D.SHADOW_CASTING_SETTING_ON if shadows else MeshInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mmi)
+	return mmi
 
 
 func _build_props() -> void:
 	var trees := _scatter_spots(TREE_COUNT, 3.0, 13.5, 0.55, 14.0)
+	var conifers: Array = []
+	var leafy: Array = []
+	for i in trees.size():
+		if i % 4 == 3:
+			leafy.append(trees[i])
+		else:
+			conifers.append(trees[i])
+	# Trunks stay still, canopies sway: two stacked cones for the firs, a rounded crown
+	# for the meadow trees, so the forest is not one repeated silhouette.
 	_multi_mesh(Art.cyl(0.22, 0.34, 2.4, 6), Art.mat(Color(0.36, 0.25, 0.17)), trees, 1.2, true)
-	var mats := [Color(0.13, 0.33, 0.19), Color(0.19, 0.42, 0.22), Color(0.42, 0.33, 0.13)]
+	var greens := [Color(0.13, 0.33, 0.19), Color(0.19, 0.42, 0.22), Color(0.42, 0.33, 0.13)]
 	for v in 3:
 		var sub: Array = []
-		for i in trees.size():
+		for i in conifers.size():
 			if i % 3 == v:
-				sub.append(trees[i])
-		_multi_mesh(Art.cone(2.1, 3.8, 7), Art.mat(mats[v]), sub, 4.2, true)
+				sub.append(conifers[i])
+		var m := _foliage_mat(greens[v], 0.10)
+		_multi_mesh(Art.cone(2.3, 3.4, 7), m, sub, 3.5, true, true)
+		_multi_mesh(Art.cone(1.5, 2.8, 7), m, sub, 5.7, true, true)
+	var leaf_mat := _foliage_mat(Color(0.28, 0.48, 0.24), 0.14)
+	_multi_mesh(Art.sph(1.8, 7, 4), leaf_mat, leafy, 4.2, true, true)
+	_multi_mesh(Art.sph(1.15, 7, 4), leaf_mat, leafy, 5.9, true, true)
 	_multi_mesh(Art.sph(0.6, 5, 3), Art.mat(Color(0.50, 0.48, 0.47)), _scatter_spots(ROCK_COUNT, 1.4, 16.0, 0.95, 5.0), 0.25, false)
-	_multi_mesh(Art.cone(0.17, 0.6, 5), Art.mat(Color(0.36, 0.56, 0.30)), _scatter_spots(TUFT_COUNT, 2.0, 14.0, 0.85, 2.0), 0.25, false)
+	_multi_mesh(Art.cone(0.17, 0.68, 5), _foliage_mat(Color(0.36, 0.56, 0.30), 0.24),
+		_scatter_spots(TUFT_COUNT, 2.0, 14.0, 0.85, 2.0), 0.28, false, true)
 	var flower_cols := [Color(0.85, 0.30, 0.32), Color(0.95, 0.85, 0.35), Color(0.92, 0.92, 0.95)]
 	for v in 3:
 		var sub: Array = []
 		var fs := _scatter_spots(int(FLOWER_COUNT / 3.0), 2.0, 10.0, 0.6, 2.0)
 		for i in fs.size():
 			sub.append(fs[i])
-		_multi_mesh(Art.sph(0.09, 6, 3), Art.mat(flower_cols[v]), sub, 0.42, false)
+		_multi_mesh(Art.sph(0.09, 6, 3), _foliage_mat(flower_cols[v], 0.12, 0.10), sub, 0.42, false, true)
+	_build_details()
+
+
+## The small stuff that makes a place lived on: tideline debris, harbor lanterns, a
+## rope of fence posts. All batched, all from the same small material set.
+func _build_details() -> void:
+	var planks: Array = []
+	for sp in _scatter_spots(30, 0.5, 2.1, 0.5, 0.0):
+		planks.append({pos = sp.pos, s = sp.s, yaw = sp.yaw})
+	_multi_mesh(Art.box(2.3, 0.12, 0.46), Art.mat(Color(0.55, 0.45, 0.35)), planks, 0.06, false)
+	var stumps: Array = []
+	for sp in _scatter_spots(16, 0.6, 2.4, 0.6, 0.0):
+		stumps.append({pos = sp.pos, s = sp.s * 0.8, yaw = sp.yaw})
+	_multi_mesh(Art.cyl(0.16, 0.22, 0.5, 6), Art.mat(Color(0.44, 0.36, 0.28)), stumps, 0.12, false)
+
+	var posts: Array = []
+	var globes: Array = []
+	var lamp_glow := StandardMaterial3D.new()
+	lamp_glow.albedo_color = Color(1.0, 0.86, 0.52)
+	lamp_glow.emission_enabled = true
+	lamp_glow.emission = Color(1.0, 0.80, 0.42)
+	lamp_glow.emission_energy_multiplier = 2.2
+	lamp_glow.roughness = 1.0
+	lamp_glow.disable_fog = true
+	glow_mats.append(lamp_glow)
+	for i in 9:
+		var a := float(i) / 9.0 * TAU
+		var base: Vector3 = anchors.hut
+		var x := base.x + cos(a) * (13.0 + float(i % 3) * 3.0)
+		var z := base.z + sin(a) * (13.0 + float(i % 3) * 3.0)
+		var h := Island.height(x, z)
+		if h < 1.4:
+			continue
+		posts.append({pos = Vector3(x, h, z), s = 1.0, yaw = a})
+		globes.append({pos = Vector3(x, h + 1.75, z), s = 1.0, yaw = a})
+	_multi_mesh(Art.cyl(0.07, 0.09, 1.8, 5), Art.mat(Color(0.33, 0.26, 0.19)), posts, 0.9, false)
+	_multi_mesh(Art.sph(0.32, 7, 5), lamp_glow, globes, 0.0, false)
+
+
+## Clouds are lit on purpose: a shaded underside is what makes a puff look like a mass.
+func _cloud_mat(alpha: float) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.albedo_color = Color(1.0, 1.0, 1.0, alpha)
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.roughness = 1.0
+	m.emission_enabled = true
+	m.emission = Color(0.72, 0.78, 0.88)
+	m.emission_energy_multiplier = 0.12
+	m.disable_fog = true
+	return m
+
+
+func _unshaded(col: Color, alpha: float = 1.0) -> StandardMaterial3D:
+	var m := StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.albedo_color = Color(col.r, col.g, col.b, alpha)
+	if alpha < 1.0:
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		m.cull_mode = BaseMaterial3D.CULL_DISABLED
+	m.roughness = 1.0
+	# Distance fog would swallow anything this far out, so sky props opt out.
+	m.disable_fog = true
+	return m
+
+
+## Sky dressing: sun and moon discs, a night star field, and two parallax cloud layers.
+func _build_sky() -> void:
+	var sun_m := _unshaded(Color(1.0, 0.97, 0.88))
+	sun_disc = Art.mesh_node(Art.sph(26.0, 12, 8), sun_m, Art.xform(Vector3(0, 0, -900.0)), self, false)
+	var moon_m := _unshaded(Color(0.92, 0.95, 1.0))
+	moon_disc = Art.mesh_node(Art.sph(24.0, 12, 8), moon_m, Art.xform(Vector3(0, 0, 900.0)), self, false)
+
+	star_mat = _unshaded(Color(0.95, 0.97, 1.0), 0.0)
+	var star_spots: Array = []
+	for i in 170:
+		var v := Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(0.04, 1.0), _rng.randf_range(-1.0, 1.0))
+		star_spots.append({pos = v.normalized() * 820.0, s = _rng.randf_range(0.55, 2.0), yaw = 0.0})
+	stars = _multi_mesh(Art.sph(13.0, 6, 4), star_mat, star_spots, 0.0, false)
+	stars.custom_aabb = AABB(Vector3(-900, -900, -900), Vector3(1800, 1800, 1800))
+
+	clouds_a = _build_clouds(40, 104.0, 460.0, 0.94)
+	clouds_b = _build_clouds(24, 196.0, 620.0, 0.6)
+	if clouds_a != null:
+		cloud_mat_a = clouds_a.material_override as StandardMaterial3D
+	if clouds_b != null:
+		cloud_mat_b = clouds_b.material_override as StandardMaterial3D
+
+
+func _build_clouds(count: int, y0: float, span: float, alpha: float) -> MultiMeshInstance3D:
+	# Puffs are built in clusters of four so a cloud reads as one soft mass, not a
+	# floating faceted rock. Each cluster drifts together and keeps its own tint.
+	var spots: Array = []
+	var data: Array = []
+	var tints := PackedColorArray()
+	var white := Color(1.0, 1.0, 1.0)
+	var shade := Color(0.80, 0.86, 0.95)
+	for c in int(count / 4.0):
+		var cx := _rng.randf_range(-span, span)
+		var cz := _rng.randf_range(-span, span)
+		var cy := y0 * _rng.randf_range(0.94, 1.08)
+		var base_yaw := _rng.randf() * TAU
+		var tint := white.lerp(shade, _rng.randf() * 0.7)
+		for k in 4:
+			var x := cx + _rng.randf_range(-26.0, 26.0)
+			var z := cz + _rng.randf_range(-26.0, 26.0)
+			var y := cy + _rng.randf_range(-5.0, 7.0)
+			var sc := _rng.randf_range(17.0, 34.0)
+			spots.append({pos = Vector3(x, y, z), s = sc, yaw = base_yaw + _rng.randf_range(-0.3, 0.3)})
+			data.append({x = x, y = y, z = z, s = sc, yaw = base_yaw})
+			tints.append(tint.darkened(0.06 * float(k)))
+	var mmi := _multi_mesh(Art.sph(1.0, 8, 5), _cloud_mat(alpha), spots, 0.0, false, false, tints)
+	mmi.set_meta("data", data)
+	mmi.custom_aabb = AABB(Vector3(-span * 2.0, y0 - 60.0, -span * 2.0), Vector3(span * 4.0, 240.0, span * 4.0))
+	return mmi
+
+
+## One draw call for the whole flock: seabirds circling the cliffs in the daytime.
+func _build_birds() -> void:
+	for i in 8:
+		bird_paths.append({
+			c = Vector3(_rng.randf_range(-115.0, 115.0), _rng.randf_range(26.0, 46.0), _rng.randf_range(-115.0, 115.0)),
+			r = _rng.randf_range(16.0, 42.0), sp = _rng.randf_range(0.09, 0.19), ph = _rng.randf() * TAU,
+		})
+	var mm := MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = Art.box(1.6, 0.07, 0.44)
+	mm.instance_count = bird_paths.size()
+	birds = MultiMeshInstance3D.new()
+	birds.multimesh = mm
+	birds.material_override = Art.mat(Color(0.13, 0.15, 0.19))
+	birds.cast_shadow = MeshInstance3D.SHADOW_CASTING_SETTING_OFF
+	birds.custom_aabb = AABB(Vector3(-260, -60, -260), Vector3(520, 200, 520))
+	add_child(birds)
+
+
+## Home: a fire by the hut, so the first thing you walk back to at night is warm light.
+func _build_campfire() -> void:
+	var at: Vector3 = anchors.hut + Vector3(6.5, 0.0, 5.0)
+	at.y = Island.height(at.x, at.z)
+	var stones: Array = []
+	var logs: Array = []
+	for i in 7:
+		var a := float(i) / 7.0 * TAU
+		stones.append({pos = at + Vector3(cos(a) * 0.85, 0.0, sin(a) * 0.85), s = 0.45, yaw = a})
+	for i in 3:
+		logs.append({pos = at, s = 1.0, yaw = float(i) / 3.0 * PI})
+	_multi_mesh(Art.sph(0.42, 5, 3), Art.mat(Color(0.44, 0.43, 0.42)), stones, 0.05, false)
+	_multi_mesh(Art.cyl(0.13, 0.15, 1.5, 5), Art.mat(Color(0.30, 0.21, 0.15)), logs, 0.22, false)
+	var fire_sh := Shader.new()
+	fire_sh.code = FIRE_SHADER
+	var fire_mat := ShaderMaterial.new()
+	fire_mat.shader = fire_sh
+	camp_flame = Art.mesh_node(Art.cone(0.45, 1.5, 6), fire_mat, Art.xform(at + Vector3(0, 0.85, 0)), self, false)
+	camp_light = OmniLight3D.new()
+	camp_light.position = at + Vector3(0, 1.4, 0)
+	camp_light.omni_range = 12.0
+	camp_light.light_color = Color(1.0, 0.66, 0.32)
+	camp_light.light_energy = 0.0
+	add_child(camp_light)
 
 
 func _build_fireflies() -> void:
@@ -556,7 +956,7 @@ func _make_base_map() -> Image:
 			var x := -Island.HALF + (float(px) + 0.5) / float(Island.MAP_SIZE) * Island.SIZE
 			var z := -Island.HALF + (float(py) + 0.5) / float(Island.MAP_SIZE) * Island.SIZE
 			var h := Island.height(x, z)
-			var c := _terrain_color(h, Island.slope(x, z))
+			var c := _terrain_color(h, Island.slope(x, z), x, z)
 			var dh := Island.height(x - 4.0, z - 4.0) - Island.height(x + 4.0, z + 4.0)
 			var shade := clampf(1.0 + dh * 0.05, 0.72, 1.28)
 			c = Color(clampf(c.r * shade, 0.0, 1.0), clampf(c.g * shade, 0.0, 1.0), clampf(c.b * shade, 0.0, 1.0))
@@ -603,21 +1003,88 @@ func _process(delta: float) -> void:
 		beam_pivot.rotate_y(0.5 * delta)
 
 	# Dev: --shot captures one frame after load; PERF lines feed device benchmarks.
+	_drift(clouds_a, 1.5, 460.0)
+	_drift(clouds_b, 0.7, 620.0)
+	_update_birds()
+
 	if _shot_at > 0.0:
 		_shot_at -= delta
 		if _shot_at <= 0.0:
 			_take_shot()
 	_perf_t += delta
+	if _demo_t > 0.0:
+		_demo_t -= delta
+	elif _demo_on:
+		_run_demo()
 	if _perf_t >= 2.0:
 		_perf_t = 0.0
 		var pp := player.global_position
-		print("PERF fps=%d draw=%d prim=%d vram=%.1f found=%d pos=%.0f,%.0f,%.0f" % [
+		print("PERF fps=%d draw=%d prim=%d vram=%.1f found=%d pos=%.0f,%.0f,%.0f stam=%d climb=%d glide=%d" % [
 			Engine.get_frames_per_second(),
 			Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 			Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
 			Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
 			SaveService.found_count(), pp.x, pp.y, pp.z,
+			int(player.stamina), 1 if player.climbing else 0, 1 if player.gliding else 0,
 		])
+
+
+## Dev walk-through of the new traversal, so it can be tested head of any manual play:
+## climb a cliff face, then glide off the peak. Prints DEMO_* lines for the test to assert on.
+func _run_demo() -> void:
+	_demo_hold -= get_process_delta_time()
+	if _demo_phase == 0 and _demo_hold <= 0.0:
+		_demo_phase = 1
+		_demo_hold = 5.0
+		var c := _find_cliff()
+		if c == Vector3.ZERO:
+			print("DEMOFAIL no cliff found")
+			_demo_on = false
+			return
+		player.global_position = c
+		player.velocity = Vector3.ZERO
+		_demo_y0 = c.y
+		print("DEMO climb start at=%s" % str(c))
+	if _demo_phase == 1:
+		var aim := (Vector3(-90.0, 0.0, -95.0) - player.global_position).normalized()
+		_demo_push(aim)
+		player.ui_jump = true
+		if _demo_hold <= 0.0:
+			print("DEMO climb y0=%.1f y1=%.1f climbing=%s" % [_demo_y0, player.global_position.y, str(player.climbing)])
+			_demo_phase = 2
+			_demo_hold = 5.0
+			player.global_position = Vector3(0.0, 34.0, 0.0)
+			player.velocity = Vector3.ZERO
+			_demo_y0 = 34.0
+			print("DEMO glide start at=%s" % str(player.global_position))
+	elif _demo_phase == 2:
+		_demo_push(Vector3(0.0, 0.0, 1.0))
+		player.ui_jump = true
+		if _demo_hold <= 0.0:
+			var rate := (_demo_y0 - player.global_position.y) / 5.0
+			print("DEMO glide y0=%.1f y1=%.1f rate=%.2f gliding=%s" % [_demo_y0, player.global_position.y, rate, str(player.gliding)])
+			print("DEMO DONE")
+			_demo_phase = 0
+			_demo_on = false
+			player.ui_jump = false
+			player.ui_move = Vector2.ZERO
+
+
+func _demo_push(world_dir: Vector3) -> void:
+	var v := Basis(Vector3.UP, -player.cam_yaw) * world_dir
+	player.ui_move = Vector2(v.x, v.z).limit_length(1.0)
+
+
+func _find_cliff() -> Vector3:
+	for i in 500:
+		var a := float(i) * 2.399963
+		for rr in [24.0, 29.0, 34.0, 39.0, 44.0]:
+			var x := -90.0 + cos(a) * float(rr)
+			var z := -95.0 + sin(a) * float(rr)
+			var h := Island.height(x, z)
+			if h > 3.0 and h < 11.0 and Island.slope(x, z) > 0.95:
+				return Vector3(x, h + 0.4, z)
+	return Vector3.ZERO
 
 
 func _take_shot() -> void:
@@ -631,6 +1098,38 @@ func _take_shot() -> void:
 	print("SHOTSAVED %s err=%d" % [path, err])
 
 
+## Clouds wrap around a band instead of snapping, so the sky drifts forever.
+func _drift(layer: MultiMeshInstance3D, speed: float, span: float) -> void:
+	if layer == null:
+		return
+	var data: Array = layer.get_meta("data")
+	var mm := layer.multimesh
+	for i in data.size():
+		var d: Dictionary = data[i]
+		var x := fmod(float(d.x) + world_time * speed + span, span * 2.0) - span
+		var b := Basis(Vector3.UP, float(d.yaw)).scaled(Vector3(float(d.s), float(d.s) * 0.46, float(d.s) * 1.35))
+		mm.set_instance_transform(i, Transform3D(b, Vector3(x, float(d.y), float(d.z))))
+
+
+func _update_birds() -> void:
+	if birds == null:
+		return
+	var visible_now := day_k > 0.35
+	birds.visible = visible_now
+	if not visible_now:
+		return
+	var mm := birds.multimesh
+	for i in bird_paths.size():
+		var d: Dictionary = bird_paths[i]
+		var a := world_time * float(d.sp) + float(d.ph)
+		var p: Vector3 = d.c
+		p += Vector3(cos(a), 0.0, sin(a)) * float(d.r)
+		p.y += sin(a * 2.6) * 1.6
+		var flap := sin(world_time * 6.5 + float(d.ph)) * 0.5
+		var b := Basis(Vector3.UP, -a).rotated(Vector3(0.0, 0.0, 1.0), flap)
+		mm.set_instance_transform(i, Transform3D(b, p))
+
+
 func _update_daylight() -> void:
 	var frac := fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS
 	if frac < _prev_frac:
@@ -639,14 +1138,15 @@ func _update_daylight() -> void:
 	_prev_frac = frac
 	var hour := 8.0 + frac * 24.0
 	var elev := sin(TAU * (hour - 6.0) / 24.0)
-	var day_k := clampf((elev + 0.10) / 0.35, 0.0, 1.0)
+	day_k = clampf((elev + 0.10) / 0.35, 0.0, 1.0)
 
 	sun.rotation_degrees = Vector3(-rad_to_deg(asin(clampf(elev, -1.0, 1.0))), 30.0 - 60.0 * frac, 0.0)
-	sun.light_energy = lerpf(0.22, 1.2, day_k)
-	sun.light_color = Color(0.55, 0.68, 1.0).lerp(Color(1.0, 0.98, 0.94), day_k)
+	# Night is moonlit, not black: a cozy game has to stay readable after dark.
+	sun.light_energy = lerpf(0.50, 1.2, day_k)
+	sun.light_color = Color(0.60, 0.72, 1.0).lerp(Color(1.0, 0.98, 0.94), day_k)
 
-	var top := Color(0.02, 0.04, 0.10).lerp(Color(0.33, 0.56, 0.85), day_k)
-	var horiz := Color(0.05, 0.07, 0.14).lerp(Color(0.82, 0.88, 0.94), day_k)
+	var top := Color(0.04, 0.08, 0.19).lerp(Color(0.33, 0.56, 0.85), day_k)
+	var horiz := Color(0.10, 0.14, 0.26).lerp(Color(0.82, 0.88, 0.94), day_k)
 	var sunset := clampf(1.0 - absf(elev - 0.10) / 0.20, 0.0, 1.0)
 	horiz = horiz.lerp(Color(0.98, 0.55, 0.32), sunset * 0.65)
 	sun.light_color = sun.light_color.lerp(Color(1.0, 0.62, 0.40), clampf(sunset * 0.85, 0.0, 1.0))
@@ -655,12 +1155,39 @@ func _update_daylight() -> void:
 	sky_mat.ground_bottom_color = horiz.darkened(0.4)
 	sky_mat.ground_horizon_color = horiz
 	env.fog_light_color = horiz
-	env.fog_density = lerpf(0.0035, 0.0006, day_k)
-	env.ambient_light_energy = lerpf(0.55, 0.9, day_k)
+	env.fog_density = lerpf(0.0026, 0.0006, day_k)
+	env.ambient_light_energy = lerpf(0.88, 0.92, day_k)
+	water_mat.set_shader_parameter("day_k", day_k)
+	water_mat.set_shader_parameter("sky_col", Vector3(horiz.r, horiz.g, horiz.b))
+	water_far_mat.set_shader_parameter("day_k", day_k)
+	water_far_mat.set_shader_parameter("sky_col", Vector3(horiz.r, horiz.g, horiz.b))
 	for L in lamps:
 		L.light_energy = lerpf(1.8, 0.0, day_k)
 	if fireflies != null:
 		fireflies.emitting = day_k < 0.35
+	# Sky dressing follows the sun: discs ride the light direction, stars fade in behind it.
+	if sun_disc != null:
+		var to_sun := -sun.global_transform.basis.y
+		sun_disc.global_position = player.global_position + to_sun * 900.0
+		# Lift the moon off the anti-sun line so it sits in open sky, not at the frame edge.
+		moon_disc.global_position = player.global_position + (-to_sun + Vector3(0.0, 0.55, 0.0)).normalized() * 900.0
+		moon_disc.visible = day_k < 0.8
+		star_mat.albedo_color = Color(1.0, 1.0, 1.0, clampf(1.0 - day_k * 1.25, 0.0, 1.0))
+	# Once the sun is down there is nothing left to light the cloud puffs, so they need
+	# their own moonlight or the night sky goes completely empty above the player.
+	for cm in [cloud_mat_a, cloud_mat_b]:
+		if cm != null:
+			cm.emission_energy_multiplier = lerpf(0.85, 0.12, day_k)
+		stars.visible = day_k < 0.62
+		stars.global_position = player.global_position
+	for G in glow_mats:
+		G.emission_energy_multiplier = lerpf(3.6, 0.3, day_k)
+	if camp_light != null:
+		var flicker := 0.86 + 0.14 * sin(world_time * 9.3) * sin(world_time * 4.1)
+		camp_light.light_energy = lerpf(1.7, 0.0, day_k) * flicker
+		if camp_flame != null:
+			var fs := lerpf(1.0, 0.25, day_k) * flicker
+			camp_flame.scale = Vector3(fs, fs * 1.15, fs)
 	ui.set_clock(day, hour)
 
 
