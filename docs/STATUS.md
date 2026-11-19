@@ -178,9 +178,9 @@ writes and then deletes that file, so a normal launch is never affected.
   view even though gameplay-distance water reads correctly.
 - Trees are cones and rocks are faceted primitives; no authored meshes.
 - Journal panel and atlas are functional but visually plain.
-- One region's worth of place content (20 of ~125 planned discoverables); the harbor now has
-  five residents with dialogue, but the other regions need their own people and 20+ discoveries
-  each.
+- Two regions of place content (40 of ~125 planned discoverables). The harbour has five residents
+  with dialogue; Greydown Moor has its twenty discoveries and landmarks but nobody who lives there
+  yet, and a third region does not exist.
 - Settings and accessibility exist now (see below); still no pause screen, no localization
   keys, no haptics.
 - No Play Console listing, no closed test started, no monetization, no release keystore.
@@ -223,6 +223,45 @@ Reduced motion stills the loops that exist to look alive. It never touches movem
 drives, the day cycle, or anything that carries information, so it is an accessibility mode and
 not a quality switch.
 
+## Second region: Greydown Moor (verified on tablet `TABLET_SERIAL`)
+
+A second region exists on the same walkable landmass, north-east across the island's own ridge: a
+heather table ringed by its own rim with a single gap, the pass, and a loch scooped out of its
+south side. It is reached by walking - no loading screen, no new scene - because every system that
+matters (terrain mesh, base map, atlas fog of war, discovery crystals, the journal) already
+derives from `Island.height()` and one content array, so the region is geography plus content, not
+a new code path.
+
+- `Island.REGIONS` names the regions; `Island.region_at(x, z)` is the single authority for
+  membership, asked by the game each frame, by the journal, and by the validator, so the three
+  cannot drift apart.
+- Twenty hand-written discoveries: the round tower with its top fallen in, the heather circle, the
+  shepherd's bothy, the peat fire that has never been let go out, Lochan Grey, the lantern
+  causeway, plus views, curios and creatures. `validate_content.gd` now fails a build
+  where any region has fewer than 20 discoveries, or where an entry's anchor falls inside someone
+  else's region - which is how two island entries (Cliff Edge and the Climber's Gloves) ended up
+  walked back to the island side of the rim rather than being quietly mislabelled.
+- Authored landmark groups built from the same cylinder/cone/box kit as the harbour's, plus the
+  heather field, so the region is recognisable from the rim and does not fork the art direction.
+- The Field Journal is organised region first ("Greydown Moor - 0 / 20 found") and every entry now
+  says which region it belongs to; the atlas footer names where you are standing and how much of it
+  you have recorded.
+
+Device proof, one `verify_adhoc.sh` run (57 PASS, EXIT=0, check 16 still zero `SCRIPT ERROR`):
+
+- `40 entries (isle 20, moor 20), 5 residents, 0 errors`
+- the moor's landmarks are in the scene (11-19 03:42:22.151  8559  8599 I godot   : MOOR landmarks=7 heather=281 tufts)
+- the game knows the player is standing on the moor (11-19 03:42:24.534  8559  8599 I godot   : REGION here=moor name=Greydown Moor found=0/20)
+- a moor discovery actually landed (1 -> 2 found)
+- the Field Journal lists the moor and its progress (11-19 03:42:47.578  8559  8599 I godot   : JOURNAL regions isle=1/20 moor=1/20 rows=40)
+- the atlas names the region you are in and how much you know (11-19 03:42:56.403  8755  8805 I godot   : ATLAS footer="Greydown Moor  -  1 of 20 found.  Heather upland behind a single pass. Colder, quieter, older.")
+- the moor looks like somewhere else (2850170 px differ from the harbour at the same hour)
+
+Harbour frame rate with all of this in the build: fps=57.
+
+Frames: `docs/tablet-moor.jpg` (standing at the round tower) and
+`docs/tablet-moor-journal.jpg` (the journal listing the moor). Validator line: `40 entries (isle 20, moor 20), 5 residents, 0 errors`.
+
 ## Next steps, in order
 
 1. Keep `./scripts/verify_adhoc.sh` green on every build from here. (15/15 green, 49 PASS.)
@@ -231,5 +270,6 @@ not a quality switch.
 3. ~~Residents + dialogue for the harbor (5 NPCs)~~ done, tablet-verified.
 4. ~~Settings + accessibility~~ done, tablet-verified: text size, joystick size, handedness,
    reduced motion and a 30 fps mode, saved in the existing save file and re-applied on boot.
-5. Grow content toward 40+ discoverables across two more regions, keeping the validator green.
+5. Grow content toward 60+ discoverables: Greydown Moor is done (20 authored, validator-gated per
+   region); a third region is next, with its own people.
 6. Play Console: internal track, then the 12-tester closed test (needs 14 days).

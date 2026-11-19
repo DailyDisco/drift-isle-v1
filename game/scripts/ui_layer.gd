@@ -42,6 +42,7 @@ var dlg_next: Button
 var _dlg_open := false
 var hud_settings: Button
 var settings_panel: Control
+var region_legend: Label            # atlas footer: where you are, and how much of it you know
 var cluster: HBoxContainer      # thumb cluster; settings moves it for handedness
 var cluster_anchor_left := Vector2(-620, -190)
 var _settings_open := false
@@ -523,9 +524,15 @@ func _build_fullmap() -> void:
 	player_dot.color = Color(0.95, 0.35, 0.2)
 	player_dot.size = Vector2(12, 12)
 	holder.add_child(player_dot)
+	region_legend = Label.new()
+	region_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	region_legend.add_theme_font_size_override("font_size", 20)
+	region_legend.add_theme_color_override("font_color", Color(0.4, 0.34, 0.27))
+	box.add_child(region_legend)
 	var close := _btn("CLOSE")
 	close.pressed.connect(_toggle_fullmap)
 	box.add_child(close)
+	set_region_legend("isle")
 
 
 func _toggle_fullmap() -> void:
@@ -563,6 +570,7 @@ func _toggle_journal() -> void:
 	fullmap.visible = false
 	if journal.visible:
 		_rebuild_journal()
+		journal_report()
 
 
 func _build_journal() -> void:
@@ -585,6 +593,22 @@ func _build_journal() -> void:
 func _rebuild_journal() -> void:
 	for c in journal_box.get_children():
 		c.queue_free()
+	# Region by region: the journal is a record of where you have been, not just of what the
+	# categories were. A region you have not set foot in still shows its empty columns.
+	for r in Island.REGIONS:
+		var rid := String(r.id)
+		var head := Label.new()
+		head.text = "%s  -  %d / %d found" % [
+			String(r.name).to_upper(), region_found(rid), Island.region_count(rid)]
+		head.add_theme_font_size_override("font_size", 26)
+		head.add_theme_color_override("font_color", Color(0.30, 0.20, 0.08))
+		journal_box.add_child(head)
+		var blurb := Label.new()
+		blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		blurb.text = "    " + String(r.blurb)
+		blurb.add_theme_font_size_override("font_size", 20)
+		blurb.add_theme_color_override("font_color", Color(0.42, 0.36, 0.28))
+		journal_box.add_child(blurb)
 	var cats := ["Places", "Views", "Curios", "Creatures"]
 	for cat in cats:
 		var h := Label.new()
@@ -595,11 +619,15 @@ func _rebuild_journal() -> void:
 		for e in Island.DISCOVERABLES:
 			if e.cat != cat:
 				continue
+			# Once there is more than one region, every entry says which one it belongs to:
+			# "Lochan Grey - Greydown Moor" is somewhere to walk to, "Lochan Grey" is not.
+			var reg := String(e.get("region", "isle"))
+			var suffix := "" if Island.REGIONS.size() < 2 else "  -  " + Island.region_name(reg)
 			var row := VBoxContainer.new()
 			var name_l := Label.new()
 			name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			if SaveService.is_found(e.id):
-				name_l.text = String(e.name)
+				name_l.text = String(e.name) + suffix
 				name_l.add_theme_color_override("font_color", Color(0.16, 0.12, 0.08))
 				row.add_child(name_l)
 				var body := Label.new()
@@ -835,3 +863,37 @@ func move_hint() -> String:
 	if bool(SaveService.setting("right_hand")):
 		return "Drag the RIGHT side to walk. Drag the LEFT side to look around."
 	return "Drag the LEFT side to walk. Drag the RIGHT side to look around."
+
+
+## The atlas footer names the region you are standing in and how much of it the journal knows.
+func set_region_legend(reg: String) -> void:
+	if region_legend == null:
+		return
+	# Printed as well as drawn: the device gate reads the footer text rather than trusting that
+	# a label it cannot see was filled in.
+	var txt := "%s  -  %d of %d found.  %s" % [
+		Island.region_name(reg), region_found(reg), Island.region_count(reg),
+		String(Island.REGIONS[0].blurb) if reg == "isle" else String(Island.REGIONS[1].blurb)]
+	region_legend.text = txt
+	print('ATLAS footer="%s"' % txt)
+
+
+## The journal prints what it actually listed, so the device gate can prove the second region is
+## in the book and not merely in an array nobody reads.
+func journal_report() -> void:
+	var parts := PackedStringArray()
+	for r in Island.REGIONS:
+		var rid := String(r.id)
+		parts.append("%s=%d/%d" % [rid, region_found(rid), Island.region_count(rid)])
+	print("JOURNAL regions %s rows=%d" % [" ".join(parts), Island.DISCOVERABLES.size()])
+
+
+## How many of a region's discoveries this save already knows. Counted here rather than in
+## Island, because Island is a data class that a headless tool also compiles, and autoloads do
+## not exist there.
+func region_found(region: String) -> int:
+	var n := 0
+	for e in Island.DISCOVERABLES:
+		if String(e.get("region", "isle")) == region and SaveService.is_found(String(e.id)):
+			n += 1
+	return n

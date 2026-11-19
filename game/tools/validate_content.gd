@@ -8,8 +8,25 @@ func _init() -> void:
 	var seen := {}
 	var errors := 0
 	var min_h := {"Places": 1.6, "Views": 1.6, "Curios": 1.6, "Creatures": 1.6}
+	var per_region := {}
 	for e in Island.DISCOVERABLES:
 		var id := String(e.id)
+		# Content belongs to a region that exists, and its anchor has to actually be inside it:
+		# an entry that drifts into the next region would be counted in the wrong column.
+		var reg := String(e.get("region", "isle"))
+		var known := false
+		for r in Island.REGIONS:
+			if String(r.id) == reg:
+				known = true
+		if not known:
+			printerr("FAIL %s names unknown region %s" % [id, reg])
+			errors += 1
+		per_region[reg] = int(per_region.get(reg, 0)) + 1
+		if Island.region_at(float(e.x), float(e.z)) != reg:
+			printerr("FAIL %s is labelled %s but its anchor lies in %s" % [
+				id, reg, Island.region_at(float(e.x), float(e.z))])
+			errors += 1
+
 		if seen.has(id):
 			printerr("FAIL duplicate id: %s" % id)
 			errors += 1
@@ -92,5 +109,16 @@ func _init() -> void:
 	if rc < 5:
 		printerr("FAIL only %d residents; the harbor needs at least 5" % rc)
 		errors += 1
-	print("validate_content: %d entries, %d residents, %d errors" % [n, rc, errors])
+	# A region has to carry its own weight: five discoveries on a patch of land is a texture,
+	# not somewhere to go looking. This is what stops "second region" meaning one more hill.
+	var parts := PackedStringArray()
+	for r in Island.REGIONS:
+		var rid := String(r.id)
+		var have := int(per_region.get(rid, 0))
+		if have < 20:
+			printerr("FAIL region %s has only %d discoveries; a region needs 20" % [rid, have])
+			errors += 1
+		parts.append("%s %d" % [rid, have])
+	print("validate_content: %d entries (%s), %d residents, %d errors" % [
+		n, ", ".join(parts), rc, errors])
 	quit(1 if errors > 0 else 0)

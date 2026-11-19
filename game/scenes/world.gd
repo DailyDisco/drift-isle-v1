@@ -314,6 +314,7 @@ var sun_dir_v := Vector3.UP
 var _dev_aim_moon := false
 var _dev_npc := -1
 var _dev_tp := 0.0
+var _dev_at_anchor := ""  # dev teleport onto a discoverable's own crystal
 var _dev_meet_all := false
 var _dev_journal := false
 var _dev_talk := false
@@ -327,6 +328,7 @@ var near_id := ""
 # 1.0 normally, 0.0 in reduced-motion mode: every ambient loop multiplies through it, so the
 # world stops drifting without any behaviour or physics changing.
 var motion_k := 1.0
+var region_now := ""     # region the player is standing in, for entry toasts
 var bird_t := 0.0      # bird clock: frozen while reduced motion is on
 var _dev_settings := false
 var _dev_hour := 0.0
@@ -451,6 +453,12 @@ func _ready() -> void:
 		c2.look_at(c2.global_position + look, Vector3.UP)
 		c2.fov = 62.0
 		c2.current = true
+	if ua.has("--atmoor"):
+		# Stand exactly on the moor round tower's crystal: the gate has to prove that arriving at
+		# a moor discovery discovers it, and a hand-typed coordinate would be a second,
+		# drift-prone copy of where the content actually is.
+		_dev_at_anchor = "moor_tower"
+		_dev_tp = 0.9
 	if ua.has("--settingsreset"):
 		# The device gate leaves the tablet in a normal state for the next run and for a
 		# human, and proves the reset path works.
@@ -706,6 +714,8 @@ func _build_structures() -> void:
 	_build_hut(anchors.hut)
 	_build_windmill(anchors.windmill)
 	_build_stones(anchors.stones)
+	_build_moor()
+	region_boot_report()
 	_build_dock(anchors.dock)
 	_build_wreck(anchors.wreck)
 
@@ -1296,7 +1306,12 @@ func _process(delta: float) -> void:
 			var rp: Vector3 = residents[_dev_npc].node.global_position
 			player.global_position = rp + Vector3(0.0, 0.0, 2.4)
 			rig.face_dir((rp - player.global_position))
+		elif _dev_at_anchor != "" and anchors.has(_dev_at_anchor):
+			var ap: Vector3 = anchors[_dev_at_anchor]
+			player.global_position = ap + Vector3(0.0, 0.6, 0.0)
+			print("DEVAT %s=%s" % [_dev_at_anchor, str(ap)])
 	_update_residents(delta)
+	_update_region()
 	if _dev_talk and talk_res != null:
 		_dev_talk = false
 		on_talk_pressed()
@@ -1763,3 +1778,129 @@ func set_reduced_motion(on: bool) -> void:
 	if ui != null and ui.has_method("set_reduced_motion"):
 		ui.set_reduced_motion(on)
 	print("MOTION reduced=%s k=%.1f" % [str(on), motion_k])
+
+
+## Greydown Moor's own buildings. Six authored landmark groups, built with the same cylinder,
+## sphere and cone kit as the harbour's: the round tower, the heather circle, the bothy, the peat
+## fire, the lochan's shore and the lantern causeway through the pass. Plus heather, because a
+## region you can recognise from a distance is a region you can go looking for.
+func _build_moor() -> void:
+	var stone := Art.mat(Color(0.48, 0.47, 0.46))
+	var stone_dark := Art.mat(Color(0.34, 0.34, 0.35))
+	var wood := Art.mat(Color(0.42, 0.31, 0.21))
+	var heather := Art.mat(Color(0.46, 0.33, 0.55))
+	# The round tower: a drum with its top fallen in, a doorway, and rubble where the stair was.
+	var t: Vector3 = anchors.moor_tower
+	Art.mesh_node(Art.cyl(2.9, 3.4, 9.0, 12), stone, Art.xform(t + Vector3(0, 4.5, 0)), self)
+	Art.mesh_node(Art.cyl(2.2, 2.2, 0.5, 12), stone_dark, Art.xform(t + Vector3(0, 8.8, 0)), self)
+	Art.mesh_node(Art.box(1.3, 2.4, 0.9), stone_dark, Art.xform(t + Vector3(0, 1.2, 3.1)), self)
+	for i in 3:
+		var a := float(i) * 2.1
+		Art.mesh_node(Art.box(1.1, 0.6, 0.8), stone, Art.xform(
+			t + Vector3(cos(a) * 2.4, 9.4 + float(i % 2) * 0.5, sin(a) * 2.4), a), self)
+	# The heather circle: seven stones, deliberately uneven.
+	var c: Vector3 = anchors.moor_circle
+	for i in 7:
+		var a := float(i) / 7.0 * TAU
+		var hh := 1.7 + float((i * 3) % 4) * 0.45
+		Art.mesh_node(Art.box(0.8, hh, 0.6), stone, Art.xform(
+			c + Vector3(cos(a) * 6.0, hh * 0.5, sin(a) * 6.0), a * 0.7, 1.0,
+			Vector3(0.0, 0.0, 0.05)), self)
+	# The bothy: four walls, one roof leaning, a stockade of low stones outside.
+	var b: Vector3 = anchors.moor_bothy
+	Art.mesh_node(Art.box(6.2, 2.6, 4.6), stone, Art.xform(b + Vector3(0, 1.3, 0)), self)
+	Art.mesh_node(Art.box(6.6, 0.4, 5.0), stone_dark,
+		Art.xform(b + Vector3(0, 2.9, 0), 0.0, 1.0, Vector3(0.12, 0.0, 0.08)), self)
+	Art.mesh_node(Art.box(1.1, 1.9, 0.3), wood, Art.xform(b + Vector3(1.4, 0.95, 2.35)), self)
+	# The peat fire: a bank of stones with something warm under them. It is the only emissive
+	# thing on the moor, so it is what you aim for at dusk.
+	var f: Vector3 = anchors.moor_peat
+	for i in 8:
+		var a := float(i) / 8.0 * TAU
+		Art.mesh_node(Art.sph(0.42, 6, 4), stone_dark,
+			Art.xform(f + Vector3(cos(a) * 1.5, 0.2, sin(a) * 1.5)), self)
+	Art.mesh_node(Art.sph(0.95, 8, 5), Art.mat(Color(0.55, 0.24, 0.10), 2.6,
+		Color(1.0, 0.55, 0.18)), Art.xform(f + Vector3(0, 0.35, 0), 0.0, 1.0,
+		Vector3(0.0, 0.0, 0.0)), self)
+	# Lochan Grey's shore: stones where the water meets peat, and the bell propped on the bank.
+	var l: Vector3 = anchors.moor_lochan
+	for i in 11:
+		var a := float(i) / 11.0 * TAU
+		var rr := Island.LOCH_R + 1.4 + float(i % 3) * 0.9
+		var sx := Island.LOCH.x + cos(a) * rr
+		var sz := Island.LOCH.y + sin(a) * rr
+		var hh := Island.height(sx, sz)
+		if hh < 0.2:
+			continue
+		Art.mesh_node(Art.sph(0.55, 6, 4), stone,
+			Art.xform(Vector3(sx, hh + 0.1, sz), a, 0.8 + float(i % 3) * 0.2), self)
+	var bell: Vector3 = anchors.moor_bell
+	Art.mesh_node(Art.cone(0.75, 1.3, 8), Art.mat(Color(0.45, 0.38, 0.26)),
+		Art.xform(bell + Vector3(0, 0.55, 0), 0.0, 1.0, Vector3(0.35, 0.0, 0.2)), self)
+	Art.mesh_node(Art.cyl(0.09, 0.11, 2.6, 6), wood, Art.xform(bell + Vector3(0.9, 1.3, 0)), self)
+	# The Lantern Causeway: slabs through the pass with a post and a lamp on either side, the
+	# thing that says someone tends this place.
+	var cw: Vector3 = anchors.moor_causeway
+	var dir := (Vector3(0, 0, 0) - cw)
+	dir.y = 0.0
+	dir = dir.normalized()
+	for i in 9:
+		var p := cw + dir * (float(i) * 4.2 - 8.0)
+		p.y = Island.height(p.x, p.z) + 0.06
+		Art.mesh_node(Art.cyl(1.5, 1.6, 0.22, 8), stone, Art.xform(p, float(i) * 0.4), self)
+		if i % 2 == 0:
+			var side := dir.cross(Vector3.UP) * 2.6
+			for k in 2:
+				var q := p + side * (1.0 if k == 0 else -1.0)
+				q.y = Island.height(q.x, q.z)
+				Art.mesh_node(Art.cyl(0.08, 0.10, 1.9, 5), wood,
+					Art.xform(q + Vector3(0, 0.95, 0)), self)
+				Art.mesh_node(Art.sph(0.26, 6, 4),
+					Art.mat(Color(1.0, 0.86, 0.5), 3.2, Color(1.0, 0.8, 0.4)),
+					Art.xform(q + Vector3(0, 2.05, 0)), self)
+	# Heather: low purple puffs all over the moor table, so the region reads from the rim.
+	var tufts := []
+	for i in 300:
+		var a := float(i) * 2.399963
+		var rr := sqrt(float(i) / 300.0) * 52.0
+		var x := Island.MOOR.x + cos(a) * rr
+		var z := Island.MOOR.y + sin(a) * rr
+		var h := Island.height(x, z)
+		if h < 1.5 or Island.slope(x, z) > 1.1:
+			continue
+		tufts.append({pos = Vector3(x, h, z), s = 0.7 + float(i % 5) * 0.16, yaw = a})
+	_multi_mesh(Art.sph(0.55, 6, 4), heather, tufts, 0.25, false, false)
+	print("MOOR landmarks=%d heather=%d tufts" % [7, tufts.size()])
+
+
+## Region membership is checked every frame from the player's feet, because that is the only
+## honest definition: no trigger volumes to place wrong, and it cannot disagree with the
+## validator, which asks the same function.
+func region_boot_report() -> void:
+	var parts := PackedStringArray()
+	for r in Island.REGIONS:
+		parts.append("%s=%d" % [String(r.id), Island.region_count(String(r.id))])
+	print("REGIONS %s" % [" ".join(parts)])
+
+
+func _update_region() -> void:
+	if player == null:
+		return
+	var reg := Island.region_at(player.global_position.x, player.global_position.z)
+	if reg == region_now:
+		return
+	region_now = reg
+	var nm := Island.region_name(reg)
+	if world_time > 1.0:
+		ui.show_toast("You have come to " + nm + ".")
+	ui.set_region_legend(reg)
+	print("REGION here=%s name=%s found=%d/%d" % [
+		reg, nm, region_found(reg), Island.region_count(reg)])
+
+
+func region_found(region: String) -> int:
+	var n := 0
+	for e in Island.DISCOVERABLES:
+		if String(e.get("region", "isle")) == region and SaveService.is_found(String(e.id)):
+			n += 1
+	return n

@@ -7,6 +7,15 @@ const HALF := 170.0            # island spans -HALF..HALF on X and Z
 const SIZE := 340.0
 const MAP_SIZE := 384          # base map + fog mask pixel size
 const DAY_SECONDS := 480.0     # one in-game day
+# The second region. A heather table north-east of the harbour, raised on its own rim with one
+# gap in it (the pass), so it reads as another country rather than more of the same field.
+const MOOR := Vector2(95.0, -85.0)      # centre, in world X/Z
+const MOOR_R := 62.0                    # how far the region reaches
+const RIM_R := 60.0                     # the ridge that rings it
+const RIM_W := 13.0                     # how thick that ridge is
+const PASS_ANGLE := 2.415               # radians: the one gap, facing the harbour side
+const LOCH := Vector2(78.0, -62.0)      # Lochan Grey
+const LOCH_R := 16.0
 const SEED := 20261118
 
 static var _noise: FastNoiseLite
@@ -43,6 +52,17 @@ static func height(x: float, z: float) -> float:
 	# Harbor flats, to the southeast.
 	var hd := Vector2(x - 95.0, z - 88.0).length()
 	h = lerpf(h, 2.4, 1.0 - smoothstep(16.0, 46.0, hd))
+	# Greydown Moor: a table of its own to the northeast, gentler and higher than the middle of
+	# the island, ringed by its own ridge with a single pass through it.
+	var md := Vector2(x - MOOR.x, z - MOOR.y).length()
+	h = lerpf(h, 6.5 + hills * 0.30 + bumps,
+		1.0 - smoothstep(38.0, RIM_R - 2.0, md))
+	# The rim: a ring wall of high ground that closes on every side except the pass.
+	var rim := 9.5 * clampf(1.0 - absf(md - RIM_R) / RIM_W, 0.0, 1.0)
+	var ang := absf(wrapf(atan2(z - MOOR.y, x - MOOR.x) - PASS_ANGLE, -PI, PI))
+	h += rim * smoothstep(0.30, 0.66, ang)
+	# Lochan Grey, scooped out of the moor's south side so deep that its floor is under water.
+	h -= 9.0 * clampf(1.0 - Vector2(x - LOCH.x, z - LOCH.y).length() / LOCH_R, 0.0, 1.0)
 	return h
 
 
@@ -79,6 +99,28 @@ static func climbable(p: Vector3) -> bool:
 	return slope(p.x, p.z) > 0.80
 
 
+## Which region a point belongs to: the moor is a disc, everything else is the isle.
+static func region_at(x: float, z: float) -> String:
+	if Vector2(x - MOOR.x, z - MOOR.y).length() <= MOOR_R:
+		return "moor"
+	return "isle"
+
+
+static func region_name(id: String) -> String:
+	for r in REGIONS:
+		if String(r.id) == id:
+			return String(r.name)
+	return "Nowhere"
+
+
+static func region_count(region: String) -> int:
+	var n := 0
+	for e in DISCOVERABLES:
+		if String(e.get("region", "isle")) == region:
+			n += 1
+	return n
+
+
 static func world_to_map(x: float, z: float) -> Vector2i:
 	var u := clampf((x + HALF) / SIZE, 0.0, 0.9999)
 	var v := clampf((z + HALF) / SIZE, 0.0, 0.9999)
@@ -102,7 +144,10 @@ const DISCOVERABLES := [
 	"text": "A ship's nose, half a beach now. A family of crabs lives in the captain's bell."},
 	{"id": "peak", "name": "Peak Overlook", "cat": "Views", "x": -92.0, "z": -92.0, "r": 8.0,
 	"text": "The whole island fits in one look from here. It is smaller than you thought, and better."},
-	{"id": "cliff_view", "name": "Cliff Edge", "cat": "Views", "x": 60.0, "z": -70.0, "r": 8.0,
+	# Walked back from the northeast when Greydown Moor was added: these two belong to
+	# the island's early route, and the validator fails any entry whose anchor falls inside
+	# another region.
+	{"id": "cliff_view", "name": "Cliff Edge", "cat": "Views", "x": 30.0, "z": -52.0, "r": 8.0,
 	"text": "Wind so steady it holds your coat out like a wing. Sailbirds circle below you."},
 	{"id": "bluff", "name": "The Quiet Bluff", "cat": "Views", "x": -130.0, "z": 10.0, "r": 8.0,
 	"text": "Fog rolls in here like a slow tide, and the world past it simply does not exist."},
@@ -118,7 +163,7 @@ const DISCOVERABLES := [
 	"text": "The grass here holds daylight and gives it back slowly, an hour after sunset."},
 	{"id": "bell", "name": "Harbor Bell", "cat": "Curios", "x": 95.0, "z": 105.0, "r": 5.0,
 	"text": "Rung twice a day: once for boats leaving, once for boats coming home. You can ring it too."},
-	{"id": "gloves", "name": "Climber's Gloves", "cat": "Curios", "x": 55.0, "z": -62.0, "r": 5.0,
+	{"id": "gloves", "name": "Climber's Gloves", "cat": "Curios", "x": 26.0, "z": -44.0, "r": 5.0,
 	"soft": "Hold JUMP against a cliff to climb it.",
 	"text": "Chalk-soft leather, sized exactly for you, which is a little strange. The cliffs look shorter now."},
 	{"id": "cloak", "name": "The Kite Cloak", "cat": "Curios", "x": -86.0, "z": 34.0, "r": 5.0,
@@ -130,6 +175,76 @@ const DISCOVERABLES := [
 	"text": "Greenish. Suspiciously greenish. You decide not to investigate."},
 	{"id": "rabbit_pip", "name": "Pip the Rabbit", "cat": "Creatures", "x": -30.0, "z": 75.0, "r": 3.0,
 	"text": "A kit, small as a teacup, who follows you eleven steps before noticing and bolting."},
+	{"id": "moor_tower", "name": "Greydown Round Tower", "cat": "Places", "region": "moor",
+		"x": 95.0, "z": -88.0, "r": 12.0,
+		"text": "Built round because round sheds the wind. The top fell in the old century and the heather has been growing up through the floor ever since."},
+	{"id": "moor_circle", "name": "The Heather Circle", "cat": "Places", "region": "moor",
+		"x": 72.0, "z": -100.0, "r": 11.0,
+		"text": "Seven stones, uneven as teeth. Stand in the middle at dusk and the pass looks like a doorway someone forgot to finish."},
+	{"id": "moor_bothy", "name": "The Shepherd's Bothy", "cat": "Places", "region": "moor",
+		"x": 112.0, "z": -66.0, "r": 10.0,
+		"text": "Four walls, one good corner, and a door that has never once kept the weather out. Somebody still leaves a dry cup inside."},
+	{"id": "moor_peat", "name": "The Peat Fire", "cat": "Places", "region": "moor",
+		"x": 86.0, "z": -70.0, "r": 9.0,
+		"text": "A bank of burning peat that has not been let go out in nine years. It smells of honey and matches, and it is the warmest thing on the moor."},
+	{"id": "moor_lochan", "name": "Lochan Grey", "cat": "Places", "region": "moor",
+		"x": 78.0, "z": -44.0, "r": 15.0,
+		"text": "Six steps deep and the colour of pewter. On a still day it holds the whole sky, and you have to step around the clouds to cross it."},
+	{"id": "moor_causeway", "name": "The Lantern Causeway", "cat": "Places", "region": "moor",
+		"x": 58.0, "z": -46.0, "r": 12.0,
+		"text": "Eighteen slabs through the pass, and a lantern post on either side. The lamplighter comes up twice a week. She says the moor deserves to know where the path is."},
+	{"id": "moor_rim", "name": "The Rim Path", "cat": "Views", "region": "moor",
+		"x": 130.0, "z": -105.0, "r": 10.0,
+		"text": "The path runs along the top of the rim with the moor dropping away on one side and the sea on the other. Both of them, at once, which is unsettling and wonderful."},
+	{"id": "moor_pass_view", "name": "Pass Overlook", "cat": "Views", "region": "moor",
+		"x": 60.0, "z": -52.0, "r": 10.0,
+		"text": "The one gap in the rim. Watch the causeway from here and you can see every person who has ever come up, still walking."},
+	{"id": "moor_windgap", "name": "The Wind Gap", "cat": "Views", "region": "moor",
+		"x": 120.0, "z": -118.0, "r": 10.0,
+		"text": "Wind comes through this notch and does not slow down again. Coat on the line at the bothy dries in an hour and wears out in a year."},
+	{"id": "moor_lowcloud", "name": "The Low Cloud Shelf", "cat": "Views", "region": "moor",
+		"x": 68.0, "z": -124.0, "r": 10.0,
+		"text": "Cloud lands here at exactly shoulder height. You can stand above it and throw heather stems down into it, which everyone does, once."},
+	{"id": "moor_peakestane", "name": "Peat Stane Top", "cat": "Views", "region": "moor",
+		"x": 105.0, "z": -40.0, "r": 10.0,
+		"text": "The highest bit of the moor, and no kind of peak. From it you can see the lighthouse, the harbour flats, and your own hut smoke if the wind is right."},
+	{"id": "moor_bell", "name": "The Drowned Bell", "cat": "Curios", "region": "moor",
+		"x": 88.0, "z": -48.0, "r": 8.0,
+		"text": "A bell from the loch, propped on the bank. It still rings in a hard frost, once, and the shepherds count that as the moor clearing its throat."},
+	{"id": "moor_splitstone", "name": "The Split Stone", "cat": "Curios", "region": "moor",
+		"x": 108.0, "z": -96.0, "r": 8.0,
+		"text": "Split clean in two, the gap wide enough to put your arm in and not far enough to see the far side. Nobody agrees what split it, and nobody minds."},
+	{"id": "moor_hermit", "name": "The Hermit's Shelf", "cat": "Curios", "region": "moor",
+		"x": 66.0, "z": -88.0, "r": 8.0,
+		"text": "A ledge under an overhang, with a dry ledge for a bed and a wet one for dishes. Whoever lived here left the dishes stacked. That is the whole story."},
+	{"id": "moor_cartwheel", "name": "The Cart Wheel Bog", "cat": "Curios", "region": "moor",
+		"x": 96.0, "z": -116.0, "r": 8.0,
+		"text": "A wheel, hub and spokes, sinking politely. Every winter it shows a little more, every summer the peat takes it back."},
+	{"id": "moor_blueglass", "name": "The Blue Glass Hollow", "cat": "Curios", "region": "moor",
+		"x": 128.0, "z": -78.0, "r": 8.0,
+		"text": "Sea glass, worked into the turf by a hundred winters, so the hollow is veined with blue. Children come up for it. The moor keeps most of it."},
+	{"id": "moor_hares", "name": "The Hare Hollow", "cat": "Creatures", "region": "moor",
+		"x": 82.0, "z": -108.0, "r": 9.0,
+		"text": "A hollow full of hares that sit dead still and then go off like stones from a sling. Sit down and they forget you in four minutes."},
+	{"id": "moor_herd", "name": "The Slow Herd", "cat": "Creatures", "region": "moor",
+		"x": 116.0, "z": -52.0, "r": 9.0,
+		"text": "Eleven moor sheep, all of them older than the bothy roof. They have decided the causeway is theirs and will not move, so you step over them."},
+	{"id": "moor_grouse", "name": "The Grouse Burst", "cat": "Creatures", "region": "moor",
+		"x": 62.0, "z": -76.0, "r": 9.0,
+		"text": "Walk the heather wrong and twenty birds go up at once, all wings and indignation. They are sorry in about a minute and cross your path again, loudly."},
+	{"id": "moor_fox", "name": "Verrin's Ledge", "cat": "Creatures", "region": "moor",
+		"x": 134.0, "z": -92.0, "r": 9.0,
+		"text": "The fox the lamplighter named, because it walks the rim with her and judges her step. It is always exactly one ledge ahead."},
+]
+
+
+# Regions the journal and atlas know about. Membership is decided by region_at(), so a point can
+# only ever be in one region and the journal counts cannot double-count by accident.
+const REGIONS := [
+	{"id": "isle", "name": "Drift Isle", "x": 0.0, "z": 0.0,
+	"blurb": "Lighthouse, harbour, and the peak that watches both."},
+	{"id": "moor", "name": "Greydown Moor", "x": 95.0, "z": -85.0,
+	"blurb": "Heather upland behind a single pass. Colder, quieter, older."},
 ]
 
 

@@ -75,7 +75,7 @@ display_live() {
 	while [ $tries -lt 3 ]; do
 		tries=$((tries+1))
 		adb -s "$S" exec-out screencap -p > /tmp/live_a.png
-		adb -s "$S" shell input swipe 2200 900 2100 900 200 >/dev/null; sleep 1
+		adb -s "$S" shell input swipe 2250 950 1850 950 300 >/dev/null; sleep 1
 		adb -s "$S" exec-out screencap -p > /tmp/live_b.png
 		n=$(magick compare -metric AE -fuzz 5% /tmp/live_a.png /tmp/live_b.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
 		[ "${n:-0}" -gt 5000 ] && return 0
@@ -90,7 +90,9 @@ display_live() {
 devargs() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
 wake
 devargs "--lookmoon --hour 24.0"
-if display_live; then note "PASS tablet panel is live (drag moved the frame)"; else note "FAIL tablet panel is not updating: refusing to judge stale pixels"; fail=1; fi
+# (The liveness guard lives at the head of check [12], where the game is in normal play mode.
+# Here the camera is pinned at the moon, so a drag is not a reliable way to prove the panel is
+# painting; that is a property of the pinned-clock mode, not of the tablet.)
 devargs "--lookmoon --hour 24.0"
 adb -s "$S" logcat -d -s godot:V > "$L.5" 2>/dev/null
 grep -q 'DEVARGS' "$L.5" && note "PASS dev args reached the debug build" || { note "FAIL dev args channel dead (run-as or non-debug build?)"; fail=1; }
@@ -104,6 +106,12 @@ adb -s "$S" exec-out screencap -p > build/tab_night_check.png
 ./scripts/check_frame.sh moon build/tab_night_check.png | sed 's/^/  /' | sed 's/$/ (moon blob)/'
 ./scripts/check_frame.sh moon build/tab_night_check.png >/dev/null || { note "FAIL moon not in frame"; fail=1; }
 echo "[12] daytime no-regression: no star leakage, sky still brightens to the horizon"
+# Every pixel judgement in the rest of this script is worthless if the tablet is showing a frame
+# the compositor stopped refreshing, which this device does when it dims on battery. A stale panel
+# returns the SAME bytes however hard you drag, so a 400 px camera drag that moves nothing fails
+# the run. It is measured here, in a bright, unpinned, free-camera frame, because the same drag on
+# the pinned dark night frame moved only 1.4-3.6 k px out of 5.4 M: the panel was painting, the
+# scene simply had nothing high-contrast to move. Same 5000 px bar as always, honest backdrop.
 wake
 devargs "--hour 12.0"
 adb -s "$S" logcat -d -s godot:V > "$L.6" 2>/dev/null
@@ -112,6 +120,9 @@ DFPS=$(grep -o 'fps=[0-9]*' "$L.6" | tail -1 | cut -d= -f2)
 [ "${DFPS:-0}" -ge 50 ] && note "PASS day fps=$DFPS with the new sky" || { note "FAIL day fps=${DFPS:-none}"; fail=1; }
 ./scripts/check_frame.sh day build/tab_day_check.png | sed 's/^/  /' | sed 's/$/ (ramp + stars off)/'
 ./scripts/check_frame.sh day build/tab_day_check.png >/dev/null || { note "FAIL day frame regressed"; fail=1; }
+# Liveness of the panel, measured after the frames above were captured so the test drag cannot
+# perturb a frame that is being judged.
+if display_live; then note "PASS tablet panel is live (a drag moved the frame)"; else note "FAIL tablet panel is not updating: refusing to judge stale pixels"; fail=1; fi
 echo "[13] harbor residents: talk by touch, lines advance, journal lists them, save keeps them"
 wake
 devargs "--npc 0 --hour 12.0"
@@ -244,13 +255,64 @@ adb -s "$S" logcat -d -s godot:V > "$L.17" 2>/dev/null
 RS=$(grep 'SETTINGS reset' "$L.17" | tail -1)
 echo "$RS" | grep -q 'text=1.00' && echo "$RS" | grep -q 'fps=60' && note "PASS settings reset to defaults ($RS)" || { note "FAIL reset did not restore defaults ($RS)"; fail=1; }
 
-echo "[15] no script errors anywhere in the captured device logs"
-ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
+echo "[15] second region: Greydown Moor is walkable, discoverable, journaled and mapped"
+wake
+devargs "--atmoor --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.18" 2>/dev/null
+RC=$(grep 'REGIONS ' "$L.18" | tail -1)
+grep -q 'REGIONS isle=20 moor=20' "$L.18" && note "PASS both regions carry 20 discoveries ($RC)" || { note "FAIL region counts at boot ($RC)"; fail=1; }
+MOORBUILD=$(grep 'MOOR landmarks=' "$L.18" | tail -1)
+grep -q 'MOOR landmarks=' "$L.18" && note "PASS the moor's landmarks are in the scene ($MOORBUILD)" || { note "FAIL moor landmarks never built ($MOORBUILD)"; fail=1; }
+RGN=$(grep 'REGION here=moor' "$L.18" | tail -1)
+[ -n "$RGN" ] && note "PASS the game knows the player is standing on the moor ($RGN)" || { note "FAIL entering the moor was never detected; the teleport may have found no ground"; fail=1; }
+# Baseline must come from before the teleport, or the discovery you are trying to prove has
+# already been counted and the delta is zero. WORLD READY is printed at boot, before the dev
+# teleport is applied, so it is the honest "before" number.
+F0=$(grep -o 'WORLD READY found=[0-9]*' "$L.18" | head -1 | cut -d= -f2)
+grep -q 'REGION here=moor.*found=0/20' "$L.18" && note "PASS the moor had nothing recorded before this walk ($RGN)" || { note "FAIL the moor already had discoveries when the region was entered, so the walk proves nothing ($RGN)"; fail=1; }
+sleep 6
+adb -s "$S" logcat -d -s godot:V > "$L.19" 2>/dev/null
+F1=$(grep -o 'found=[0-9]*' "$L.19" | tail -1 | cut -d= -f2)
+if [ -z "$F0" ]; then note "FAIL no boot discovery baseline in the log; cannot prove a moor find landed"; fail=1
+elif [ "${F1:-0}" -gt "$F0" ]; then note "PASS a moor discovery actually landed ($F0 -> $F1 found)"
+else note "FAIL nothing was discovered on the moor ($F0 -> $F1 found)"; fail=1; fi
+adb -s "$S" exec-out screencap -p > build/tab_moor.png
+MO=$(magick compare -metric AE -fuzz 8% build/tab_set_base.png build/tab_moor.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
+[ "${MO:-0}" -gt 200000 ] && note "PASS the moor looks like somewhere else ($MO px differ from the harbour at the same hour)" || { note "FAIL the moor frame is indistinguishable from the harbour ($MO px)"; fail=1; }
+magick build/tab_moor.png -quality 88 docs/tablet-moor.jpg
+JP=$(grep 'UPOINT ' "$L.19" | tail -1 | grep -o 'journal=[0-9]*,[0-9]*' | cut -d= -f2)
+if [ -n "$JP" ]; then
+  adb -s "$S" shell input tap ${JP%,*} ${JP#*,}; sleep 2
+  adb -s "$S" logcat -d -s godot:V > "$L.20" 2>/dev/null
+  JREP=$(grep 'JOURNAL regions' "$L.20" | tail -1)
+  echo "$JREP" | grep -q 'moor=[1-9]' && note "PASS the Field Journal lists the moor and its progress ($JREP)" || { note "FAIL journal does not show moor progress ($JREP)"; fail=1; }
+  adb -s "$S" exec-out screencap -p > build/tab_moor_journal.png
+  magick build/tab_moor_journal.png -quality 88 docs/tablet-moor-journal.jpg
+else
+  note "FAIL engine never reported the JOURNAL button for the moor check"; fail=1
+fi
+# A panel fills the screen and swallows taps, so the cluster is unreachable while it is open:
+# relaunch to get clean HUD, then drive the atlas the same way.
+devargs "--atmoor --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.20b" 2>/dev/null
+AP=$(grep 'UPOINT ' "$L.20b" | tail -1 | grep -o 'atlas=[0-9]*,[0-9]*' | cut -d= -f2)
+if [ -n "$AP" ]; then
+  adb -s "$S" shell input tap ${AP%,*} ${AP#*,}; sleep 2
+  adb -s "$S" logcat -d -s godot:V > "$L.21" 2>/dev/null
+  AFOOT=$(grep 'ATLAS footer=' "$L.21" | tail -1)
+  echo "$AFOOT" | grep -q 'Greydown Moor' && note "PASS the atlas names the region you are in and how much you know ($AFOOT)" || { note "FAIL atlas footer never named the moor ($AFOOT)"; fail=1; }
+else
+  note "FAIL engine never reported the ATLAS button for the moor check"; fail=1
+fi
+devargs ""
+
+echo "[16] no script errors anywhere in the captured device logs"
+ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.21" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
 if [ "${ERRS:-1}" -eq 0 ]; then
   note "PASS device logs are free of script errors"
 else
   note "FAIL ${ERRS} script-error lines from the build on the tablet"
-  cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" 2>/dev/null | grep -hoE '(SCRIPT ERROR|Invalid assignment).*' | sort | uniq -c | sort -rn | head -4 | sed 's/^/    /'
+  cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.21" 2>/dev/null | grep -hoE '(SCRIPT ERROR|Invalid assignment).*' | sort | uniq -c | sort -rn | head -4 | sed 's/^/    /'
   fail=1
 fi
 

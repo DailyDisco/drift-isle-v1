@@ -364,7 +364,7 @@ Feature checklist for the current brief. Tick only on a green `verify_adhoc.sh` 
   - tablet-verified, 49 PASS, EXIT=0 (`build/verify_item4d.log`); `docs/tablet-settings.jpg`,
     `docs/tablet-settings-changed.jpg`
       mode, persisted across relaunch.
-- [ ] 5. Second region: 20+ discoveries, unique landmarks, map/journal integration.
+- [x] 5. Second region: 20+ discoveries, unique landmarks, map/journal integration.
 - [ ] 6. Performance pass: tablet harbor at 55+ fps with the new content.
 - [ ] 7. Internal-track prep: AAB, version bump, listing text, 4 fresh screenshots. Nothing is
       submitted; keystore/Console access blocker documented if absent.
