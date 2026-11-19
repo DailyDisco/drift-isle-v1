@@ -35,7 +35,13 @@ print("preset switched to AAB for this export only")
 PYEOF
 
 rm -f "$OUT"
-"$G" --headless --path game --export_debug "$PRESET" "../$OUT" >"$LOG" 2>&1
+# Godot 4 spells this --export-debug with hyphens. The Godot 3 underscore form is not an
+# export flag at all, so passing it silently starts the game headless and "builds" nothing.
+# A hung export must not stall the whole pipeline: 12 minutes is well past the ~4 the APK takes.
+TO=timeout
+command -v "${TO}" >/dev/null || TO=gtimeout
+if ! command -v "${TO}" >/dev/null; then echo "NOTE: no timeout binary; running the export uncapped"; fi
+"${TO}" 900 "$G" --headless --path game --export-debug "$PRESET" "$PWD/$OUT" >"$LOG" 2>&1
 code=$?
 restore
 trap - EXIT

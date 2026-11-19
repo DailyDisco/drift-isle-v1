@@ -57,9 +57,12 @@ strong language; the moor text mentions burning peat as a fuel.
 
 ## Privacy and data declaration
 
-- No analytics, no crash SDK, no ad SDK, no account system. Nothing is transmitted: the exported
-  build requests no internet permission (`gradle_build/...` templates keep `ACCESS_NETWORK_STATE`
-  out unless a plugin adds it - verify before the upload build).
+- No analytics, no crash SDK, no ad SDK, no account system. Nothing is transmitted, and this is
+  measured rather than assumed: `aapt2 dump badging build/game-debug.apk` reports
+  `package: name='com.craftdigital.driftisle' versionCode='2' versionName='0.2'`,
+  `targetSdkVersion:'36'` and **no `uses-permission` entries at all** - the build does not even ask
+  for the internet. Re-run that one command before any upload; if a plugin ever adds a permission,
+  this declaration and the Console form both have to change.
 - Saves are written to app-private internal storage (`user://`) and are removed with the app.
 - No data is collected, shared or sold. Declaration: "Data is not collected".
 

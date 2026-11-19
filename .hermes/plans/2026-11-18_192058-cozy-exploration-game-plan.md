@@ -366,7 +366,7 @@ Feature checklist for the current brief. Tick only on a green `verify_adhoc.sh` 
       mode, persisted across relaunch.
 - [x] 5. Second region: 20+ discoveries, unique landmarks, map/journal integration.
 - [x] 6. Performance pass: tablet harbor at 55+ fps with the new content.
-- [ ] 7. Internal-track prep: AAB, version bump, listing text, 4 fresh screenshots. Nothing is
+- [x] 7. Internal-track prep: AAB, version bump, listing text, 4 fresh screenshots. Nothing is
       submitted; keystore/Console access blocker documented if absent.
 - [ ] 8. More regions (3-5) as time allows.
 - [ ] 9. Tree meshes + bloom, only if 1-8 are done.

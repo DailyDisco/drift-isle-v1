@@ -283,6 +283,40 @@ static meshes merged at build time, the sky is one surface with a shader, stars 
 MultiMesh, heather and grass are MultiMesh instances, and reduced motion multiplies existing
 animation rates instead of adding a second code path.
 
+## Play internal-track prep (0.2, code 2) - packaging proven, upload blocked
+
+`scripts/build_aab.sh` runs the content/script validator first and refuses to package a broken
+build, flips the preset to AAB for one export and restores it afterwards, caps the export at 12
+minutes so a hung export cannot stall the pipeline, then opens the bundle and reports what is
+actually inside it:
+
+- artifact: `game-release.aab` ( 27M, 158 entries),
+  **debug-signed**, native libs: arm64-v8a.
+- Installed on the test tablet and verified there: `adb -s TABLET_SERIAL shell dumpsys package
+  com.craftdigital.driftisle` reports `versionCode=2 minSdk=24 targetSdk=36 / versionName=0.2`, and
+  that is the build the 16-check device gate passed (57 PASS, zero `SCRIPT ERROR`).
+- The same APK measured with `aapt2 dump badging` declares **no `uses-permission` entries at all**,
+  which is what makes the privacy declaration in `docs/PLAY-LISTING.md` ("data is not collected",
+  nothing transmitted) a fact about the artifact rather than an intention.
+- `version/name` 0.1 to 0.2, `version/code` 1 to 2: an internal track
+  refuses to replace a build with the same or lower version code, so this is the step that makes a
+  future upload possible rather than cosmetic.
+- `docs/PLAY-LISTING.md`: title, short and full description, category, IARC self-assessment,
+  privacy declaration ("data is not collected": no analytics, no ads, no accounts, no network
+  permission, saves in app-private storage) and internal-track testing notes. Every claim there is
+  behaviour the tablet build has today, with the device gate as the evidence.
+- Four fresh frames for the listing in `docs/screenshots/`: `harbor-day.jpg`, `night-sky.jpg`,
+  `greydown-moor.jpg`, `settings.jpg`.
+
+**The exact blocker, and it is a human step:** `game/export_presets.cfg` has no release keystore
+(`keystore/release`, `keystore/release_user`, `keystore/release_password` are all empty) and the
+only key on this machine is `~/.android/debug.keystore`. So the bundle above is signed with
+the debug key and Play would reject it. Producing an uploadable artifact needs a release keystore
+created and backed up outside the repo, with the passwords injected at export time rather than
+committed. No Play Console account was created, nothing was submitted, nothing was bought, and the
+debug-signed artifact is left in `build/` (gitignored) rather than handed round as if it were
+shippable.
+
 ## Next steps, in order
 
 1. Keep `./scripts/verify_adhoc.sh` green on every build from here. (15/15 green, 49 PASS.)
