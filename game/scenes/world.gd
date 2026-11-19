@@ -282,6 +282,7 @@ const NEEDED_HINTS := {
 	"lantern": "Too dark to read anything here. A lit lamp would change that.",
 	"climb": "That rock is out of reach without climbing gloves.",
 	"glide": "The gap is wider than a jump, and a lot further down.",
+	"night": "Not in daylight. Come back when it is properly dark and look again.",
 }
 const GEAR_IDS := ["gloves", "cloak", "snorkel", "lantern"]
 const SUMMIT_SURVEY := 0.6     # every region's atlas must pass this line before the peak opens
@@ -706,6 +707,11 @@ func _build_content() -> void:
 		var p := Island.snap_to_land(float(e.x), float(e.z), 1.6, 24.0)
 		if is_inf(p.x):
 			p = Vector3(80.0, Island.height(80.0, 80.0), 80.0)
+		if String(e.get("needs", "")) == "swim":
+			# A swimming find is left where it is, at the surface, because the whole point is that
+			# the only way to it is in the water. Snapping it to the nearest shore would hand the
+			# player a reef standing on dry land.
+			p = Vector3(float(e.x), -0.25, float(e.z))
 		anchors[e.id] = p
 		if e.cat == "Creatures":
 			continue
@@ -2144,6 +2150,8 @@ func survey_complete() -> bool:
 
 func _ability_ready(need: String) -> bool:
 	match need:
+		"night":
+			return day_k < 0.34
 		"swim":
 			return player.can_swim
 		"lantern":

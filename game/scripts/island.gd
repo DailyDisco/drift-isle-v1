@@ -22,6 +22,22 @@ const HOLLOW_R := 32.0   # membership: the hollow's own ground, and nothing else
 const HOLLOW_FLOOR_R := 42.0  # the flattened floor reaches past the boundary so the ring of places stands on it
 const HOLLOW_POND := Vector2(-62.0, 66.0)
 const HOLLOW_POND_R := 11.0
+## Lantern Lake: the fourth region, a broad freshwater lake and marsh on the south side between
+## Wren Hollow and the harbour. Its whole purpose is the water: past waist depth you need the
+## snorkel, and the marsh is where the island comes to drink and to hide things.
+const LAKE := Vector2(-2.0, 96.0)
+const LAKE_R := 34.0            # membership: the lake country and nothing else's
+const LAKE_FLOOR_R := 27.0      # the flattened marsh floor that the ring of places stands on
+const LAKE_WATER_R := 19.0      # open water, dug deep enough that swimming is the only way across
+const LAKE_CHAN := Vector2(12.0, 110.0)   # the reed channel that leads in from the land side
+## Old Peak: the fifth region and the finale. There was already a hill here; this is the mountain
+## that grew out of it, with a cave in its south-east flank and the old observatory on the top.
+const PEAK := Vector2(-90.0, -95.0)
+const PEAK_R := 46.0
+const PEAK_TOP := 46.0          # the walkable plateau at the tip
+const PEAK_CONE_R := 62.0       # how far the mountain's foot reaches
+const PEAK_CAVE := Vector2(-66.0, -74.0)  # the grotto, on the flank that faces the island
+const PEAK_CAVE_R := 14.0      # the grotto room: big enough to stand, walk, and lose the light in
 const SEED := 20261118
 
 static var _noise: FastNoiseLite
@@ -77,7 +93,38 @@ static func height(x: float, z: float) -> float:
 		1.0 - smoothstep(20.0, HOLLOW_FLOOR_R - 2.0, wd))
 	h -= 6.0 * clampf(1.0 - Vector2(x - HOLLOW_POND.x, z - HOLLOW_POND.y).length()
 		/ HOLLOW_POND_R, 0.0, 1.0)
+	# Lantern Lake: the land eases into a marsh floor and the lake is scooped out of the middle of
+	# it, deep enough to swim rather than paddle. There is no wall anywhere: you walk in from any
+	# side and the ground simply gives out, which is the opposite of the moor.
+	var ld := Vector2(x - LAKE.x, z - LAKE.y).length()
+	h = lerpf(h, 2.4 + hills * 0.16 + bumps * 0.5,
+		1.0 - smoothstep(14.0, LAKE_FLOOR_R - 2.0, ld))
+	# The exponent flattens the bowl: a linear dig leaves a thimble of deep water in the middle of
+	# a wide puddle, and the lake needs real swimming room, not a puddle to paddle across.
+	h -= 8.0 * pow(clampf(1.0 - ld / LAKE_WATER_R, 0.0, 1.0), 0.75)
+	# The reed channel out to the land side: the route the marsh people use, and deep enough that
+	# following it is the snorkel's first real job.
+	var cd := _dist_seg(Vector2(x, z), LAKE, LAKE_CHAN)
+	# Deep enough over its whole width that following it means swimming it, which was the point.
+	h -= 4.6 * pow(clampf(1.0 - cd / 5.0, 0.0, 1.0), 0.7)
+	# Old Peak. The exponent keeps the foot gentle and the upper cone steep, so the last hundred
+	# metres are the most demanding ground on the island: the kind way up is through the cave.
+	var pd := Vector2(x - PEAK.x, z - PEAK.y).length()
+	h += (PEAK_TOP - 21.0) * pow(clampf(1.0 - pd / PEAK_CONE_R, 0.0, 1.0), 1.55)
+	if pd < 11.0:
+		h = maxf(h, PEAK_TOP - 2.5)   # a roof you can stand on, for the observatory
+	# The grotto, scooped into the flank. The rock above it stays where it is, so it reads as a
+	# cave you walk into downhill rather than a hole you fall through.
+	h -= 7.5 * clampf(1.0 - Vector2(x - PEAK_CAVE.x, z - PEAK_CAVE.y).length()
+		/ PEAK_CAVE_R, 0.0, 1.0)
 	return h
+
+
+## Distance from a point to a segment, for carved channels and paths in the height field.
+static func _dist_seg(p: Vector2, a: Vector2, b: Vector2) -> float:
+	var ab := b - a
+	var t := clampf((p - a).dot(ab) / maxf(ab.length_squared(), 0.0001), 0.0, 1.0)
+	return (p - (a + ab * t)).length()
 
 
 static func slope(x: float, z: float) -> float:
@@ -119,6 +166,10 @@ static func region_at(x: float, z: float) -> String:
 		return "moor"
 	if Vector2(x - HOLLOW.x, z - HOLLOW.y).length() <= HOLLOW_R:
 		return "hollow"
+	if Vector2(x - LAKE.x, z - LAKE.y).length() <= LAKE_R:
+		return "lake"
+	if Vector2(x - PEAK.x, z - PEAK.y).length() <= PEAK_R:
+		return "peak"
 	return "isle"
 
 
@@ -196,7 +247,7 @@ const DISCOVERABLES := [
 	"text": "Barnacles up to the third plank. The best place to dangle your feet and think."},
 	{"id": "wreck", "name": "The Broken Prow", "cat": "Places", "x": 138.0, "z": 40.0, "r": 10.0,
 	"text": "A ship's nose, half a beach now. A family of crabs lives in the captain's bell."},
-	{"id": "peak", "name": "Peak Overlook", "cat": "Views", "x": -92.0, "z": -92.0, "r": 8.0,
+	{"id": "peak", "name": "Peak Overlook", "cat": "Views", "region": "peak", "x": -92.0, "z": -92.0, "r": 8.0,
 	"text": "The whole island fits in one look from here. It is smaller than you thought, and better."},
 	# Walked back from the northeast when Greydown Moor was added: these two belong to
 	# the island's early route, and the validator fails any entry whose anchor falls inside
@@ -352,6 +403,307 @@ const DISCOVERABLES := [
 	{"id": "hollow_herbag", "name": "The Herbag Rug", "cat": "Views", "region": "hollow",
 		"x": -32.7, "z": 59.4, "r": 9.0,
 		"text": "A turf raft you can stand on if you stand careful, cut through with channels of black water. It gives under your feet like a living thing breathing."},
+	
+
+	
+
+	# Lantern Lake and Old Peak:
+	# Placed on ground measured from the same height field the player walks: the grid dump
+	# (tools/region_grid.gd) feeds a layout pass that matches each find to terrain it needs,
+	# and validate_content.gd then re-checks every anchor, so an entry cannot claim water it
+	# cannot reach, a ledge that is not there, or a region its ground does not belong to.
+	{"id": "lake_drinking_flats", "name": "The Drinking Flats", "cat": "Places", "region": "lake",
+		"x": -26.0, "z": 96.0, "r": 10.0,
+		"text": "At dusk the whole flat goes from sand to a clutter of small mouths; the thin ones are herons, the thick ones deer. Stand long enough and the waterline comes."
+	},
+	{"id": "lake_wet_stair", "name": "The Wet Stair", "cat": "Places", "region": "lake",
+		"x": 22.0, "z": 96.0, "r": 10.0,
+		"text": "Seven steps from the bank to the water, each one worn thin at the middle. The seventh is always wet, which the stairs take for an insult and stand on anyway."
+	},
+	{"id": "lake_boathouse", "name": "The Boathouse", "cat": "Places", "region": "lake",
+		"x": -2.0, "z": 116.0, "r": 10.0,
+		"text": "Open-roofed, with one boat still in the water and the oars crossed inside the way that means somebody was coming back. The water has been taking it in to the middle of the seat all season without a word about bailing."
+	},
+	{"id": "lake_ferry", "name": "The Marsh Ferry", "cat": "Places", "region": "lake",
+		"x": -14.0, "z": 76.0, "r": 10.0,
+		"text": "A sculler leaning on its leaning pole, its rope run to the bank and ending in one clean cut. It crosses three times a day, right on the hour, without anybody aboard."
+	},
+	{"id": "lake_stilt_walk", "name": "The Stilt Walk", "cat": "Places", "region": "lake",
+		"x": 10.0, "z": 116.0, "r": 10.0,
+		"text": "Planks laid high enough to look down on wiggles, and the piles worn smooth in two lines, one for feet and one for knees. Cross slow, and the third plank sings before it will take you."
+	},
+	{"id": "lake_headland_ledge", "name": "The Headland Ledge", "cat": "Places", "region": "lake",
+		"needs": "climb",
+		"x": 32.0, "z": 96.0, "r": 10.0,
+		"text": "A knoll at the far end of the lake that ends in a small cliff, and a ledge at the top as level as a tabletop. From it the whole lake lies out a flat coin in your hand, and the lighthouse looks leaned over by a few degrees."
+	},
+	{"id": "lake_drowned_crown", "name": "The Drowned Crown", "cat": "Views", "region": "lake",
+		"needs": "climb",
+		"x": 4.0, "z": 74.0, "r": 8.0,
+		"text": "The drowned oak is dead to the waterline and the top is still living, and the top climbs clean with little hold. The marsh and the lake and the lighthouse: the world with the middle removed."
+	},
+	{"id": "lake_reed_channel", "name": "The Reed Channel", "cat": "Views", "region": "lake",
+		"needs": "swim",
+		"x": 8.0, "z": 106.0, "r": 7.0,
+		"text": "The lane between the two reedbeds pinches to two arm-spans wide and keeps it for a long way. Above your head the whole lake is open, and the sound of it is different, like it is leaning in to listen."
+	},
+	{"id": "lake_shallow_shelf", "name": "The Shallow Shelf", "cat": "Views", "region": "lake",
+		"needs": "swim",
+		"x": -20.0, "z": 124.0, "r": 7.0,
+		"text": "Past the middle the bottom comes up to a shelf of white gravel and the sun reaches the whole way to it. The fish stand on the shelf in a neat row and will watch you leave before they move."
+	},
+	{"id": "lake_deep_hole", "name": "The Deep Hole", "cat": "Views", "region": "lake",
+		"needs": "swim",
+		"x": 2.0, "z": 102.0, "r": 7.0,
+		"text": "One patch of water in the middle of the lake that simply takes the sky in, and the cold of it comes up your legs as you swim over. Something large goes through there once a day and is, it turns out, twice."
+	},
+	{"id": "lake_drowned_cow", "name": "Drowned Cow", "cat": "Curios", "region": "lake",
+		"needs": "swim",
+		"x": -8.0, "z": 104.0, "r": 7.0,
+		"text": "The drowned cow is straight up the lake, and the water over her is so clear the sun goes straight through. The fish have adopted her ribs, and the ducks remain unconvinced."
+	},
+	{"id": "lake_loaf", "name": "The Loaf", "cat": "Curios", "region": "lake",
+		"x": -36.0, "z": 96.0, "r": 6.0,
+		"text": "A loaf at the waterline of the shore, half bread and half lake. The ducks have considered it at length and the loaf is still going."
+	},
+	{"id": "lake_mending_net", "name": "The Mending Net", "cat": "Curios", "region": "lake",
+		"needs": "swim",
+		"x": -6.0, "z": 126.0, "r": 7.0,
+		"text": "A net in the water with a braided brim, the mends knotted small as a dog's eye, one per day. The mender's horse left next to it, still warm, which the reeds seem to think is the whole of the story."
+	},
+	{"id": "lake_underwater_table", "name": "The Underwater Desk", "cat": "Curios", "region": "lake",
+		"needs": "swim",
+		"x": 0.0, "z": 88.0, "r": 7.0,
+		"text": "Three flat stones in the shallows worn like a person sat on them every day. One has an inkwell on it, and another a blackened map of this very island, slightly wrong at the shore."
+	},
+	{"id": "lake_lantern", "name": "The Lake Lantern", "cat": "Curios", "region": "lake",
+		"needs": "night",
+		"x": 16.0, "z": 80.0, "r": 6.0,
+		"text": "A post set up in the water with a lamp over the top of it, lit at dusk and burning the same colour every night. Nobody comes to trim it, which is the whole point, the lake is quiet because it is being watched."
+	},
+	{"id": "lake_sunken_garden", "name": "The Sunken Garden", "cat": "Curios", "region": "lake",
+		"needs": "swim",
+		"x": 6.0, "z": 94.0, "r": 7.0,
+		"text": "A row of flower pots sunk in the shallows, properly planted, actually growing, where the light still manages to reach. In spring the pots bloom underwater and the fish treat it exactly as it is."
+	},
+	{"id": "lake_blue_sweater", "name": "The Blue Sweater", "cat": "Curios", "region": "lake",
+		"x": -30.0, "z": 86.0, "r": 6.0,
+		"text": "The drying rack leans over the water with a single blue sweater on it and a drying mark on the hook still. Whoever left it has gone somewhere that counts as reason."
+	},
+	{"id": "lake_lily_field", "name": "The Waterlily Field", "cat": "Curios", "region": "lake",
+		"needs": "night",
+		"x": 26.0, "z": 86.0, "r": 6.0,
+		"text": "The lilies at the lake's rim, which all go under at dusk as one. Out at night the whole field is a set of shut mouths, and the irised seams are the only red for a mile."
+	},
+	{"id": "lake_heron_reeds", "name": "The Heron Reeds", "cat": "Curios", "region": "lake",
+		"x": -18.0, "z": 114.0, "r": 6.0,
+		"text": "Some of the reeds lean a few degrees east; those are the ones the heron has slept in, and the others stand straight. Read them in September and the lean has moved by spring."
+	},
+	{"id": "lake_water_cushion", "name": "The Water Cushion", "cat": "Curios", "region": "lake",
+		"x": -24.0, "z": 106.0, "r": 6.0,
+		"text": "A mat of round leaves thick enough to take your weight if you step in the middle and no further. The ducklings are trained on it, and you will be too, once."
+	},
+	{"id": "lake_patient_heron", "name": "The Patient Heron", "cat": "Creatures", "region": "lake",
+		"x": 20.0, "z": 106.0, "r": 7.0,
+		"text": "A grey heron in the shallows that has not moved since before you woke. The fish under its tail are lying down, and you see it off with a bow, which is not a rule but a custom."
+	},
+	{"id": "lake_boathouse_pike", "name": "The Boathouse Pike", "cat": "Creatures", "region": "lake",
+		"needs": "swim",
+		"x": 8.0, "z": 100.0, "r": 7.0,
+		"text": "The large pike sits in the post-shadow under the boathouse and has never once come to the shore. It watches the boats come in, and that appears to be its whole job, and it is very good at it."
+	},
+	{"id": "lake_locksmith", "name": "The Locksmith", "cat": "Creatures", "region": "lake",
+		"x": 14.0, "z": 70.0, "r": 7.0,
+		"text": "The beaver dammed the little burn that runs in about four metres short of the lake, and the overflow now runs onto the reedbed as a long slow porch. It has been seen standing on its own dam looking back at the water like a person checking its work."
+	},
+	{"id": "lake_fireflies", "name": "The Firefly Shoal", "cat": "Creatures", "region": "lake",
+		"needs": "night",
+		"x": -4.0, "z": 68.0, "r": 7.0,
+		"text": "The fireflies come up out of the reeds in thin columns and sit on the surface of the water, and when one drops another takes its place. Stand low enough and you cannot tell which are in the sky and which are in the lake."
+	},
+	{"id": "lake_night_choir", "name": "The Night Choir", "cat": "Creatures", "region": "lake",
+		"needs": "night",
+		"x": -28.0, "z": 76.0, "r": 7.0,
+		"text": "A line of frogs along the long shore that start together, all one note, which is the part that gets you. Stand still in the water for a minute and they stop, and you both admit it."
+	},
+	{"id": "peak_tide_mouth", "name": "The Tide Mouth", "cat": "Places", "region": "peak",
+		"needs": "lantern",
+		"x": -58.0, "z": -82.0, "r": 10.0,
+		"text": "The mouth of the sea caves, a black waterline just above the tideline, and inside the steps are cut, not worn. With the lantern you can read the tread edges and count them, and the count says they are not enough to stop you coming back."
+	},
+	{"id": "peak_undercut_gallery", "name": "The Undercut Gallery", "cat": "Places", "region": "peak",
+		"needs": "lantern",
+		"x": -70.0, "z": -63.0, "r": 10.0,
+		"text": "A long low gallery under the sea caves, the floor held by a line of steps the water has polished. Walk with your eyes on the wall and it holds; when the water moves above, the roof makes a sound that is almost polite."
+	},
+	{"id": "peak_low_passage", "name": "The Low Passage", "cat": "Curios", "region": "peak",
+		"needs": "lantern",
+		"x": -64.0, "z": -72.0, "r": 6.0,
+		"text": "A passage so low you cross it on hands and knees, the floor warm from the sea far below. Halfway in, the wall gains a row of small exact notches cut to be steps, and they are either a cat's size or a child's, and both of those are the same thing."
+	},
+	{"id": "peak_painted_vault", "name": "The Painted Vault", "cat": "Places", "region": "peak",
+		"needs": "lantern",
+		"x": -62.0, "z": -66.0, "r": 10.0,
+		"text": "A high chamber whose ceiling is painted: the island, the sea, and a grin of sky lit green with a lamp light no one has touched since the paint went on. The painter was lying on their back that long, and the arm of the island is a little wrong, and no one has corrected it."
+	},
+	{"id": "peak_ledger_wall", "name": "The Ledger Wall", "cat": "Curios", "region": "peak",
+		"needs": "lantern",
+		"x": -56.0, "z": -68.0, "r": 6.0,
+		"text": "Small wooden ledges nailed up the cave wall, one for each winter, and each one holds a leaf and a tally scratched in chalk. Every leaf says calm sky, and the hand gets surer, and surer, and surer."
+	},
+	{"id": "peak_still_water", "name": "The Still Water", "cat": "Views", "region": "peak",
+		"needs": "lantern",
+		"x": -54.0, "z": -74.0, "r": 8.0,
+		"text": "The sea comes in here and stops at a lip, and it sits so still you could read your name out of it. Under the lantern it holds the sky, your lamp and your face all at once, and you stay a little longer than you meant to."
+	},
+	{"id": "peak_nail_line", "name": "The Nail Line", "cat": "Curios", "region": "peak",
+		"needs": "lantern",
+		"x": -60.0, "z": -77.0, "r": 6.0,
+		"text": "A run of iron pegs set into the cave wall, spaced like a drum and drawn tighter where the rock narrows. The last one is new-iron, and it points the way out, which is the kindest thing in the mountain."
+	},
+	{"id": "peak_gallery_bats", "name": "The Gallery Bats", "cat": "Creatures", "region": "peak",
+		"needs": "lantern",
+		"x": -60.0, "z": -70.0, "r": 7.0,
+		"text": "They roost in the top gallery, hung in tight rows like a room of small and very polite elders. One of them has a white stripe down his back and he leads the lot now and then, like a head borrower who got in early."
+	},
+	{"id": "peak_sunday_seal", "name": "The Sunday Seal", "cat": "Creatures", "region": "peak",
+		"needs": "lantern",
+		"x": -66.0, "z": -68.0, "r": 7.0,
+		"text": "He came in with the sea one Sunday and never went out with it again. He shows up at the cave mouth on the high water and, when you pass with the lantern, he turns his face toward the light and asks for nothing."
+	},
+	{"id": "peak_summit_path", "name": "The Summit Path", "cat": "Places", "region": "peak",
+		"needs": "climb",
+		"x": -110.0, "z": -81.0, "r": 10.0,
+		"text": "A stone stair cut into the north face, closed for a long time by a bar of rock that fitted its socket like a hand in a glove. The bar is out now, and the steps are worn by a great many more feet than any atlas accounts for."
+	},
+	{"id": "peak_observatory", "name": "The Old Observatory", "cat": "Views", "region": "peak",
+		"needs": "climb",
+		"x": -94.0, "z": -105.0, "r": 8.0,
+		"text": "The dome is open to the sky, the lens is clean, and the eye has been aimed at one exact patch of that sky for as long as anyone kept the place lit. There is a chair, and the seat is worn shiny at the one spot that looks out over the widest of the island's sky."
+	},
+	{"id": "peak_razor_edge", "name": "The Razor Edge", "cat": "Views", "region": "peak",
+		"needs": "climb",
+		"x": -136.0, "z": -95.0, "r": 8.0,
+		"text": "A ridge of rock a hand's width over, with the cloud shelf on both sides, deep enough to hear but not to see. The wind over it holds steady as a wall, and the crossing feels less like walking than being agreed with."
+	},
+	{"id": "peak_kettle_ledge", "name": "The Kettle Ledge", "cat": "Places", "region": "peak",
+		"needs": "climb",
+		"x": -82.0, "z": -69.0, "r": 10.0,
+		"text": "A ledge cut in three steps above the sea caves, wide enough for a lean and a kettle. The tide takes no notice of it at all, it is a green wall face-down all day and a good place to think, and the birds up on the spine judge your footwork from above."
+	},
+	{"id": "peak_bolt_step", "name": "The Bolt Step", "cat": "Curios", "region": "peak",
+		"needs": "climb",
+		"x": -122.0, "z": -91.0, "r": 6.0,
+		"text": "Grips cut square into the rock, thumb-exact, one after another up as far as the eye can read, laid by a steady hand. The last one, just below the smooth ledge where they stop, is worn flat, and it is not your size."
+	},
+	{"id": "peak_small_grip", "name": "The Small Grip", "cat": "Curios", "region": "peak",
+		"needs": "climb",
+		"x": -76.0, "z": -85.0, "r": 6.0,
+		"text": "Grips in the rock a child's hand apart, leading up to a tuft of the wind grass. The last one is worn shiny, the way a key wears a lock, and that is someone's whole story and a good one."
+	},
+	{"id": "peak_cloud_box", "name": "The Cloud Box", "cat": "Curios", "region": "peak",
+		"needs": "climb",
+		"x": -102.0, "z": -115.0, "r": 6.0,
+		"text": "A cedar box on a cairn at the top of the ridge, still dry, holding a log book in a case of oiled hide. The ink smudged long ago but the dates are exact, and every entry is two words: clear, seen."
+	},
+	{"id": "peak_kite_line", "name": "The Kite Line", "cat": "Views", "region": "peak",
+		"needs": "glide",
+		"x": -88.0, "z": -94.0, "r": 8.0,
+		"text": "A shelf where the wind fills, aimed straight at the ridge, with a chalked takeoff point worn to a groove by takeoffs. Stand on the mark and step off, and the line asks nothing of you but the landing: the other end of it is exactly the north bench."
+	},
+	{"id": "peak_cloud_gate", "name": "The Cloud Gate", "cat": "Views", "region": "peak",
+		"needs": "glide",
+		"x": -98.0, "z": -89.0, "r": 8.0,
+		"text": "The last steep gap on the way to the top, where the cloud fills the gap whole and the out is a two-foot window of blue. A glider finds the drift through it; walkers go around the long way and say nothing about it, which is the right thing to do."
+	},
+	{"id": "peak_windside_thrush", "name": "The Wind-Side Thrush", "cat": "Creatures", "region": "peak",
+		"x": -46.0, "z": -95.0, "r": 7.0,
+		"text": "A thin cliff bird that sings on the far side of the wind, so the sound reaches you from the last place you heard it. You turn once and it is gone, and the note you last caught is still getting out."
+	},
+	{"id": "peak_wind_grass", "name": "The Wind Grass", "cat": "Curios", "region": "peak",
+		"x": -116.0, "z": -117.0, "r": 6.0,
+		"text": "Blades so thin that the wind goes through them and leans them, all one way, all year. There is one day in August when the lot stands straight, and nobody on the island has agreed why, or minds."
+	},
+	{"id": "peak_clock_lichen", "name": "The Clock Lichen", "cat": "Curios", "region": "peak",
+		"x": -128.0, "z": -101.0, "r": 6.0,
+		"text": "A grey-green lichen that grows in slow rings, one ring to two years, keeping time like an honest dial. The newest ring is still wet, and the rest of the cliff is older than the library of it."
+	},
+	{"id": "peak_cold_chimney", "name": "The Cold Chimney", "cat": "Curios", "region": "peak",
+		"x": -106.0, "z": -127.0, "r": 6.0,
+		"text": "A chimney of three stones on the west shoulder, soot-black inside, never high enough to do anything. Someone, right up here, put the last fire out in the winter and left it to the west wind, and the stones still hold their shape."
+	},
+	{"id": "peak_north_bench", "name": "The North Bench", "cat": "Views", "region": "peak",
+		"x": -86.0, "z": -84.0, "r": 8.0,
+		"text": "A bench cut into the north slope facing the widest patch of sky anywhere on the island. The seat is worn flat in one exact place and a little deeper in the middle, and whoever sat here was not waiting for anything with a name."
+	},
+	{"id": "peak_sky_loop", "name": "The Sky Loop", "cat": "Views", "region": "peak",
+		"x": -50.0, "z": -111.0, "r": 8.0,
+		"text": "Wind has worn a clean loop through the cliff rocks, and through the loop the north sky comes out in a small square. There is one evening a year when you can stand so only the sky shows in it, and everything else is out of the frame, for once."
+	},
+	{"id": "peak_night_slate", "name": "The Night Slate", "cat": "Curios", "region": "peak",
+		"x": -132.0, "z": -111.0, "r": 6.0,
+		"text": "A slate slab propped just south of the stair, in the full sun, notched in four long columns. You count them before you ask what they are: each one a night when the sky ran green, and someone up here said so."
+	},
+	{"id": "post_moor", "name": "Third Survey Post", "cat": "Places", "region": "moor",
+		"x": 65.0, "z": -31.0, "r": 10.0,
+		"text": "A stone post with a brass cap, set knee-deep in heather. Someone stood here with a theodolite and a great deal of patience, and then stood somewhere else."
+	},
+	{"id": "post_hollow", "name": "Fourth Survey Post", "cat": "Places", "region": "hollow",
+		"x": -36.0, "z": 84.0, "r": 10.0,
+		"text": "The post that fixes the tarn's height. The brass has gone green, but the number cut into it is still the honest one."
+	},
+	{"id": "post_lake", "name": "Fifth Survey Post", "cat": "Places", "region": "lake",
+		"x": 18.0, "z": 122.0, "r": 10.0,
+		"text": "Driven into the marsh at the lake's edge so the water level could be argued about properly. It has won every argument since."
+	},
+	{"id": "post_peak", "name": "First Survey Post", "cat": "Places", "region": "peak",
+		"needs": "climb",
+		"x": -92.0, "z": -66.0, "r": 10.0,
+		"text": "The zero the whole island was measured from, on a shelf of rock with a sighting notch. Look through it and the harbour fits exactly, which is either engineering or stubbornness."
+	},
+	{"id": "peak_old_glass", "name": "The Spare Lens", "cat": "Curios", "region": "peak",
+		"needs": "lantern",
+		"x": -62.0, "z": -84.0, "r": 6.0,
+		"text": "A crate of packing straw and one disc of glass the size of a dinner plate. Held up to the lamp it throws the cave wall into the far corner of the room."
+	},
+	{"id": "peak_swift_ledge", "name": "The Keeper's Ledge", "cat": "Views", "region": "peak",
+		"needs": "glide",
+		"x": -80.0, "z": -99.0, "r": 8.0,
+		"text": "A ledge with a rope groove worn into its lip and a roof below it, three seconds away. The keepers had a fast way down and no interest in explaining it to visitors."
+	},
+	{"id": "lake_spring_holes", "name": "The Boils", "cat": "Curios", "region": "lake",
+		"x": -16.0, "z": 66.0, "r": 6.0,
+		"text": "Three places where the lake boils up cold and clear: fresh water pushing out through the lake bed. On a flat calm the ripples never stop, and the ducks hold station over them."
+	},
+	{"id": "lake_drowned_fence", "name": "The Drowned Fence", "cat": "Curios", "region": "lake",
+		"needs": "swim",
+		"x": 6.0, "z": 88.0, "r": 7.0,
+		"text": "Stubs in a straight line under the water, five of them, with a bar still lashed to the third. Someone fenced a field that is now the middle of a lake, and the fence is holding."
+	},
+	{"id": "stamina_1", "name": "The Keeper's Brine Flask", "cat": "Curios", "region": "peak",
+		"x": -84.0, "z": -60.0, "r": 6.0,
+		"text": "Sealed with wax and still half full. It tastes of salt and heather and does exactly what the label promises: the next climb feels shorter than the last."
+	},
+	{"id": "stamina_2", "name": "Heather Flask", "cat": "Curios", "region": "moor",
+		"x": 106.0, "z": -26.0, "r": 6.0,
+		"text": "Buried in a peat pot at the pass, where someone knew a tired walker would come through. The cork is soft and the contents are strong."
+	},
+	{"id": "stamina_3", "name": "The Miller's Tin", "cat": "Curios", "region": "hollow",
+		"x": -76.0, "z": 94.0, "r": 6.0,
+		"text": "A miller's working tin, tucked in the mill's sluice where the damp cannot follow. There is a thumbprint in the lid that has been polished for decades."
+	},
+	{"id": "stamina_4", "name": "Reed-Cutter's Bottle", "cat": "Curios", "region": "lake",
+		"x": -34.0, "z": 106.0, "r": 6.0,
+		"text": "Left on the stilt walk where the cutting gets hard. Reed-cutters drink it weak and walk further than anyone on the island."
+	},
+	{"id": "stamina_5", "name": "Second Wind, Bottled", "cat": "Curios", "region": "isle",
+		"x": -36.0, "z": 94.0, "r": 6.0,
+		"text": "A pharmacy bottle with a hand-written label and no apology. It is disgusting, and it works, and the person who made it clearly did not need to sell it."
+	},
+	{"id": "stamina_6", "name": "The Glassblower's Mistake", "cat": "Curios", "region": "isle",
+		"x": 20.0, "z": 70.0, "r": 6.0,
+		"text": "A bottle that came out crooked and was kept anyway. The knot in the glass sits exactly under your palm when you hold it, which is why it was kept."
+	},
 ]
 
 
@@ -363,7 +715,15 @@ const REGIONS := [
 	{"id": "moor", "name": "Greydown Moor", "x": 95.0, "z": -85.0, "r": MOOR_R,
 	"blurb": "Heather upland behind a single pass. Colder, quieter, older."},
 	{"id": "hollow", "name": "Wren Hollow", "x": -62.0, "z": 66.0, "r": HOLLOW_R,
-	"blurb": "A wet, wooded bowl with the island's only fresh water in the middle of it."},
+	"blurb": "A wet, wooded bowl: alder, bracken, and a tarn that never drains."},
+	{"id": "lake", "name": "Lantern Lake", "x": LAKE.x, "z": LAKE.y, "r": LAKE_R,
+	"blurb": "Fresh water, reed channels, and everything on the island comes here to drink at dusk."},
+	{"id": "peak", "name": "Old Peak", "x": PEAK.x, "z": PEAK.y, "r": PEAK_R,
+	"blurb": "Sea caves, a dark way up, and the old observatory above the cloud."},
+	
+
+	
+
 ]
 
 
@@ -414,4 +774,101 @@ const RESIDENTS := [
 		"Watch how the birds drop before they turn. They are reading the same air you are about to stand on.",
 		"Jump with your back to the wind and keep your feet quiet. The island catches anyone patient."],
 	 "note": "Reads the air off a gull whistle; taught the island to glide instead of fall."},
+	
+
+	
+
+	
+
+	
+
+	# The five who arrived with the lake and the peak: each carries a two-to-four step story, and the point of them is not the
+	# story in `steps` (condition, what they say, what they say when it is done), and the last
+	# step leaves a keepsake on the shelf in the hut. `lines` is what the existing dialogue
+	# panel reads for a greeting; the story is served out of `steps` underneath it.
+	{"id": "res_tamsin", "name": "Tamsin of the Reed Bank", "region": "lake", "role": "rows the reed ferry's last bench, and counts what the lake gives back.",
+		"x": 18.0, "z": 84.0, "shirt": [0.44, 0.58, 0.62], "hat": [0.36, 0.3, 0.24],
+		"lines": ["The lake is quieter than the sea. That is not a knock. It is just explaining itself less.", "I rowed the reed ferry for a long time, before it needed me less than I needed it.", "You are the one from the hut. The lake noticed you the first day, if you want my opinion."],
+		"note": "Rowed the reed ferry for years; gives out the snorkel on principle.",
+		"steps": [
+			{"id": "dockside", "condition": "at_start",
+			 "ask": ["The lake is quieter than the sea. That is not a knock. It is just explaining itself less.", "I rowed the reed ferry for a long time, before it needed me less than I needed it.", "You are the one from the hut. The lake noticed you the first day, if you want my opinion."],
+			 "reply": ["Walk the shore, walk the reeds. When you have seen enough to be opinionated about it, come back, and you are welcome.", "There is the usual: herons, starlings, one of them with a peg leg. Do not start a census."]},
+			{"id": "reed_channel", "condition": "found_discovery:lake_stilt_walk",
+			 "ask": ["One thing. The reed channel, between the low stones and the tall bank. Walk it end to end.", "If the water still runs down it, the reeds on the far side stay green. That is for me, and for them."],
+			 "reply": ["Clean water, nothing stopped since the storm. A good result, which is more than most", "The far reeds get another year. That is the whole point of a channel."]},
+			{"id": "give_snorkel", "condition": "found_count_in_region:lake>=4",
+			 "ask": ["You have been to the far bank. I can tell by the way you squint at the water.", "I am done with the rowing, as you know. There is one thing on the shelf I was not sure what to do with."],
+			 "reply": ["Here. A reed-bank snorkel, weighted for the lake bottom. Put it in, breathe to the side, and the water will show you everything it is holding.", "Swim until your lungs agree, not until they object. The lake has been around and is in no hurry to hurry."],
+			 "keepsake": "a heron bill from the reed bank, worn smooth by use",
+			 "gift": "snorkel"},
+		]},
+	{"id": "res_bryn", "name": "Bryn the Cavelamp", "region": "peak", "role": "hanging a lamp in the swift cave three nights a week, and tipping the dark politely.",
+		"x": -62.0, "z": -67.0, "shirt": [0.52, 0.48, 0.42], "hat": [0.16, 0.14, 0.13],
+		"lines": ["You have been up the peak. Good. You know the west face goes dark well before the sun does.", "There is a cave in the cleft where the swifts nest, and the light in it goes out on its own.", "I hang a lamp there three nights a week. My hands have gone bad this winter. That is the whole of it."],
+		"note": "Hangs a lamp in the swift cave three nights a week; passes the lantern on.",
+		"steps": [
+			{"id": "rim_lamp", "condition": "at_start",
+			 "ask": ["You have been up the peak. Good. You know the west face goes dark well before the sun does.", "There is a cave in the cleft where the swifts nest, and the light in it goes out on its own.", "I hang a lamp there three nights a week. My hands have gone bad this winter. That is the whole of it."],
+			 "reply": ["The dark up here is a good neighbor. It never takes, it only borrows. But it borrows the swifts' evening.", "So. Keep your eyes open up there, and tell me what you find."]},
+			{"id": "swift_ledge", "condition": "found_discovery:peak_swift_ledge",
+			 "ask": ["The nests are high, under the main ledge. Look for the white stone that is white from guano, and count how many roofs there are in it.", "The climbing will take it if you hold the rock and not the rock's opinion."],
+			 "reply": ["Eleven roofs, eleven families, none missing a corner. Good.", "Honest work. I have hung the lamp higher so it clears the guano. Do not wipe that away. The swifts know the shape of it."]},
+			{"id": "give_lantern", "condition": "found_count_in_region:peak>=4",
+			 "ask": ["You have been up there in weather. You know the face, and you know when the light is thin.", "Lamplighters pass on what they were given. I am giving it on. The fee, if you ask, is zero."],
+			 "reply": ["Here. A cave lantern. Small flame, long wick, brass over the glass. Hold it at arm's length and the cave will tell you the distance by how long your light takes to come back.", "Light the nests first and the dark second. That is the entire job."],
+			 "keepsake": "a spare wick from the swift cave, coiled in a tin, hooked on a bent nail",
+			 "gift": "lantern"},
+		]},
+	{"id": "res_elspeth", "name": "Elspeth of the Blank Chart", "region": "isle", "role": "keeps the old chart table, and the new chart, which is mostly blank.",
+		"x": 84.0, "z": 74.0, "shirt": [0.8, 0.76, 0.68], "hat": [0.5, 0.42, 0.34],
+		"lines": ["This table held four charts. One is on the wall, two are in a museum, and one is yours and you do not know it yet.", "I pin what is true and cut away what is not. A good chart, like a good fence, is mostly honest work."],
+		"note": "Pins what is true to the old chart table; the new chart is mostly blank on purpose.",
+		"steps": [
+			{"id": "chart_table", "condition": "at_start",
+			 "ask": ["This table held four charts. One is on the wall, two are in a museum, and one is yours and you do not know it yet.", "I pin what is true and cut away what is not. A good chart, like a good fence, is mostly honest work."],
+			 "reply": ["Mark down what you find. I will pin down what you see. Where the two disagree, that is the interesting part.", "The old chart's pinholes are still in the wood. The island has not moved an inch, which is very rude of it."]},
+			{"id": "moor_pins", "condition": "found_count_in_region:moor>=8",
+			 "ask": ["You have been walking the moor. I can smell the heather and the peat smoke, in that order.", "Walk me through what you have seen there, and I will pin the moor's corner to the wall where the old pinholes say it belongs."],
+			 "reply": ["Everything lands where the old pins say it lands. The moor has been standing there longer than my argument.", "The next corner has been waiting even longer. The rain-worn one."]},
+			{"id": "give_map_piece", "condition": "found_count_in_region:hollow>=8",
+			 "ask": ["Eight corners of Wren Hollow, and every one of them lands on a mark from a chart I did not draw.", "There is a piece on the table I was not sure what to do with. Now I am sure."],
+			 "reply": ["Here. The hollow's corner of the old chart. The ink has gone where the rain touched it, and the margin is somebody else's pencil.", "Hang it under the others. They have been alone long enough."],
+			 "keepsake": "a brass chart pin, worn soft by thumb",
+			 "gift": "map_piece"},
+		]},
+	{"id": "res_moira", "name": "Moira of the Low Dock", "region": "lake", "role": "mends the wherry the others gave up on, and will not cut the same corner twice.",
+		"x": -20.0, "z": 106.0, "shirt": [0.62, 0.5, 0.38], "hat": [0.24, 0.22, 0.24],
+		"lines": ["There is a wherry in the slip behind the reed bank. I have been mending it since before you were here, and I will be mending it after you are gone.", "Gone boats are not bad boats. Ours is soft in one mortise. I am looking for the old stem post. The original. I do not cut the same corner twice."],
+		"note": "Mends the wherry the others gave up on; the mortise gets the old post or nothing.",
+		"steps": [
+			{"id": "wherry", "condition": "at_start",
+			 "ask": ["There is a wherry in the slip behind the reed bank. I have been mending it since before you were here, and I will be mending it after you are gone.", "Gone boats are not bad boats. Ours is soft in one mortise. I am looking for the old stem post. The original. I do not cut the same corner twice."],
+			 "reply": ["Do not hurry it. A wherry keeps its old parts where its new parts cannot find them.", "Walk the reed bank when the water is down. The lake gives back what it has finished with, if you wait."]},
+			{"id": "stem_post", "condition": "found_discovery:post_lake",
+			 "ask": ["If the old post is standing in the reeds, you will know it by the dark end, the part that was always in the water. Come and get me. I am bringing the saw.", "Gone boats wait for exactly this kind of errand."],
+			 "reply": ["The original. Two hundred years of water and no knot. The lake was keeping it, and it was overdue.", "I will cut the mortise from a square of it, and I will carve the rest, so the part you keep and the part she fits carry the same scar.", "Two fish, one scar. One for her hatch, one for your shelf. When the boat is finished she will know they are brothers."],
+			 "keepsake": "a fish carved from the wherry's mast, knife scars and all",
+			 "gift": "keepsake_only"},
+		]},
+	{"id": "res_ned", "name": "Ned the Peak Keeper", "region": "peak", "role": "keeps the observatory's lamp, its glass, and the argument between them.",
+		"x": -62.0, "z": -69.0, "shirt": [0.36, 0.42, 0.52], "hat": [0.3, 0.32, 0.34],
+		"lines": ["The observatory is on the north shoulder, under the lean-to. The door sticks in fog. Push from the left.", "I keep it. The lamp, the glass, and the argument the glass and I have. Mostly the glass wins."],
+		"note": "Keeps the observatory; the stars lean into the crack and he takes notes.",
+		"steps": [
+			{"id": "observatory", "condition": "at_start",
+			 "ask": ["The observatory is on the north shoulder, under the lean-to. The door sticks in fog. Push from the left.", "I keep it. The lamp, the glass, and the argument the glass and I have. Mostly the glass wins."],
+			 "reply": ["There is a crack in the glass. One thread, from the winter cold. The stars lean into it to be offended.", "Keep my ear open. Somewhere on the peak there is a second glass, ordered by the keeper before me, and I would like to know where it is sleeping."]},
+			{"id": "night_watch", "condition": "night_and_at:peak_observatory",
+			 "ask": ["Come by on a foggy night and stand at the glass. One night is enough.", "The crack catches the moon. I want another pair of eyes on what it does, so I am fair about it."],
+			 "reply": ["As I said. The crack takes the moonlight and lays it across the ceiling, and the stars lean into it.", "Good eyes. My own stopped believing my own report."]},
+			{"id": "old_glass", "condition": "found_discovery:peak_old_glass",
+			 "ask": ["The keeper before me ordered a replacement glass from the mainland forty winters ago. The box is in the boulder shed, up from the west path.", "If it is still corked, the glass is still whole. Knock twice inside before you open it, out of respect for the cork."],
+			 "reply": ["A new glass, forty winters in a box, and no scratch on it. The cork held, which is the whole story.", "I will hang the old crack on the outside wall. It has earned a view."]},
+			{"id": "give_chart", "condition": "found_count_in_region:peak>=4",
+			 "ask": ["The new glass is on the table, and the stars look better through it. The keeper before me watched through it most of his life.", "He drew the sky the way the island and I draw it. Piece by piece, pin by pin."],
+			 "reply": ["Here. The north half of it, in his hand, from the year the stars were still being named. The south half is yours by default.", "The sky is the biggest thing on this island, and knowing which piece is which is the only honest map."],
+			 "keepsake": "the old keeper's brass peephole, for small important eyes",
+			 "gift": "map_piece"},
+		]},
 ]
