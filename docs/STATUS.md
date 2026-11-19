@@ -379,12 +379,19 @@ Frames: `docs/tablet-hollow.jpg` and `docs/tablet-hollow-journal.jpg`.
 
 ## Next steps, in order
 
-1. Keep `./scripts/verify_adhoc.sh` green on every build from here. (15/15 green, 49 PASS.)
+1. Keep `./scripts/verify_adhoc.sh` green on every build from here. Newest run: 17 checks,
+   68 PASS, EXIT=0 (`build/verify_item8d.log`).
 2. ~~Soft clouds and a real night sky~~ done; the star field that claim rested on was rebuilt
    properly this pass, and check 14 now guards every future build against that class of error.
 3. ~~Residents + dialogue for the harbor (5 NPCs)~~ done, tablet-verified.
 4. ~~Settings + accessibility~~ done, tablet-verified: text size, joystick size, handedness,
    reduced motion and a 30 fps mode, saved in the existing save file and re-applied on boot.
-5. Grow content toward 60+ discoverables: Greydown Moor is done (20 authored, validator-gated per
-   region); a third region is next, with its own people.
-6. Play Console: internal track, then the 12-tester closed test (needs 14 days).
+5. ~~Grow content toward 60+ discoverables~~ done: 61 entries in three regions (Drift Isle 20,
+   Greydown Moor 20, Wren Hollow 21), each region validator-gated at 20 and each entry checked that
+   its anchor really sits in the region it claims.
+6. Next content axis is people, not a fourth region: the moor and the hollow have nobody who lives
+   in them, so `RESIDENTS` needs to become per-region content with the same validator rules.
+7. Store: the human step is a release keystore outside the repo (see "Play internal-track prep").
+   Play Console internal track, then the 12-tester closed test (needs 14 days).
+8. Remaining art axis (authored trees, bloom worth paying for) is specified in
+   `docs/ITEM9-SPEC.md`, including the measurement that has to happen before any bloom is enabled.
