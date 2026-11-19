@@ -1,10 +1,34 @@
 # Drift Isle: build status
 
-Updated: 2026-11-18, after the traversal + art/water pass.
+Updated: 2026-11-19, after the soft-cloud / night-sky pass.
 
 ## What exists and is verified
 
-**Traversal (new this pass; stamina-gated, never death-gated):**
+**Sky rework (new this pass; built on 2e801e5, art direction unchanged):**
+- Sky is a `shader_type sky` program instead of `ProceduralSkyMaterial`, so the whole palette is
+  ours: readable night ramp, a horizon glow band, a tight sun bloom, a moon disc plus halo, a
+  milky-way band, and dithering so the dark gradient cannot poster.
+- Cloud puffs shade their alpha by chord length through the sphere (`1 - exp(-k*mu)`), so density
+  resolves analytically to nothing at the silhouette instead of ending on a geometry edge, with
+  per-puff noise, a top/underside gradient and a key light that follows the sun by day and the
+  moon by night.
+- The moon punches a soft lane through the deck (puffs fade inside ~12 degrees of it). Before
+  this the moon hid behind the cloud layer all night and read as a shapeless glow.
+- The hard mesh sun/moon balls are gone; the sky shader draws both. That faceted ball was the
+  "hard white disc" the art pass kept tripping over.
+- Stars: 170 faceted balls replaced by 2200 round additive billboards in one draw call,
+  magnitude-weighted with the faint tail suppressed, drawn *behind* the cloud deck so they no
+  longer paint on top of puffs.
+- `moon_light` (shadowless DirectionalLight3D along the real moon vector) lights the ground at
+  night; previously the sun lamp sat below the horizon and the ground had no light source.
+- Camera can look up (pitch to -0.90) by raising what it aims at instead of driving the camera
+  body underground, so the moon is watchable from gameplay.
+- Tablet evidence: `docs/night-sky-before-after.jpg` (before `docs/tablet-night-before.png`,
+  after `docs/tablet-night-after.png`), daytime `docs/tablet-day-after.png`. Measured on the
+  same metrics: star blobs 4-6 to 798, horizon/zenith brightness 0.33 to 0.85, engine star count
+  in view 593 of 2200, night fps 57.
+
+**Traversal (stamina-gated, never death-gated):**
 - Stamina 0-100: regen 17/s while idle, 24/s standing still; cost 13/s running, 19/s climbing,
   11/s gliding. Running out mid-climb drops you to the ground, it does not kill or damage.
 - Climbing: press a face steeper than the walkable slope (`Island.climbable()` probe) and climb at
@@ -15,17 +39,16 @@ Updated: 2026-11-18, after the traversal + art/water pass.
 - HUD: a thin band over the thumb cluster, hidden while full, warm amber as it drains.
 - `--demo --abilities` drives the whole ladder unattended and prints `DEMO`/`TRAVERSE` lines.
 
-**Art / water pass (new this pass):**
+**Art / water pass:**
 - Water: depth sampled from the island height map inside the shader (no raycasts, one draw call),
   shallow-to-deep colour, shoreline foam ring, specular sun glint, and a sub-pixel dither so the
   8-bit height map cannot poster into contour bands. Split into a detailed near layer (2400 m at
   64x64 quads) plus a cheap specular-free far sheet to the horizon; fine ripple detail now fades
   out past ~110 m because beyond that it aliased into a sparkle lattice.
-- Sky: two drifting lit cloud layers, sun and moon discs, 170 stars, bird flocks on paths, and a
-  campfire with flame plus a flickering light. Clouds self-light after sunset, because nothing
-  else is left to light them.
+- Campfire with flame plus a flickering light. Clouds and stars exclude distance fog (they sit
+  past the fog horizon).
 - Foliage sway per instance via `INSTANCE_CUSTOM`; fire and fireflies unshaded and fog-excluded so
-  they read at night; clouds and stars also exclude distance fog (they sit past the fog horizon).
+  they read at night.
 - Material bug fixed: `_multi_mesh()` never applied its material argument, so every instanced prop
   (trees, rocks, grass, flowers, clouds, stars) had been rendering default grey.
 - Mobile 3D scaling: FSR at 0.78 on the 2944x1840 tablet (`--fullres` opts out).
@@ -48,10 +71,9 @@ Updated: 2026-11-18, after the traversal + art/water pass.
   ~150 trees / 90 rocks / 420 tufts / 150 flowers via MultiMesh, lighthouse, hut, windmill with
   turning blades, standing stones, dock with boat, shipwreck.
 
-**Measured on the tablet:** 56-58 fps in daylight, 52 fps at dusk with the cloud layers overhead,
-110-126 draw calls, 274k-306k primitives, ~208 MB VRAM. The harbor drop to ~48 fps from the
-previous session is gone. Desktop (M1 Max): 45-57 fps at 1280x720. Cost is spread across features,
-not one dominant pass - A/B flags: `--skioff --wateroff --grassoff --cullback --shadowoff --fullres`.
+**Measured on the tablet:** 56-58 fps in daylight and 57 fps at pinned midnight with the new sky,
+57-60 draw calls at night, 274k-306k primitives, ~208 MB VRAM. Desktop (M1 Max): 45-57 fps at
+1280x720. A/B flags: `--skioff --wateroff --grassoff --cullback --shadowoff --fullres`.
 
 **Build pipeline:** Godot 4.7.2 + Gradle AAB-capable debug APK (80 MB, arm64-v8a), target SDK 36,
 min SDK 24, app category Game, 16 KB page alignment verified (`zipalign -c -P 16` passes).
@@ -59,7 +81,8 @@ min SDK 24, app category Game, 16 KB page alignment verified (`zipalign -c -P 16
 ## Verification (ad-hoc, not a test suite)
 
 `./scripts/verify_adhoc.sh` (override the device with `DEVICE=<serial>`); writes
-`hermes-verify-driftisle.log` / `.png` beside itself. All 10 green on the current build:
+`hermes-verify-driftisle.log` / `.png` beside itself. All 12 green on the current build
+(EXIT=0, 2026-11-19 01:0x, commit under this pass):
 
 1. `./scripts/validate.sh` parses every script and proves all discoverables stand on ground.
 2. Traversal demo: climb gained **8.2 m**, glide fall rate **2.28 m/s** (free fall would be ~45),
@@ -68,38 +91,64 @@ min SDK 24, app category Game, 16 KB page alignment verified (`zipalign -c -P 16
 4. `zipalign -c -P 16` passes (Play 16 KB page requirement).
 5. Install + cold start: `WORLD READY`, mobile 3D scaling active, **fps=57**.
 6. Touch joystick drag moves the player (104,2,88 -> 124,-0,91).
-7. Stamina drained to **66** while running, recovered to **100** at rest.
+7. Stamina drained to **68** while running, recovered to **100** at rest.
 8. Reaching a discovery increments the counter (found=1).
 9. `am force-stop` then relaunch: `loaded=true found=1` and the player position is restored
    (autosave debounced to 0.5 s after a discovery, 4 s otherwise; pause/focus loss saves at once).
-10. Screenshot capture returns a real frame (1.15 MB).
+10. Screenshot capture returns a real frame (1.18 MB).
+11. Night sky on device: the panel is proven live first, dev args reached the debug build, the
+    clock is pinned (`CLOCK pinned hour=24.00`), **593 of 2200 stars in view**, and the captured
+    frame passes `check_frame.sh night` (798 star blobs, horizon 0.85x zenith) and
+    `check_frame.sh moon` (485k px moon blob).
+12. Daytime no-regression: `check_frame.sh day` requires the sky to still brighten toward the
+    horizon (1.09x) **and** the star field to be provably off (19 blobs, cap 60); day fps=57.
+
+`scripts/check_frame.sh` is the objective half of the sky gate (ImageMagick only, no new
+dependencies): `moon` (moon-sized blob + 100+ star blobs), `night` (100+ star blobs, ramp must
+not invert), `day` (brightens to the horizon, stars off). The pre-rework frames score 4-6 star
+blobs and a 0.33 horizon ratio, so the gate fails the old build hard.
 
 Traversal is exercised through the desktop demo because it teleports the player to a cliff face;
 the same code path runs on the tablet, where stamina, the HUD band, movement and saves are checked
 directly. On-device manual climb/glide with touch is still unverified.
 
+## Dev switches on device
+
+The launcher cannot pass user args and Android 16 refuses `am start` for the non-exported
+`GodotApp`, so a debug build also reads dev switches from `user://dev_args.txt`:
+
+```sh
+adb -s TABLET_SERIAL shell "run-as com.craftdigital.driftisle sh -c 'echo \"--lookmoon --hour 24.0\" > files/dev_args.txt'"
+```
+
+`--hour` **pins** the clock every frame (seeding it in `_ready` was gone before the first frame
+rendered, which is how several "night" captures turned out to be daytime). `verify_adhoc.sh`
+writes and then deletes that file, so a normal launch is never affected.
+
 ## Known gaps
 
-- Clouds now read at dusk but as hard-edged white blobs; feathered edges need vertex alpha or a
-  shader puff rather than a sphere with an alpha cutout.
-- Night sky is a single dark gradient with star dots: no horizon glow or atmospheric banding, and
-  the moon is easy to miss unless the camera happens to point at it.
+- Cloud puffs still show faceted silhouettes at tablet resolution; the alpha fade softened the
+  interior, but a genuinely soft outline wants higher-segment puffs or a sprite puff.
+- Night reads as bright twilight rather than deep night; the moonlit cloud deck carries most of
+  that brightness.
+- No bloom or SSAO (mobile renderer defaults); lantern and window lights stay dim at night.
 - The distant sea is deliberately detail-free (a mirror), which looks flat in the high aerial dev
   view even though gameplay-distance water reads correctly.
-- Lantern and window lights are dim at night; no bloom or SSAO (mobile renderer defaults).
 - Trees are cones and rocks are faceted primitives; no authored meshes.
 - Journal panel and atlas are functional but visually plain.
 - One region's worth of content (20 of ~125 planned discoverables), no residents or dialogue.
 - No pause/settings/accessibility UI yet, no localization keys, no haptics.
 - No Play Console listing, no closed test started, no monetization, no release keystore.
-- Dev args cannot be injected on device: `am start --es args '--hour 21.5'` did not apply them (no
-  fresh `WORLD READY`), so on-device night checks mean waiting out the 480 s day cycle.
+- **Device trap:** the tablet runs on battery, so `svc power stayon` does nothing. When the panel
+  sleeps, adb, logcat and fps all keep answering while `screencap` returns the *last composited
+  frame*, so screenshot gates can pass on stale pixels. `verify_adhoc.sh` now wakes the panel and
+  refuses to judge any frame unless a drag provably moves it (`display_live`).
 
 ## Next steps, in order
 
-1. Keep `./scripts/verify_adhoc.sh` green on every build from here.
-2. Soft clouds and a real night sky (horizon glow, more present moon) - the last weak art axis.
-3. Residents + dialogue for the harbor (5 NPCs), which turns "found" into "story".
+1. Keep `./scripts/verify_adhoc.sh` green on every build from here. (12/12 green.)
+2. ~~Soft clouds and a real night sky~~ done this pass; residual art gaps logged above.
+3. Residents + dialogue for the harbor (5 NPCs), which turns "found" into "story". **Next.**
 4. Settings + accessibility (text size, joystick size/handedness, reduced motion, 30 fps mode).
 5. Grow content toward 40+ discoverables across two more regions, keeping the validator green.
 6. Play Console: internal track, then the 12-tester closed test (needs 14 days).

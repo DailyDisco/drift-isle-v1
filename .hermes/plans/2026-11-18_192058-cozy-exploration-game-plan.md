@@ -344,3 +344,27 @@ Each task ends with a check.
 - Play size limits: https://support.google.com/googleplay/android-developer/answer/9859372
 - 16 KB page sizes: https://developer.android.com/guide/practices/page-sizes
 - Design touchstones: A Short Hike (small, dense island), Sky: Children of the Light (touch controls for 3D exploration on mobile), Lil Gator Game, Alba: A Wildlife Adventure.
+
+---
+
+## 14. Build progress log (agent, started 2026-11-18 23:28 CST)
+
+Feature checklist for the current brief. Tick only on a green `verify_adhoc.sh` run with
+`DEVICE=TABLET_SERIAL`; a logged gap counts as stopped-with-spec, not as done.
+
+- [x] 1. Baseline check: `verify_adhoc.sh` exit 0 on 2e801e5 (10/10 green, fps 58).
+- [x] 2. Soft clouds + real night sky: sky shader with horizon glow and readable night ramp,
+      chord-alpha cloud puffs, moon lane through the deck, 2200 billboard stars, moon light.
+      Device proof: 593 of 2200 stars in view, 798 star blobs, 485k px moon blob, night fps 57,
+      `docs/night-sky-before-after.jpg`. Checks 11 and 12 added to `verify_adhoc.sh`.
+      Logged gap (cap exceeded): faceted cloud silhouettes still visible at tablet resolution and
+      night leans twilight; both need authored puff geometry or a sprite puff, not a shader tweak.
+- [ ] 3. Harbor NPCs: 5 visible residents, dialogue panel, 3+ lines each, journal integration.
+- [ ] 4. Settings/accessibility: text size, joystick size and handedness, reduced motion, 30 fps
+      mode, persisted across relaunch.
+- [ ] 5. Second region: 20+ discoveries, unique landmarks, map/journal integration.
+- [ ] 6. Performance pass: tablet harbor at 55+ fps with the new content.
+- [ ] 7. Internal-track prep: AAB, version bump, listing text, 4 fresh screenshots. Nothing is
+      submitted; keystore/Console access blocker documented if absent.
+- [ ] 8. More regions (3-5) as time allows.
+- [ ] 9. Tree meshes + bloom, only if 1-8 are done.

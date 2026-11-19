@@ -49,4 +49,52 @@ echo "$RD" | grep -q 'loaded=true' && echo "$RD" | grep -q "found=$FN" && note "
 echo "[10] frame capture on device"
 adb -s "$S" exec-out screencap -p > "$D/hermes-verify-driftisle.png"
 SZ=$(stat -f %z "$D/hermes-verify-driftisle.png" 2>/dev/null || echo 0); [ "$SZ" -gt 100000 ] && note "PASS screenshot ${SZ}B" || { note "FAIL screenshot"; fail=1; }
+echo "[11] night sky on device: pinned clock, 100+ stars, moon in a cleared lane"
+# Dev args go through user://dev_args.txt (see World._dev_args): Android 16 refuses
+# `am start` on the non-exported Godot activity, so intent extras are not an option.
+wake() {
+	# A tablet that has dropped its panel (it is on battery, so `svc power stayon` does not
+	# apply) keeps answering adb and keeps compositing the LAST frame to screencap. Every
+	# night-screenshot check below would then pass or fail on a stale frame from an earlier
+	# session, which is worse than no check at all. So: wake, dismiss the keyguard, and
+	# prove the panel is live by dragging the view and confirming the frame actually moves.
+	adb -s "$S" shell settings put system screen_off_timeout 2147483647 >/dev/null
+	adb -s "$S" shell input keyevent KEYCODE_WAKEUP >/dev/null; sleep 1
+	adb -s "$S" shell wm dismiss-keyguard >/dev/null; sleep 1
+}
+display_live() {
+	adb -s "$S" exec-out screencap -p > /tmp/live_a.png
+	adb -s "$S" shell input swipe 2200 900 2100 900 200 >/dev/null; sleep 1
+	adb -s "$S" exec-out screencap -p > /tmp/live_b.png
+	local n; n=$(magick compare -metric AE -fuzz 5% /tmp/live_a.png /tmp/live_b.png null: 2>&1 | grep -oE "^[0-9]+" || echo 0)
+	[ "${n:-0}" -gt 5000 ]
+}
+devargs() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'echo \"$1\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
+wake
+devargs "--lookmoon --hour 24.0"
+if display_live; then note "PASS tablet panel is live (drag moved the frame)"; else note "FAIL tablet panel is not updating: refusing to judge stale pixels"; fail=1; fi
+devargs "--lookmoon --hour 24.0"
+adb -s "$S" logcat -d -s godot:V > "$L.5" 2>/dev/null
+grep -q 'DEVARGS' "$L.5" && note "PASS dev args reached the debug build" || { note "FAIL dev args channel dead (run-as or non-debug build?)"; fail=1; }
+PIN=$(grep -o 'CLOCK pinned hour=[0-9.]*' "$L.5" | tail -1)
+echo "$PIN" | grep -q 'hour=24' && note "PASS clock pinned on device ($PIN)" || { note "FAIL clock not pinned ($PIN)"; fail=1; }
+SI=$(grep -o 'STARS inview=[0-9]*' "$L.5" | tail -1 | cut -d= -f2)
+[ "${SI:-0}" -ge 100 ] && note "PASS stars in view ${SI} of 2200 (engine count)" || { note "FAIL stars=${SI:-none}"; fail=1; }
+adb -s "$S" exec-out screencap -p > build/tab_night_check.png
+./scripts/check_frame.sh night build/tab_night_check.png | sed 's/^/  /' | sed 's/$/ (night ramp + star blobs)/'
+./scripts/check_frame.sh night build/tab_night_check.png >/dev/null || { note "FAIL night frame"; fail=1; }
+./scripts/check_frame.sh moon build/tab_night_check.png | sed 's/^/  /' | sed 's/$/ (moon blob)/'
+./scripts/check_frame.sh moon build/tab_night_check.png >/dev/null || { note "FAIL moon not in frame"; fail=1; }
+echo "[12] daytime no-regression: no star leakage, sky still brightens to the horizon"
+wake
+devargs "--hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.6" 2>/dev/null
+adb -s "$S" exec-out screencap -p > build/tab_day_check.png
+DFPS=$(grep -o 'fps=[0-9]*' "$L.6" | tail -1 | cut -d= -f2)
+[ "${DFPS:-0}" -ge 50 ] && note "PASS day fps=$DFPS with the new sky" || { note "FAIL day fps=${DFPS:-none}"; fail=1; }
+./scripts/check_frame.sh day build/tab_day_check.png | sed 's/^/  /' | sed 's/$/ (ramp + stars off)/'
+./scripts/check_frame.sh day build/tab_day_check.png >/dev/null || { note "FAIL day frame regressed"; fail=1; }
+adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'rm -f files/dev_args.txt'" >/dev/null 2>&1
+note "dev_args cleared; app left installed and pinned to normal time"
+
 echo; [ $fail -eq 0 ] && echo "AD-HOC VERIFICATION PASSED" || echo "AD-HOC VERIFICATION FAILED"; exit $fail

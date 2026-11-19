@@ -6,6 +6,7 @@ const TREE_COUNT := 150
 const ROCK_COUNT := 90
 const TUFT_COUNT := 420
 const FLOWER_COUNT := 150
+const STAR_COUNT := 2200
 
 ## Leaves and grass breathe. Per-instance phase comes from MultiMesh custom data,
 ## so a whole forest costs one draw call and still does not move in lockstep.
@@ -126,11 +127,159 @@ void fragment() {
 }
 "
 
+## Clouds are puffs of light, not white rocks. A ray through a sphere is thickest across
+## the middle of its silhouette and grazes nothing at the rim, so alpha = 1 - exp(-k*mu)
+## falls to nothing exactly where the old hard edge used to be. The noise term breaks the
+## perfect circle up so a cluster reads as one soft mass instead of eight billiard balls.
+const CLOUD_SHADER := "
+shader_type spatial;
+render_mode blend_mix, cull_back, depth_draw_never, unshaded, fog_disabled;
+uniform float time = 0.0;
+uniform float day_k = 1.0;
+uniform float alpha_k = 0.95;
+uniform float sunset_k = 0.0;
+uniform vec3 day_tint = vec3(0.98, 0.99, 1.0);
+uniform vec3 night_tint = vec3(0.30, 0.36, 0.56);
+uniform vec3 sun_tint = vec3(1.0, 0.84, 0.62);
+uniform vec3 sun_v = vec3(0.0, 1.0, 0.0);
+uniform vec3 moon_v = vec3(0.0, 1.0, 0.0);
+uniform float moon_k = 0.0;
+uniform float moon_hole = 0.0;
+varying vec3 vp;
+varying vec3 tint;
+varying float seed;
+float h31(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
+float vnoise(vec3 p) {
+	vec3 i = floor(p);
+	vec3 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = mix(mix(h31(i), h31(i + vec3(1.0, 0.0, 0.0)), f.x),
+	              mix(h31(i + vec3(0.0, 1.0, 0.0)), h31(i + vec3(1.0, 1.0, 0.0)), f.x), f.y);
+	float b = mix(mix(h31(i + vec3(0.0, 0.0, 1.0)), h31(i + vec3(1.0, 0.0, 1.0)), f.x),
+	              mix(h31(i + vec3(0.0, 1.0, 1.0)), h31(i + vec3(1.0, 1.0, 1.0)), f.x), f.y);
+	return mix(a, b, f.z);
+}
+void vertex() {
+	vp = VERTEX;
+	seed = INSTANCE_CUSTOM.r;
+	tint = COLOR.rgb;   // MultiMesh instance colours arrive through COLOR
+	VERTEX += NORMAL * (0.06 * sin(time * 0.5 + seed * 24.0 + VERTEX.y * 2.4));
+}
+void fragment() {
+	float mu = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
+	vec3 nrm = normalize(NORMAL);
+	float n = vnoise(vp * 2.6 + vec3(seed * 9.0, seed * 5.0, time * 0.04)) * 0.7
+		  + vnoise(vp * 5.4 - vec3(seed * 7.0, seed * 3.0, time * 0.07)) * 0.3;
+	float a = (1.0 - exp(-mu * (4.2 + 1.6 * n))) * alpha_k;
+	a *= smoothstep(0.0, 0.20, mu);
+	// A clear lane towards the moon: puffs fade out inside roughly 12 degrees of it.
+	// Both vectors are view space here (VERTEX is the view-space fragment position), so
+	// this needs no matrices. Without the lane the moon hides behind the deck all night
+	// and reads as a shapeless glow instead of a moon. Daytime is untouched: moon_hole is
+	// driven by the same factor that raises the moon.
+	a *= 1.0 - moon_hole * smoothstep(0.955, 0.990, dot(normalize(VERTEX), normalize(moon_v)));
+	// Key light: the sun while it is up, the moon after it. A puff with no light source
+	// in the sky next to it reads as fog, so the puffs are shaded toward whichever is out.
+	float lam = max(dot(nrm, normalize(sun_v)), 0.0) * day_k
+			+ max(dot(nrm, normalize(moon_v)), 0.0) * moon_k;
+	float rim = pow(1.0 - mu, 2.2);
+	vec3 lit = mix(night_tint, day_tint, day_k);
+	float up = smoothstep(-0.75, 0.85, vp.y);
+	vec3 col = tint * lit * mix(0.55, 1.0, up) * (0.62 + 0.62 * lam);
+	col += tint * sun_tint * rim * (0.10 + 0.55 * lam) * (0.25 + sunset_k);
+	col = mix(col, tint * sun_tint, sunset_k * (0.18 + 0.40 * up) * smoothstep(0.15, 0.9, mu));
+	ALBEDO = col;
+	ALPHA = a;
+}
+"
+
+## Stars are point lights, so they get round soft billboards instead of tiny faceted
+## rocks. One mesh, one draw call, additive, so they never need sorting.
+const STAR_SHADER := "
+shader_type spatial;
+render_mode blend_add, cull_disabled, depth_draw_never, unshaded, fog_disabled;
+uniform float star_alpha = 1.0;
+uniform float time = 0.0;
+varying vec2 qv;
+varying float tw;
+void vertex() {
+	qv = UV;
+	float rad = COLOR.r;
+	vec3 right = (INV_VIEW_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz;
+	vec3 up = (INV_VIEW_MATRIX * vec4(0.0, 1.0, 0.0, 0.0)).xyz;
+	VERTEX = VERTEX + (right * UV.x + up * UV.y) * rad;
+	tw = 0.74 + 0.26 * sin(time * 1.9 + COLOR.g * 62.0);
+	tw = clamp(tw, 0.0, 1.0);
+}
+void fragment() {
+	float d = length(qv);
+	float a = pow(max(0.0, 1.0 - d), 1.75 + 1.1 * COLOR.g);
+	float b = COLOR.a;
+	vec3 col = vec3(0.86, 0.90, 1.0) + vec3(0.14, 0.05, -0.10) * COLOR.b;
+	// Bright stars punch harder as well as covering more pixels, otherwise the whole
+	// field sits at one magnitude and reads as dust instead of a sky.
+	ALBEDO = col * (1.25 + 2.1 * b);
+	// Cubic in magnitude: the faint tail has to disappear or the sky looks like film
+	// grain instead of a few hundred distinct points.
+	ALPHA = a * star_alpha * tw * (0.10 + 0.90 * b * b * b);
+}
+"
+
+## The sky is written by hand because ProceduralSkyMaterial only offers a top colour and a
+## horizon colour: no band, no moon halo, no milk way, which is precisely the difference
+## between 'dark blue' and 'night'. Everything stays on the existing day palette.
+const SKY_SHADER := "
+shader_type sky;
+render_mode use_debanding;
+uniform vec3 top_col = vec3(0.33, 0.56, 0.85);
+uniform vec3 horiz_col = vec3(0.82, 0.88, 0.94);
+uniform vec3 ground_col = vec3(0.25, 0.30, 0.36);
+uniform vec3 sun_col = vec3(1.0, 0.95, 0.85);
+uniform vec3 glow_col = vec3(0.16, 0.24, 0.40);
+uniform vec3 mw_col = vec3(0.26, 0.30, 0.46);
+uniform vec3 sun_dir = vec3(0.0, 1.0, 0.0);
+uniform vec3 moon_dir = vec3(0.0, 1.0, 0.0);
+uniform float day_k = 1.0;
+uniform float moon_k = 0.0;
+uniform float glow_k = 0.0;
+uniform float mw_k = 0.0;
+float h21(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+float n2(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x),
+	           mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+void sky() {
+	vec3 dir = EYEDIR;
+	float y = dir.y;
+	vec3 col = mix(horiz_col, top_col, pow(clamp(y, 0.0, 1.0), 0.30));
+	col = mix(col, ground_col, clamp(-y * 2.4, 0.0, 1.0));
+	// A band of light sitting right on the horizon: at night this is what makes the
+	// ramp readable instead of one flat navy sheet.
+	col += glow_col * glow_k * exp(-max(y, 0.0) * 3.2);
+	float sdot = max(dot(dir, sun_dir), 0.0);
+	col += sun_col * (pow(sdot, 1500.0) * 0.85 + pow(sdot, 26.0) * 0.075) * day_k;
+	float mdot = max(dot(dir, moon_dir), 0.0);
+	col += vec3(0.88, 0.93, 1.0) * (pow(mdot, 2100.0) * 1.35 + pow(mdot, 40.0) * 0.30
+		 + pow(mdot, 6.0) * 0.06) * moon_k;
+	vec3 mwn = normalize(vec3(0.42, 0.55, -0.72));
+	float b = dot(dir, mwn);
+	float along = atan(dir.z, dir.x) * 2.0 + b * 1.5;
+	float n = n2(vec2(along * 1.6, b * 3.0)) * 0.62 + n2(vec2(along * 4.3, b * 7.0)) * 0.38;
+	col += mw_col * exp(-b * b * 3.5) * (0.35 + 0.65 * smoothstep(0.16, 0.52, n)) * mw_k;
+	col += (h21(dir.xy * 311.0 + dir.z * 57.0) - 0.5) * 0.008;
+	col = max(col, vec3(0.0));
+	COLOR = col;
+}
+"
+
 var player: CharacterBody3D
 var rig: Node3D
 var ui: CanvasLayer
 var sun: DirectionalLight3D
-var sky_mat: ProceduralSkyMaterial
+var sky_mat: ShaderMaterial
 var env: Environment
 var water_mat: ShaderMaterial
 var water_node: MeshInstance3D
@@ -156,13 +305,20 @@ var _shot_at := -1.0
 var _done := false
 var _shot_done := false
 var clouds_a: MultiMeshInstance3D
-var cloud_mat_a: StandardMaterial3D
-var cloud_mat_b: StandardMaterial3D
+var cloud_mats := []
 var clouds_b: MultiMeshInstance3D
-var stars: MultiMeshInstance3D
-var star_mat: StandardMaterial3D
+var stars: MeshInstance3D
+var star_mat: ShaderMaterial
+var moon_dir := Vector3.UP
+var sun_dir_v := Vector3.UP
+var _dev_aim_moon := false
+var _dev_hour := 0.0
+var _dev_clock_shown := false
 var sun_disc: MeshInstance3D
 var moon_disc: MeshInstance3D
+var moon_light: DirectionalLight3D
+var _star_dirs := PackedVector3Array()
+var _star_alpha := 0.0
 var birds: MultiMeshInstance3D
 var bird_paths := []
 var camp_flame: MeshInstance3D
@@ -207,12 +363,12 @@ func _ready() -> void:
 	ui.set_base_map(_make_base_map())
 	ui.set_fog(Atlas.texture)
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
-	var ua := OS.get_cmdline_user_args()
+	var ua := _dev_args()
 	if ua.has("--shot"):
 		_shot_at = 6.0
 	var hi := ua.find("--hour")
 	if hi >= 0 and hi + 1 < ua.size():
-		world_time = (float(ua[hi + 1]) - 8.0) / 24.0 * Island.DAY_SECONDS
+		_dev_hour = float(ua[hi + 1])
 		if world_time < 0.0:
 			world_time += Island.DAY_SECONDS
 	# Accept both "--at 122,96" and "--at 122 96".
@@ -259,14 +415,30 @@ func _ready() -> void:
 	if ua.has("--demo"):
 		_demo_t = 2.5
 		_demo_on = true
-	if OS.get_cmdline_user_args().has("--aerial"):
+	if ua.has("--aerial"):
 		var c := Camera3D.new()
 		add_child(c)
 		c.global_position = Vector3(180.0, 190.0, 230.0)
 		c.look_at(Vector3(0.0, 6.0, 0.0), Vector3.UP)
 		c.fov = 60.0
 		c.current = true
-	print("WORLD READY found=%d total=%d loaded=%s player=%s" % [SaveService.found_count(), SaveService.total_count(), str(loaded), str(player.global_position)])
+	# Sky-check camera: a fixed, repeatable view of the sky above the harbor so a
+	# night frame can be captured headless instead of waiting out the 480 s cycle.
+	if ua.has("--skyshot"):
+		var c2 := Camera3D.new()
+		add_child(c2)
+		c2.global_position = Vector3(60.0, 12.0, 60.0)
+		var az := deg_to_rad(215.0)
+		var el := deg_to_rad(34.0)
+		var look := Vector3(cos(el) * cos(az), sin(el), cos(el) * sin(az))
+		c2.look_at(c2.global_position + look, Vector3.UP)
+		c2.fov = 62.0
+		c2.current = true
+	if ua.has("--lookmoon"):
+		# Aim the real gameplay camera at the moon: the night check needs a device frame
+		# that actually contains it, and on device the only camera is this rig.
+		_dev_aim_moon = true
+	print("WORLD READY found=%d total=%d loaded=%s hour=%.2f player=%s" % [SaveService.found_count(), SaveService.total_count(), str(loaded), _hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS), str(player.global_position)])
 	var terr := get_node_or_null("terrain")
 	if terr != null:
 		print("TERRAIN aabb=%s surf=%d" % [str(terr.mesh.get_aabb()), terr.mesh.get_surface_count()])
@@ -277,7 +449,10 @@ func _ready() -> void:
 func _build_env() -> void:
 	env = Environment.new()
 	var sky := Sky.new()
-	sky_mat = ProceduralSkyMaterial.new()
+	var sky_sh := Shader.new()
+	sky_sh.code = SKY_SHADER
+	sky_mat = ShaderMaterial.new()
+	sky_mat.shader = sky_sh
 	sky.sky_material = sky_mat
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
@@ -629,13 +804,14 @@ func _foliage_mat(col: Color, amp: float, emis: float = 0.04) -> ShaderMaterial:
 
 
 func _multi_mesh(mesh: Mesh, mat: Material, spots: Array, y_add: float, shadows: bool,
-		sway: bool = false, colors: PackedColorArray = PackedColorArray()) -> MultiMeshInstance3D:
+		sway: bool = false, colors: PackedColorArray = PackedColorArray(),
+		custom: PackedColorArray = PackedColorArray()) -> MultiMeshInstance3D:
 	if spots.is_empty():
 		return null
 	var mm := MultiMesh.new()
 	mm.transform_format = MultiMesh.TRANSFORM_3D
-	if sway:
-		mm.use_custom_data = true     # per-instance sway phase, read as INSTANCE_CUSTOM
+	if sway or custom.size() == spots.size():
+		mm.use_custom_data = true     # per-instance data, read as INSTANCE_CUSTOM
 	if colors.size() == spots.size():
 		mm.use_colors = true
 	mm.mesh = mesh
@@ -647,6 +823,8 @@ func _multi_mesh(mesh: Mesh, mat: Material, spots: Array, y_add: float, shadows:
 		if sway:
 			var ph := fposmod(float(d.pos.x) * 0.137 + float(d.pos.z) * 0.211, 1.0)
 			mm.set_instance_custom_data(i, Color(ph, 0.0, 0.0, 1.0))
+		if custom.size() == spots.size():
+			mm.set_instance_custom_data(i, custom[i])
 		if colors.size() == spots.size():
 			mm.set_instance_color(i, colors[i])
 	var mmi := MultiMeshInstance3D.new()
@@ -731,16 +909,13 @@ func _build_details() -> void:
 
 
 ## Clouds are lit on purpose: a shaded underside is what makes a puff look like a mass.
-func _cloud_mat(alpha: float) -> StandardMaterial3D:
-	var m := StandardMaterial3D.new()
-	m.albedo_color = Color(1.0, 1.0, 1.0, alpha)
-	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.cull_mode = BaseMaterial3D.CULL_DISABLED
-	m.roughness = 1.0
-	m.emission_enabled = true
-	m.emission = Color(0.72, 0.78, 0.88)
-	m.emission_energy_multiplier = 0.12
-	m.disable_fog = true
+func _cloud_mat(alpha: float) -> ShaderMaterial:
+	var sh := Shader.new()
+	sh.code = CLOUD_SHADER
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("alpha_k", alpha)
+	cloud_mats.append(m)
 	return m
 
 
@@ -759,25 +934,77 @@ func _unshaded(col: Color, alpha: float = 1.0) -> StandardMaterial3D:
 
 ## Sky dressing: sun and moon discs, a night star field, and two parallax cloud layers.
 func _build_sky() -> void:
-	var sun_m := _unshaded(Color(1.0, 0.97, 0.88))
-	sun_disc = Art.mesh_node(Art.sph(26.0, 12, 8), sun_m, Art.xform(Vector3(0, 0, -900.0)), self, false)
-	var moon_m := _unshaded(Color(0.92, 0.95, 1.0))
-	moon_disc = Art.mesh_node(Art.sph(24.0, 12, 8), moon_m, Art.xform(Vector3(0, 0, 900.0)), self, false)
+	# The sun and moon are drawn by the sky shader now. These meshes stay allocated so the
+	# old A/B switches keep working, but they are permanently hidden: a faceted 26-unit
+	# ball at radius 900 is exactly the hard white disc the art pass is meant to remove.
+	sun_disc = Art.mesh_node(Art.sph(26.0, 12, 8), _unshaded(Color(1.0, 0.97, 0.88)), Art.xform(Vector3(0, 0, -900.0)), self, false)
+	moon_disc = Art.mesh_node(Art.sph(21.0, 12, 8), _unshaded(Color(0.92, 0.95, 1.0)), Art.xform(Vector3(0, 0, 900.0)), self, false)
+	sun_disc.visible = false
+	moon_disc.visible = false
 
-	star_mat = _unshaded(Color(0.95, 0.97, 1.0), 0.0)
-	var star_spots: Array = []
-	for i in 170:
-		var v := Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(0.04, 1.0), _rng.randf_range(-1.0, 1.0))
-		star_spots.append({pos = v.normalized() * 820.0, s = _rng.randf_range(0.55, 2.0), yaw = 0.0})
-	stars = _multi_mesh(Art.sph(13.0, 6, 4), star_mat, star_spots, 0.0, false)
-	stars.custom_aabb = AABB(Vector3(-900, -900, -900), Vector3(1800, 1800, 1800))
+	# Moonlight that actually arrives from where the moon is. The sun lamp keeps its own
+	# arc and sits under the horizon at night, so without this the island is lit from
+	# underneath and the ground turns to black.
+	moon_light = DirectionalLight3D.new()
+	moon_light.light_color = Color(0.62, 0.74, 1.0)
+	moon_light.light_energy = 0.0
+	moon_light.shadow_enabled = false
+	add_child(moon_light)
+
+	_build_star_field()
 
 	clouds_a = _build_clouds(40, 104.0, 460.0, 0.94)
 	clouds_b = _build_clouds(24, 196.0, 620.0, 0.6)
 	if clouds_a != null:
-		cloud_mat_a = clouds_a.material_override as StandardMaterial3D
+		clouds_a.render_priority = -15   # far deck behind the near one, both behind props
 	if clouds_b != null:
-		cloud_mat_b = clouds_b.material_override as StandardMaterial3D
+		clouds_b.render_priority = -16
+
+
+## 2200 soft points over the upper hemisphere, one mesh, one draw call. The old field was
+## 170 faceted balls, which read as polka dots and left the night sky mostly empty.
+func _build_star_field() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	_star_dirs.clear()
+	var mw_n := Vector3(0.42, 0.55, -0.72).normalized()
+	for i in STAR_COUNT:
+		var v := Vector3(_rng.randf_range(-1.0, 1.0), _rng.randf_range(0.015, 1.0), _rng.randf_range(-1.0, 1.0)).normalized()
+		if i % 3 == 0:
+			# A third of the field hugs the same band the sky shader glows along, so the
+			# milk way reads as stars gathered in one place instead of uniform sprinkle.
+			var on_band := v - mw_n * v.dot(mw_n)
+			if on_band.length() > 0.05:
+				v = v.lerp(on_band.normalized(), 0.72).normalized()
+		if v.y < 0.015:
+			v.y = 0.015
+		_star_dirs.append(v)
+		var mag := pow(_rng.randf(), 2.1)
+		if i % 47 == 0:
+			mag = 1.0   # a handful of anchors, so the field has a hierarchy
+		var c := v * 820.0
+		# Quad half-size in world units at radius 820: 1.0 is about 3 pixels on a tablet,
+		# 5.5 about 18. The old 2..11 range put most stars in blob territory.
+		var col := Color(0.9 + 4.6 * mag * mag, _rng.randf(), _rng.randf(), 0.22 + 0.78 * mag)
+		for corner in [[-1.0, -1.0], [1.0, -1.0], [1.0, 1.0], [-1.0, -1.0], [1.0, 1.0], [-1.0, 1.0]]:
+			st.set_uv(Vector2(float(corner[0]), float(corner[1])))
+			st.set_color(col)
+			st.add_vertex(c)
+	var ssh := Shader.new()
+	ssh.code = STAR_SHADER
+	star_mat = ShaderMaterial.new()
+	star_mat.shader = ssh
+	var mi := MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = star_mat
+	# Transparent objects sort by distance, and this mesh is centred on the player, so
+	# without an explicit priority it draws after the cloud puffs and paints stars on top
+	# of them. Sky things go first.
+	mi.render_priority = -20
+	mi.cast_shadow = MeshInstance3D.SHADOW_CASTING_SETTING_OFF
+	mi.custom_aabb = AABB(Vector3(-900, -900, -900), Vector3(1800, 1800, 1800))
+	add_child(mi)
+	stars = mi
 
 
 func _build_clouds(count: int, y0: float, span: float, alpha: float) -> MultiMeshInstance3D:
@@ -786,6 +1013,7 @@ func _build_clouds(count: int, y0: float, span: float, alpha: float) -> MultiMes
 	var spots: Array = []
 	var data: Array = []
 	var tints := PackedColorArray()
+	var seeds := PackedColorArray()
 	var white := Color(1.0, 1.0, 1.0)
 	var shade := Color(0.80, 0.86, 0.95)
 	for c in int(count / 4.0):
@@ -802,7 +1030,8 @@ func _build_clouds(count: int, y0: float, span: float, alpha: float) -> MultiMes
 			spots.append({pos = Vector3(x, y, z), s = sc, yaw = base_yaw + _rng.randf_range(-0.3, 0.3)})
 			data.append({x = x, y = y, z = z, s = sc, yaw = base_yaw})
 			tints.append(tint.darkened(0.06 * float(k)))
-	var mmi := _multi_mesh(Art.sph(1.0, 8, 5), _cloud_mat(alpha), spots, 0.0, false, false, tints)
+			seeds.append(Color(_rng.randf(), 0.0, 0.0, 1.0))
+	var mmi := _multi_mesh(Art.sph(1.0, 12, 7), _cloud_mat(alpha), spots, 0.0, false, false, tints, seeds)
 	mmi.set_meta("data", data)
 	mmi.custom_aabb = AABB(Vector3(-span * 2.0, y0 - 60.0, -span * 2.0), Vector3(span * 4.0, 240.0, span * 4.0))
 	return mmi
@@ -967,8 +1196,27 @@ func _make_base_map() -> Image:
 # ---------------------------------------------------------------- per-frame
 
 func _process(delta: float) -> void:
-	world_time += delta
+	if _dev_hour > 0.0:
+		# Pin, do not just seed. The clock reaches the frame through more than one path, so
+		# a one-shot override in _ready was gone by the time the device rendered anything -
+		# that is how several "night" tablet captures turned out to be daytime frames.
+		world_time = (_dev_hour - 8.0) / 24.0 * Island.DAY_SECONDS
+		if not _dev_clock_shown:
+			# Loud, single, unambiguous line for the device gate: WORLD READY legitimately
+			# prints the *restored* clock, because it runs before the pin, and a gate that
+			# greps for "hour=" generally will pick up that one instead and report a false
+			# failure (it did).
+			_dev_clock_shown = true
+			print("CLOCK pinned hour=%.2f" % _hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS))
+	else:
+		world_time += delta
 	water_mat.set_shader_parameter("t", world_time)
+	star_mat.set_shader_parameter("time", world_time)
+	if _star_alpha > 0.01 and Engine.get_frames_drawn() % 60 == 0:
+		# Exact count behind the "100+ stars in the night frame" gate; pixels alone cannot
+		# count faint points reliably, the frustum can.
+		print("STARS inview=%d total=%d hour=%.2f" % [_stars_in_view(), STAR_COUNT,
+				_hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS)])
 	if blades != null:
 		blades.rotate_z(1.1 * delta)
 	for s in spinners:
@@ -976,6 +1224,15 @@ func _process(delta: float) -> void:
 			s.rotate_y(1.4 * delta)
 			s.position.y = float(s.get_meta("y0")) + 0.14 * sin(world_time * 2.0 + float(s.get_meta("ph")))
 	_update_daylight()
+	if _dev_aim_moon:
+		# Sit slightly below the moon so a night frame keeps the horizon glow in shot too.
+		# hold() first: without it the rig's idle auto-level drags the moon back out of
+		# frame a few seconds after launch, which is exactly when the check screenshots.
+		rig.hold()
+		rig.face_dir(moon_dir.lerp(Vector3(moon_dir.x, 0.0, moon_dir.z).normalized(), 0.38))
+		if Engine.get_frames_drawn() % 90 == 0:
+			print("AIM moon=%s sun=%s pitch=%.2f yaw=%.2f fwd=%s" % [str(moon_dir), str(sun_dir_v),
+					rig.pitch, rig.yaw, str(-rig.cam.global_transform.basis.z)])
 	player.in_water = player.global_position.y < 0.35
 	player.cam_yaw = rig.get_yaw()
 	rig.target = player.global_position
@@ -1130,13 +1387,56 @@ func _update_birds() -> void:
 		mm.set_instance_transform(i, Transform3D(b, p))
 
 
+## Dev switches come from the command line. On Android the launcher cannot pass user args
+## and Android 16 also refuses `am start` for the (non-exported) Godot activity, so a debug
+## build additionally reads them from user://dev_args.txt, pushed with
+## `adb shell run-as <pkg> sh -c 'echo "--hour 24.0" > files/dev_args.txt'`. That is what
+## lets a device check pin the clock instead of waiting out the 480 s day cycle.
+func _dev_args() -> PackedStringArray:
+	var args := PackedStringArray(OS.get_cmdline_user_args())
+	if OS.is_debug_build() and FileAccess.file_exists("user://dev_args.txt"):
+		var f := FileAccess.open("user://dev_args.txt", FileAccess.READ)
+		if f != null:
+			# split_words(): String.split() with no delimiter yields characters, and its
+			# third argument is maxsplit, not case sensitivity - both burned here.
+			var txt := f.get_as_text().replace("\n", " ").replace("\t", " ")
+			for tok in txt.split(" "):
+				if String(tok).strip_edges() != "":
+					args.append(String(tok).strip_edges())
+			print("DEVARGS ", str(args))
+	return args
+
+
+func _stars_in_view() -> int:
+	## How many star points fall inside the camera's view cone. Deliberately not
+	## Camera3D.is_position_in_frustum(): on the tablet that returned false for every point
+	## and reported 0 stars in a sky full of them, and a gate that can silently collapse to
+	## zero is worthless. Cone on the vertical FOV, padded by the aspect so corners count.
+	var cam := get_viewport().get_camera_3d()
+	if cam == null or _star_dirs.is_empty():
+		return 0
+	var fwd := -cam.global_transform.basis.z.normalized()
+	var vp := get_viewport()
+	var vs := vp.get_visible_rect().size if vp != null else Vector2(16.0, 9.0)
+	var half := deg_to_rad(cam.fov * 0.5) * maxf(1.0, float(vs.x) / maxf(1.0, float(vs.y)))
+	var lim := cos(minf(half, PI * 0.49))
+	var n := 0
+	for d in _star_dirs:
+		if d.dot(fwd) >= lim:
+			n += 1
+	return n
+
+func _hour_of(frac: float) -> float:
+	return 8.0 + frac * 24.0
+
+
 func _update_daylight() -> void:
 	var frac := fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS
 	if frac < _prev_frac:
 		day += 1
 		SaveService.request_save()
 	_prev_frac = frac
-	var hour := 8.0 + frac * 24.0
+	var hour := _hour_of(frac)
 	var elev := sin(TAU * (hour - 6.0) / 24.0)
 	day_k = clampf((elev + 0.10) / 0.35, 0.0, 1.0)
 
@@ -1145,15 +1445,31 @@ func _update_daylight() -> void:
 	sun.light_energy = lerpf(0.50, 1.2, day_k)
 	sun.light_color = Color(0.60, 0.72, 1.0).lerp(Color(1.0, 0.98, 0.94), day_k)
 
-	var top := Color(0.04, 0.08, 0.19).lerp(Color(0.33, 0.56, 0.85), day_k)
-	var horiz := Color(0.10, 0.14, 0.26).lerp(Color(0.82, 0.88, 0.94), day_k)
+	var top := Color(0.030, 0.055, 0.135).lerp(Color(0.33, 0.56, 0.85), day_k)
+	var horiz := Color(0.085, 0.135, 0.255).lerp(Color(0.82, 0.88, 0.94), day_k)
 	var sunset := clampf(1.0 - absf(elev - 0.10) / 0.20, 0.0, 1.0)
 	horiz = horiz.lerp(Color(0.98, 0.55, 0.32), sunset * 0.65)
 	sun.light_color = sun.light_color.lerp(Color(1.0, 0.62, 0.40), clampf(sunset * 0.85, 0.0, 1.0))
-	sky_mat.sky_top_color = top
-	sky_mat.sky_horizon_color = horiz
-	sky_mat.ground_bottom_color = horiz.darkened(0.4)
-	sky_mat.ground_horizon_color = horiz
+
+	# The sky is ours now, so the palette is pushed into the shader instead of onto a
+	# ProceduralSkyMaterial. `to_sun` drives both discs as well, so they can never drift
+	# away from the light they belong to.
+	var to_sun := -sun.global_transform.basis.y
+	sun_dir_v = to_sun
+	var moon_d := (-to_sun + Vector3(0.0, 0.55, 0.0)).normalized()
+	moon_dir = moon_d
+	var star_a := clampf(1.0 - day_k * 1.25, 0.0, 1.0)
+	sky_mat.set_shader_parameter("top_col", top)
+	sky_mat.set_shader_parameter("horiz_col", horiz)
+	sky_mat.set_shader_parameter("ground_col", horiz.darkened(0.45))
+	sky_mat.set_shader_parameter("sun_col", sun.light_color)
+	sky_mat.set_shader_parameter("sun_dir", to_sun)
+	sky_mat.set_shader_parameter("moon_dir", moon_d)
+	sky_mat.set_shader_parameter("day_k", day_k)
+	sky_mat.set_shader_parameter("moon_k", star_a)
+	sky_mat.set_shader_parameter("glow_k", lerpf(1.45, 0.10, day_k) + sunset * 0.30)
+	sky_mat.set_shader_parameter("glow_col", Color(0.20, 0.30, 0.50).lerp(Color(0.95, 0.52, 0.30), sunset * 0.75))
+	sky_mat.set_shader_parameter("mw_k", clampf(1.0 - day_k * 1.5, 0.0, 1.0) * 0.45)
 	env.fog_light_color = horiz
 	env.fog_density = lerpf(0.0026, 0.0006, day_k)
 	env.ambient_light_energy = lerpf(0.88, 0.92, day_k)
@@ -1167,19 +1483,32 @@ func _update_daylight() -> void:
 		fireflies.emitting = day_k < 0.35
 	# Sky dressing follows the sun: discs ride the light direction, stars fade in behind it.
 	if sun_disc != null:
-		var to_sun := -sun.global_transform.basis.y
-		sun_disc.global_position = player.global_position + to_sun * 900.0
-		# Lift the moon off the anti-sun line so it sits in open sky, not at the frame edge.
-		moon_disc.global_position = player.global_position + (-to_sun + Vector3(0.0, 0.55, 0.0)).normalized() * 900.0
-		moon_disc.visible = day_k < 0.8
-		star_mat.albedo_color = Color(1.0, 1.0, 1.0, clampf(1.0 - day_k * 1.25, 0.0, 1.0))
-	# Once the sun is down there is nothing left to light the cloud puffs, so they need
+		# Left hidden on purpose (see _build_sky); the sky shader owns both discs.
+		sun_disc.visible = false
+		moon_disc.visible = false
+	star_mat.set_shader_parameter("star_alpha", star_a)
+	_star_alpha = star_a
+	stars.visible = star_a > 0.01
+	stars.global_position = player.global_position
+	if moon_light != null:
+		moon_light.global_transform.basis = Basis.looking_at(-moon_d, Vector3.UP)
+		moon_light.light_energy = 0.62 * star_a
+	# The cloud puffs are shaded toward their key light, and the shader wants that
+	# direction in view space because that is the space NORMAL lives in.
+	var vb := Basis.IDENTITY
+	var cam := get_viewport().get_camera_3d()
+	if cam != null:
+		vb = cam.global_transform.basis.transposed()
+	# Once the sun is down there is nothing left to light the cloud puffs, so they carry
 	# their own moonlight or the night sky goes completely empty above the player.
-	for cm in [cloud_mat_a, cloud_mat_b]:
-		if cm != null:
-			cm.emission_energy_multiplier = lerpf(0.85, 0.12, day_k)
-		stars.visible = day_k < 0.62
-		stars.global_position = player.global_position
+	for cm in cloud_mats:
+		cm.set_shader_parameter("day_k", day_k)
+		cm.set_shader_parameter("sunset_k", sunset)
+		cm.set_shader_parameter("time", world_time)
+		cm.set_shader_parameter("moon_k", star_a)
+		cm.set_shader_parameter("sun_v", vb * to_sun)
+		cm.set_shader_parameter("moon_v", vb * moon_d)
+		cm.set_shader_parameter("moon_hole", 0.94 * star_a)
 	for G in glow_mats:
 		G.emission_energy_multiplier = lerpf(3.6, 0.3, day_k)
 	if camp_light != null:
