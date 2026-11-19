@@ -22,7 +22,7 @@ func mark_found(id: String) -> bool:
 	if found.has(id):
 		return false
 	found[id] = true
-	request_save()
+	request_save(0.5)   # a discovery is never worth risking to a kill
 	return true
 
 
@@ -38,9 +38,12 @@ func total_count() -> int:
 	return Island.DISCOVERABLES.size()
 
 
-func request_save() -> void:
-	_dirty = true
-	_t = maxf(_t, 4.0)
+func request_save(delay: float = 4.0) -> void:
+	if not _dirty:
+		_dirty = true
+		_t = delay
+	else:
+		_t = minf(_t, delay)
 
 
 func save_now() -> void:

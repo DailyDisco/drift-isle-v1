@@ -29,6 +29,21 @@ Desktop (M1 Max): 85-105 fps.
 **Build pipeline:** Godot 4.7.2 + Gradle AAB-capable debug APK (80 MB, arm64-v8a), target SDK 36,
 min SDK 24, app category Game, 16 KB page alignment verified (`zipalign -c -P 16` passes).
 
+## Verification (ad-hoc, not a test suite)
+
+Re-runnable end-to-end check on the tablet, all green as of the last build:
+
+1. `./scripts/validate.sh` parses every script and proves all 18 discoverables stand on ground.
+2. Clean Gradle APK build (80 MB).
+3. `zipalign -c -P 16` passes (Play 16 KB page requirement).
+4. Install + cold start: `WORLD READY`, 56-57 fps.
+5. Touch joystick drag moves the player (104,2,88 -> 118,2,90).
+6. Reaching a discovery increments the counter (found=1).
+7. `am force-stop` then relaunch: `loaded=true found=1`, player position restored, so discovery
+   and position both survive a kill (autosave on discovery is debounced to 0.5 s, everything else
+   to 4 s; Android pause/focus-loss saves immediately).
+8. Screenshot capture returns a real frame.
+
 ## Known gaps
 
 - No climb/glide/swim/lantern abilities yet (the plan's traversal ladder).
