@@ -338,6 +338,12 @@ var _dev_talk := false
 var residents: Array = []
 var talk_res = null
 var talk_line := 0
+var talk_lines: PackedStringArray = PackedStringArray()
+var talk_key := ""              # the story step this conversation is settling, if any
+var talk_step := {}
+var talk_finish := false
+var hut_shelf: Node3D = null
+var _keepsakes := 0
 var _talk_guard := -999999
 var near_id := ""
 # 1.0 normally, 0.0 in reduced-motion mode: every ambient loop multiplies through it, so the
@@ -402,6 +408,8 @@ func _ready() -> void:
 	ui.set_base_map(_make_base_map())
 	ui.set_fog(Atlas.texture)
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
+	# The shelf is furnished before the first frame, from the save, not from what happens next.
+	_restore_keepsakes()
 	# After the save: this is the honest state of the run, and the ending gate reads the same
 	# numbers a moment later.
 	progression_report()
@@ -827,6 +835,15 @@ func _build_hut(at: Vector3) -> void:
 	n.position = at
 	n.rotate_y(0.6)
 	add_child(n)
+	# The keepsake shelf: what the island gave back to you, on a board by the hut wall, in sight
+	# every time you walk home. Built empty and filled from the save, so it never lies about what
+	# you have done.
+	hut_shelf = Node3D.new()
+	hut_shelf.name = "KeepsakeShelf"
+	hut_shelf.position = Vector3(1.5, 1.15, 2.66)
+	n.add_child(hut_shelf)
+	Art.mesh_node(Art.box(2.4, 0.09, 0.44), Art.mat(Color(0.52, 0.36, 0.22)),
+		Art.xform(Vector3(0.0, -0.07, 0.0)), hut_shelf)
 	Art.mesh_node(Art.box(6.0, 3.0, 4.6), Art.mat(Color(0.62, 0.46, 0.30)), Art.xform(Vector3(0, 1.5, 0)), n)
 	Art.mesh_node(Art.box(4.6, 0.22, 3.4), Art.mat(Color(0.48, 0.30, 0.20)),
 		Transform3D(Basis(Vector3.UP, 1.5708) * Basis(Vector3.RIGHT, 0.62), Vector3(-1.35, 3.6, 0)), n)
@@ -1723,13 +1740,24 @@ func _build_residents() -> void:
 		add_child(n)
 		residents.append({node = n, res = r, y0 = p.y, phase = _rng.randf() * TAU,
 			mark = n.get_meta("mark"), met = SaveService.is_met(String(r.id))})
-		if SaveService.is_met(String(r.id)):
+		# The mark means "there is something going on with this person": it stays lit while they
+		# are unmet and while they still have a story step outstanding.
+		if SaveService.is_met(String(r.id)) and _pending_step(String(r.id)) == "":
 			residents.back().mark.visible = false
 		i += 1
 	var ids: Array[String] = []
 	for e in residents:
 		ids.append(String(e.res.id))
 	print("NPCS built=%d ids=%s" % [i, ",".join(ids)])
+	var pending := 0
+	var stories := 0
+	for r in Island.RESIDENTS:
+		if (r.get("steps", []) as Array).size() > 0:
+			stories += 1
+		if _pending_step(String(r.id)) != "":
+			pending += 1
+	print("STORIES residents=%d with_story=%d pending=%d keepsakes=%d" % [
+		Island.RESIDENTS.size(), stories, pending, _keepsakes])
 
 
 func _make_villager(r: Dictionary) -> Node3D:
@@ -1805,7 +1833,7 @@ func on_talk_pressed() -> void:
 		_talk_guard = now
 		var r = talk_res.res
 		talk_line += 1
-		var lines: Array = r.lines
+		var lines: Array = talk_lines
 		if talk_line >= lines.size():
 			_finish_talk()
 			return
@@ -1816,14 +1844,146 @@ func on_talk_pressed() -> void:
 		return
 	talk_line = 0
 	var rr = talk_res.res
-	var ls: Array = rr.lines
-	ui.open_dialogue(String(rr.name), String(ls[0]), ls.size() == 1)
-	print("NPC open %s lines=%d" % [String(rr.id), ls.size()])
+	var conv := _conversation(rr)
+	talk_lines = conv.lines
+	talk_key = String(conv.key)
+	talk_step = conv.step
+	if bool(conv.finish):
+		# The ask and the answer arrive in one sitting when the player has already done the work;
+		# the reward is handed over when the last line is tapped away, not before.
+		talk_finish = true
+	else:
+		talk_finish = false
+	ui.open_dialogue(String(rr.name), String(talk_lines[0]), talk_lines.size() == 1)
+	print("NPC open %s lines=%d step=%s ready=%d" % [
+		String(rr.id), talk_lines.size(), talk_key, 1 if talk_finish else 0])
+
+
+## The lines this conversation will speak, and which step it settles at the end. A resident with a
+## story is not a jukebox of greetings: you hear what they want, you go and do it, and coming back
+## is what earns the answer. Once every step is done they fall back to their greeting, because
+## people do repeat themselves, and the keepsake they gave you is on the shelf in the hut.
+## The first story step a resident still has outstanding, as "resident/step", or "" if they are
+## finished. The mark over their head reads this, so somebody you still owe is findable at a glance.
+func _pending_step(res_id: String) -> String:
+	for r in Island.RESIDENTS:
+		if String(r.id) != res_id:
+			continue
+		for st in r.get("steps", []):
+			var key := "%s/%s" % [res_id, String(st.id)]
+			if not SaveService.step_done(key):
+				return key
+	return ""
+
+
+## One small warm object on the shelf in the hut, per keepsake. Shapes cycle so five of them do
+## not read as five identical cubes, and the log line carries the text because a screenshot of a
+## 20-centimetre box proves nothing on its own.
+func _add_keepsake(text: String, restored := false) -> void:
+	if hut_shelf == null:
+		push_warning("keepsake with no shelf; skipped")
+		return
+	var i := _keepsakes
+	var slot := Vector3(-0.84 + float(i % 5) * 0.42, 0.16 + (0.34 if i >= 5 else 0.0), 0.0)
+	var warm := Art.mat(Color(0.86, 0.68, 0.40), 0.5, Color(0.35, 0.24, 0.10), 0.2)
+	match i % 4:
+		0:
+			Art.mesh_node(Art.box(0.24, 0.18, 0.24), warm, Art.xform(slot), hut_shelf)
+		1:
+			Art.mesh_node(Art.cyl(0.11, 0.11, 0.24, 8), warm, Art.xform(slot), hut_shelf)
+		2:
+			Art.mesh_node(Art.sph(0.13, 8, 6), warm, Art.xform(slot), hut_shelf)
+		_:
+			Art.mesh_node(Art.cone(0.13, 0.26, 8), warm, Art.xform(slot), hut_shelf)
+	_keepsakes += 1
+	print("KEEPSAKE %s n=%d text=%s" % ["restore" if restored else "add", _keepsakes, text])
+
+
+## Everything the save says was given goes back on the shelf before the first frame, so a
+## returning player walks home to a hut that already remembers them.
+func _restore_keepsakes() -> void:
+	for r in Island.RESIDENTS:
+		for st in r.get("steps", []):
+			var key := "%s/%s" % [String(r.id), String(st.id)]
+			var keeps := String(st.get("keepsake", ""))
+			if keeps.strip_edges() != "" and SaveService.flag_on("keepsake:" + key):
+				_add_keepsake(keeps, true)
+
+
+func _conversation(r: Dictionary) -> Dictionary:
+	for st in r.get("steps", []):
+		var key := "%s/%s" % [String(r.id), String(st.id)]
+		if SaveService.step_done(key):
+			continue
+		var lines := PackedStringArray()
+		for l in st.get("ask", []):
+			lines.append(String(l))
+		var ready := _condition_met(String(st.get("condition", "")))
+		if ready:
+			for l in st.get("reply", []):
+				lines.append(String(l))
+		return {"lines": lines, "key": key, "step": st, "finish": ready}
+	var greet := PackedStringArray()
+	for l in r.get("lines", []):
+		greet.append(String(l))
+	if greet.is_empty():
+		greet.append("...")
+	return {"lines": greet, "key": "", "step": {}, "finish": false}
+
+
+## The whole vocabulary of a story step, and it is deliberately small: the validator in
+## validate_content.gd accepts exactly these forms, so no resident can be shipped asking for
+## something the island has no way to notice.
+func _condition_met(cond: String) -> bool:
+	if cond == "at_start":
+		return true
+	if cond.begins_with("found_discovery:"):
+		return SaveService.is_found(cond.substr(len("found_discovery:")))
+	if cond.begins_with("ability:"):
+		return _ability_ready(cond.substr(len("ability:")))
+	if cond.begins_with("night_and_at:"):
+		var e := Island.entry_by_id(cond.substr(len("night_and_at:")))
+		if e.is_empty():
+			return false
+		if day_k >= 0.34:
+			return false
+		var d := Vector2(player.global_position.x - float(e.x), player.global_position.z - float(e.z))
+		return d.length() <= maxf(float(e.get("r", 8.0)), 12.0)
+	if cond.begins_with("found_count_in_region:"):
+		var rest := cond.substr(len("found_count_in_region:"))
+		var at := rest.find(">=")
+		if at < 0:
+			return false
+		return region_found(rest.substr(0, at)) >= int(rest.substr(at + 2))
+	return false
+
+
+## Handing over what a finished step pays out. Gear goes through the same grant() the discoverables
+## use, so there is one place where a player becomes able to swim or carry a light; the keepsake
+## goes on the shelf in the hut, which is the visible proof that anything you did here mattered.
+func _complete_step(key: String, st: Dictionary) -> void:
+	if st.is_empty() or key == "" or not SaveService.complete_step(key):
+		return
+	var gift := String(st.get("gift", ""))
+	if gift == "snorkel" or gift == "lantern":
+		player.grant(gift)
+		SaveService.grant_ability(gift)
+		ui.show_toast("You now carry: %s." % ("a snorkel" if gift == "snorkel" else "a lit lantern"))
+	elif gift == "map_piece":
+		ui.show_toast("A corner of the old chart, in your pocket now.")
+	var keeps := String(st.get("keepsake", ""))
+	if keeps.strip_edges() != "" and SaveService.set_flag("keepsake:" + key):
+		_add_keepsake(keeps)
 
 
 func _finish_talk() -> void:
 	var r = talk_res.res
 	var id := String(r.id)
+	if talk_finish:
+		_complete_step(talk_key, talk_step)
+	talk_finish = false
+	talk_key = ""
+	talk_step = {}
 	ui.close_dialogue()
 	if SaveService.mark_met(id):
 		talk_res.mark.visible = false
@@ -1847,12 +2007,25 @@ func _meet_all() -> void:
 		talk_res = e
 		talk_line = 0
 		var r = e.res
-		var lines: Array = r.lines
-		print("NPC open %s lines=%d" % [String(r.id), lines.size()])
+		# The same code path a player walks, with the taps simulated: this is the one place the
+		# story engine can be exercised headlessly, so it exercises the real one, not a copy.
+		var conv := _conversation(r)
+		var lines: PackedStringArray = conv.lines
+		talk_lines = lines
+		talk_key = String(conv.key)
+		talk_step = conv.step
+		talk_finish = bool(conv.finish)
+		print("NPC open %s lines=%d step=%s ready=%d" % [
+			String(r.id), lines.size(), talk_key, 1 if talk_finish else 0])
 		for k in range(1, lines.size()):
 			talk_line = k
 			print("NPC line %s %d/%d" % [String(r.id), k + 1, lines.size()])
 		ui.close_dialogue()
+		if talk_finish:
+			_complete_step(talk_key, talk_step)
+		talk_finish = false
+		talk_key = ""
+		talk_step = {}
 		if SaveService.mark_met(String(r.id)):
 			e.mark.visible = false
 			print("NPC met %s total=%d/%d" % [String(r.id), SaveService.met_count(), Island.RESIDENTS.size()])
