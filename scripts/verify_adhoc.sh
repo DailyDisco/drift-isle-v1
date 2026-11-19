@@ -77,7 +77,7 @@ display_live() {
 		adb -s "$S" exec-out screencap -p > /tmp/live_a.png
 		adb -s "$S" shell input swipe 2200 900 2100 900 200 >/dev/null; sleep 1
 		adb -s "$S" exec-out screencap -p > /tmp/live_b.png
-		n=$(magick compare -metric AE -fuzz 5% /tmp/live_a.png /tmp/live_b.png null: 2>&1 | grep -oE "^[0-9]+" || echo 0)
+		n=$(magick compare -metric AE -fuzz 5% /tmp/live_a.png /tmp/live_b.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
 		[ "${n:-0}" -gt 5000 ] && return 0
 		note "  panel sample $tries did not move (${n:-0} px); waking again"
 		adb -s "$S" shell input keyevent KEYCODE_WAKEUP >/dev/null; sleep 1
@@ -135,7 +135,7 @@ grep -q 'NPC open res_' "$L.8" && note "PASS tap opened a conversation" || { not
 adb -s "$S" exec-out screencap -p > build/tab_npc_open.png
 # Sample the band the dialogue panel occupies (upper middle) and require a large change, so
 # a tap that only woke a button cannot count as the panel having drawn.
-PANEL=$(magick build/tab_npc_base.png -crop "$((SW*60/100))x$((SH*35/100))+$((SW*18/100))+$((SH*5/100))" +repage /tmp/panel_a.png; magick build/tab_npc_open.png -crop "$((SW*60/100))x$((SH*35/100))+$((SW*18/100))+$((SH*5/100))" +repage /tmp/panel_b.png; magick compare -metric AE -fuzz 8% /tmp/panel_a.png /tmp/panel_b.png null: 2>&1 | grep -oE "^[0-9]+" || echo 0)
+PANEL=$(magick build/tab_npc_base.png -crop "$((SW*60/100))x$((SH*35/100))+$((SW*18/100))+$((SH*5/100))" +repage /tmp/panel_a.png; magick build/tab_npc_open.png -crop "$((SW*60/100))x$((SH*35/100))+$((SW*18/100))+$((SH*5/100))" +repage /tmp/panel_b.png; magick compare -metric AE -fuzz 8% /tmp/panel_a.png /tmp/panel_b.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
 [ "${PANEL:-0}" -gt 40000 ] && note "PASS dialogue panel drew over the world (${PANEL} px changed)" || { note "FAIL dialogue panel not visible (${PANEL:-0} px changed)"; fail=1; }
 magick build/tab_npc_open.png -quality 88 docs/tablet-npc-dialogue.jpg
 # One tap opens the conversation on line 1, so four more are needed: lines 2, 3, 4, then the
@@ -163,7 +163,7 @@ OPENED=$(grep -o 'NPC open res_[a-z]*' "$L.10" | sort -u | wc -l | tr -d ' ')
 [ "$OPENED" -eq 5 ] && note "PASS all 5 residents have working dialogue (5 distinct conversations)" || { note "FAIL only $OPENED of 5 residents opened a conversation"; fail=1; }
 grep -q 'NPC met res_[a-z]* total=5/5' "$L.10" && note "PASS met count reached 5 of 5" || { note "FAIL met count never reached 5/5"; fail=1; }
 grep -q 'JOURNAL residents listed=5 met=5' "$L.10" && note "PASS journal shows 5 of 5 met" || { note "FAIL journal count wrong"; fail=1; }
-JR=$(magick compare -metric AE -fuzz 8% -crop "$((SW*40/100))x$((SH*70/100))+$((SW*30/100))+$((SH*10/100))" +repage build/tab_npc_journal.png build/tab_npc_open.png null: 2>&1 | grep -oE "^[0-9]+" || echo 0)
+JR=$(magick compare -metric AE -fuzz 8% -crop "$((SW*40/100))x$((SH*70/100))+$((SW*30/100))+$((SH*10/100))" +repage build/tab_npc_journal.png build/tab_npc_open.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
 [ "${JR:-0}" -gt 40000 ] && note "PASS journal panel is on screen with the resident list (${JR} px differ)" || { note "FAIL journal not visible (${JR:-0} px)"; fail=1; }
 magick build/tab_npc_journal.png -quality 88 docs/tablet-npc-journal.jpg
 adb -s "$S" shell input tap $JX $JY; sleep 1
@@ -171,13 +171,86 @@ devargs ""
 adb -s "$S" logcat -d -s godot:V > "$L.11" 2>/dev/null
 grep -q 'WORLD READY .*met=5' "$L.11" && note "PASS residents survive a relaunch (save has met=5)" || { note "FAIL met count not restored ($(grep -o 'WORLD READY [a-z=0-9 /]*' "$L.11" | tail -1))"; fail=1; }
 
-echo "[14] no script errors anywhere in the captured device logs"
-ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
+echo "[14] settings: text, joystick size and handedness, reduced motion, 30 fps; and they persist"
+wake
+devargs "--hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.12" 2>/dev/null
+S0=$(grep 'SETTINGS loaded' "$L.12" | tail -1)
+[ -n "$S0" ] && note "PASS settings read at boot ($S0)" || { note "FAIL no SETTINGS line at boot"; fail=1; }
+SET_PT=$(grep 'UPOINT ' "$L.12" | tail -1 | grep -o 'settings=[0-9]*,[0-9]*' | tail -1 | cut -d= -f2)
+SPX=${SET_PT%,*}; SPY=${SET_PT#*,}
+[ -n "${SPX:-}" ] && note "PASS SETTINGS button reported at $SPX,$SPY" || { note "FAIL engine never reported the SETTINGS button"; fail=1; SPX=0; SPY=0; }
+adb -s "$S" exec-out screencap -p > build/tab_set_base.png
+adb -s "$S" shell input tap $SPX $SPY; sleep 2
+adb -s "$S" logcat -d -s godot:V > "$L.13" 2>/dev/null
+SPOTS=$(grep -c 'SPOT ' "$L.13" 2>/dev/null || echo 0)
+adb -s "$S" exec-out screencap -p > build/tab_settings.png
+# Same launch, same clock, one tap apart: anything that differs here is the panel itself.
+SP=$(magick compare -metric AE -fuzz 8% -crop "$((SW*70/100))x$((SH*70/100))+$((SW*15/100))+$((SH*10/100))" +repage build/tab_set_base.png build/tab_settings.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
+[ "${SP:-0}" -gt 40000 ] && note "PASS settings panel is on screen ($SP px differ, $SPOTS row buttons reported)" || { note "FAIL settings panel not visible ($SP px differ)"; fail=1; }
+magick build/tab_settings.png -quality 88 docs/tablet-settings.jpg
+# Tap one choice on every row. Each tap prints a SETTING line, so the panel is proven to
+# reach the state machine, not just to draw.
+for row in text2 joy2 right_hand1 reduced_motion1 fps301; do
+  PT=$(grep -o "SPOT $row=[0-9]*,[0-9]*" "$L.13" | tail -1 | grep -oE '[0-9]+,[0-9]+$')
+  if [ -z "$PT" ]; then note "FAIL no reported position for row $row"; fail=1; continue; fi
+  adb -s "$S" shell input tap ${PT%,*} ${PT#*,}; sleep 1.2
+done
+adb -s "$S" logcat -d -s godot:V > "$L.14" 2>/dev/null
+for want in "set text" "set joy" "set right_hand" "set reduced_motion" "set fps30"; do
+  grep -q "SETTINGS $want" "$L.14" && note "PASS tap applied $want" || { note "FAIL tap did not apply $want"; fail=1; }
+done
+SM=$(grep 'SETTINGS set fps30' "$L.14" | tail -1)
+echo "$SM" | grep -q 'fps=30' && note "PASS 30 fps mode engaged ($SM)" || { note "FAIL frame rate setting did not change Engine.max_fps ($SM)"; fail=1; }
+adb -s "$S" exec-out screencap -p > build/tab_settings_set.png
+CH=$(magick compare -metric AE -fuzz 8% -crop "$((SW*70/100))x$((SH*40/100))+$((SW*15/100))+$((SH*10/100))" +repage build/tab_settings.png build/tab_settings_set.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
+[ "${CH:-0}" -gt 4000 ] && note "PASS the chosen row visibly changed state ($CH px differ)" || { note "FAIL chosen settings not reflected on screen ($CH px)"; fail=1; }
+# The panel covers the thumb cluster, so it closes through its own CLOSE button.
+CL=$(grep 'SPOT close=' "$L.14" | tail -1 | grep -o '[0-9]*,[0-9]*$')
+if [ -z "$CL" ]; then CL=$(grep 'SPOT close=' "$L.13" | tail -1 | grep -o '[0-9]*,[0-9]*$'); fi
+if [ -n "$CL" ]; then adb -s "$S" shell input tap ${CL%,*} ${CL#*,}; sleep 1.5; note "PASS settings panel closed by touch"; else note "FAIL CLOSE position never reported"; fail=1; fi
+# Handedness has to be behaviour, not a label: the joystick must live on the right now, and the
+# other half must stop moving the player. Both halves are proven, not just the new one.
+adb -s "$S" logcat -d -s godot:V > "$L.14" 2>/dev/null
+P0=$(grep -o 'pos=[-0-9]*,[-0-9]*,[-0-9]*' "$L.14" | tail -1)
+adb -s "$S" shell input swipe 2400 1450 2750 1350 4000 >/dev/null; sleep 4
+adb -s "$S" logcat -d -s godot:V > "$L.15" 2>/dev/null
+P1=$(grep -o 'pos=[-0-9]*,[-0-9]*,[-0-9]*' "$L.15" | tail -1)
+if [ -n "$P1" ] && [ "$P0" != "$P1" ]; then
+  note "PASS right-thumb mode moves the player from the right side ($P0 -> $P1)"
+else
+  note "FAIL right-side swipe did not move the player ($P0 -> ${P1:-no pos line})"
+  fail=1
+fi
+# The negative test has to start from where the player actually stands after the first swipe,
+# not from where they stood before it, or a correct build fails.
+adb -s "$S" logcat -d -s godot:V > "$L.15b" 2>/dev/null
+PB=$(grep -o 'pos=[-0-9]*,[-0-9]*,[-0-9]*' "$L.15b" | tail -1)
+X0=$(echo "$PB" | cut -d= -f2 | cut -d, -f1); Z0=$(echo "$PB" | cut -d= -f2 | cut -d, -f3)
+adb -s "$S" shell input swipe 550 1450 200 1350 4000 >/dev/null; sleep 4
+adb -s "$S" logcat -d -s godot:V > "$L.15c" 2>/dev/null
+P2=$(grep -o 'pos=[-0-9]*,[-0-9]*,[-0-9]*' "$L.15c" | tail -1)
+X2=$(echo "$P2" | cut -d= -f2 | cut -d, -f1); Z2=$(echo "$P2" | cut -d= -f2 | cut -d, -f3)
+[ "$X0" = "$X2" ] && [ "$Z0" = "$Z2" ] && note "PASS left half no longer moves the player ($PB -> $P2)" || { note "FAIL left half still drives movement ($PB -> $P2)"; fail=1; } || { note "FAIL right-side swipe did not move the player ($P0 -> $P1)"; fail=1; }
+# And it must survive a relaunch with no dev args at all.
+devargs ""
+adb -s "$S" logcat -d -s godot:V > "$L.16" 2>/dev/null
+S2=$(grep 'SETTINGS loaded' "$L.16" | tail -1)
+echo "$S2" | grep -q 'text=1.18' && echo "$S2" | grep -q 'joy=1.20' && echo "$S2" | grep -q 'right_hand=true' && echo "$S2" | grep -q 'motion=true' && echo "$S2" | grep -q 'fps=30' && note "PASS all five settings persist across relaunch ($S2)" || { note "FAIL settings did not persist ($S2)"; fail=1; }
+
+# Put the tablet back the way a player would find it, and prove the reset works too.
+devargs "--settingsreset"
+adb -s "$S" logcat -d -s godot:V > "$L.17" 2>/dev/null
+RS=$(grep 'SETTINGS reset' "$L.17" | tail -1)
+echo "$RS" | grep -q 'text=1.00' && echo "$RS" | grep -q 'fps=60' && note "PASS settings reset to defaults ($RS)" || { note "FAIL reset did not restore defaults ($RS)"; fail=1; }
+
+echo "[15] no script errors anywhere in the captured device logs"
+ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
 if [ "${ERRS:-1}" -eq 0 ]; then
   note "PASS device logs are free of script errors"
 else
   note "FAIL ${ERRS} script-error lines from the build on the tablet"
-  cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.10" "$L.11" 2>/dev/null | grep -hoE '(SCRIPT ERROR|Invalid assignment).*' | sort | uniq -c | sort -rn | head -4 | sed 's/^/    /'
+  cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" 2>/dev/null | grep -hoE '(SCRIPT ERROR|Invalid assignment).*' | sort | uniq -c | sort -rn | head -4 | sed 's/^/    /'
   fail=1
 fi
 

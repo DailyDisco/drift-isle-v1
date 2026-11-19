@@ -324,6 +324,11 @@ var talk_res = null
 var talk_line := 0
 var _talk_guard := -999999
 var near_id := ""
+# 1.0 normally, 0.0 in reduced-motion mode: every ambient loop multiplies through it, so the
+# world stops drifting without any behaviour or physics changing.
+var motion_k := 1.0
+var bird_t := 0.0      # bird clock: frozen while reduced motion is on
+var _dev_settings := false
 var _dev_hour := 0.0
 var _dev_clock_shown := false
 var sun_disc: MeshInstance3D
@@ -446,6 +451,14 @@ func _ready() -> void:
 		c2.look_at(c2.global_position + look, Vector3.UP)
 		c2.fov = 62.0
 		c2.current = true
+	if ua.has("--settingsreset"):
+		# The device gate leaves the tablet in a normal state for the next run and for a
+		# human, and proves the reset path works.
+		SaveService.reset_settings()
+	if ua.has("--settings"):
+		# Opens the settings panel at boot: a frame can show it without a walk
+		# to the thumb cluster, and a desktop run can screenshot it.
+		_dev_settings = true
 	if ua.has("--meetall"):
 		# Drives every resident through the same meet path the touch button uses, so the
 		# device gate can prove all five have dialogue and persist, without five walks.
@@ -465,6 +478,9 @@ func _ready() -> void:
 		# Aim the real gameplay camera at the moon: the night check needs a device frame
 		# that actually contains it, and on device the only camera is this rig.
 		_dev_aim_moon = true
+	ui.apply_settings()
+	if _dev_settings and ui != null:
+		ui.toggle_settings()
 	_build_residents()
 	if _dev_meet_all:
 		_meet_all()
@@ -1256,7 +1272,7 @@ func _process(delta: float) -> void:
 		blades.rotate_z(1.1 * delta)
 	for s in spinners:
 		if s.visible:
-			s.rotate_y(1.4 * delta)
+			s.rotate_y(1.4 * delta * motion_k)
 			s.position.y = float(s.get_meta("y0")) + 0.14 * sin(world_time * 2.0 + float(s.get_meta("ph")))
 	_update_daylight()
 	if _dev_aim_moon:
@@ -1305,7 +1321,7 @@ func _process(delta: float) -> void:
 		Atlas.reveal_world(player.global_position.x, player.global_position.z, 26.0)
 
 	if _done and beam_pivot != null:
-		beam_pivot.rotate_y(0.5 * delta)
+		beam_pivot.rotate_y(0.5 * delta * motion_k)
 
 	# Dev: --shot captures one frame after load; PERF lines feed device benchmarks.
 	_drift(clouds_a, 1.5, 460.0)
@@ -1419,6 +1435,9 @@ func _drift(layer: MultiMeshInstance3D, speed: float, span: float) -> void:
 func _update_birds() -> void:
 	if birds == null:
 		return
+	# Ambient loops run on their own clock so reduced motion can stop the loop without
+	# touching the day cycle, physics or anything the player drives.
+	bird_t += get_process_delta_time() * motion_k
 	var visible_now := day_k > 0.35
 	birds.visible = visible_now
 	if not visible_now:
@@ -1426,11 +1445,11 @@ func _update_birds() -> void:
 	var mm := birds.multimesh
 	for i in bird_paths.size():
 		var d: Dictionary = bird_paths[i]
-		var a := world_time * float(d.sp) + float(d.ph)
+		var a := bird_t * float(d.sp) + float(d.ph)
 		var p: Vector3 = d.c
 		p += Vector3(cos(a), 0.0, sin(a)) * float(d.r)
 		p.y += sin(a * 2.6) * 1.6
-		var flap := sin(world_time * 6.5 + float(d.ph)) * 0.5
+		var flap := sin(bird_t * 6.5 + float(d.ph)) * 0.5
 		var b := Basis(Vector3.UP, -a).rotated(Vector3(0.0, 0.0, 1.0), flap)
 		mm.set_instance_transform(i, Transform3D(b, p))
 
@@ -1640,16 +1659,16 @@ func _update_residents(delta: float) -> void:
 	for e in residents:
 		var node: Node3D = e.node
 		var np: Vector3 = node.position
-		np.y = float(e.y0) + 0.05 * sin(world_time * 1.7 + float(e.phase))
+		np.y = float(e.y0) + 0.05 * motion_k * sin(world_time * 1.7 + float(e.phase))
 		node.position = np
-		e.mark.position.y = 2.35 + 0.10 * sin(world_time * 2.4 + float(e.phase))
+		e.mark.position.y = 2.35 + 0.10 * motion_k * sin(world_time * 2.4 + float(e.phase))
 		var d := player.global_position.distance_to(np)
 		# Turn to whoever is talking to them; otherwise drift on a slow idle sway.
 		if d < 9.0:
 			var want := atan2(player.global_position.x - np.x, player.global_position.z - np.z)
 			node.rotation.y = lerp_angle(node.rotation.y, want, 3.0 * delta)
 		else:
-			node.rotation.y = lerp_angle(node.rotation.y, sin(float(e.phase)) * 0.5, 0.6 * delta)
+			node.rotation.y = lerp_angle(node.rotation.y, sin(float(e.phase)) * 0.5, 0.6 * delta * motion_k)
 		if d < best_d and not ui.dialogue_open():
 			best = e
 			best_d = d
@@ -1733,3 +1752,14 @@ func _meet_all() -> void:
 			print("NPC met %s total=%d/%d" % [String(r.id), SaveService.met_count(), Island.RESIDENTS.size()])
 	talk_res = saved
 	ui.close_dialogue()
+
+
+## Reduced motion is an accessibility setting, not a quality switch: it only stills the loops
+## that exist to look alive, never movement you control or anything that carries information.
+func set_reduced_motion(on: bool) -> void:
+	motion_k = 0.0 if on else 1.0
+	if rig != null and rig.has_method("set_reduced_motion"):
+		rig.set_reduced_motion(on)
+	if ui != null and ui.has_method("set_reduced_motion"):
+		ui.set_reduced_motion(on)
+	print("MOTION reduced=%s k=%.1f" % [str(on), motion_k])

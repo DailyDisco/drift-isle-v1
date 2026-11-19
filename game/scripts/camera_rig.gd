@@ -11,6 +11,7 @@ var cam: Camera3D
 var _yaw_s := 0.0
 var _pitch_s := 0.30
 var _idle := 99.0
+var _reduced := false
 
 
 func _ready() -> void:
@@ -23,6 +24,10 @@ func _ready() -> void:
 
 
 var _hold := false
+
+
+func set_reduced_motion(on: bool) -> void:
+	_reduced = on
 
 
 func hold() -> void:
@@ -59,7 +64,9 @@ func get_yaw() -> float:
 
 func _process(delta: float) -> void:
 	_idle = 0.0 if _hold else _idle + delta
-	if _idle > 6.0:
+	# Reduced motion leaves the camera exactly where the player left it. The slow drift
+	# back is gentle, but it is still the view moving on its own.
+	if _idle > 6.0 and not _reduced:
 		pitch = lerpf(pitch, 0.40, 0.25 * delta)   # drift back to a calm angle
 	_yaw_s = lerp_angle(_yaw_s, yaw, 10.0 * delta)
 	_pitch_s = lerpf(_pitch_s, pitch, 10.0 * delta)

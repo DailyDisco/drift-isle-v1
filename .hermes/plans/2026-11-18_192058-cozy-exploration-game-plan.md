@@ -360,7 +360,9 @@ Feature checklist for the current brief. Tick only on a green `verify_adhoc.sh` 
       Logged gap (cap exceeded): faceted cloud silhouettes still visible at tablet resolution and
       night leans twilight; both need authored puff geometry or a sprite puff, not a shader tweak.
 - [ ] 3. [x] Harbor NPCs: 5 residents, dialogue panel, journal, tablet-verified (verify_adhoc.sh 14/14). Evidence docs/tablet-npc-dialogue.jpg, docs/tablet-npc-journal.jpg.: 5 visible residents, dialogue panel, 3+ lines each, journal integration.
-- [ ] 4. Settings/accessibility: text size, joystick size and handedness, reduced motion, 30 fps
+- [x] 4. Settings/accessibility: text size, joystick size and handedness, reduced motion, 30 fps
+  - tablet-verified, 49 PASS, EXIT=0 (`build/verify_item4d.log`); `docs/tablet-settings.jpg`,
+    `docs/tablet-settings-changed.jpg`
       mode, persisted across relaunch.
 - [ ] 5. Second region: 20+ discoveries, unique landmarks, map/journal integration.
 - [ ] 6. Performance pass: tablet harbor at 55+ fps with the new content.

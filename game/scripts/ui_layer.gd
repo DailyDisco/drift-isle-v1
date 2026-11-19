@@ -2,7 +2,10 @@ extends CanvasLayer
 ## Touch-first HUD: floating joystick (left half), camera drag (right half), JUMP,
 ## live atlas preview + full map, journal, clock, toasts. Built entirely in code.
 
-const JOY_R := 78.0
+const JOY_BASE := 78.0
+var joy_r := JOY_BASE        # JOY_BASE scaled by the joystick size setting
+var _right_hand := false     # move-side flip from Settings
+var _reduced_motion := false
 
 var world
 var pad: Control
@@ -37,6 +40,14 @@ var dlg_name: Label
 var dlg_line: Label
 var dlg_next: Button
 var _dlg_open := false
+var hud_settings: Button
+var settings_panel: Control
+var cluster: HBoxContainer      # thumb cluster; settings moves it for handedness
+var cluster_anchor_left := Vector2(-620, -190)
+var _settings_open := false
+var _spot_rows := {}
+var _row_buttons := {}
+var _row_values := {}
 # Where the HUD buttons actually land on the real panel, reported once for the device gate.
 var hud_journal: Button
 var hud_atlas: Button
@@ -86,7 +97,7 @@ func _build_hud() -> void:
 	_preview_tex(prev, preview_fog, true)
 
 	# Thumb cluster, bottom right: journal, atlas, jump.
-	var cluster := HBoxContainer.new()
+	cluster = HBoxContainer.new()
 	cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	cluster.position = Vector2(-620, -190)
 	cluster.add_theme_constant_override("separation", 18)
@@ -101,6 +112,11 @@ func _build_hud() -> void:
 	hud_atlas = atlas_btn
 
 	# Jump button, in the thumb cluster.
+	var gb := _round_btn("SET")
+	gb.pressed.connect(toggle_settings)
+	cluster.add_child(gb)
+	hud_settings = gb
+
 	var jb := Button.new()
 	jb.text = "JUMP"
 	jb.focus_mode = Control.FOCUS_NONE
@@ -116,6 +132,7 @@ func _build_hud() -> void:
 	jb.button_up.connect(func(): world.player.ui_jump = false)
 	cluster.add_child(jb)
 	hud_jump = jb
+	cluster_anchor_left = cluster.position
 
 	# Stamina: a thin band over the thumb cluster. Hidden while full so the HUD stays calm,
 	# warm amber as it drains, which is the only cue that climbing and gliding cost something.
@@ -155,7 +172,7 @@ func _build_hud() -> void:
 	hint = Label.new()
 	hint.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 	hint.position = Vector2(16, -64)
-	hint.text = "Drag the LEFT side to walk. Drag the RIGHT side to look around."
+	hint.text = move_hint()
 	hint.add_theme_font_size_override("font_size", 24)
 	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
 	_label_shadow(hint)
@@ -290,7 +307,11 @@ func show_toast(text: String) -> void:
 		toast.modulate.a = 1.0
 	_toast_tw = create_tween()
 	_toast_tw.tween_interval(2.2)
-	_toast_tw.tween_property(toast, "modulate:a", 0.0, 1.2)
+	if _reduced_motion:
+		# Same message for the same time, but it disappears instead of fading out.
+		_toast_tw.tween_callback(func() -> void: toast.modulate.a = 0.0)
+	else:
+		_toast_tw.tween_property(toast, "modulate:a", 0.0, 1.2)
 
 
 func show_completion() -> void:
@@ -324,8 +345,10 @@ func _process(delta: float) -> void:
 			var jp := _screen_pt(hud_journal)
 			var ap := _screen_pt(hud_atlas)
 			var mp := _screen_pt(hud_jump)
-			print("UPOINT journal=%d,%d atlas=%d,%d jump=%d,%d scale=%.3f" % [
-				int(jp.x), int(jp.y), int(ap.x), int(ap.y), int(mp.x), int(mp.y), _ui_scale()])
+			var sp := _screen_pt(hud_settings)
+			print("UPOINT journal=%d,%d atlas=%d,%d jump=%d,%d settings=%d,%d scale=%.3f" % [
+				int(jp.x), int(jp.y), int(ap.x), int(ap.y), int(mp.x), int(mp.y),
+				int(sp.x), int(sp.y), _ui_scale()])
 
 	if talk_btn != null and talk_btn.visible:
 		_talk_pt_t -= delta
@@ -348,9 +371,13 @@ func _process(delta: float) -> void:
 
 func _on_pad_gui(ev: InputEvent) -> void:
 	var half := pad.size.x * 0.45
+	# Handedness decides which half drives movement; the other half always controls the view.
+	var move_left := not _right_hand
+	var in_move := func(x: float) -> bool:
+		return x < half if move_left else x > pad.size.x - half
 	if ev is InputEventScreenTouch:
 		if ev.pressed:
-			if ev.position.x < half and joy_id == -1:
+			if in_move.call(ev.position.x) and joy_id == -1:
 				joy_id = ev.index
 				joy_center = ev.position
 				joy_pos = ev.position
@@ -371,7 +398,7 @@ func _on_pad_gui(ev: InputEvent) -> void:
 			world.rig.drag(ev.relative.x, ev.relative.y)
 	elif ev is InputEventMouseButton:
 		if ev.button_index == MOUSE_BUTTON_LEFT:
-			if ev.pressed and ev.position.x < half and joy_id == -1:
+			if ev.pressed and in_move.call(ev.position.x) and joy_id == -1:
 				joy_id = 0
 				joy_center = ev.position
 				joy_pos = ev.position
@@ -394,22 +421,23 @@ func _on_pad_gui(ev: InputEvent) -> void:
 
 func _set_joy(p: Vector2) -> void:
 	var off := p - joy_center
-	if off.length() > JOY_R:
-		off = off.normalized() * JOY_R
+	if off.length() > joy_r:
+		off = off.normalized() * joy_r
 	joy_pos = joy_center + off
-	world.player.ui_move = off / JOY_R
+	world.player.ui_move = off / joy_r
 	pad.queue_redraw()
 
 
 func _on_pad_draw() -> void:
-	var rest := Vector2(150.0, pad.size.y - 170.0)
-	pad.draw_circle(rest, JOY_R, Color(1, 1, 1, 0.13))
-	pad.draw_circle(rest, JOY_R, Color(1, 1, 1, 0.30), false, 3.0)
+	# The resting joystick belongs on the move side, wherever the player put it.
+	var rest := Vector2(150.0 if not _right_hand else pad.size.x - 150.0, pad.size.y - 170.0)
+	pad.draw_circle(rest, joy_r, Color(1, 1, 1, 0.13))
+	pad.draw_circle(rest, joy_r, Color(1, 1, 1, 0.30), false, 3.0)
 	pad.draw_circle(rest, 30.0, Color(1, 1, 1, 0.22))
 	if joy_id == -1:
 		return
-	pad.draw_circle(joy_center, JOY_R, Color(1, 1, 1, 0.16))
-	pad.draw_circle(joy_center, JOY_R, Color(1, 1, 1, 0.35), false, 3.0)
+	pad.draw_circle(joy_center, joy_r, Color(1, 1, 1, 0.16))
+	pad.draw_circle(joy_center, joy_r, Color(1, 1, 1, 0.35), false, 3.0)
 	pad.draw_circle(joy_pos, 30.0, Color(1, 1, 1, 0.45))
 
 
@@ -657,3 +685,153 @@ func _rebuild_residents() -> void:
 	# The device gate reads this: a screenshot proves the panel drew, this proves it drew the
 	# five real residents with the saved count, not an empty section.
 	print("JOURNAL residents listed=%d met=%d" % [listed, met_shown])
+
+
+# ---------------------------------------------------------------- settings
+## Text size, joystick size and handedness, reduced motion, and a 30 fps mode. Everything
+## applies live, saves on change, and is re-applied on the next boot from the same file, so a
+## player sets it once and forgets it.
+
+func toggle_settings() -> void:
+	if settings_panel == null:
+		_build_settings()
+	_settings_open = not _settings_open
+	settings_panel.visible = _settings_open
+	fullmap.visible = false
+	journal.visible = false
+	if _settings_open:
+		_refresh_settings_ui()
+		_report_setting_spots()
+
+
+func _build_settings() -> void:
+	var box := _panel("SETTINGS")
+	settings_panel = box.get_parent().get_parent()   # the CenterContainer, like the other panels
+	# The shared panel frame is 700x600; this sheet has five rows, so it gets its own size and a
+	# layout that fits inside a 800-high base viewport instead of running off the bottom.
+	box.get_parent().custom_minimum_size = Vector2(830, 600)
+	settings_panel.visible = false
+	box.add_theme_constant_override("separation", 10)
+	_setting_row(box, "text", "Text size", ["SMALL", "NORMAL", "LARGE"], [0.88, 1.0, 1.18])
+	_setting_row(box, "joy", "Joystick size", ["SMALL", "NORMAL", "LARGE"], [0.85, 1.0, 1.2])
+	_setting_row(box, "right_hand", "Move with", ["LEFT THUMB", "RIGHT THUMB"], [false, true])
+	_setting_row(box, "reduced_motion", "Motion", ["FULL", "REDUCED"], [false, true])
+	_setting_row(box, "fps30", "Frame rate", ["SMOOTH 60", "GENTLE 30"], [false, true])
+	var close := _btn("CLOSE")
+	close.custom_minimum_size = Vector2(0, 50)
+	close.pressed.connect(toggle_settings)
+	box.add_child(close)
+	# The panel covers the thumb cluster, so CLOSE is the only way out by touch: report it the
+	# same way as the rows, because a control the harness cannot locate is a control nobody can
+	# prove works.
+	_spot_rows["close"] = close
+	var note := Label.new()
+	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	note.text = "Saved right away, and back next time you open the game. Reduced motion stills the bobbing markers, the birds, the lighthouse beam and the camera's drift back to level."
+	note.add_theme_font_size_override("font_size", 18)
+	note.add_theme_color_override("font_color", Color(0.4, 0.34, 0.27))
+	box.add_child(note)
+	apply_settings()
+
+
+func _setting_row(box: VBoxContainer, key: String, title: String, names: Array, values: Array) -> void:
+	# Title and choices share a line: five settings have to live in one screenful.
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	box.add_child(row)
+	var head := Label.new()
+	head.text = title
+	head.custom_minimum_size = Vector2(186, 0)
+	head.add_theme_font_size_override("font_size", 22)
+	head.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
+	row.add_child(head)
+	_row_buttons[key] = []
+	_row_values[key] = values
+	for i in values.size():
+		var b := _btn(String(names[i]))
+		b.custom_minimum_size = Vector2(190, 48)
+		var v = values[i]
+		b.pressed.connect(func() -> void:
+			# Saving is not applying. Everything that reads a setting - joystick radius, which
+			# half of the screen drives movement, the text sizes, the world's motion scale - is
+			# re-read here, so a choice takes effect under the player's finger.
+			SaveService.set_setting(key, v)
+			apply_settings())
+		row.add_child(b)
+		(_row_buttons[key] as Array).append(b)
+		_spot_rows["%s%d" % [key, i]] = b
+
+
+func _refresh_settings_ui() -> void:
+	for key in _row_buttons.keys():
+		var vals: Array = _row_values[key]
+		var btns: Array = _row_buttons[key]
+		var cur = SaveService.setting(key)
+		for i in vals.size():
+			var b: Button = btns[i]
+			# The chosen one is tinted moss; the others keep their normal paper colour, so
+			# every label stays high contrast either way.
+			b.modulate = Color(0.62, 0.88, 0.55) if vals[i] == cur else Color(0.95, 0.93, 0.88)
+
+
+func _report_setting_spots() -> void:
+	# The device gate taps these rows, so their real positions come from the engine - but only
+	# after the container has laid out, otherwise every row reports the same unplaced corner.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if settings_panel == null or not settings_panel.visible:
+		return
+	for key in _spot_rows.keys():
+		var p := _screen_pt(_spot_rows[key])
+		print("SPOT %s=%d,%d" % [key, int(p.x), int(p.y)])
+
+
+func apply_settings() -> void:
+	joy_r = JOY_BASE * float(SaveService.setting("joy"))
+	_right_hand = bool(SaveService.setting("right_hand"))
+	if cluster != null:
+		# Right-handed play puts movement under the right thumb, so the action cluster has to
+		# get out of that half and sit bottom-left instead.
+		cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT if not _right_hand else Control.PRESET_BOTTOM_LEFT)
+		cluster.position = cluster_anchor_left if not _right_hand else Vector2(40.0, -190.0)
+	if pad != null:
+		pad.queue_redraw()
+	if hint != null:
+		hint.text = move_hint()
+	rescale_text(float(SaveService.setting("text")))
+	if world != null and world.has_method("set_reduced_motion"):
+		world.set_reduced_motion(bool(SaveService.setting("reduced_motion")))
+	_refresh_settings_ui()
+
+
+## Text size means real text size here, not a whole-UI zoom: every label keeps its own
+## override, so walk the HUD and scale the overrides, remembering each one's authored size so
+## the setting can be lowered again without drift.
+func rescale_text(scale: float) -> void:
+	if root == null:
+		return
+	_scale_labels(root, scale)
+
+
+func _scale_labels(n: Node, scale: float) -> void:
+	for c in n.get_children():
+		if c is Label:
+			var l := c as Label
+			# The authored size is captured once, before any scaling, and remembered on the
+			# node: scaling always recomputes from that base, so going Large then Small cannot
+			# drift the size a little smaller each time.
+			if not l.has_meta("fs0"):
+				l.set_meta("fs0", float(l.get_theme_font_size("font_size")))
+			var base := float(l.get_meta("fs0"))
+			l.add_theme_font_size_override("font_size", int(round(base * scale)))
+		_scale_labels(c, scale)
+
+
+func set_reduced_motion(on: bool) -> void:
+	_reduced_motion = on
+
+## The hint has to describe the controls the player actually chose, not the default layout.
+func move_hint() -> String:
+	if bool(SaveService.setting("right_hand")):
+		return "Drag the RIGHT side to walk. Drag the LEFT side to look around."
+	return "Drag the LEFT side to walk. Drag the RIGHT side to look around."

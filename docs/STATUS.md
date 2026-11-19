@@ -181,20 +181,55 @@ writes and then deletes that file, so a normal launch is never affected.
 - One region's worth of place content (20 of ~125 planned discoverables); the harbor now has
   five residents with dialogue, but the other regions need their own people and 20+ discoveries
   each.
-- No pause/settings/accessibility UI yet, no localization keys, no haptics.
+- Settings and accessibility exist now (see below); still no pause screen, no localization
+  keys, no haptics.
 - No Play Console listing, no closed test started, no monetization, no release keystore.
 - **Device trap:** the tablet runs on battery, so `svc power stayon` does nothing. When the panel
   sleeps, adb, logcat and fps all keep answering while `screencap` returns the *last composited
   frame*, so screenshot gates can pass on stale pixels. `verify_adhoc.sh` now wakes the panel and
   refuses to judge any frame unless a drag provably moves it (`display_live`).
 
+## Settings and accessibility (verified on tablet `TABLET_SERIAL`)
+
+Five settings, one panel (`SET` in the thumb cluster), saved into the existing save file under a
+new `settings` key - format and version unchanged, so older saves still load with defaults:
+
+| Setting | Choices | What it changes |
+| --- | --- | --- |
+| Text size | small / normal / large | every label in the HUD and panels, scaled from the size it was authored at, so it never drifts |
+| Joystick size | small / normal / large | the movement stick's radius, drawn and hit-tested |
+| Move with | left / right thumb | which half of the screen drives movement; the thumb cluster and the on-screen hint both swap sides |
+| Motion | full / reduced | stills the marker bob, resident sway, birds, lighthouse beam, toast fade and the camera's drift back to level |
+| Frame rate | smooth 60 / gentle 30 | `Engine.max_fps`, the battery-and-temperature switch |
+
+Proof, all from one `verify_adhoc.sh` run (`build/verify_item4d.log`, 49 PASS, EXIT=0, check 15
+reports zero `SCRIPT ERROR` lines):
+
+- `SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60` at boot; after five
+  taps `SETTINGS set fps30 text=1.18 joy=1.20 right_hand=true motion=true fps=30`.
+- The panel is proven drawn, not just opened: 1650790 px changed against the same launch's frame
+  from one tap earlier, with 13 row buttons reported by the engine; the chosen row visibly
+  changed state (242792 px).
+- Handedness is behaviour, not a label: `right-thumb mode moves the player from the right side
+  (pos=108,2,88 -> pos=124,0,84)` and `left half no longer moves the player
+  (pos=124,0,84 -> pos=124,0,84)`.
+- Persistence: a relaunch with no dev args boots
+  `SETTINGS loaded text=1.18 joy=1.20 right_hand=true motion=true fps=30`, and the reset path
+  boots back to defaults afterwards.
+- Frames: `docs/tablet-settings.jpg` (panel as opened) and `docs/tablet-settings-changed.jpg`
+  (all five changed).
+
+Reduced motion stills the loops that exist to look alive. It never touches movement the player
+drives, the day cycle, or anything that carries information, so it is an accessibility mode and
+not a quality switch.
+
 ## Next steps, in order
 
-1. Keep `./scripts/verify_adhoc.sh` green on every build from here. (14/14 green.)
+1. Keep `./scripts/verify_adhoc.sh` green on every build from here. (15/15 green, 49 PASS.)
 2. ~~Soft clouds and a real night sky~~ done; the star field that claim rested on was rebuilt
    properly this pass, and check 14 now guards every future build against that class of error.
 3. ~~Residents + dialogue for the harbor (5 NPCs)~~ done, tablet-verified.
-4. Settings + accessibility (text size, joystick size/handedness, reduced motion, 30 fps mode),
-   persisted across relaunch. **Next.**
+4. ~~Settings + accessibility~~ done, tablet-verified: text size, joystick size, handedness,
+   reduced motion and a 30 fps mode, saved in the existing save file and re-applied on boot.
 5. Grow content toward 40+ discoverables across two more regions, keeping the validator green.
 6. Play Console: internal track, then the 12-tester closed test (needs 14 days).
