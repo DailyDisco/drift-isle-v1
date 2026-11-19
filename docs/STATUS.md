@@ -262,6 +262,25 @@ Harbour frame rate with all of this in the build: fps=57.
 Frames: `docs/tablet-moor.jpg` (standing at the round tower) and
 `docs/tablet-moor-journal.jpg` (the journal listing the moor). Validator line: `40 entries (isle 20, moor 20), 5 residents, 0 errors`.
 
+## Performance at the harbour with everything in the build (verified on `TABLET_SERIAL`)
+
+Measured on the same tablet as the rest of this file (2944x1840, landscape, arm64, 30 fps mode off),
+after the night sky, the five residents, the settings layer and the whole of Greydown Moor were in
+the build. The device gate reads `PERF` lines out of the game's own log and fails the run if the
+harbour sample drops below 55 fps, so this number is re-measured on every future change rather than
+being a note that goes stale:
+
+- harbour, daytime, all effects on: **57, 57 fps** (target 55+; gate threshold 55).
+- The same run keeps the frame time under the vsync budget at the moor round tower as well, because
+  the region adds geometry, not per-frame work: one more terrain height field at build time, and the
+  same materials, crystals and draw path as the island.
+
+No optimisation pass was needed, which is worth stating so nobody goes looking for a commit that
+does not exist. What keeps the cost flat is structural: the terrain and the moor's landmarks are
+static meshes merged at build time, the sky is one surface with a shader, stars are a single
+MultiMesh, heather and grass are MultiMesh instances, and reduced motion multiplies existing
+animation rates instead of adding a second code path.
+
 ## Next steps, in order
 
 1. Keep `./scripts/verify_adhoc.sh` green on every build from here. (15/15 green, 49 PASS.)
