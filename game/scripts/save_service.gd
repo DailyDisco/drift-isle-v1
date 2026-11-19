@@ -5,6 +5,7 @@ extends Node
 const PATH := "user://save.json"
 
 var found := {}
+var met := {}                     # harbor residents you have talked to
 var game = null                 # the world scene registers itself
 var _dirty := false
 var _t := 0.0
@@ -24,6 +25,24 @@ func mark_found(id: String) -> bool:
 	found[id] = true
 	request_save(0.5)   # a discovery is never worth risking to a kill
 	return true
+
+
+func mark_met(id: String) -> bool:
+	## True the first time this resident is met. Repeat lines of the same conversation must
+	## not double-count, so the journal and the verification gate can trust met_count().
+	if met.has(id):
+		return false
+	met[id] = true
+	request_save(0.5)
+	return true
+
+
+func is_met(id: String) -> bool:
+	return met.has(id)
+
+
+func met_count() -> int:
+	return met.size()
 
 
 func is_found(id: String) -> bool:
@@ -54,6 +73,7 @@ func save_now() -> void:
 	var data := {
 		"v": 1,
 		"found": found,
+		"met": met,
 		"fog": Atlas.to_base64(),
 		"pos": [p.x, p.y, p.z],
 		"time": game.world_time,
@@ -79,6 +99,8 @@ func load_game() -> bool:
 		push_warning("Save file corrupt; starting fresh.")
 		return false
 	found = data.get("found", {})
+	var m = data.get("met", {})
+	met = m if typeof(m) == TYPE_DICTIONARY else {}
 	Atlas.from_base64(String(data.get("fog", "")))
 	game.world_time = float(data.get("time", 0.0))
 	game.day = int(data.get("day", 1))

@@ -131,3 +131,53 @@ const DISCOVERABLES := [
 	{"id": "rabbit_pip", "name": "Pip the Rabbit", "cat": "Creatures", "x": -30.0, "z": 75.0, "r": 3.0,
 	"text": "A kit, small as a teacup, who follows you eleven steps before noticing and bolting."},
 ]
+
+
+## Harbor residents. Five named regulars with four spoken lines each; the last line is what
+## the Field Journal keeps once you have met them. x/z are anchors: the world snaps them onto
+## dry land with the same helper the discoverables use, and validate_content.gd refuses to
+## pass an entry with fewer than three lines, an empty line, or no standable ground, so an
+## entry cannot quietly rot into a stub. shirt/hat are [r, g, b] so the const stays a plain
+## constant expression.
+const RESIDENTS := [
+	{"id": "res_maren", "name": "Maren the Lamplighter", "x": 108.0, "z": 86.0,
+	 "shirt": [0.72, 0.34, 0.27], "hat": [0.28, 0.22, 0.17],
+	 "lines": [
+		"You are the one the tide brought in. Well. The tide brings everyone eventually.",
+		"I light the lamp every evening. Not because it is dark, mind. Because someone should.",
+		"If you find your way up the cliff, look back before dark. The light is the only clock out here that keeps honest time.",
+		"Come back when the lamp is lit. I will save you the warm end of the bench."],
+	 "note": "Keeps the harbor lamp lit every evening, on principle."},
+	{"id": "res_osric", "name": "Osric the Dockwright", "x": 124.0, "z": 100.0,
+	 "shirt": [0.28, 0.46, 0.52], "hat": [0.86, 0.78, 0.58],
+	 "lines": [
+		"Careful on the third plank. It sings before it gives, so listen and step over.",
+		"The wreck past the point gave us the timber. We gave it our name. Even trade.",
+		"Rope is only rope until someone needs it. Then it is the whole world, thin as it is.",
+		"If you mend anything on this island, mend it twice. The weather counts in halves."],
+	 "note": "Built and mends the dock; names every timber after the wreck that gave it."},
+	{"id": "res_pell", "name": "Pell the Soup-Keeper", "x": 96.0, "z": 96.0,
+	 "shirt": [0.86, 0.68, 0.30], "hat": [0.34, 0.30, 0.26],
+	 "lines": [
+		"Sit. Eat. You can tell your story afterwards, and it will be a better one with soup in it.",
+		"Whoever wrote that note about my soup, they were understating it, and I have not forgiven them.",
+		"Root, water, patience. That is the recipe. The rest is walking around an island being hungry.",
+		"Pot is always on. Even for the gulls, especially for the rude ones."],
+	 "note": "Keeps the harbor pot on all day; takes issue with the note about her soup."},
+	{"id": "res_bram", "name": "Bram the Rope-Climber", "x": 84.0, "z": 78.0,
+	 "shirt": [0.42, 0.55, 0.34], "hat": [0.20, 0.18, 0.16],
+	 "lines": [
+		"You have the look of someone who has been staring at a cliff face. Good. They wait for you.",
+		"Hands on the rock, not the rope. The rope is a promise, the rock is a fact.",
+		"Your wind runs out faster than your arms do. Climb to the ledge, stop, breathe, then look down. That is the whole trick.",
+		"Go on. The stone will not climb itself, and it is a very good day to be up it."],
+	 "note": "Teaches the cliff: hands on the rock, rest at the ledge, then look down."},
+	{"id": "res_nettle", "name": "Nettle of the Gull Whistle", "x": 116.0, "z": 74.0,
+	 "shirt": [0.55, 0.40, 0.62], "hat": [0.90, 0.88, 0.82],
+	 "lines": [
+		"That whistle is not for the gulls. It is for me, so I remember I am standing on the edge on purpose.",
+		"Falling is easy. Falling sideways takes practice and a bit of cloth.",
+		"Watch how the birds drop before they turn. They are reading the same air you are about to stand on.",
+		"Jump with your back to the wind and keep your feet quiet. The island catches anyone patient."],
+	 "note": "Reads the air off a gull whistle; taught the island to glide instead of fall."},
+]

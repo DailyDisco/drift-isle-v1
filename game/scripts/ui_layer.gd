@@ -30,6 +30,19 @@ var _toast_tw: Tween
 var _hint_timer := 18.0
 
 
+# Harbor residents (item 3): one contextual touch button plus a dialogue panel.
+var talk_btn: Button
+var dialogue: PanelContainer
+var dlg_name: Label
+var dlg_line: Label
+var dlg_next: Button
+var _dlg_open := false
+# Where the HUD buttons actually land on the real panel, reported once for the device gate.
+var hud_journal: Button
+var hud_atlas: Button
+var hud_jump: Button
+var _pt_report := 2.5
+
 func setup(w) -> void:
 	world = w
 	layer = 10
@@ -81,9 +94,11 @@ func _build_hud() -> void:
 	var book_btn := _round_btn("JOURNAL")
 	book_btn.pressed.connect(_toggle_journal)
 	cluster.add_child(book_btn)
+	hud_journal = book_btn
 	var atlas_btn := _round_btn("ATLAS")
 	atlas_btn.pressed.connect(_toggle_fullmap)
 	cluster.add_child(atlas_btn)
+	hud_atlas = atlas_btn
 
 	# Jump button, in the thumb cluster.
 	var jb := Button.new()
@@ -100,6 +115,7 @@ func _build_hud() -> void:
 	jb.button_down.connect(func(): world.player.ui_jump = true)
 	jb.button_up.connect(func(): world.player.ui_jump = false)
 	cluster.add_child(jb)
+	hud_jump = jb
 
 	# Stamina: a thin band over the thumb cluster. Hidden while full so the HUD stays calm,
 	# warm amber as it drains, which is the only cue that climbing and gliding cost something.
@@ -157,6 +173,79 @@ func _build_hud() -> void:
 	completion.visible = false
 	root.add_child(completion)
 
+	# TALK only appears when a resident is in earshot, and it sits above the cluster rather
+	# than joining it, so the other buttons never shift when a conversation becomes possible.
+	# Anchored in pixels above the thumb cluster rather than by viewport fraction: the HUD
+	# cluster itself is offset in pixels, so a fractional anchor lands on top of JOURNAL on a
+	# small window. The device gate taps it, so its centre is (W-560, H-270) by construction.
+	talk_btn = _round_btn("TALK")
+	talk_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	talk_btn.position = Vector2(-620, -330)
+	talk_btn.visible = false
+	talk_btn.pressed.connect(func() -> void:
+		if world != null:
+			world.on_talk_pressed())
+	root.add_child(talk_btn)
+	_build_dialogue()
+
+
+## A dialogue panel is its own narrow box, not a _panel(): the journal and atlas want a tall
+## sheet, a line of speech wants something that sits above the talk button and stays out of
+## the world's way. Tapping anywhere on it advances, which is what a thumb actually does.
+func _build_dialogue() -> void:
+	dialogue = PanelContainer.new()
+	dialogue.custom_minimum_size = Vector2(900, 240)
+	dialogue.anchor_left = 0.5
+	dialogue.anchor_right = 0.5
+	dialogue.anchor_top = 0.5
+	dialogue.anchor_bottom = 0.5
+	# Sits in the upper band on purpose. The first version hung off the centre line and
+	# covered the head of the resident you are talking to, and its right corner clipped the
+	# minimap; 900 wide and above the middle keeps the speaker and the map visible.
+	dialogue.offset_left = -450.0
+	dialogue.offset_right = 450.0
+	dialogue.offset_top = -345.0
+	dialogue.offset_bottom = -105.0
+	dialogue.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	dialogue.grow_vertical = Control.GROW_DIRECTION_BOTH
+	dialogue.mouse_filter = Control.MOUSE_FILTER_STOP
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.94, 0.89, 0.76, 0.97)
+	sb.set_corner_radius_all(18)
+	sb.set_border_width_all(3)
+	sb.border_color = Color(0.42, 0.30, 0.16, 0.85)
+	sb.set_content_margin_all(18)
+	dialogue.add_theme_stylebox_override("panel", sb)
+	# The panel advances on a tap anywhere on it, which is what a thumb does. Both event
+	# flavours are accepted because Android delivers a touch and Godot synthesises a mouse
+	# button from it; world.on_talk_pressed debounces, so one tap is one line.
+	dialogue.gui_input.connect(func(ev: InputEvent) -> void:
+		var hit: bool = (ev is InputEventScreenTouch and ev.pressed) or (ev is InputEventMouseButton and ev.pressed)
+		if hit and world != null:
+			world.on_talk_pressed())
+	dialogue.visible = false
+	root.add_child(dialogue)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 12)
+	dialogue.add_child(box)
+	dlg_name = Label.new()
+	dlg_name.add_theme_font_size_override("font_size", 32)
+	dlg_name.add_theme_color_override("font_color", Color(0.25, 0.18, 0.10))
+	box.add_child(dlg_name)
+	dlg_line = Label.new()
+	dlg_line.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	dlg_line.custom_minimum_size = Vector2(850, 88)
+	dlg_line.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	dlg_line.add_theme_font_size_override("font_size", 27)
+	dlg_line.add_theme_color_override("font_color", Color(0.22, 0.18, 0.13))
+	box.add_child(dlg_line)
+	dlg_next = _btn("NEXT")
+	dlg_next.custom_minimum_size = Vector2(0, 46)
+	dlg_next.pressed.connect(func() -> void:
+		if world != null:
+			world.on_talk_pressed())
+	box.add_child(dlg_next)
+
 
 func _preview_tex(parent: Control, tr: TextureRect, fog: bool) -> void:
 	tr.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -212,6 +301,9 @@ func hide_hint() -> void:
 	hint.visible = false
 
 
+var _talk_pt_t := 0.0
+
+
 func _process(delta: float) -> void:
 	if stam != null and world != null and world.player != null:
 		var k := clampf(world.player.stamina / 100.0, 0.0, 1.0)
@@ -220,6 +312,28 @@ func _process(delta: float) -> void:
 		stam.visible = k < 0.995 or world.player.climbing or world.player.gliding
 	pad.queue_redraw()
 	preview_fog.queue_redraw()   # fog ImageTexture updates in place; force a repaint
+	# The device gate has to tap this button, and the HUD is authored in a 1280x720 base
+	# space that Godot stretches (mode canvas_items, aspect expand) onto the tablet panel -
+	# so arithmetic on `wm size` lands somewhere else entirely, which is exactly how the
+	# first dialogue run missed. Report the centre where it actually lands, in window pixels.
+	# Once, after layout settles: where every thumb-cluster control really is, in pixels the
+	# gate can tap without guessing at the stretch.
+	if _pt_report > 0.0:
+		_pt_report -= delta
+		if _pt_report <= 0.0:
+			var jp := _screen_pt(hud_journal)
+			var ap := _screen_pt(hud_atlas)
+			var mp := _screen_pt(hud_jump)
+			print("UPOINT journal=%d,%d atlas=%d,%d jump=%d,%d scale=%.3f" % [
+				int(jp.x), int(jp.y), int(ap.x), int(ap.y), int(mp.x), int(mp.y), _ui_scale()])
+
+	if talk_btn != null and talk_btn.visible:
+		_talk_pt_t -= delta
+		if _talk_pt_t <= 0.0:
+			_talk_pt_t = 1.0
+			var pt := _screen_pt(talk_btn)
+			print("TALKPOINT %d %d scale=%.3f" % [int(pt.x), int(pt.y), _ui_scale()])
+
 	if _hint_timer > 0.0:
 		_hint_timer -= delta
 		if _hint_timer <= 0.0:
@@ -391,6 +505,31 @@ func _toggle_fullmap() -> void:
 	journal.visible = false
 
 
+## The HUD is authored in a 1280x720 base space and stretched onto the panel by Godot, so
+## any arithmetic on `wm size` lands somewhere else. Map a control through the real canvas
+## transform and the stretch scale instead; this is what the device gate taps by.
+func _ui_scale() -> float:
+	var base := get_viewport().get_visible_rect().size
+	var win := get_window().size
+	if base.x > 0.0 and base.y > 0.0 and win.x > 0 and win.y > 0:
+		return minf(float(win.x) / base.x, float(win.y) / base.y)
+	return 1.0
+
+
+func _screen_pt(ctl: Control) -> Vector2:
+	if ctl == null:
+		return Vector2(-1.0, -1.0)
+	var c := ctl.get_canvas_transform() * ctl.get_global_rect().get_center()
+	var sc := _ui_scale()
+	return Vector2(c.x * sc, c.y * sc)
+
+
+func open_journal() -> void:
+	## Open the Field Journal from code (dev capture, and later any "press to read" prompt).
+	if journal != null and not journal.visible:
+		_toggle_journal()
+
+
 func _toggle_journal() -> void:
 	journal.visible = not journal.visible
 	fullmap.visible = false
@@ -446,3 +585,75 @@ func _rebuild_journal() -> void:
 				name_l.add_theme_color_override("font_color", Color(0.5, 0.46, 0.38))
 				row.add_child(name_l)
 			journal_box.add_child(row)
+
+	# Residents after the four place categories, so the journal reads: what you found, then
+	# who you met.
+	_rebuild_residents()
+
+
+func set_talk(on: bool, who: String) -> void:
+	## Show or hide the contextual TALK button. While a conversation is open the same button
+	## reads NEXT, so a thumb never has to move to advance a line.
+	if talk_btn == null:
+		return
+	talk_btn.visible = on or _dlg_open
+	if _dlg_open:
+		talk_btn.text = "NEXT"
+	else:
+		talk_btn.text = "TALK"
+
+
+func open_dialogue(who: String, line: String, last: bool) -> void:
+	_dlg_open = true
+	dialogue.visible = true
+	dlg_name.text = who
+	dlg_line.text = line
+	dlg_next.text = "FINISH" if last else "NEXT"
+	set_talk(true, who)
+
+
+func close_dialogue() -> void:
+	_dlg_open = false
+	dialogue.visible = false
+	set_talk(false, "")
+
+
+func dialogue_open() -> bool:
+	return _dlg_open
+
+
+## Residents get their own journal section rather than a fake discoverable category: the
+## discovery counter and the atlas are about places, and 5 of 20 would distort both.
+func _rebuild_residents() -> void:
+	var h := Label.new()
+	h.text = "RESIDENTS MET"
+	h.add_theme_font_size_override("font_size", 24)
+	h.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
+	journal_box.add_child(h)
+	var listed := 0
+	var met_shown := 0
+	for r in Island.RESIDENTS:
+		listed += 1
+		if SaveService.is_met(String(r.id)):
+			met_shown += 1
+		var row := VBoxContainer.new()
+		var name_l := Label.new()
+		name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		if SaveService.is_met(String(r.id)):
+			name_l.text = String(r.name)
+			name_l.add_theme_color_override("font_color", Color(0.16, 0.12, 0.08))
+			row.add_child(name_l)
+			var body := Label.new()
+			body.text = "    " + String(r.note)
+			body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			body.add_theme_font_size_override("font_size", 22)
+			body.add_theme_color_override("font_color", Color(0.35, 0.30, 0.24))
+			row.add_child(body)
+		else:
+			name_l.text = "???  -  not met yet"
+			name_l.add_theme_color_override("font_color", Color(0.5, 0.46, 0.38))
+			row.add_child(name_l)
+		journal_box.add_child(row)
+	# The device gate reads this: a screenshot proves the panel drew, this proves it drew the
+	# five real residents with the saved count, not an empty section.
+	print("JOURNAL residents listed=%d met=%d" % [listed, met_shown])

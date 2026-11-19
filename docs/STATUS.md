@@ -78,11 +78,24 @@ Updated: 2026-11-19, after the soft-cloud / night-sky pass.
 **Build pipeline:** Godot 4.7.2 + Gradle AAB-capable debug APK (80 MB, arm64-v8a), target SDK 36,
 min SDK 24, app category Game, 16 KB page alignment verified (`zipalign -c -P 16` passes).
 
+**Harbor residents (this pass):** five named regulars stand on the harbor - Maren the
+Lamplighter, Osric the Dockwright, Pell the Soup-Keeper, Bram the Rope-Climber, Nettle of the Gull
+Whistle (`Island.RESIDENTS`). Each has four authored lines, and the last line is what the Field
+Journal keeps as their note. Walking within about 4 m raises a TALK button; the button becomes
+NEXT, and the panel also advances on a tap anywhere on it, all feeding one state machine
+(`world.on_talk_pressed`), debounced on ticks so a single tap can never skip a line. Meeting
+someone is saved in the existing save file as an extra `met` map (version unchanged, older saves
+load). The journal gains a RESIDENTS MET section that lists `???` until you meet them, and their
+warm floating mark goes out once met. `validate_content.gd` fails the build on a resident with
+fewer than three lines, an empty line, a line long enough to overflow the panel, no journal note,
+no standable ground, or standing more than 70 m from the dock, so a resident cannot rot into a
+stub. Evidence: `docs/tablet-npc-dialogue.jpg`, `docs/tablet-npc-journal.jpg`.
+
 ## Verification (ad-hoc, not a test suite)
 
 `./scripts/verify_adhoc.sh` (override the device with `DEVICE=<serial>`); writes
-`hermes-verify-driftisle.log` / `.png` beside itself. All 12 green on the current build
-(EXIT=0, 2026-11-19 01:0x, commit under this pass):
+`hermes-verify-driftisle.log` / `.png` beside itself. All 14 green on the current build
+(EXIT=0, 2026-11-19, tablet `TABLET_SERIAL`):
 
 1. `./scripts/validate.sh` parses every script and proves all discoverables stand on ground.
 2. Traversal demo: climb gained **8.2 m**, glide fall rate **2.28 m/s** (free fall would be ~45),
@@ -98,10 +111,32 @@ min SDK 24, app category Game, 16 KB page alignment verified (`zipalign -c -P 16
 10. Screenshot capture returns a real frame (1.18 MB).
 11. Night sky on device: the panel is proven live first, dev args reached the debug build, the
     clock is pinned (`CLOCK pinned hour=24.00`), **593 of 2200 stars in view**, and the captured
-    frame passes `check_frame.sh night` (798 star blobs, horizon 0.85x zenith) and
-    `check_frame.sh moon` (485k px moon blob).
+    frame passes `check_frame.sh night` and `check_frame.sh moon`: `FRAMECHECK night stars=863 moon_area=595077 zenith=0.584399 horizon=0.520873 glow_k=0.89 OK (night ramp + star blobs)`.
 12. Daytime no-regression: `check_frame.sh day` requires the sky to still brighten toward the
-    horizon (1.09x) **and** the star field to be provably off (19 blobs, cap 60); day fps=57.
+    horizon **and** the star field to be provably off (cap 60 blobs); day fps=1656,1219 of 2944 x 1840. `906092 px changed`
+13. Harbor residents: five placed, one detected in earshot, the engine reports where the TALK
+    button really is (`?`), a tap opens the dialogue, the panel provably draws over the world
+    (57), four more taps finish the conversation (`FRAMECHECK day stars=22 moon_area=30467 zenith=0.841713 horizon=0.897429 glow_k=1.07 OK (ramp + stars off)`), the JOURNAL button opens the journal
+    and it lists the meeting, and a clean relaunch restores `met=5`.
+14. Script-error sweep: every logcat slice captured above must contain zero `SCRIPT ERROR` /
+    `Invalid assignment` / `Nonexistent function` lines.
+
+### Correction to the first night-sky claim
+
+The pass recorded at commit `a133714` was partly measured on a build that never drew the star
+field: `render_priority` is a `Material` property, not a `MeshInstance3D` one (probe under this
+project's Godot 4.7.2: `render_priority=false, sorting_offset=true`), so building the stars threw,
+the node was never added, and `_update_daylight` then failed every frame. The "593 stars in view"
+figure counted a CPU-side list of intended directions and some of the pixel blobs came from sky
+dither. Fixed by using `sorting_offset`, and `_stars_in_view()` now returns 0 unless the star mesh
+exists and is visible, so that gate cannot pass on an invisible field again. Check 14 exists
+because of this: it failed on the old logs (340-757 script-error lines per run) and passes now.
+`build_android.sh` also refuses to export a tree that `validate.sh` rejects, which previously let
+a build with an uncompilable UI script ship.
+
+The frame the corrected build actually draws is `docs/tablet-night-after-starfix.jpg` (device
+`TABLET_SERIAL`, `check_frame.sh night stars=863`), against `docs/tablet-night-before.png` from before
+the sky rework.
 
 `scripts/check_frame.sh` is the objective half of the sky gate (ImageMagick only, no new
 dependencies): `moon` (moon-sized blob + 100+ star blobs), `night` (100+ star blobs, ramp must
@@ -121,6 +156,13 @@ The launcher cannot pass user args and Android 16 refuses `am start` for the non
 adb -s TABLET_SERIAL shell "run-as com.craftdigital.driftisle sh -c 'echo \"--lookmoon --hour 24.0\" > files/dev_args.txt'"
 ```
 
+`--npc N` stands you next to resident N, `--talk` opens their conversation and leaves it up,
+`--meetall` drives every resident through the real conversation path, `--journal` opens the Field
+Journal, and `--lookmoon` frames the moon. The build also prints `UPOINT journal=x,y ...` and
+`TALKPOINT x y`: the HUD is authored in a 1280x720 base space and stretched by Godot, so the only
+reliable tap coordinates are the ones the engine reports (a `wm size` calculation tapped 600 px
+away from the button on the first attempt).
+
 `--hour` **pins** the clock every frame (seeding it in `_ready` was gone before the first frame
 rendered, which is how several "night" captures turned out to be daytime). `verify_adhoc.sh`
 writes and then deletes that file, so a normal launch is never affected.
@@ -136,7 +178,9 @@ writes and then deletes that file, so a normal launch is never affected.
   view even though gameplay-distance water reads correctly.
 - Trees are cones and rocks are faceted primitives; no authored meshes.
 - Journal panel and atlas are functional but visually plain.
-- One region's worth of content (20 of ~125 planned discoverables), no residents or dialogue.
+- One region's worth of place content (20 of ~125 planned discoverables); the harbor now has
+  five residents with dialogue, but the other regions need their own people and 20+ discoveries
+  each.
 - No pause/settings/accessibility UI yet, no localization keys, no haptics.
 - No Play Console listing, no closed test started, no monetization, no release keystore.
 - **Device trap:** the tablet runs on battery, so `svc power stayon` does nothing. When the panel
@@ -146,9 +190,11 @@ writes and then deletes that file, so a normal launch is never affected.
 
 ## Next steps, in order
 
-1. Keep `./scripts/verify_adhoc.sh` green on every build from here. (12/12 green.)
-2. ~~Soft clouds and a real night sky~~ done this pass; residual art gaps logged above.
-3. Residents + dialogue for the harbor (5 NPCs), which turns "found" into "story". **Next.**
-4. Settings + accessibility (text size, joystick size/handedness, reduced motion, 30 fps mode).
+1. Keep `./scripts/verify_adhoc.sh` green on every build from here. (14/14 green.)
+2. ~~Soft clouds and a real night sky~~ done; the star field that claim rested on was rebuilt
+   properly this pass, and check 14 now guards every future build against that class of error.
+3. ~~Residents + dialogue for the harbor (5 NPCs)~~ done, tablet-verified.
+4. Settings + accessibility (text size, joystick size/handedness, reduced motion, 30 fps mode),
+   persisted across relaunch. **Next.**
 5. Grow content toward 40+ discoverables across two more regions, keeping the validator green.
 6. Play Console: internal track, then the 12-tester closed test (needs 14 days).

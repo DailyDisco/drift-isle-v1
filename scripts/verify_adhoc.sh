@@ -4,6 +4,9 @@ set -u
 cd "$(git rev-parse --show-toplevel)"
 S=${DEVICE:-TABLET_SERIAL}; PKG=com.craftdigital.driftisle; D=$(dirname "$0")
 L=$D/hermes-verify-driftisle.log; fail=0; note(){ echo "  $1"; }
+# One script error per frame fills the default logcat ring in seconds and the evidence from
+# the checks below scrolls out of it, so give the buffer room to keep the whole run.
+adb -s "$S" logcat -G 16M >/dev/null 2>&1
 echo "[1] content + script parse validation"
 ./scripts/validate.sh >/dev/null 2>&1 && note "PASS validate.sh" || { note "FAIL validate.sh"; fail=1; }
 echo "[2] traversal: climb a cliff, then glide (desktop demo)"
@@ -52,6 +55,8 @@ SZ=$(stat -f %z "$D/hermes-verify-driftisle.png" 2>/dev/null || echo 0); [ "$SZ"
 echo "[11] night sky on device: pinned clock, 100+ stars, moon in a cleared lane"
 # Dev args go through user://dev_args.txt (see World._dev_args): Android 16 refuses
 # `am start` on the non-exported Godot activity, so intent extras are not an option.
+# Evidence images go into docs/ as JPEG: a raw tablet PNG is ~4 MB, and three of them per
+# feature would bury the repo. Quality 88 keeps HUD text crisp in review.
 wake() {
 	# A tablet that has dropped its panel (it is on battery, so `svc power stayon` does not
 	# apply) keeps answering adb and keeps compositing the LAST frame to screencap. Every
@@ -63,13 +68,26 @@ wake() {
 	adb -s "$S" shell wm dismiss-keyguard >/dev/null; sleep 1
 }
 display_live() {
-	adb -s "$S" exec-out screencap -p > /tmp/live_a.png
-	adb -s "$S" shell input swipe 2200 900 2100 900 200 >/dev/null; sleep 1
-	adb -s "$S" exec-out screencap -p > /tmp/live_b.png
-	local n; n=$(magick compare -metric AE -fuzz 5% /tmp/live_a.png /tmp/live_b.png null: 2>&1 | grep -oE "^[0-9]+" || echo 0)
-	[ "${n:-0}" -gt 5000 ]
+	# Same pass condition every time (a drag must move the frame), but sampled up to three
+	# times: right after a wake the activity is still resuming, and one still sample is a
+	# flaky failure rather than evidence of a dead panel.
+	local tries=0 n
+	while [ $tries -lt 3 ]; do
+		tries=$((tries+1))
+		adb -s "$S" exec-out screencap -p > /tmp/live_a.png
+		adb -s "$S" shell input swipe 2200 900 2100 900 200 >/dev/null; sleep 1
+		adb -s "$S" exec-out screencap -p > /tmp/live_b.png
+		n=$(magick compare -metric AE -fuzz 5% /tmp/live_a.png /tmp/live_b.png null: 2>&1 | grep -oE "^[0-9]+" || echo 0)
+		[ "${n:-0}" -gt 5000 ] && return 0
+		note "  panel sample $tries did not move (${n:-0} px); waking again"
+		adb -s "$S" shell input keyevent KEYCODE_WAKEUP >/dev/null; sleep 1
+		adb -s "$S" shell wm dismiss-keyguard >/dev/null; sleep 3
+	done
+	return 1
 }
-devargs() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'echo \"$1\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
+# pm clear deletes files/, and the game only creates it on its first run, so make sure the
+# directory exists before writing the dev-arg channel into it.
+devargs() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
 wake
 devargs "--lookmoon --hour 24.0"
 if display_live; then note "PASS tablet panel is live (drag moved the frame)"; else note "FAIL tablet panel is not updating: refusing to judge stale pixels"; fail=1; fi
@@ -94,6 +112,75 @@ DFPS=$(grep -o 'fps=[0-9]*' "$L.6" | tail -1 | cut -d= -f2)
 [ "${DFPS:-0}" -ge 50 ] && note "PASS day fps=$DFPS with the new sky" || { note "FAIL day fps=${DFPS:-none}"; fail=1; }
 ./scripts/check_frame.sh day build/tab_day_check.png | sed 's/^/  /' | sed 's/$/ (ramp + stars off)/'
 ./scripts/check_frame.sh day build/tab_day_check.png >/dev/null || { note "FAIL day frame regressed"; fail=1; }
+echo "[13] harbor residents: talk by touch, lines advance, journal lists them, save keeps them"
+wake
+devargs "--npc 0 --hour 12.0"
+adb -s "$S" exec-out screencap -p > build/tab_npc_base.png
+adb -s "$S" logcat -d -s godot:V > "$L.7" 2>/dev/null
+grep -q 'NPCS built=5' "$L.7" && note "PASS 5 residents placed" || { note "FAIL residents not placed"; fail=1; }
+grep -q 'NPC near res_' "$L.7" && note "PASS resident detected in earshot ($(grep -o 'NPC near res_[a-z]* dist=[0-9.]*' "$L.7" | tail -1))" || { note "FAIL no resident nearby to talk to"; fail=1; }
+# The engine reports where the button actually landed after the HUD stretch, in window
+# pixels. Deriving it from `wm size` was tried first and missed: the base HUD space is
+# 1280x720 stretched with aspect=expand, and wm size reports the portrait panel.
+SZ=$(adb -s "$S" shell wm size | tail -1 | grep -oE '[0-9]+x[0-9]+' | tail -1)
+SW=${SZ%x*}; SH=${SZ#*x}
+if [ "$SH" -gt "$SW" ]; then T=$SW; SW=$SH; SH=$T; fi
+TP=$(grep -o 'TALKPOINT [0-9]* [0-9]*' "$L.7" | tail -1)
+TX=$(echo "$TP" | awk '{print $2}'); TY=$(echo "$TP" | awk '{print $3}')
+if [ -z "${TX:-}" ]; then note "FAIL engine never reported the TALK button position"; fail=1; TX=0; TY=0; fi
+[ "$TX" -gt 0 ] && [ "$TX" -lt "$SW" ] && [ "$TY" -gt 0 ] && [ "$TY" -lt "$SH" ] && note "PASS talk point inside the panel ($TX,$TY of $SW x $SH)" || { note "FAIL talk point outside the panel ($TX,$TY of $SW x $SH)"; fail=1; }
+adb -s "$S" shell input tap $TX $TY; sleep 2
+adb -s "$S" logcat -d -s godot:V > "$L.8" 2>/dev/null
+grep -q 'NPC open res_' "$L.8" && note "PASS tap opened a conversation" || { note "FAIL tap at $TX,$TY did not open dialogue"; fail=1; }
+adb -s "$S" exec-out screencap -p > build/tab_npc_open.png
+# Sample the band the dialogue panel occupies (upper middle) and require a large change, so
+# a tap that only woke a button cannot count as the panel having drawn.
+PANEL=$(magick build/tab_npc_base.png -crop "$((SW*60/100))x$((SH*35/100))+$((SW*18/100))+$((SH*5/100))" +repage /tmp/panel_a.png; magick build/tab_npc_open.png -crop "$((SW*60/100))x$((SH*35/100))+$((SW*18/100))+$((SH*5/100))" +repage /tmp/panel_b.png; magick compare -metric AE -fuzz 8% /tmp/panel_a.png /tmp/panel_b.png null: 2>&1 | grep -oE "^[0-9]+" || echo 0)
+[ "${PANEL:-0}" -gt 40000 ] && note "PASS dialogue panel drew over the world (${PANEL} px changed)" || { note "FAIL dialogue panel not visible (${PANEL:-0} px changed)"; fail=1; }
+magick build/tab_npc_open.png -quality 88 docs/tablet-npc-dialogue.jpg
+# One tap opens the conversation on line 1, so four more are needed: lines 2, 3, 4, then the
+# tap that closes it and records the meeting.
+for i in 1 2 3 4; do adb -s "$S" shell input tap $TX $TY; sleep 1.4; done
+adb -s "$S" logcat -d -s godot:V > "$L.9" 2>/dev/null
+MET1=$(grep -o 'NPC met res_[a-z]* total=1/5' "$L.9" | tail -1)
+[ -n "$MET1" ] && note "PASS four taps finished the conversation and met the resident" || { note "FAIL conversation never completed ($(grep -o 'NPC line res_[a-z]* [0-9]*/[0-9]*' "$L.9" | tail -1))"; fail=1; }
+# The journal only builds its list when it is opened, so open it with the same touch a
+# player would use, then read both the engine's count and the frame it drew.
+JP=$(grep -o 'UPOINT journal=[0-9]*,[0-9]*' "$L.7" | tail -1 | grep -oE '[0-9]+,[0-9]+' | tail -1)
+JX=${JP%,*}; JY=${JP#*,}
+[ -n "${JX:-}" ] && note "PASS journal button reported by the engine at $JX,$JY" || { note "FAIL engine never reported the JOURNAL button"; fail=1; JX=0; JY=0; }
+adb -s "$S" shell input tap $JX $JY; sleep 2
+adb -s "$S" exec-out screencap -p > build/tab_npc_journal.png
+adb -s "$S" logcat -d -s godot:V > "$L.9b" 2>/dev/null
+grep -q 'JOURNAL residents listed=5 met=1' "$L.9b" && note "PASS journal lists the resident you met" || { note "FAIL journal did not list the meeting ($(grep -o 'JOURNAL residents listed=[0-9]* met=[0-9]*' "$L.9b" | tail -1))"; fail=1; }
+# All five, plus the journal open on screen, then a clean relaunch to prove the save kept it.
+devargs "--npc 0 --meetall --journal --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.10" 2>/dev/null
+# Count *conversations*, not "met" lines: the resident you already met by hand above reopens
+# and advances but is not met a second time, so a met-line count of 4 was correct behaviour
+# and a wrong gate. Five distinct conversations plus a final met=5 is the real requirement.
+OPENED=$(grep -o 'NPC open res_[a-z]*' "$L.10" | sort -u | wc -l | tr -d ' ')
+[ "$OPENED" -eq 5 ] && note "PASS all 5 residents have working dialogue (5 distinct conversations)" || { note "FAIL only $OPENED of 5 residents opened a conversation"; fail=1; }
+grep -q 'NPC met res_[a-z]* total=5/5' "$L.10" && note "PASS met count reached 5 of 5" || { note "FAIL met count never reached 5/5"; fail=1; }
+grep -q 'JOURNAL residents listed=5 met=5' "$L.10" && note "PASS journal shows 5 of 5 met" || { note "FAIL journal count wrong"; fail=1; }
+JR=$(magick compare -metric AE -fuzz 8% -crop "$((SW*40/100))x$((SH*70/100))+$((SW*30/100))+$((SH*10/100))" +repage build/tab_npc_journal.png build/tab_npc_open.png null: 2>&1 | grep -oE "^[0-9]+" || echo 0)
+[ "${JR:-0}" -gt 40000 ] && note "PASS journal panel is on screen with the resident list (${JR} px differ)" || { note "FAIL journal not visible (${JR:-0} px)"; fail=1; }
+magick build/tab_npc_journal.png -quality 88 docs/tablet-npc-journal.jpg
+adb -s "$S" shell input tap $JX $JY; sleep 1
+devargs ""
+adb -s "$S" logcat -d -s godot:V > "$L.11" 2>/dev/null
+grep -q 'WORLD READY .*met=5' "$L.11" && note "PASS residents survive a relaunch (save has met=5)" || { note "FAIL met count not restored ($(grep -o 'WORLD READY [a-z=0-9 /]*' "$L.11" | tail -1))"; fail=1; }
+
+echo "[14] no script errors anywhere in the captured device logs"
+ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
+if [ "${ERRS:-1}" -eq 0 ]; then
+  note "PASS device logs are free of script errors"
+else
+  note "FAIL ${ERRS} script-error lines from the build on the tablet"
+  cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.10" "$L.11" 2>/dev/null | grep -hoE '(SCRIPT ERROR|Invalid assignment).*' | sort | uniq -c | sort -rn | head -4 | sed 's/^/    /'
+  fail=1
+fi
+
 adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'rm -f files/dev_args.txt'" >/dev/null 2>&1
 note "dev_args cleared; app left installed and pinned to normal time"
 

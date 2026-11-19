@@ -312,6 +312,18 @@ var star_mat: ShaderMaterial
 var moon_dir := Vector3.UP
 var sun_dir_v := Vector3.UP
 var _dev_aim_moon := false
+var _dev_npc := -1
+var _dev_tp := 0.0
+var _dev_meet_all := false
+var _dev_journal := false
+var _dev_talk := false
+# Harbor residents: {node, res, y0, phase, mark}. talk_res is whoever is in earshot,
+# talk_line is the line currently on screen.
+var residents: Array = []
+var talk_res = null
+var talk_line := 0
+var _talk_guard := -999999
+var near_id := ""
 var _dev_hour := 0.0
 var _dev_clock_shown := false
 var sun_disc: MeshInstance3D
@@ -434,11 +446,31 @@ func _ready() -> void:
 		c2.look_at(c2.global_position + look, Vector3.UP)
 		c2.fov = 62.0
 		c2.current = true
+	if ua.has("--meetall"):
+		# Drives every resident through the same meet path the touch button uses, so the
+		# device gate can prove all five have dialogue and persist, without five walks.
+		_dev_meet_all = true
+	if ua.has("--journal"):
+		_dev_journal = true
+	if ua.has("--talk"):
+		# Opens a conversation and leaves it up, so a still frame can show the panel.
+		_dev_talk = true
+	var ni := ua.find("--npc")
+	if ni >= 0 and ua.size() > ni + 1:
+		# Drop the player within earshot of resident N: the talk button is only reachable
+		# by walking to someone, and the gate must not depend on pathfinding.
+		_dev_npc = int(ua[ni + 1])
+		_dev_tp = 0.8
 	if ua.has("--lookmoon"):
 		# Aim the real gameplay camera at the moon: the night check needs a device frame
 		# that actually contains it, and on device the only camera is this rig.
 		_dev_aim_moon = true
-	print("WORLD READY found=%d total=%d loaded=%s hour=%.2f player=%s" % [SaveService.found_count(), SaveService.total_count(), str(loaded), _hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS), str(player.global_position)])
+	_build_residents()
+	if _dev_meet_all:
+		_meet_all()
+	if _dev_journal:
+		ui.open_journal()
+	print("WORLD READY found=%d total=%d met=%d loaded=%s hour=%.2f player=%s" % [SaveService.found_count(), SaveService.total_count(), SaveService.met_count(), str(loaded), _hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS), str(player.global_position)])
 	var terr := get_node_or_null("terrain")
 	if terr != null:
 		print("TERRAIN aabb=%s surf=%d" % [str(terr.mesh.get_aabb()), terr.mesh.get_surface_count()])
@@ -956,9 +988,12 @@ func _build_sky() -> void:
 	clouds_a = _build_clouds(40, 104.0, 460.0, 0.94)
 	clouds_b = _build_clouds(24, 196.0, 620.0, 0.6)
 	if clouds_a != null:
-		clouds_a.render_priority = -15   # far deck behind the near one, both behind props
+		# GeometryInstance3D has no render_priority (that one is on Material); sorting_offset
+		# is the 3D knob, and getting it wrong aborts this function with a script error,
+		# which is how the clouds ended up unlit in the last device run.
+		clouds_a.sorting_offset = -15.0   # far deck behind the near one, both behind props
 	if clouds_b != null:
-		clouds_b.render_priority = -16
+		clouds_b.sorting_offset = -16.0
 
 
 ## 2200 soft points over the upper hemisphere, one mesh, one draw call. The old field was
@@ -1000,7 +1035,7 @@ func _build_star_field() -> void:
 	# Transparent objects sort by distance, and this mesh is centred on the player, so
 	# without an explicit priority it draws after the cloud puffs and paints stars on top
 	# of them. Sky things go first.
-	mi.render_priority = -20
+	mi.sorting_offset = -20.0
 	mi.cast_shadow = MeshInstance3D.SHADOW_CASTING_SETTING_OFF
 	mi.custom_aabb = AABB(Vector3(-900, -900, -900), Vector3(1800, 1800, 1800))
 	add_child(mi)
@@ -1237,6 +1272,19 @@ func _process(delta: float) -> void:
 	player.cam_yaw = rig.get_yaw()
 	rig.target = player.global_position
 
+	if _dev_tp > 0.0:
+		# Held for most of a second: the restored save position lands after _ready, so a
+		# one-frame teleport can be overwritten by it.
+		_dev_tp -= delta
+		if _dev_npc >= 0 and _dev_npc < residents.size():
+			var rp: Vector3 = residents[_dev_npc].node.global_position
+			player.global_position = rp + Vector3(0.0, 0.0, 2.4)
+			rig.face_dir((rp - player.global_position))
+	_update_residents(delta)
+	if _dev_talk and talk_res != null:
+		_dev_talk = false
+		on_talk_pressed()
+
 	# Rabbits wander; proximity discovers them.
 	for c in creature_nodes:
 		var t2 := world_time * 0.22 + float(c.phase)
@@ -1413,7 +1461,10 @@ func _stars_in_view() -> int:
 	## and reported 0 stars in a sky full of them, and a gate that can silently collapse to
 	## zero is worthless. Cone on the vertical FOV, padded by the aspect so corners count.
 	var cam := get_viewport().get_camera_3d()
-	if cam == null or _star_dirs.is_empty():
+	# Count nothing unless the star mesh is actually in the scene and drawn. A CPU-side list
+	# of intended star directions is not evidence of stars on screen: the last device run
+	# reported 593 of them while the mesh was never added, and the gate passed anyway.
+	if cam == null or _star_dirs.is_empty() or stars == null or not stars.visible:
 		return 0
 	var fwd := -cam.global_transform.basis.z.normalized()
 	var vp := get_viewport()
@@ -1529,3 +1580,156 @@ func _unhandled_input(ev: InputEvent) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		SaveService.save_now()
+
+
+## Five named regulars stand on the harbor. They are built from the same primitives as the
+## rest of the island's props so they match the existing look, they take the sun and the
+## moon light like anything else, and each carries a small warm mark until you have met them.
+func _build_residents() -> void:
+	residents.clear()
+	var i := 0
+	for r in Island.RESIDENTS:
+		var p := Island.snap_to_land(float(r.x), float(r.z), 1.4, 22.0)
+		if is_inf(p.x):
+			push_warning("resident %s has no ground; skipped" % String(r.id))
+			continue
+		var n := _make_villager(r)
+		n.position = p
+		add_child(n)
+		residents.append({node = n, res = r, y0 = p.y, phase = _rng.randf() * TAU,
+			mark = n.get_meta("mark"), met = SaveService.is_met(String(r.id))})
+		if SaveService.is_met(String(r.id)):
+			residents.back().mark.visible = false
+		i += 1
+	var ids: Array[String] = []
+	for e in residents:
+		ids.append(String(e.res.id))
+	print("NPCS built=%d ids=%s" % [i, ",".join(ids)])
+
+
+func _make_villager(r: Dictionary) -> Node3D:
+	var n := Node3D.new()
+	var shirt := Color(float(r.shirt[0]), float(r.shirt[1]), float(r.shirt[2]))
+	var hat := Color(float(r.hat[0]), float(r.hat[1]), float(r.hat[2]))
+	var skin := Color(0.91, 0.76, 0.62)
+	var dark := Color(0.22, 0.18, 0.15)
+	for lx in [-0.15, 0.15]:
+		Art.mesh_node(Art.cyl(0.13, 0.15, 0.55, 8), Art.mat(dark),
+			Art.xform(Vector3(lx, 0.28, 0.0)), n)
+	Art.mesh_node(Art.cyl(0.30, 0.37, 0.78, 10), Art.mat(shirt),
+		Art.xform(Vector3(0.0, 0.95, 0.0)), n)
+	for lx in [-0.40, 0.40]:
+		Art.mesh_node(Art.cyl(0.085, 0.085, 0.62, 7), Art.mat(shirt.darkened(0.12)),
+			Art.xform(Vector3(lx, 0.98, 0.0), 0.0, 1.0, Vector3(0.0, 0.0, lx * 0.18)), n)
+	Art.mesh_node(Art.sph(0.26, 10, 7), Art.mat(skin), Art.xform(Vector3(0.0, 1.48, 0.0)), n)
+	Art.mesh_node(Art.cyl(0.42, 0.42, 0.05, 12), Art.mat(hat),
+		Art.xform(Vector3(0.0, 1.66, 0.0)), n)
+	Art.mesh_node(Art.cone(0.28, 0.34, 10), Art.mat(hat.darkened(0.12)),
+		Art.xform(Vector3(0.0, 1.85, 0.0)), n)
+	# The "before you are met" mark: warm, small, and clearly not a discovery crystal.
+	var mark := Art.mesh_node(Art.sph(0.13, 8, 6),
+		Art.mat(Color(1.0, 0.88, 0.55), 2.6, Color(1.0, 0.8, 0.4)),
+		Art.xform(Vector3(0.0, 2.35, 0.0)), n, false)
+	n.set_meta("mark", mark)
+	return n
+
+
+func _update_residents(delta: float) -> void:
+	var best = null
+	var best_d := 4.2
+	for e in residents:
+		var node: Node3D = e.node
+		var np: Vector3 = node.position
+		np.y = float(e.y0) + 0.05 * sin(world_time * 1.7 + float(e.phase))
+		node.position = np
+		e.mark.position.y = 2.35 + 0.10 * sin(world_time * 2.4 + float(e.phase))
+		var d := player.global_position.distance_to(np)
+		# Turn to whoever is talking to them; otherwise drift on a slow idle sway.
+		if d < 9.0:
+			var want := atan2(player.global_position.x - np.x, player.global_position.z - np.z)
+			node.rotation.y = lerp_angle(node.rotation.y, want, 3.0 * delta)
+		else:
+			node.rotation.y = lerp_angle(node.rotation.y, sin(float(e.phase)) * 0.5, 0.6 * delta)
+		if d < best_d and not ui.dialogue_open():
+			best = e
+			best_d = d
+	var id := "" if best == null else String(best.res.id)
+	if id != near_id and not ui.dialogue_open():
+		near_id = id
+		if best != null:
+			talk_res = best
+			print("NPC near %s dist=%.1f" % [id, best_d])
+		else:
+			talk_res = null
+	ui.set_talk(best != null, "" if best == null else String(best.res.name))
+
+
+## One handler for the TALK/NEXT button, the panel tap and the panel's own button, so there
+## is exactly one conversation state machine no matter where the tap came from.
+func on_talk_pressed() -> void:
+	print("TALK press dlg=%s target=%s" % [str(ui.dialogue_open()),
+		"none" if talk_res == null else String(talk_res.res.id)])
+	if ui.dialogue_open():
+		# One tap can arrive twice (a screen touch and its synthesised mouse event, or a tap
+		# that lands on both the panel and its own button), so lines must not skip. Ticks,
+		# not world_time: the --hour dev pin freezes world_time, and the first version of
+		# this guard then blocked every advance after the first line on the tablet.
+		var now := Time.get_ticks_msec()
+		if now - _talk_guard < 300:
+			return
+		_talk_guard = now
+		var r = talk_res.res
+		talk_line += 1
+		var lines: Array = r.lines
+		if talk_line >= lines.size():
+			_finish_talk()
+			return
+		ui.open_dialogue(String(r.name), String(lines[talk_line]), talk_line == lines.size() - 1)
+		print("NPC line %s %d/%d" % [String(r.id), talk_line + 1, lines.size()])
+		return
+	if talk_res == null:
+		return
+	talk_line = 0
+	var rr = talk_res.res
+	var ls: Array = rr.lines
+	ui.open_dialogue(String(rr.name), String(ls[0]), ls.size() == 1)
+	print("NPC open %s lines=%d" % [String(rr.id), ls.size()])
+
+
+func _finish_talk() -> void:
+	var r = talk_res.res
+	var id := String(r.id)
+	ui.close_dialogue()
+	if SaveService.mark_met(id):
+		talk_res.mark.visible = false
+		talk_res.met = true
+		print("NPC met %s total=%d/%d" % [id, SaveService.met_count(), Island.RESIDENTS.size()])
+		ui.show_toast("Met: " + String(r.name))
+		if SaveService.met_count() == Island.RESIDENTS.size():
+			ui.show_toast("The harbor knows your name now.")
+	else:
+		print("NPC met %s again total=%d" % [id, SaveService.met_count()])
+	near_id = ""
+	talk_res = null
+
+
+## Dev only: every resident through the same open/advance/finish path the touch button uses.
+## It drives the real state machine rather than setting save flags, which is what makes the
+## device check worth anything: a broken line list or a broken journal still fails here.
+func _meet_all() -> void:
+	var saved = talk_res
+	for e in residents:
+		talk_res = e
+		talk_line = 0
+		var r = e.res
+		var lines: Array = r.lines
+		print("NPC open %s lines=%d" % [String(r.id), lines.size()])
+		for k in range(1, lines.size()):
+			talk_line = k
+			print("NPC line %s %d/%d" % [String(r.id), k + 1, lines.size()])
+		ui.close_dialogue()
+		if SaveService.mark_met(String(r.id)):
+			e.mark.visible = false
+			print("NPC met %s total=%d/%d" % [String(r.id), SaveService.met_count(), Island.RESIDENTS.size()])
+	talk_res = saved
+	ui.close_dialogue()
