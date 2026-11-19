@@ -873,7 +873,7 @@ func set_region_legend(reg: String) -> void:
 	# a label it cannot see was filled in.
 	var txt := "%s  -  %d of %d found.  %s" % [
 		Island.region_name(reg), region_found(reg), Island.region_count(reg),
-		String(Island.REGIONS[0].blurb) if reg == "isle" else String(Island.REGIONS[1].blurb)]
+		Island.region_blurb(reg)]
 	region_legend.text = txt
 	print('ATLAS footer="%s"' % txt)
 

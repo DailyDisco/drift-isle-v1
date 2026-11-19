@@ -1,6 +1,18 @@
 # Drift Isle: build status
 
-Updated: 2026-11-19, after the soft-cloud / night-sky pass.
+Updated: 2026-11-19, after the third region and the store-prep pass.
+
+**Current state in one paragraph.** Three regions on one walkable landmass - Drift Isle (20
+discoveries), Greydown Moor (20) and Wren Hollow (21), 61 hand-written entries in total, with the
+validator refusing any region under 20 or any entry whose anchor drifts into a neighbour. Five
+harbour residents with four authored lines each, saved in the existing save file. Settings for text
+size, joystick size, handedness, reduced motion and 30 fps, applied under your finger and read back
+after a relaunch. Version 0.2 / code 2, harbour 57 fps with everything in, and `verify_adhoc.sh`
+runs 17 checks (68 PASS, EXIT=0) on the tablet. An AAB builds end to end but is debug-signed,
+because there is no release keystore: see "Play internal-track prep".
+
+The sections below are in the order they were verified, so the newest work is at the bottom and the
+summaries near the top describe the pass they were written in.
 
 ## What exists and is verified
 
@@ -54,10 +66,11 @@ Updated: 2026-11-19, after the soft-cloud / night-sky pass.
 - Mobile 3D scaling: FSR at 0.78 on the 2944x1840 tablet (`--fullres` opts out).
 
 **Core loop on the tablet (Lenovo Idea Tab Pro, serial TABLET_SERIAL), all still green:**
-- Floating touch joystick (left half) + camera drag (right half) + JUMP + JOURNAL + ATLAS.
+- Floating touch joystick (left half) + camera drag (right half) + JUMP + JOURNAL + ATLAS + SET.
 - Walk/run/jump, camera-relative movement, camera with wall pullback and calm auto-leveling.
-- 20 hand-named discoveries across Places / Views / Curios / Creatures; crystals and light shafts
-  mark them, rabbits wander and are discovered by proximity.
+- 61 hand-named discoveries across Places / Views / Curios / Creatures in three regions; crystals
+  and light shafts mark them, rabbits wander and are discovered by proximity. The journal and the
+  atlas are organised region first, and each region names itself and its own progress.
 - Fog-of-war atlas: parchment hides the island, walking punches clear patches, found items stamp
   the map, live minimap top-right, full atlas panel with a player marker.
 - Field Journal lists found entries with their text and "???" for the rest.
@@ -94,8 +107,10 @@ stub. Evidence: `docs/tablet-npc-dialogue.jpg`, `docs/tablet-npc-journal.jpg`.
 ## Verification (ad-hoc, not a test suite)
 
 `./scripts/verify_adhoc.sh` (override the device with `DEVICE=<serial>`); writes
-`hermes-verify-driftisle.log` / `.png` beside itself. All 14 green on the current build
-(EXIT=0, 2026-11-19, tablet `TABLET_SERIAL`):
+`hermes-verify-driftisle.log` / `.png` beside itself. 17 checks, all green on the current
+build (EXIT=0, 68 PASS, 2026-11-19, tablet `TABLET_SERIAL`, log `build/verify_item8d.log`). Items 1-14 are the original
+checks, 15 the moor, 16 the hollow, 17 the script-error sweep; the list below keeps the wording of
+the run it describes and the numbers come from the newest log.
 
 1. `./scripts/validate.sh` parses every script and proves all discoverables stand on ground.
 2. Traversal demo: climb gained **8.2 m**, glide fall rate **2.28 m/s** (free fall would be ~45),
@@ -113,10 +128,12 @@ stub. Evidence: `docs/tablet-npc-dialogue.jpg`, `docs/tablet-npc-journal.jpg`.
     clock is pinned (`CLOCK pinned hour=24.00`), **593 of 2200 stars in view**, and the captured
     frame passes `check_frame.sh night` and `check_frame.sh moon`: `FRAMECHECK night stars=863 moon_area=595077 zenith=0.584399 horizon=0.520873 glow_k=0.89 OK (night ramp + star blobs)`.
 12. Daytime no-regression: `check_frame.sh day` requires the sky to still brighten toward the
-    horizon **and** the star field to be provably off (cap 60 blobs); day fps=1656,1219 of 2944 x 1840. `906092 px changed`
+    horizon **and** the star field to be provably off (cap 60 blobs). Day fps=57, the day frame
+    differs from the pinned-night frame by ~0.9M px, and the panel is proven live first (a 400 px
+    camera drag must move the frame, or the run stops rather than judge stale pixels).
 13. Harbor residents: five placed, one detected in earshot, the engine reports where the TALK
-    button really is (`?`), a tap opens the dialogue, the panel provably draws over the world
-    (57), four more taps finish the conversation (`FRAMECHECK day stars=22 moon_area=30467 zenith=0.841713 horizon=0.897429 glow_k=1.07 OK (ramp + stars off)`), the JOURNAL button opens the journal
+    button really is (`TALKPOINT x y`), a tap opens the dialogue, the panel provably draws over the
+    world, four more taps finish the conversation (`FRAMECHECK day stars=22 moon_area=30467 zenith=0.841713 horizon=0.897429 glow_k=1.07 OK (ramp + stars off)`), the JOURNAL button opens the journal
     and it lists the meeting, and a clean relaunch restores `met=5`.
 14. Script-error sweep: every logcat slice captured above must contain zero `SCRIPT ERROR` /
     `Invalid assignment` / `Nonexistent function` lines.
@@ -183,7 +200,11 @@ writes and then deletes that file, so a normal launch is never affected.
   yet, and a third region does not exist.
 - Settings and accessibility exist now (see below); still no pause screen, no localization
   keys, no haptics.
-- No Play Console listing, no closed test started, no monetization, no release keystore.
+- Store prep is done as far as it goes without a human: listing copy in `docs/PLAY-LISTING.md`,
+  four fresh frames in `docs/screenshots/`, version 0.2 / code 2, and `scripts/build_aab.sh`
+  producing a 27M debug-signed AAB. What is missing is a release keystore (`keystore/release` is
+  empty in `game/export_presets.cfg`), a Play Console account, and a listing. Nothing was submitted,
+  bought, or created.
 - **Device trap:** the tablet runs on battery, so `svc power stayon` does nothing. When the panel
   sleeps, adb, logcat and fps all keep answering while `screencap` returns the *last composited
   frame*, so screenshot gates can pass on stale pixels. `verify_adhoc.sh` now wakes the panel and
@@ -270,8 +291,9 @@ the build. The device gate reads `PERF` lines out of the game's own log and fail
 harbour sample drops below 55 fps, so this number is re-measured on every future change rather than
 being a note that goes stale:
 
-- harbour, daytime, all effects on: **57 fps**, sampled twice in the run (the boot `PERF` line and
-  the daytime check after the sky relaunch). Target 55+, gate threshold 55.
+- harbour, daytime, all effects on: **57-58 fps**, sampled twice per run (the boot `PERF` line and
+  the daytime check after the sky relaunch), measured the same way on the moor build, the
+  version-0.2 build and the three-region build. Target 55+, gate threshold 55.
 - The moor was not sampled separately: the contract names the harbour, and that is what the gate
   measures. What the region adds is build-time geometry (one more height field, static meshes from
   the existing kit), not per-frame work, so it is not expected to move the number - but that is an
@@ -316,6 +338,44 @@ created and backed up outside the repo, with the passwords injected at export ti
 committed. No Play Console account was created, nothing was submitted, nothing was bought, and the
 debug-signed artifact is left in `build/` (gitignored) rather than handed round as if it were
 shippable.
+
+## Third region: Wren Hollow (verified on tablet `TABLET_SERIAL`)
+
+A low freshwater bowl on the south-west flank, thirty-two metres of its own ground with the island's
+only fresh water in the middle of it. Where Greydown Moor is upland you climb onto through one gap,
+the hollow is ground you walk down into from any side: wet floor, bracken, hazel and alder on the
+slopes, and the nine sour apples of an orchard nobody drinks the juice of. It is the third region,
+built on the same machinery as the second: `Island.REGIONS`, one `region_at()` authority, the same
+content array, the same journal and atlas - so the work was geography, twenty-one authored places
+and seven authored landmark groups, not a new code path.
+
+- Twenty-one hand-written discoveries (`region: "hollow"`), placed on two rings around the tarn -
+  eight at 16 m, thirteen at 30 m - so spacing comes from construction rather than from eyeballing a
+  map, and the one exception is said out loud in the data: the pool's own crystal is hand-set on the
+  shore, because a ring position put it sixteen metres up the bank.
+- The validator caught the collision the moment the region existed: three island entries (Standing
+  Stones, the Cloak, Pip's Rabbit) had anchors inside the new boundary. Rather than loosen the rule,
+  the region's membership radius was cut to 32 m while its flattened floor reaches 42 m, so the
+  places stand on the floor and no entry belongs to two regions.
+- Landmarks from the same kit as the harbour and the moor: a mill with its wheel gone and its sluice
+  still oiled, a staithe leaned over the water, nine stones with the cart track through the ring, a
+  cold forge, the orchard, the owl oak, a well head with a cup nobody takes, a log bridge, stones at
+  the water's edge, and 400-odd bracken puffs that sway.
+
+Device proof, one `verify_adhoc.sh` run (68 PASS, EXIT=0, 17 checks, zero `SCRIPT ERROR`):
+
+- `all three regions carry their content (11-19 05:13:55.134  4472  4517 I godot   : REGIONS isle=20 moor=20 hollow=21)`
+- the hollow's landmarks are in the scene (11-19 05:13:55.134  4472  4517 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns)
+- the game knows the player is standing in the hollow (11-19 05:13:57.785  4472  4517 I godot   : REGION here=hollow name=Wren Hollow found=0/21)
+- the hollow had nothing recorded before this walk (11-19 05:13:57.785  4472  4517 I godot   : REGION here=hollow name=Wren Hollow found=0/21)
+- a hollow discovery actually landed (2 -> 5 found)
+- the hollow looks like somewhere else (2876830 px differ from tab_set_base.png); the hollow looks like somewhere else (3485510 px differ from tab_moor.png)
+- the Field Journal lists the hollow and its progress (11-19 05:14:42.197  4662  4707 I godot   : JOURNAL regions isle=1/20 moor=1/20 hollow=3/21 rows=61)
+- the atlas names the hollow you are standing in (11-19 05:14:51.963  4844  4895 I godot   : ATLAS footer="Wren Hollow  -  3 of 21 found.  A wet, wooded bowl with the island's only fresh water in the middle of it.")
+
+Harbour frame rate with all three regions in the build: day fps=58 with the new sky.
+
+Frames: `docs/tablet-hollow.jpg` and `docs/tablet-hollow-journal.jpg`.
 
 ## Next steps, in order
 

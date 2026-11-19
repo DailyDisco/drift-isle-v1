@@ -453,6 +453,11 @@ func _ready() -> void:
 		c2.look_at(c2.global_position + look, Vector3.UP)
 		c2.fov = 62.0
 		c2.current = true
+	if ua.has("--athollow"):
+		# Stand on the hollow's mill crystal: the gate uses the content's own anchor rather than a
+		# hand-typed coordinate, so a moved discovery cannot leave the check testing empty ground.
+		_dev_at_anchor = "hollow_pool"  # the tarn shore: the frame has to show the water
+		_dev_tp = 0.9
 	if ua.has("--atmoor"):
 		# Stand exactly on the moor round tower's crystal: the gate has to prove that arriving at
 		# a moor discovery discovers it, and a hand-typed coordinate would be a second,
@@ -715,6 +720,7 @@ func _build_structures() -> void:
 	_build_windmill(anchors.windmill)
 	_build_stones(anchors.stones)
 	_build_moor()
+	_build_hollow()
 	region_boot_report()
 	_build_dock(anchors.dock)
 	_build_wreck(anchors.wreck)
@@ -1871,6 +1877,156 @@ func _build_moor() -> void:
 		tufts.append({pos = Vector3(x, h, z), s = 0.7 + float(i % 5) * 0.16, yaw = a})
 	_multi_mesh(Art.sph(0.55, 6, 4), heather, tufts, 0.25, false, false)
 	print("MOOR landmarks=%d heather=%d tufts" % [7, tufts.size()])
+
+
+## Wren Hollow's landmarks, in the same cylinder/cone/sphere kit as the harbour's and the moor's:
+## a mill with its wheel gone, a staithe leaned over the tarn, nine stones, a cold forge, nine sour
+## apple trees, an owl oak, a well head, a log bridge, and bracken, because a wet hollow is green
+## and brown before it is anything else.
+func _build_hollow() -> void:
+	var stone := Art.mat(Color(0.47, 0.47, 0.44))
+	var stone_dark := Art.mat(Color(0.33, 0.33, 0.33))
+	var wood := Art.mat(Color(0.42, 0.31, 0.21))
+	var wood_old := Art.mat(Color(0.33, 0.26, 0.19))
+	var rust := Art.mat(Color(0.45, 0.27, 0.17))
+	var leaf := _foliage_mat(Color(0.31, 0.44, 0.24), 0.55)
+	var leaf_dark := _foliage_mat(Color(0.24, 0.35, 0.20), 0.45)
+	var bracken := _foliage_mat(Color(0.30, 0.42, 0.20), 0.55)
+	var needed := ["hollow_mill", "hollow_pool", "hollow_pins", "hollow_forge", "hollow_orchard",
+		"hollow_owl", "hollow_well", "hollow_bridge", "hollow_staithe"]
+	for id in needed:
+		if not anchors.has(id):
+			printerr("HOLLOW missing anchor %s" % id)
+			return
+	# The mill: a wall, a wheel pit, a sluice, and the race still carrying water to nothing.
+	var m: Vector3 = anchors.hollow_mill
+	Art.mesh_node(Art.box(5.4, 3.0, 4.0), stone, Art.xform(m + Vector3(0, 1.5, 0)), self)
+	Art.mesh_node(Art.box(5.8, 0.35, 4.4), stone_dark,
+		Art.xform(m + Vector3(0, 3.2, 0), 0.0, 0.0, Vector3(0.0, 0.0, 0.10)), self)
+	Art.mesh_node(Art.box(1.2, 2.0, 0.3), wood, Art.xform(m + Vector3(-1.1, 1.0, 2.06)), self)
+	Art.mesh_node(Art.box(1.6, 0.28, 0.4), stone_dark, Art.xform(m + Vector3(-1.1, 2.15, 2.06)), self)
+	# The wheel stands off the road side, turned through 90 degrees so its face is visible from the
+	# approach, with paddles on the rim and spokes across the face - a box with a disc bolted to it
+	# is not a mill, which is exactly what the first device frame showed.
+	var wheel := Node3D.new()
+	wheel.position = m + Vector3(3.3, 1.7, 0.0)
+	add_child(wheel)
+	# The wheel's face is the node's YZ plane: an axle along X, spokes spun about X, paddles on
+	# the rim. A box with a disc bolted to it is not a mill, which is what the first frame showed.
+	Art.mesh_node(Art.cyl(0.28, 0.28, 1.2, 8), wood_old,
+		Art.xform(Vector3.ZERO, 0.0, 1.0, Vector3(0.0, 0.0, PI * 0.5)), wheel)
+	for i in 4:
+		var a := float(i) / 4.0 * PI
+		Art.mesh_node(Art.box(0.13, 3.45, 0.13), wood_old,
+			Art.xform(Vector3.ZERO, 0.0, 1.0, Vector3(a, 0.0, 0.0)), wheel)
+	for i in 8:
+		var b := float(i) / 8.0 * TAU
+		Art.mesh_node(Art.box(0.14, 0.34, 0.5), wood, Art.xform(
+			Vector3(0.0, sin(b) * 1.72, cos(b) * 1.72), 0.0, 1.0,
+			Vector3(0.0, 0.0, PI * 0.5)), wheel)
+	Art.mesh_node(Art.box(0.55, 0.5, 3.4), wood_old, Art.xform(m + Vector3(2.0, 0.35, 2.8)), self)
+	# The staithe: four posts and two planks, leaned over the water at an angle nobody intended.
+	var st: Vector3 = anchors.hollow_staithe
+	for i in 4:
+		var q := st + Vector3(float(i % 2) * 3.0 - 1.5, 0.0, float(i / 2) * 2.6 - 1.3)
+		q.y = Island.height(q.x, q.z)
+		Art.mesh_node(Art.cyl(0.13, 0.15, 2.0, 6), wood_old,
+			Art.xform(q + Vector3(0, 1.0, 0), 0.0, 0.0, Vector3(0.05, 0.0, 0.06)), self)
+	Art.mesh_node(Art.box(3.6, 0.18, 1.1), wood,
+		Art.xform(st + Vector3(0, 2.0, 0.0), 0.0, 0.0, Vector3(0.0, 0.0, -0.13)), self)
+	# Nine Pins: a ring that is not quite a ring, with the gap where the cart track goes through.
+	var pn: Vector3 = anchors.hollow_pins
+	for i in 9:
+		if i == 4:
+			continue
+		var a := float(i) / 9.0 * TAU
+		var hh := 1.5 + float((i * 5) % 3) * 0.5
+		var q := pn + Vector3(cos(a) * 5.2, 0.0, sin(a) * 5.2)
+		q.y = Island.height(q.x, q.z)
+		Art.mesh_node(Art.box(0.75, hh, 0.55), stone,
+			Art.xform(q + Vector3(0, hh * 0.5, 0), a * 0.6, 1.0, Vector3(0.04, 0.0, 0.03)), self)
+	# The cold forge: a chimney, an anvil, and a heap of slag rusted into one grey cake.
+	var f: Vector3 = anchors.hollow_forge
+	Art.mesh_node(Art.box(1.5, 3.4, 1.5), stone_dark, Art.xform(f + Vector3(0, 1.7, 0)), self)
+	Art.mesh_node(Art.box(2.4, 0.7, 1.1), stone_dark, Art.xform(f + Vector3(0, 0.35, 2.2)), self)
+	Art.mesh_node(Art.box(0.9, 0.5, 0.4), rust, Art.xform(f + Vector3(0, 0.95, 2.2)), self)
+	Art.mesh_node(Art.sph(1.1, 6, 4), rust, Art.xform(
+		f + Vector3(2.4, 0.25, 0.6), 0.0, 1.4, Vector3(1.0, 0.45, 1.0)), self)
+	# The Wren Orchard: nine sour apples, each one cropped every September by somebody.
+	var o: Vector3 = anchors.hollow_orchard
+	for i in 9:
+		var a := float(i) * 2.399963
+		var rr := 3.0 + sqrt(float(i) / 9.0) * 7.5
+		var q := o + Vector3(cos(a) * rr, 0.0, sin(a) * rr)
+		q.y = Island.height(q.x, q.z)
+		Art.mesh_node(Art.cyl(0.20, 0.30, 1.7, 6), wood_old, Art.xform(q + Vector3(0, 0.85, 0)), self)
+		Art.mesh_node(Art.sph(1.15, 7, 5), leaf, Art.xform(q + Vector3(0, 2.3, 0), a, 1.0,
+			Vector3(1.0, 0.85, 1.0)), self)
+		Art.mesh_node(Art.sph(0.13, 5, 4), Art.mat(Color(0.62, 0.20, 0.16)),
+			Art.xform(q + Vector3(0.55, 2.05, 0.35)), self)
+	# The owl oak: one big split trunk with a boarded box in the split.
+	var ow: Vector3 = anchors.hollow_owl
+	Art.mesh_node(Art.cyl(0.75, 1.05, 4.6, 8), wood_old, Art.xform(ow + Vector3(0, 2.3, 0)), self)
+	Art.mesh_node(Art.cyl(0.30, 0.42, 2.6, 6), wood_old,
+		Art.xform(ow + Vector3(0.9, 4.4, 0.2), 0.0, 0.0, Vector3(0.0, 0.0, -0.6)), self)
+	Art.mesh_node(Art.sph(2.3, 8, 6), leaf_dark,
+		Art.xform(ow + Vector3(0, 5.4, 0), 0.0, 1.0, Vector3(1.1, 0.8, 1.1)), self)
+	Art.mesh_node(Art.box(0.8, 1.0, 0.5), wood, Art.xform(ow + Vector3(0.25, 3.1, 0.55)), self)
+	# The well head: a stone lip, a post, and a tin cup on a string nobody takes.
+	var wl: Vector3 = anchors.hollow_well
+	Art.mesh_node(Art.cyl(0.95, 1.05, 0.6, 10), stone, Art.xform(wl + Vector3(0, 0.3, 0)), self)
+	Art.mesh_node(Art.cyl(0.10, 0.12, 1.7, 5), wood, Art.xform(wl + Vector3(0.95, 0.85, 0)), self)
+	Art.mesh_node(Art.box(1.9, 0.12, 0.14), wood, Art.xform(wl + Vector3(0, 1.62, 0)), self)
+	Art.mesh_node(Art.cyl(0.16, 0.13, 0.24, 6), rust, Art.xform(wl + Vector3(-0.5, 1.25, 0)), self)
+	# The log bridge: one tree over the outflow, half a foot above the water.
+	var bg: Vector3 = anchors.hollow_bridge
+	var dirn := (Island.HOLLOW - Vector2(bg.x, bg.z)).normalized()
+	var y := Island.height(bg.x, bg.z)
+	Art.mesh_node(Art.cyl(0.26, 0.26, 5.2, 7), wood_old, Art.xform(
+		Vector3(bg.x, y + 0.32, bg.z), 0.0, atan2(dirn.x, dirn.y), Vector3(PI * 0.5, 0.0, 0.0)), self)
+	for k in 2:
+		var q := bg + Vector3(dirn.x, 0.0, dirn.y) * (2.2 if k == 0 else -2.2)
+		q.y = Island.height(q.x, q.z)
+		Art.mesh_node(Art.cyl(0.14, 0.16, 1.2, 5), wood_old, Art.xform(q + Vector3(0, 0.6, 0)), self)
+	# The tarn shore: stones where the water meets peat, so the pool reads as a edge and not a hole.
+	for i in 14:
+		var a := float(i) / 14.0 * TAU
+		var rr := Island.HOLLOW_POND_R + 1.1 + float(i % 3) * 0.8
+		var sx := Island.HOLLOW_POND.x + cos(a) * rr
+		var sz := Island.HOLLOW_POND.y + sin(a) * rr
+		var hh := Island.height(sx, sz)
+		if hh < 0.15:
+			continue
+		Art.mesh_node(Art.sph(0.5, 6, 4), stone,
+			Art.xform(Vector3(sx, hh + 0.08, sz), a, 0.8 + float(i % 3) * 0.2), self)
+	# Alder carr: dark crowns on the wet ground ringing the tarn, so the middle of the hollow is
+	# wood and water and you cannot see across it.
+	var carr := []
+	for i in 150:
+		var a := float(i) * 2.399963
+		var rr := Island.HOLLOW_POND_R + 3.0 + sqrt(float(i) / 150.0) * 13.0
+		var x := Island.HOLLOW_POND.x + cos(a) * rr
+		var z := Island.HOLLOW_POND.y + sin(a) * rr
+		var h := Island.height(x, z)
+		if h < 0.2 or h > 5.0 or Island.slope(x, z) > 1.0:
+			continue
+		carr.append({pos = Vector3(x, h, z), s = 0.85 + float(i % 4) * 0.22, yaw = a})
+	_multi_mesh(Art.sph(1.5, 7, 5), leaf_dark, carr, 1.7, true, true)
+	# Bracken, because a hollow you cannot see across is a hollow you want to walk into.
+	var tufts := []
+	for i in 900:
+		var a := float(i) * 2.399963
+		var rr := sqrt(float(i) / 900.0) * 36.0
+		var x := Island.HOLLOW.x + cos(a) * rr
+		var z := Island.HOLLOW.y + sin(a) * rr
+		if Vector2(x - Island.HOLLOW_POND.x, z - Island.HOLLOW_POND.y).length() < Island.HOLLOW_POND_R + 1.0:
+			continue
+		var h := Island.height(x, z)
+		if h < 0.9 or Island.slope(x, z) > 1.2:
+			continue
+		tufts.append({pos = Vector3(x, h, z), s = 0.7 + float(i % 5) * 0.18, yaw = a})
+	_multi_mesh(Art.cone(0.42, 1.1, 5), bracken, tufts, 0.45, false, true)
+	print("HOLLOW landmarks=%d bracken=%d tufts alder=%d crowns" % [9, tufts.size(), carr.size()])
 
 
 ## Region membership is checked every frame from the player's feet, because that is the only

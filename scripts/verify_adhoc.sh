@@ -299,20 +299,79 @@ AP=$(grep 'UPOINT ' "$L.20b" | tail -1 | grep -o 'atlas=[0-9]*,[0-9]*' | cut -d=
 if [ -n "$AP" ]; then
   adb -s "$S" shell input tap ${AP%,*} ${AP#*,}; sleep 2
   adb -s "$S" logcat -d -s godot:V > "$L.21" 2>/dev/null
+  # Exactly this slice and no others: reading the later hollow slices as well let another region's
+  # atlas footer satisfy the moor's check, which is how this line failed once already.
   AFOOT=$(grep 'ATLAS footer=' "$L.21" | tail -1)
   echo "$AFOOT" | grep -q 'Greydown Moor' && note "PASS the atlas names the region you are in and how much you know ($AFOOT)" || { note "FAIL atlas footer never named the moor ($AFOOT)"; fail=1; }
+  echo "$AFOOT" | grep -q 'wet, wooded bowl' && { note "FAIL atlas footer quotes the hollow's blurb on the moor ($AFOOT)"; fail=1; } || note "PASS the moor footer carries the moor's own description"
 else
   note "FAIL engine never reported the ATLAS button for the moor check"; fail=1
 fi
 devargs ""
 
-echo "[16] no script errors anywhere in the captured device logs"
-ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.21" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
+echo "[16] third region: Wren Hollow is walkable, discoverable, journaled and mapped"
+wake
+devargs "--athollow --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.22" 2>/dev/null
+RC3=$(grep 'REGIONS ' "$L.22" | tail -1)
+grep -q 'REGIONS isle=20 moor=20 hollow=21' "$L.22" && note "PASS all three regions carry their content ($RC3)" || { note "FAIL region counts at boot are not isle=20 moor=20 hollow=21 ($RC3)"; fail=1; }
+HLAND=$(grep 'HOLLOW landmarks=' "$L.22" | tail -1)
+grep -q 'HOLLOW landmarks=' "$L.22" && note "PASS the hollow's landmarks are in the scene ($HLAND)" || { note "FAIL hollow landmarks never built ($HLAND)"; fail=1; }
+RGN3=$(grep 'REGION here=hollow' "$L.22" | tail -1)
+[ -n "$RGN3" ] && note "PASS the game knows the player is standing in the hollow ($RGN3)" || { note "FAIL entering the hollow was never detected; the teleport may have landed off the map ($RGN3)"; fail=1; }
+G3=$(grep -o 'WORLD READY found=[0-9]*' "$L.22" | head -1 | cut -d= -f2)
+grep -q 'REGION here=hollow.*found=0/21' "$L.22" && note "PASS the hollow had nothing recorded before this walk ($RGN3)" || { note "FAIL the hollow was already partly recorded, so the walk proves nothing ($RGN3)"; fail=1; }
+sleep 6
+adb -s "$S" logcat -d -s godot:V > "$L.23" 2>/dev/null
+H1=$(grep -o 'found=[0-9]*' "$L.23" | tail -1 | cut -d= -f2)
+if [ -z "$G3" ]; then note "FAIL no boot discovery baseline in the hollow log"; fail=1
+elif [ "${H1:-0}" -gt "$G3" ]; then note "PASS a hollow discovery actually landed ($G3 -> $H1 found)"
+else note "FAIL nothing was discovered in the hollow ($G3 -> $H1 found)"; fail=1; fi
+adb -s "$S" exec-out screencap -p > build/tab_hollow.png
+for BASE in build/tab_set_base.png build/tab_moor.png; do
+  HD=$(magick compare -metric AE -fuzz 8% "$BASE" build/tab_hollow.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
+  [ "${HD:-0}" -gt 200000 ] && note "PASS the hollow looks like somewhere else ($HD px differ from $(basename "$BASE"))" || { note "FAIL the hollow frame is nearly identical to $BASE (${HD:-0} px); that is not a distinct region"; fail=1; }
+done
+magick build/tab_hollow.png -quality 88 docs/tablet-hollow.jpg
+# Journal first, from the clean HUD, then a second relaunch for the atlas: an open panel swallows
+# the next tap, and the first version of this check tapped atlas before journal and failed on it.
+devargs "--athollow --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.24" 2>/dev/null
+JP3=$(grep 'UPOINT ' "$L.24" | tail -1 | grep -o 'journal=[0-9]*,[0-9]*' | cut -d= -f2)
+if [ -n "$JP3" ]; then
+  adb -s "$S" shell input tap ${JP3%,*} ${JP3#*,}; sleep 2
+  adb -s "$S" logcat -d -s godot:V > "$L.26" 2>/dev/null
+  J3=$(grep 'JOURNAL regions' "$L.26" | tail -1)
+  echo "$J3" | grep -q 'hollow=[1-9]' && note "PASS the Field Journal lists the hollow and its progress ($J3)" || { note "FAIL journal does not show a recorded hollow discovery ($J3)"; fail=1; }
+  adb -s "$S" exec-out screencap -p > build/tab_hollow_journal.png
+  magick build/tab_hollow_journal.png -quality 88 docs/tablet-hollow-journal.jpg
+else
+  note "FAIL engine never reported the JOURNAL button for the hollow check"; fail=1
+fi
+# A second relaunch: the journal panel would otherwise eat the atlas tap.
+devargs "--athollow --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.27" 2>/dev/null
+AP3=$(grep 'UPOINT ' "$L.27" | tail -1 | grep -o 'atlas=[0-9]*,[0-9]*' | cut -d= -f2)
+if [ -n "$AP3" ]; then
+  adb -s "$S" shell input tap ${AP3%,*} ${AP3#*,}; sleep 2
+  adb -s "$S" logcat -d -s godot:V > "$L.28" 2>/dev/null
+  AF3=$(grep 'ATLAS footer=' "$L.28" | tail -1)
+  echo "$AF3" | grep -q 'Wren Hollow' && note "PASS the atlas names the hollow you are standing in ($AF3)" || { note "FAIL atlas footer does not name Wren Hollow while standing in it ($AF3)"; fail=1; }
+  # The blurb has to belong to the region being named: a lookup by array position once handed
+  # Wren Hollow the moor's description, and the footer printed it straight onto the screen.
+  echo "$AF3" | grep -q 'Heather upland' && { note "FAIL atlas footer quotes another region's blurb in the hollow ($AF3)"; fail=1; } || note "PASS the hollow footer carries the hollow's own description"
+else
+  note "FAIL engine never reported the ATLAS button for the hollow check"; fail=1
+fi
+devargs ""
+
+echo "[17] no script errors anywhere in the captured device logs"
+ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.21" "$L.22" "$L.23" "$L.24" "$L.25" "$L.26" "$L.27" "$L.28" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
 if [ "${ERRS:-1}" -eq 0 ]; then
   note "PASS device logs are free of script errors"
 else
   note "FAIL ${ERRS} script-error lines from the build on the tablet"
-  cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.21" 2>/dev/null | grep -hoE '(SCRIPT ERROR|Invalid assignment).*' | sort | uniq -c | sort -rn | head -4 | sed 's/^/    /'
+  cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.21" "$L.22" "$L.23" "$L.24" "$L.25" "$L.26" "$L.27" "$L.28" 2>/dev/null | grep -hoE '(SCRIPT ERROR|Invalid assignment).*' | sort | uniq -c | sort -rn | head -4 | sed 's/^/    /'
   fail=1
 fi
 

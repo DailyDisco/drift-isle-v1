@@ -16,6 +16,12 @@ const RIM_W := 13.0                     # how thick that ridge is
 const PASS_ANGLE := 2.415               # radians: the one gap, facing the harbour side
 const LOCH := Vector2(78.0, -62.0)      # Lochan Grey
 const LOCH_R := 16.0
+## Wren Hollow: a third region, a low freshwater bowl on the south-west flank.
+const HOLLOW := Vector2(-62.0, 66.0)
+const HOLLOW_R := 32.0   # membership: the hollow's own ground, and nothing else's
+const HOLLOW_FLOOR_R := 42.0  # the flattened floor reaches past the boundary so the ring of places stands on it
+const HOLLOW_POND := Vector2(-62.0, 66.0)
+const HOLLOW_POND_R := 11.0
 const SEED := 20261118
 
 static var _noise: FastNoiseLite
@@ -63,6 +69,14 @@ static func height(x: float, z: float) -> float:
 	h += rim * smoothstep(0.30, 0.66, ang)
 	# Lochan Grey, scooped out of the moor's south side so deep that its floor is under water.
 	h -= 9.0 * clampf(1.0 - Vector2(x - LOCH.x, z - LOCH.y).length() / LOCH_R, 0.0, 1.0)
+	# Wren Hollow: the land dips to a low, gentle floor, and the pond is scooped out of the
+	# middle of it deep enough that the water finds it. Nothing here is a wall: you walk down
+	# into the hollow from any side, which is the opposite of the moor.
+	var wd := Vector2(x - HOLLOW.x, z - HOLLOW.y).length()
+	h = lerpf(h, 2.6 + hills * 0.22 + bumps * 0.7,
+		1.0 - smoothstep(20.0, HOLLOW_FLOOR_R - 2.0, wd))
+	h -= 6.0 * clampf(1.0 - Vector2(x - HOLLOW_POND.x, z - HOLLOW_POND.y).length()
+		/ HOLLOW_POND_R, 0.0, 1.0)
 	return h
 
 
@@ -103,6 +117,8 @@ static func climbable(p: Vector3) -> bool:
 static func region_at(x: float, z: float) -> String:
 	if Vector2(x - MOOR.x, z - MOOR.y).length() <= MOOR_R:
 		return "moor"
+	if Vector2(x - HOLLOW.x, z - HOLLOW.y).length() <= HOLLOW_R:
+		return "hollow"
 	return "isle"
 
 
@@ -111,6 +127,15 @@ static func region_name(id: String) -> String:
 		if String(r.id) == id:
 			return String(r.name)
 	return "Nowhere"
+
+
+static func region_blurb(region: String) -> String:
+	# Looked up by id, never by position: a hardcoded index handed Wren Hollow the moor's
+	# description as soon as a third region existed, and the atlas footer printed it.
+	for r in REGIONS:
+		if String(r.id) == region:
+			return String(r.blurb)
+	return ""
 
 
 static func region_count(region: String) -> int:
@@ -235,6 +260,69 @@ const DISCOVERABLES := [
 	{"id": "moor_fox", "name": "Verrin's Ledge", "cat": "Creatures", "region": "moor",
 		"x": 134.0, "z": -92.0, "r": 9.0,
 		"text": "The fox the lamplighter named, because it walks the rim with her and judges her step. It is always exactly one ledge ahead."},
+	{"id": "hollow_mill", "name": "The Mill i' the Hollow", "cat": "Places", "region": "hollow",
+		"x": -76.8, "z": 60.0, "r": 12.0,
+		"text": "A wheel pit with no wheel and a race still carrying water round to nothing. The sluice gate is oiled, which is the frightening part."},
+	{"id": "hollow_pool", "name": "Tarn Beck Pool", "cat": "Places", "region": "hollow",
+		"x": -74.2, "z": 61.6, "r": 12.0,
+		"text": "The island's only fresh water: twenty-two metres of open it, brown at the edges, cold enough to hurt your shins. Everything on this flank comes here to drink at dusk."},
+	{"id": "hollow_staithe", "name": "The Tilted Staithe", "cat": "Places", "region": "hollow",
+		"x": -56.0, "z": 51.2, "r": 12.0,
+		"text": "Four posts and two planks, leaned over the water at an angle nobody intended. The boats went years ago; the angle stayed."},
+	{"id": "hollow_cave", "name": "Hermit's Cave", "cat": "Places", "region": "hollow",
+		"x": -47.3, "z": 59.7, "r": 12.0,
+		"text": "A scoop in the bank with a flat stone before it and a drain scratched round the lip. Whoever lived here did not expect company but made room anyway."},
+	{"id": "hollow_orchard", "name": "The Wren Orchard", "cat": "Places", "region": "hollow",
+		"x": -47.2, "z": 72.0, "r": 12.0,
+		"text": "Nine apple trees, all of them sour, all of them still cropped every September. Nobody in the hollow drinks the juice."},
+	{"id": "hollow_owl", "name": "The Owl Oak", "cat": "Curios", "region": "hollow",
+		"x": -55.7, "z": 80.7, "r": 9.0,
+		"text": "A split trunk with a boarded box nailed into the split and a smell under the bark. Look at it too long and something above you objects."},
+	{"id": "hollow_pins", "name": "Nine Pins", "cat": "Places", "region": "hollow",
+		"x": -68.0, "z": 80.8, "r": 12.0,
+		"text": "Nine stones in a ring that is not quite a ring. The gap in the circuit is a cart track, and the cart track is older than the road."},
+	{"id": "hollow_forge", "name": "The Cold Forge", "cat": "Places", "region": "hollow",
+		"x": -76.7, "z": 72.3, "r": 12.0,
+		"text": "A chimney, an anvil, and a heap of iron slag that has rusted into one grey cake. The last horse-shoe it struck is still on a wall in the harbour."},
+	{"id": "hollow_dye", "name": "The Dye Pits", "cat": "Curios", "region": "hollow",
+		"x": -33.0, "z": 73.8, "r": 9.0,
+		"text": "Four stone troughs, still faintly blue in the seams where the rain cannot reach. There is a reason the woad grew on this side and not that."},
+	{"id": "hollow_well", "name": "The Well Head", "cat": "Curios", "region": "hollow",
+		"x": -39.9, "z": 86.3, "r": 9.0,
+		"text": "A stone lip, an iron ring, and a tin cup on a string. The string is new. The cup has never been taken."},
+	{"id": "hollow_bridge", "name": "The Log Bridge", "cat": "Places", "region": "hollow",
+		"x": -51.9, "z": 94.3, "r": 12.0,
+		"text": "One tree over the burn, half a foot above the water and about as wide as a shoulder. Everything crosses it. Nothing crosses it carrying anything."},
+	{"id": "hollow_cross", "name": "The Blind Cross", "cat": "Places", "region": "hollow",
+		"x": -66.2, "z": 95.7, "r": 12.0,
+		"text": "A carved cross with its face worn to a smooth grey nothing. Someone still kneels here: the grass in front of it is worn flat and bare."},
+	{"id": "hollow_kiln", "name": "The Runk Kiln", "cat": "Curios", "region": "hollow",
+		"x": -79.5, "z": 90.3, "r": 9.0,
+		"text": "A grass dome with a hole in its side and a scattering of blackened potatoes at the bottom. Somebody's crop, somebody's fire, nobody says whose."},
+	{"id": "hollow_shelter", "name": "The Three-Wall Shelter", "cat": "Curios", "region": "hollow",
+		"x": -88.8, "z": 79.4, "r": 9.0,
+		"text": "Three good walls and a fourth made of weather. Built by somebody who knew exactly which way the weather comes from."},
+	{"id": "hollow_hurdles", "name": "The Birch Hurdles", "cat": "Curios", "region": "hollow",
+		"x": -92.0, "z": 65.4, "r": 9.0,
+		"text": "A stack of woven hurdles cut this spring and laid this spring, waiting for a flock that grazes somewhere else now."},
+	{"id": "hollow_bell", "name": "The Bell Clog", "cat": "Curios", "region": "hollow",
+		"x": -88.3, "z": 51.5, "r": 9.0,
+		"text": "A cow bell with its clapper gone, hung on a post where the wind can practise on it. It makes a sound like a door in an empty house."},
+	{"id": "hollow_weir", "name": "The Eel Weir", "cat": "Curios", "region": "hollow",
+		"x": -78.5, "z": 41.0, "r": 9.0,
+		"text": "Wattle woven in a V across the outflow. Nobody admits to having set it. There are always eels in it."},
+	{"id": "hollow_sedge", "name": "The Sedge Flat", "cat": "Views", "region": "hollow",
+		"x": -65.0, "z": 36.2, "r": 9.0,
+		"text": "The ground goes flat and wet and the grass stands taller than your head, and the whole hollow disappears behind you like a door."},
+	{"id": "hollow_hanger", "name": "View frae the Hanger", "cat": "Views", "region": "hollow",
+		"x": -50.8, "z": 38.2, "r": 9.0,
+		"text": "The woodland runs down the steep side and stops dead at a line, and below the line you can see the whole south of the island, and the sea past it."},
+	{"id": "hollow_otter", "name": "The Otter Raak", "cat": "Creatures", "region": "hollow",
+		"x": -39.1, "z": 46.6, "r": 9.0,
+		"text": "A slide of slick mud down the bank into the pool, and prints at the bottom with the toes showing. Made last night. Made more than once."},
+	{"id": "hollow_herbag", "name": "The Herbag Rug", "cat": "Views", "region": "hollow",
+		"x": -32.7, "z": 59.4, "r": 9.0,
+		"text": "A turf raft you can stand on if you stand careful, cut through with channels of black water. It gives under your feet like a living thing breathing."},
 ]
 
 
@@ -245,6 +333,8 @@ const REGIONS := [
 	"blurb": "Lighthouse, harbour, and the peak that watches both."},
 	{"id": "moor", "name": "Greydown Moor", "x": 95.0, "z": -85.0,
 	"blurb": "Heather upland behind a single pass. Colder, quieter, older."},
+	{"id": "hollow", "name": "Wren Hollow", "x": -62.0, "z": 66.0,
+	"blurb": "A wet, wooded bowl with the island's only fresh water in the middle of it."},
 ]
 
 
