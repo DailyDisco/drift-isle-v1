@@ -275,14 +275,19 @@ void sky() {
 	// summit. Drawn from the same value noise as the milky way, so it is a few more mixes per
 	// pixel instead of another piece of geometry in a scene that is already paying for grass.
 	if (aurora_k > 0.001) {
-		float band = smoothstep(0.14, 0.50, y) * (1.0 - smoothstep(0.60, 0.96, y));
+		// A curtain, not a wash: one low bright band with a real fall-off, structure that
+		// comes from a tight threshold, and a gain that keeps the sky readable behind it.
+		// The first build drew the whole sky as one pastel flood and the count could not
+		// tell a spectacle from fog.
+		float band = smoothstep(0.10, 0.30, y) * (1.0 - smoothstep(0.42, 0.72, y));
 		float az = atan(dir.z, dir.x);
 		float c1 = n2(vec2(az * 2.4 + aurora_t * 0.05, y * 5.0 - aurora_t * 0.03));
 		float c2 = n2(vec2(az * 5.1 - aurora_t * 0.07, y * 9.0));
-		float curtain = smoothstep(0.32, 0.86, c1 * 0.7 + c2 * 0.5);
+		float curtain = smoothstep(0.42, 0.82, c1 * 0.7 + c2 * 0.5);
+		float ray = 0.65 + 0.35 * n2(vec2(az * 14.0, 3.7));   // the vertical striation
 		vec3 a = mix(vec3(0.22, 0.95, 0.55), vec3(0.52, 0.34, 0.92),
 			smoothstep(0.5, 1.0, y + c2 * 0.4));
-		col += a * curtain * band * aurora_k * (0.55 + 0.45 * c1);
+		col += a * curtain * band * aurora_k * ray * 0.75;
 	}
 	col += (h21(dir.xy * 311.0 + dir.z * 57.0) - 0.5) * 0.008;
 	col = max(col, vec3(0.0));
@@ -307,6 +312,8 @@ var _deep_hint := 0.0
 var _aurora_k := 0.0
 var _aurora_target := 0.0
 var _aurora_shot := 0.0
+var _ending_view_t := 0.0        # seconds the ending still holds the view on the aurora
+var _ending_dir := Vector3.ZERO
 var _need_hint := {}
 var player: CharacterBody3D
 var rig: Node3D
@@ -411,7 +418,14 @@ func _ready() -> void:
 	_build_ui()
 	_build_audio()
 	SaveService.game = self
-	var loaded := SaveService.load_game()
+	# Parsed before the save, not after it: --fresh has to be known before anything is read
+	# from disk, and one parse feeding every branch is what keeps the boot report and the
+	# dev switches honest about the same launch.
+	var ua := _dev_args()
+	var fresh := ua.has("--fresh")
+	if fresh:
+		print("FRESH save ignored by --fresh: this run cannot read the player's progress")
+	var loaded := false if fresh else SaveService.load_game()
 	if loaded:
 		for id in SaveService.found:
 			if crystals.has(id):
@@ -437,7 +451,6 @@ func _ready() -> void:
 	# After the save: this is the honest state of the run, and the ending gate reads the same
 	# numbers a moment later.
 	progression_report()
-	var ua := _dev_args()
 	if ua.has("--shot"):
 		_shot_at = 6.0
 	var gi := ua.find("--gear")
@@ -454,15 +467,17 @@ func _ready() -> void:
 		_dev_hour = float(ua[hi + 1])
 		if world_time < 0.0:
 			world_time += Island.DAY_SECONDS
-	# Accept both "--at 122,96" and "--at 122 96".
+	# Accept both "--at 122,96" and "--at 122 96". Parsed here, applied at the end: the save
+	# restores its own position, and a teleport that runs before the load is not a teleport -
+	# an earlier pass asked for the observatory and spent the whole run at the harbour because
+	# the loaded position quietly won.
+	var at_x := INF
+	var at_z := INF
 	var ai := ua.find("--at")
 	if ai >= 0 and ai + 1 < ua.size():
 		var parts := String(ua[ai + 1]).split(",")
-		var ax := float(parts[0])
-		var az := float(parts[1]) if parts.size() > 1 and ai + 2 < ua.size() else float(ua[ai + 2])
-		var tp := Island.snap_to_land(ax, az, 1.6, 26.0)
-		if not is_inf(tp.x):
-			player.global_position = tp + Vector3(0, 0.4, 0)
+		at_x = float(parts[0])
+		at_z = float(parts[1]) if parts.size() > 1 and ai + 2 < ua.size() else float(ua[ai + 2])
 	var si := ua.find("--survey")
 	if si >= 0 and si + 1 < ua.size():
 		# Dev only, and never passed by the device gate: walk the atlas to a given percentage the
@@ -593,12 +608,21 @@ func _ready() -> void:
 		# Aim the real gameplay camera at the moon: the night check needs a device frame
 		# that actually contains it, and on device the only camera is this rig.
 		_dev_aim_moon = true
+	if ua.has("--ending"):
+		# Dev only: fire the ending state on demand so the aurora frame can be tested from
+		# any camera, not only after a full summit walk.
+		_ending()
 	ui.apply_settings()
 	if _dev_settings and ui != null:
 		ui.toggle_settings()
 	_build_residents()
 	if _dev_meet_all:
 		_meet_all()
+	if not is_inf(at_x):
+		var tp := Island.snap_to_land(at_x, at_z, 1.6, 26.0)
+		if not is_inf(tp.x):
+			player.global_position = tp + Vector3(0, 0.4, 0)
+			print("DEVAT player=%s" % str(player.global_position))
 	if _dev_journal:
 		ui.open_journal()
 	print("WORLD READY found=%d total=%d met=%d loaded=%s hour=%.2f player=%s" % [SaveService.found_count(), SaveService.total_count(), SaveService.met_count(), str(loaded), _hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS), str(player.global_position)])
@@ -834,6 +858,21 @@ func _ending() -> void:
 		ui.show_toast("Keep the island: the aurora will come back on clear nights now.")
 	_aurora_target = 1.0
 	_aurora_shot = 3.0
+	# Stage the view once, from the North Bench - the one spot on the plateau that was built
+	# facing this sky. The player keeps free control the moment it is over, because the island
+	# does not end here; but "the aurora appeared" has to mean it was SEEN, and standing inside
+	# the observatory's own dome it is not. A dev run far from the peak is left alone.
+	var o: Vector3 = anchors.get("peak_observatory", Vector3.INF)
+	if is_finite(o.x) and player.global_position.distance_to(o) < 45.0:
+		var b: Vector3 = anchors.get("peak_north_bench", Vector3.INF)
+		if is_finite(b.x):
+			var tp := Island.snap_to_land(b.x, b.z, 1.6, 30.0)
+			if not is_inf(tp.x):
+				player.global_position = tp + Vector3(0, 0.4, 0)
+		var az := deg_to_rad(180.0)
+		var el := deg_to_rad(32.0)
+		_ending_view_t = 6.0
+		_ending_dir = Vector3(cos(el) * cos(az), sin(el), cos(el) * sin(az))
 	SaveService.request_save(0.5)
 	progression_report()
 
@@ -1425,6 +1464,14 @@ func sqrtf_safe(v: float) -> float:
 
 func _update_aurora(delta: float) -> void:
 	var target := _aurora_target * (1.0 - day_k)
+	if _ending_view_t > 0.0:
+		# The rig keeps its own idle drift, so holding the view means re-aiming it, not
+		# fighting it. When the timer runs out nobody touches the camera again: control is
+		# back, the aurora stays, and the toast is honest - free roam continues.
+		_ending_view_t -= delta
+		rig.face_dir(_ending_dir)
+		if _ending_view_t <= 0.0:
+			print("ENDING view=held 6s now=free")
 	var was := _aurora_k
 	_aurora_k = move_toward(_aurora_k, target, delta * 0.35)
 	sky_mat.set_shader_parameter("aurora_k", _aurora_k)

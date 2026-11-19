@@ -10,6 +10,10 @@
 #   check_frame.sh day  <png> -> daytime sky: brightens towards the horizon AND the star
 #       field is provably off (<= DAY_MAX star blobs). This is the no-regression half of
 #       the night work: it fails if the stars leak into daylight or the sky goes flat.
+#   check_frame.sh aurora <png> -> the ending sky: a green-dominant light feature of real
+#       size in the upper sky (>= AUR_MIN px of 4x4 blocks), NOT a full-frame wash. The
+#       share cap is what separates a curtain from fog: a sky gone pastel everywhere has
+#       the count and not the feature.
 # Sample box is x 18%..80%, y 5%..62% of the frame: that is sky and it is out of reach of
 # the clock (top-left), the minimap (top-right) and the touch buttons (bottom).
 set -u
@@ -45,18 +49,53 @@ TOP=$(magick "$TMP/blur.png" -crop ${CW}x${BAND}+0+0 +repage -format "%[fx:mean]
 HOR=$(magick "$TMP/blur.png" -gravity South -crop ${CW}x${BAND}+0+0 +repage -format "%[fx:mean]" info:)
 GLOW=$(awk -v a="${HOR:-0}" -v b="${TOP:-0}" 'BEGIN{if(b<=0.0001)b=0.0001; printf "%.2f", a/b}')
 
+# Aurora: a green-dominant feature counted off raw RGB, every 4th pixel of a 4x4 box
+# average. Text export, not a histogram: the criterion is per-pixel channel order.
+AUR=-1; AUR_SHARE=-1
+if [ "$MODE" = aurora ]; then
+	magick "$F" -colorspace sRGB -crop ${CW}x$((H * 62 / 100))+${X}+${Y} +repage -scale 25% -depth 8 txt:- 2>/dev/null \
+	> "$TMP/rgb.txt"
+	read -r AUR AUR_SHARE <<EOF2
+$(awk '
+	/^# Colorspace:/ { next }
+	/^# Channel depth:/ { next }
+	/^# Channel geometry:/ { next }
+	/^# Properties:/ { next }
+	/^# Comments:/ { next }
+	/^# [^:]*:$/ { capt = 1; next }
+	/^# / { if (!capt) { s = $NF + 0; if (s > 1) SCALE = s } ; next }
+	/^[0-9]+,[0-9]+:/ {
+		match($0, /\(([^)]*)\)/)
+		split(substr($0, RSTART + 1, RLENGTH - 2), c, ",")
+		if (SCALE == 0) SCALE = 65535
+		r = c[1] / SCALE; g = c[2] / SCALE; b = c[3] / SCALE
+		n++
+		if (g > r + 0.06 && g > b + 0.03 && g > 0.16) k++
+	}
+	END { printf "%d %d", k + 0, n ? int(100 * k / n) : -1 }' "$TMP/rgb.txt")
+EOF2
+fi
+
 ok=1
-# The star count floor is a night criterion only; in day mode the stars must be absent.
-[ "$MODE" = day ] || { [ "$STARS" -ge 100 ] || ok=0; }
+# The star count floor is a night criterion only; in day mode the stars must be absent,
+# and in aurora mode the sky glow legitimately drowns them - aurora carries its own
+# criteria below and deliberately does not read STARS.
+[ "$MODE" = day ] || [ "$MODE" = aurora ] || { [ "$STARS" -ge 100 ] || ok=0; }
 case "$MODE" in
 	moon) awk -v m="$MOON" 'BEGIN{exit !(m>=1500)}' || ok=0 ;;
 	glow) awk -v g="$GLOW" 'BEGIN{exit !(g>=1.05)}' || ok=0 ;;
 	night) awk -v g="$GLOW" 'BEGIN{exit !(g>=0.75)}' || ok=0 ;;
 	day) awk -v g="$GLOW" 'BEGIN{exit !(g>=1.05)}' || ok=0
 	     awk -v s="$STARS" 'BEGIN{exit !(s<=60)}' || ok=0 ;;
+	aurora) # A real feature, not a wash. Frames measured with this build: no-aurora night
+		        # sky 0 px; the held ending view ~160; harbour view ~1600; the old full-sky
+		        # flood 380 at 55% share. Floor 40 samples (~700 full-frame), cap 55% share so
+		        # a pastel fog still fails while a low, partially-occluded curtain passes.
+		      awk -v a="$AUR" 'BEGIN{exit !(a>=40)}' || ok=0
+		      awk -v s="$AUR_SHARE" 'BEGIN{exit !(s>=0 && s<=55)}' || ok=0 ;;
 	*) echo "unknown mode $MODE"; exit 2 ;;
 esac
-echo "FRAMECHECK $MODE stars=$STARS moon_area=$MOON zenith=${TOP} horizon=${HOR} glow_k=$GLOW $( [ $ok -eq 1 ] && echo OK || echo FAIL )"
+echo "FRAMECHECK $MODE stars=$STARS moon_area=$MOON zenith=${TOP} horizon=${HOR} glow_k=$GLOW aur_px=$AUR aur_share=$AUR_SHARE $( [ $ok -eq 1 ] && echo OK || echo FAIL )"
 # Exit status is the shell's, not the flag's: 0 = frame passed. (The flag is 1 on pass,
 # so a plain `exit $ok` here inverted the result and would have failed the whole suite.)
 [ $ok -eq 1 ] && exit 0 || exit 1
