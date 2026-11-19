@@ -195,13 +195,14 @@ writes and then deletes that file, so a normal launch is never affected.
   view even though gameplay-distance water reads correctly.
 - Trees are cones and rocks are faceted primitives; no authored meshes.
 - Journal panel and atlas are functional but visually plain.
-- Two regions of place content (40 of ~125 planned discoverables). The harbour has five residents
-  with dialogue; Greydown Moor has its twenty discoveries and landmarks but nobody who lives there
-  yet, and a third region does not exist.
+- Three regions of place content (61 discoverables against ~125 planned). The harbour has five
+  residents with dialogue; Greydown Moor and Wren Hollow have their authored discoveries and
+  landmarks but nobody who lives in either of them yet - per-region residents are the next content
+  axis, ahead of a fourth region.
 - Settings and accessibility exist now (see below); still no pause screen, no localization
   keys, no haptics.
 - Store prep is done as far as it goes without a human: listing copy in `docs/PLAY-LISTING.md`,
-  four fresh frames in `docs/screenshots/`, version 0.2 / code 2, and `scripts/build_aab.sh`
+  five fresh frames in `docs/screenshots/`, version 0.2 / code 2, and `scripts/build_aab.sh`
   producing a 27M debug-signed AAB. What is missing is a release keystore (`keystore/release` is
   empty in `game/export_presets.cfg`), a Play Console account, and a listing. Nothing was submitted,
   bought, or created.
