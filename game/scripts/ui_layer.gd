@@ -1,0 +1,432 @@
+extends CanvasLayer
+## Touch-first HUD: floating joystick (left half), camera drag (right half), JUMP,
+## live atlas preview + full map, journal, clock, toasts. Built entirely in code.
+
+const JOY_R := 78.0
+
+var world
+var pad: Control
+var root: Control
+var joy_center := Vector2.ZERO
+var joy_pos := Vector2.ZERO
+var joy_id := -1
+var cam_id := -1
+var base_tex: ImageTexture
+var preview_fog: TextureRect
+var fullmap: Control
+var fullmap_holder: Control
+var fullmap_fog: TextureRect
+var fullmap_base: TextureRect
+var player_dot: ColorRect
+var journal: Control
+var journal_box: VBoxContainer
+var toast: Label
+var clock: Label
+var counter: Label
+var hint: Label
+var completion: Label
+var _toast_tw: Tween
+var _hint_timer := 18.0
+
+
+func setup(w) -> void:
+	world = w
+	layer = 10
+	root = Control.new()
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var th := Theme.new()
+	th.default_font_size = 26
+	root.theme = th
+	add_child(root)
+
+	pad = Control.new()
+	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pad.mouse_filter = Control.MOUSE_FILTER_STOP
+	pad.gui_input.connect(_on_pad_gui)
+	pad.draw.connect(_on_pad_draw)
+	root.add_child(pad)
+
+	_build_hud()
+	_build_fullmap()
+	_build_journal()
+
+
+func _build_hud() -> void:
+	# Top-right: live atlas preview + buttons.
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	panel.position = Vector2(-186, 10)
+	panel.custom_minimum_size = Vector2(176, 176)
+	var psb := StyleBoxFlat.new()
+	psb.bg_color = Color(0.05, 0.08, 0.10, 0.72)
+	psb.set_corner_radius_all(16)
+	psb.set_content_margin_all(8)
+	panel.add_theme_stylebox_override("panel", psb)
+	root.add_child(panel)
+
+	var prev := Control.new()
+	prev.custom_minimum_size = Vector2(160, 160)
+	panel.add_child(prev)
+	preview_fog = TextureRect.new()
+	_preview_tex(prev, preview_fog, true)
+
+	# Thumb cluster, bottom right: journal, atlas, jump.
+	var cluster := HBoxContainer.new()
+	cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	cluster.position = Vector2(-620, -190)
+	cluster.add_theme_constant_override("separation", 18)
+	root.add_child(cluster)
+	var book_btn := _round_btn("JOURNAL")
+	book_btn.pressed.connect(_toggle_journal)
+	cluster.add_child(book_btn)
+	var atlas_btn := _round_btn("ATLAS")
+	atlas_btn.pressed.connect(_toggle_fullmap)
+	cluster.add_child(atlas_btn)
+
+	# Jump button, in the thumb cluster.
+	var jb := Button.new()
+	jb.text = "JUMP"
+	jb.focus_mode = Control.FOCUS_NONE
+	jb.custom_minimum_size = Vector2(150, 150)
+	var jsb := StyleBoxFlat.new()
+	jsb.bg_color = Color(0.10, 0.14, 0.16, 0.55)
+	jsb.set_corner_radius_all(75)
+	jb.add_theme_stylebox_override("normal", jsb)
+	jb.add_theme_stylebox_override("hover", jsb)
+	jb.add_theme_stylebox_override("pressed", jsb)
+	jb.add_theme_font_size_override("font_size", 30)
+	jb.button_down.connect(func(): world.player.ui_jump = true)
+	jb.button_up.connect(func(): world.player.ui_jump = false)
+	cluster.add_child(jb)
+
+	# Top-left: clock + counter.
+	var info := VBoxContainer.new()
+	info.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	info.position = Vector2(16, 12)
+	root.add_child(info)
+	clock = Label.new()
+	clock.text = "Day 1   06:00"
+	_label_shadow(clock)
+	info.add_child(clock)
+	counter = Label.new()
+	counter.text = "Found 0 / 18"
+	counter.add_theme_color_override("font_color", Color(1.0, 0.93, 0.65))
+	_label_shadow(counter)
+	info.add_child(counter)
+
+	toast = Label.new()
+	toast.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	toast.position = Vector2(0, 70)
+	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast.add_theme_font_size_override("font_size", 34)
+	toast.add_theme_color_override("font_color", Color(1.0, 0.97, 0.8))
+	_label_shadow(toast)
+	toast.modulate.a = 0.0
+	root.add_child(toast)
+
+	hint = Label.new()
+	hint.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	hint.position = Vector2(16, -64)
+	hint.text = "Drag the LEFT side to walk. Drag the RIGHT side to look around."
+	hint.add_theme_font_size_override("font_size", 24)
+	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
+	_label_shadow(hint)
+	root.add_child(hint)
+
+	completion = Label.new()
+	completion.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	completion.position = Vector2(-300, -240)
+	completion.custom_minimum_size = Vector2(600, 60)
+	completion.text = "Every corner of Drift Isle is on your map."
+	completion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	completion.add_theme_font_size_override("font_size", 36)
+	completion.add_theme_color_override("font_color", Color(1.0, 0.92, 0.6))
+	_label_shadow(completion)
+	completion.visible = false
+	root.add_child(completion)
+
+
+func _preview_tex(parent: Control, tr: TextureRect, fog: bool) -> void:
+	tr.set_anchors_preset(Control.PRESET_FULL_RECT)
+	tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	tr.stretch_mode = TextureRect.STRETCH_SCALE
+	tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(tr)
+
+
+func set_base_map(img: Image) -> void:
+	base_tex = ImageTexture.create_from_image(img)
+	var prev_base := TextureRect.new()
+	# Insert base below the fog preview: rebuild the preview child order.
+	preview_fog.get_parent().add_child(prev_base)
+	preview_fog.get_parent().move_child(prev_base, 0)
+	prev_base.set_anchors_preset(Control.PRESET_FULL_RECT)
+	prev_base.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	prev_base.stretch_mode = TextureRect.STRETCH_SCALE
+	prev_base.texture = base_tex
+	fullmap_base.texture = base_tex
+
+
+func set_fog(tex: Texture2D) -> void:
+	preview_fog.texture = tex
+	fullmap_fog.texture = tex
+
+
+func set_clock(day: int, hour: float) -> void:
+	var hh := int(hour)
+	var mm := int(fmod(hour, 1.0) * 60.0)
+	clock.text = "Day %d   %02d:%02d" % [day, hh, mm]
+
+
+func set_counter(found: int, total: int) -> void:
+	counter.text = "Found %d / %d" % [found, total]
+
+
+func show_toast(text: String) -> void:
+	toast.text = text
+	toast.modulate.a = 1.0
+	if _toast_tw != null and _toast_tw.is_valid():
+		toast.modulate.a = 1.0
+	_toast_tw = create_tween()
+	_toast_tw.tween_interval(2.2)
+	_toast_tw.tween_property(toast, "modulate:a", 0.0, 1.2)
+
+
+func show_completion() -> void:
+	completion.visible = true
+
+
+func hide_hint() -> void:
+	hint.visible = false
+
+
+func _process(delta: float) -> void:
+	pad.queue_redraw()
+	preview_fog.queue_redraw()   # fog ImageTexture updates in place; force a repaint
+	if _hint_timer > 0.0:
+		_hint_timer -= delta
+		if _hint_timer <= 0.0:
+			hint.visible = false
+	if fullmap.visible:
+		var s := 560.0 / Island.MAP_SIZE
+		var c := Island.world_to_map(world.player.global_position.x, world.player.global_position.z)
+		player_dot.position = Vector2(c) * s - Vector2(6, 6)
+
+
+# ---------------------------------------------------------------- input
+
+func _on_pad_gui(ev: InputEvent) -> void:
+	var half := pad.size.x * 0.45
+	if ev is InputEventScreenTouch:
+		if ev.pressed:
+			if ev.position.x < half and joy_id == -1:
+				joy_id = ev.index
+				joy_center = ev.position
+				joy_pos = ev.position
+				pad.queue_redraw()
+			elif cam_id == -1:
+				cam_id = ev.index
+		else:
+			if ev.index == joy_id:
+				joy_id = -1
+				world.player.ui_move = Vector2.ZERO
+				pad.queue_redraw()
+			if ev.index == cam_id:
+				cam_id = -1
+	elif ev is InputEventScreenDrag:
+		if ev.index == joy_id:
+			_set_joy(ev.position)
+		elif ev.index == cam_id:
+			world.rig.drag(ev.relative.x, ev.relative.y)
+	elif ev is InputEventMouseButton:
+		if ev.button_index == MOUSE_BUTTON_LEFT:
+			if ev.pressed and ev.position.x < half and joy_id == -1:
+				joy_id = 0
+				joy_center = ev.position
+				joy_pos = ev.position
+				pad.queue_redraw()
+			elif ev.pressed and cam_id == -1:
+				cam_id = 0
+			elif not ev.pressed:
+				if joy_id == 0:
+					joy_id = -1
+					world.player.ui_move = Vector2.ZERO
+					pad.queue_redraw()
+				if cam_id == 0:
+					cam_id = -1
+	elif ev is InputEventMouseMotion:
+		if joy_id == 0 and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
+			_set_joy(ev.position)
+		elif cam_id == 0 and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
+			world.rig.drag(ev.relative.x, ev.relative.y)
+
+
+func _set_joy(p: Vector2) -> void:
+	var off := p - joy_center
+	if off.length() > JOY_R:
+		off = off.normalized() * JOY_R
+	joy_pos = joy_center + off
+	world.player.ui_move = off / JOY_R
+	pad.queue_redraw()
+
+
+func _on_pad_draw() -> void:
+	var rest := Vector2(150.0, pad.size.y - 170.0)
+	pad.draw_circle(rest, JOY_R, Color(1, 1, 1, 0.13))
+	pad.draw_circle(rest, JOY_R, Color(1, 1, 1, 0.30), false, 3.0)
+	pad.draw_circle(rest, 30.0, Color(1, 1, 1, 0.22))
+	if joy_id == -1:
+		return
+	pad.draw_circle(joy_center, JOY_R, Color(1, 1, 1, 0.16))
+	pad.draw_circle(joy_center, JOY_R, Color(1, 1, 1, 0.35), false, 3.0)
+	pad.draw_circle(joy_pos, 30.0, Color(1, 1, 1, 0.45))
+
+
+# ---------------------------------------------------------------- panels
+
+func _btn(text: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(0, 64)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.1, 0.16, 0.18, 0.8)
+	sb.set_corner_radius_all(12)
+	sb.set_content_margin_all(12)
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("hover", sb)
+	var sbp := StyleBoxFlat.new()
+	sbp.bg_color = Color(0.04, 0.08, 0.09, 0.95)
+	sbp.set_corner_radius_all(12)
+	sbp.set_content_margin_all(12)
+	b.add_theme_stylebox_override("pressed", sbp)
+	return b
+
+
+func _round_btn(text: String) -> Button:
+	var b := Button.new()
+	b.text = text
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(120, 120)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.06, 0.10, 0.12, 0.80)
+	sb.set_corner_radius_all(60)
+	sb.set_content_margin_all(8)
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("hover", sb)
+	b.add_theme_stylebox_override("pressed", sb)
+	b.add_theme_font_size_override("font_size", 22)
+	return b
+
+
+func _label_shadow(l: Label) -> void:
+	l.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.65))
+	l.add_theme_constant_override("outline_size", 6)
+
+
+func _panel(title: String) -> VBoxContainer:
+	var center := CenterContainer.new()
+	center.set_anchors_preset(Control.PRESET_FULL_RECT)
+	center.mouse_filter = Control.MOUSE_FILTER_STOP
+	root.add_child(center)
+	var pc := PanelContainer.new()
+	pc.custom_minimum_size = Vector2(700, 600)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.94, 0.89, 0.76, 0.97)
+	sb.set_corner_radius_all(18)
+	sb.set_content_margin_all(22)
+	pc.add_theme_stylebox_override("panel", sb)
+	center.add_child(pc)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 14)
+	pc.add_child(box)
+	var head := Label.new()
+	head.text = title
+	head.add_theme_font_size_override("font_size", 34)
+	head.add_theme_color_override("font_color", Color(0.25, 0.18, 0.10))
+	box.add_child(head)
+	return box
+
+
+func _build_fullmap() -> void:
+	var box := _panel("Atlas of Drift Isle")
+	fullmap = box.get_parent().get_parent()   # the CenterContainer
+	fullmap.visible = false
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(560, 560)
+	box.add_child(holder)
+	fullmap_holder = holder
+	fullmap_base = TextureRect.new()
+	_preview_tex(holder, fullmap_base, false)
+	fullmap_fog = TextureRect.new()
+	_preview_tex(holder, fullmap_fog, true)
+	player_dot = ColorRect.new()
+	player_dot.color = Color(0.95, 0.35, 0.2)
+	player_dot.size = Vector2(12, 12)
+	holder.add_child(player_dot)
+	var close := _btn("CLOSE")
+	close.pressed.connect(_toggle_fullmap)
+	box.add_child(close)
+
+
+func _toggle_fullmap() -> void:
+	fullmap.visible = not fullmap.visible
+	journal.visible = false
+
+
+func _toggle_journal() -> void:
+	journal.visible = not journal.visible
+	fullmap.visible = false
+	if journal.visible:
+		_rebuild_journal()
+
+
+func _build_journal() -> void:
+	var box := _panel("Field Journal")
+	journal = box.get_parent().get_parent()
+	journal.visible = false
+	var scroll := ScrollContainer.new()
+	scroll.custom_minimum_size = Vector2(640, 420)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(scroll)
+	journal_box = VBoxContainer.new()
+	journal_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	journal_box.add_theme_constant_override("separation", 10)
+	scroll.add_child(journal_box)
+	var close := _btn("CLOSE")
+	close.pressed.connect(_toggle_journal)
+	box.add_child(close)
+
+
+func _rebuild_journal() -> void:
+	for c in journal_box.get_children():
+		c.queue_free()
+	var cats := ["Places", "Views", "Curios", "Creatures"]
+	for cat in cats:
+		var h := Label.new()
+		h.text = cat.to_upper()
+		h.add_theme_font_size_override("font_size", 24)
+		h.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
+		journal_box.add_child(h)
+		for e in Island.DISCOVERABLES:
+			if e.cat != cat:
+				continue
+			var row := VBoxContainer.new()
+			var name_l := Label.new()
+			name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			if SaveService.is_found(e.id):
+				name_l.text = String(e.name)
+				name_l.add_theme_color_override("font_color", Color(0.16, 0.12, 0.08))
+				row.add_child(name_l)
+				var body := Label.new()
+				body.text = "    " + String(e.text)
+				body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				body.add_theme_font_size_override("font_size", 22)
+				body.add_theme_color_override("font_color", Color(0.35, 0.30, 0.24))
+				row.add_child(body)
+			else:
+				name_l.text = "???  -  not found yet"
+				name_l.add_theme_color_override("font_color", Color(0.5, 0.46, 0.38))
+				row.add_child(name_l)
+			journal_box.add_child(row)

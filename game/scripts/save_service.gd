@@ -1,0 +1,85 @@
+extends Node
+## Versioned JSON save in user://. Autosaves a few seconds after each discovery,
+## and immediately on Android pause / focus loss (world handles the notification).
+
+const PATH := "user://save.json"
+
+var found := {}
+var game = null                 # the world scene registers itself
+var _dirty := false
+var _t := 0.0
+
+
+func _process(delta: float) -> void:
+	if not _dirty:
+		return
+	_t -= delta
+	if _t <= 0.0:
+		save_now()
+
+
+func mark_found(id: String) -> bool:
+	if found.has(id):
+		return false
+	found[id] = true
+	request_save()
+	return true
+
+
+func is_found(id: String) -> bool:
+	return found.has(id)
+
+
+func found_count() -> int:
+	return found.size()
+
+
+func total_count() -> int:
+	return Island.DISCOVERABLES.size()
+
+
+func request_save() -> void:
+	_dirty = true
+	_t = maxf(_t, 4.0)
+
+
+func save_now() -> void:
+	_dirty = false
+	if game == null or game.player == null:
+		return
+	var p: Vector3 = game.player.global_position
+	var data := {
+		"v": 1,
+		"found": found,
+		"fog": Atlas.to_base64(),
+		"pos": [p.x, p.y, p.z],
+		"time": game.world_time,
+		"day": game.day,
+	}
+	var f := FileAccess.open(PATH, FileAccess.WRITE)
+	if f == null:
+		push_warning("Save failed: %s" % FileAccess.get_open_error())
+		return
+	f.store_string(JSON.stringify(data))
+	f.close()
+
+
+func load_game() -> bool:
+	if not FileAccess.file_exists(PATH):
+		return false
+	var f := FileAccess.open(PATH, FileAccess.READ)
+	if f == null:
+		return false
+	var data = JSON.parse_string(f.get_as_text())
+	f.close()
+	if typeof(data) != TYPE_DICTIONARY:
+		push_warning("Save file corrupt; starting fresh.")
+		return false
+	found = data.get("found", {})
+	Atlas.from_base64(String(data.get("fog", "")))
+	game.world_time = float(data.get("time", 0.0))
+	game.day = int(data.get("day", 1))
+	var pos = data.get("pos", [])
+	if pos.size() == 3:
+		game.player.global_position = Vector3(float(pos[0]), float(pos[1]), float(pos[2]))
+	return true
