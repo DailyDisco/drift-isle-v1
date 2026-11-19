@@ -262,7 +262,7 @@ const DISCOVERABLES := [
 		"text": "The fox the lamplighter named, because it walks the rim with her and judges her step. It is always exactly one ledge ahead."},
 	{"id": "hollow_mill", "name": "The Mill i' the Hollow", "cat": "Places", "region": "hollow",
 		"x": -76.8, "z": 60.0, "r": 12.0,
-		"text": "A wheel pit with no wheel and a race still carrying water round to nothing. The sluice gate is oiled, which is the frightening part."},
+		"text": "A wheel still on its axle with half its paddles gone, turning the race's water into nothing but noise. The sluice gate is oiled, which is the frightening part."},
 	{"id": "hollow_pool", "name": "Tarn Beck Pool", "cat": "Places", "region": "hollow",
 		"x": -74.2, "z": 61.6, "r": 12.0,
 		"text": "The island's only fresh water: twenty-two metres of open it, brown at the edges, cold enough to hurt your shins. Everything on this flank comes here to drink at dusk."},

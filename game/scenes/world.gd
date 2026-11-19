@@ -1909,7 +1909,13 @@ func _build_hollow() -> void:
 	# approach, with paddles on the rim and spokes across the face - a box with a disc bolted to it
 	# is not a mill, which is exactly what the first device frame showed.
 	var wheel := Node3D.new()
-	wheel.position = m + Vector3(3.3, 1.7, 0.0)
+	wheel.position = m + Vector3(3.3, 2.02, 0.0)
+	# A wheel off the ground with nothing under it reads as floating, so the pit it was built over
+	# stays in: stone cheeks either side and a dark, dry bed between them. The wheel turns over an
+	# empty pit, which is the whole point of the place.
+	Art.mesh_node(Art.box(0.5, 2.2, 2.6), stone, Art.xform(m + Vector3(3.3, 1.05, -1.35)), self)
+	Art.mesh_node(Art.box(0.5, 2.2, 2.6), stone, Art.xform(m + Vector3(3.3, 1.05, 1.35)), self)
+	Art.mesh_node(Art.box(0.9, 0.3, 2.4), stone_dark, Art.xform(m + Vector3(3.3, 0.32, 0.0)), self)
 	add_child(wheel)
 	# The wheel's face is the node's YZ plane: an axle along X, spokes spun about X, paddles on
 	# the rim. A box with a disc bolted to it is not a mill, which is what the first frame showed.
@@ -1920,6 +1926,10 @@ func _build_hollow() -> void:
 		Art.mesh_node(Art.box(0.13, 3.45, 0.13), wood_old,
 			Art.xform(Vector3.ZERO, 0.0, 1.0, Vector3(a, 0.0, 0.0)), wheel)
 	for i in 8:
+		# Every other rim slot is empty: the discovery text says half the paddles are gone, and a
+		# complete wheel standing under that sentence would make the writing a lie on screen.
+		if i % 2 == 1:
+			continue
 		var b := float(i) / 8.0 * TAU
 		Art.mesh_node(Art.box(0.14, 0.34, 0.5), wood, Art.xform(
 			Vector3(0.0, sin(b) * 1.72, cos(b) * 1.72), 0.0, 1.0,

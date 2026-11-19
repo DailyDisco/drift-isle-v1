@@ -194,6 +194,10 @@ writes and then deletes that file, so a normal launch is never affected.
 - The distant sea is deliberately detail-free (a mirror), which looks flat in the high aerial dev
   view even though gameplay-distance water reads correctly.
 - Trees are cones and rocks are faceted primitives; no authored meshes.
+- A small white cube was seen floating at the foot of a discovery light shaft in the hollow. It is
+  not built by the region code, it was not reproduced deliberately, and it is not fixed - it is an
+  open visual question, recorded here so the next pass looks for it instead of assuming the region
+  work is clean.
 - Journal panel and atlas are functional but visually plain.
 - Three regions of place content (61 discoverables against ~125 planned). The harbour has five
   residents with dialogue; Greydown Moor and Wren Hollow have their authored discoveries and
@@ -358,10 +362,14 @@ and seven authored landmark groups, not a new code path.
   Stones, the Cloak, Pip's Rabbit) had anchors inside the new boundary. Rather than loosen the rule,
   the region's membership radius was cut to 32 m while its flattened floor reaches 42 m, so the
   places stand on the floor and no entry belongs to two regions.
-- Landmarks from the same kit as the harbour and the moor: a mill with its wheel gone and its sluice
-  still oiled, a staithe leaned over the water, nine stones with the cart track through the ring, a
-  cold forge, the orchard, the owl oak, a well head with a cup nobody takes, a log bridge, stones at
-  the water's edge, and 400-odd bracken puffs that sway.
+- Landmarks from the same kit as the harbour and the moor: a mill whose wheel still hangs on its
+  axle with every other paddle missing and its sluice still oiled, a staithe leaned over the water,
+  nine stones with the cart track through the ring, a cold forge, the orchard, the owl oak, a well
+  head with a cup nobody takes, a log bridge, stones at the water's edge, 761 bracken puffs that
+  sway, and 148 alder crowns ringing the tarn. The wheel is deliberately incomplete because the
+  discovery text says half its paddles are gone: the first pass built a whole wheel, which made the
+  sentence wrong on screen, and the 900 bracken asked for in the code becomes 761 on the ground once
+  the lake and the banks clip them.
 
 Device proof, one `verify_adhoc.sh` run (68 PASS, EXIT=0, 17 checks, zero `SCRIPT ERROR`):
 
@@ -378,10 +386,28 @@ Harbour frame rate with all three regions in the build: day fps=58 with the new 
 
 Frames: `docs/tablet-hollow.jpg` and `docs/tablet-hollow-journal.jpg`.
 
+A third frame was taken on purpose at the mill (`--at -76.8,60.0`, the discovery's own anchor, in
+`docs/tablet-hollow-mill.jpg`) because the tarn-shore teleport the gate uses never puts the mill in
+shot, and looking at it found two real defects, both now fixed: the wheel's lowest spoke sank into
+the bank, so the wheel hangs at 2.02 m instead of 1.7 m over a pit that stayed in the build - two stone cheeks and a dry bed, because a wheel raised off bare ground with nothing under it reads as a floating bug rather than a machine that stopped, and the discovery text still said the wheel
+was gone when the build had just grown a whole one - the text now says half its paddles are missing
+and every other rim slot really is empty on screen. The same review saw a small white cube floating
+at the foot of a discovery light shaft. That marker is not built by the region code and was not
+chased in this pass, so it is written down as an open visual question in Known gaps rather than
+claimed fixed.
+
+Honest ending on the mill itself: three corrections in a row (whole wheel -> contradicted the text,
+raised off the bank -> read as floating, raised plus a stone pit -> the wheel still reads from the
+standing angle as stuck into the corner of the box rather than turning in a pit) is my stop rule, so
+placement work stops here. What is committed is device-verified (`build/verify_item8h.log`: 17 checks,
+68 PASS, EXIT=0, no `SCRIPT ERROR`, harbour 58 fps) and no longer contradicts its own text; what is
+left is a placement pass done *with the camera moved* - wheel further off the wall and down toward its
+bed - which is geometry judgement, not a check the gate can decide. `docs/ITEM9-SPEC.md` carries it.
+
 ## Next steps, in order
 
 1. Keep `./scripts/verify_adhoc.sh` green on every build from here. Newest run: 17 checks,
-   68 PASS, EXIT=0 (`build/verify_item8d.log`).
+   68 PASS, EXIT=0 (`build/verify_item8h.log`).
 2. ~~Soft clouds and a real night sky~~ done; the star field that claim rested on was rebuilt
    properly this pass, and check 14 now guards every future build against that class of error.
 3. ~~Residents + dialogue for the harbor (5 NPCs)~~ done, tablet-verified.
