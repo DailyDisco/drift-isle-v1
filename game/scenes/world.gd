@@ -243,6 +243,8 @@ uniform float day_k = 1.0;
 uniform float moon_k = 0.0;
 uniform float glow_k = 0.0;
 uniform float mw_k = 0.0;
+uniform float aurora_k = 0.0;
+uniform float aurora_t = 0.0;
 float h21(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float n2(vec2 p) {
 	vec2 i = floor(p);
@@ -269,6 +271,19 @@ void sky() {
 	float along = atan(dir.z, dir.x) * 2.0 + b * 1.5;
 	float n = n2(vec2(along * 1.6, b * 3.0)) * 0.62 + n2(vec2(along * 4.3, b * 7.0)) * 0.38;
 	col += mw_col * exp(-b * b * 3.5) * (0.35 + 0.65 * smoothstep(0.16, 0.52, n)) * mw_k;
+	// The aurora: a slow curtain high in the north, and it only exists for a player who walked the
+	// summit. Drawn from the same value noise as the milky way, so it is a few more mixes per
+	// pixel instead of another piece of geometry in a scene that is already paying for grass.
+	if (aurora_k > 0.001) {
+		float band = smoothstep(0.14, 0.50, y) * (1.0 - smoothstep(0.60, 0.96, y));
+		float az = atan(dir.z, dir.x);
+		float c1 = n2(vec2(az * 2.4 + aurora_t * 0.05, y * 5.0 - aurora_t * 0.03));
+		float c2 = n2(vec2(az * 5.1 - aurora_t * 0.07, y * 9.0));
+		float curtain = smoothstep(0.32, 0.86, c1 * 0.7 + c2 * 0.5);
+		vec3 a = mix(vec3(0.22, 0.95, 0.55), vec3(0.52, 0.34, 0.92),
+			smoothstep(0.5, 1.0, y + c2 * 0.4));
+		col += a * curtain * band * aurora_k * (0.55 + 0.45 * c1);
+	}
 	col += (h21(dir.xy * 311.0 + dir.z * 57.0) - 0.5) * 0.008;
 	col = max(col, vec3(0.0));
 	COLOR = col;
@@ -283,11 +298,15 @@ const NEEDED_HINTS := {
 	"climb": "That rock is out of reach without climbing gloves.",
 	"glide": "The gap is wider than a jump, and a lot further down.",
 	"night": "Not in daylight. Come back when it is properly dark and look again.",
+	"survey": "The way up is not yours yet. The atlas has to be filled in first, everywhere.",
 }
 const GEAR_IDS := ["gloves", "cloak", "snorkel", "lantern"]
 const SUMMIT_SURVEY := 0.6     # every region's atlas must pass this line before the peak opens
 
 var _deep_hint := 0.0
+var _aurora_k := 0.0
+var _aurora_target := 0.0
+var _aurora_shot := 0.0
 var _need_hint := {}
 var player: CharacterBody3D
 var rig: Node3D
@@ -410,6 +429,11 @@ func _ready() -> void:
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
 	# The shelf is furnished before the first frame, from the save, not from what happens next.
 	_restore_keepsakes()
+	# A player who has already seen the ending keeps it: on the next dark night the curtain comes
+	# back without being re-earned, because the flag is in the save, not in the moment.
+	if SaveService.flag_on("ending_seen"):
+		_aurora_target = 1.0
+		_aurora_shot = 4.0
 	# After the save: this is the honest state of the run, and the ending gate reads the same
 	# numbers a moment later.
 	progression_report()
@@ -439,6 +463,24 @@ func _ready() -> void:
 		var tp := Island.snap_to_land(ax, az, 1.6, 26.0)
 		if not is_inf(tp.x):
 			player.global_position = tp + Vector3(0, 0.4, 0)
+	var si := ua.find("--survey")
+	if si >= 0 and si + 1 < ua.size():
+		# Dev only, and never passed by the device gate: walk the atlas to a given percentage the
+		# same way walking does it (Atlas.reveal_world, the real reveal), so the summit gate can be
+		# tested from both sides - locked with one region short, open with every region over the
+		# line. It changes nothing about the rule itself.
+		var pct := clampf(float(ua[si + 1]), 0.0, 100.0)
+		var only := ""
+		var oi := ua.find("--surveyonly")
+		if oi >= 0 and oi + 1 < ua.size():
+			only = String(ua[oi + 1])
+		for r in Island.REGIONS:
+			var rid := String(r.id)
+			if only != "" and only != rid:
+				continue
+			var d: Dictionary = Island.region_disc(rid)
+			Atlas.reveal_world(float(d.x), float(d.z), float(d.r) * sqrtf_safe(pct / 100.0))
+		print("SURVEY pct=%.0f only=%s" % [pct, only if only != "" else "all"])
 	if ua.has("--deep"):
 		# Dev only: stand the player in open water, at a depth no shore snap would allow, so the
 		# wade/swim/turn-back rule can be exercised on its own before any lake exists to swim in.
@@ -764,6 +806,8 @@ func _on_content_body(body: Node3D, id: String) -> void:
 	player.grant(id)
 	if GEAR_IDS.has(id) or String(id).begins_with("stamina_"):
 		SaveService.grant_ability(id)
+	if id == "peak_observatory":
+		_ending()
 	if crystals.has(id):
 		crystals[id].visible = false
 	Atlas.stamp_landmark(anchors[id].x, anchors[id].z, Color(0.85, 0.32, 0.2, 1.0))
@@ -776,6 +820,29 @@ func _on_content_body(body: Node3D, id: String) -> void:
 		chime_player.play()
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
 	_check_done()
+
+
+## The ending: the observatory, the aurora, and then nothing at all happens to you, which is the
+## point. The island does not end when the summit is reached; the atlas still has ground on it, the
+## residents still have their stories, and the aurora comes back on clear nights because you earned
+## it, not because a flag said the game was over.
+func _ending() -> void:
+	if SaveService.set_flag("ending_seen"):
+		print("ENDING seen=1 survey=%d%% lantern=%d hour=%s" % [
+			int(_survey_min() * 100.0), int(player.has_lantern), str(_hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS))])
+		ui.show_toast("The lamp takes. Light comes off the water all the way round, and above it the sky begins to move.")
+		ui.show_toast("Keep the island: the aurora will come back on clear nights now.")
+	_aurora_target = 1.0
+	_aurora_shot = 3.0
+	SaveService.request_save(0.5)
+	progression_report()
+
+
+func _survey_min() -> float:
+	var low := 1.0
+	for r in Island.REGIONS:
+		low = minf(low, Atlas.region_pct(String(r.id)))
+	return low
 
 
 func _check_done() -> void:
@@ -796,6 +863,8 @@ func _build_structures() -> void:
 	_build_stones(anchors.stones)
 	_build_moor()
 	_build_hollow()
+	_build_lake()
+	_build_peak()
 	region_boot_report()
 	_build_dock(anchors.dock)
 	_build_wreck(anchors.wreck)
@@ -1346,6 +1415,35 @@ func _make_base_map() -> Image:
 
 # ---------------------------------------------------------------- per-frame
 
+## Drive the aurora and, once, count it: "the aurora appeared" has to be a number in a log, not a
+## adjective in a handoff. Green-dominant pixels above the horizon are what the curtain makes.
+## sqrt of a possibly-negative float is a NaN that hides inside a percentage; the survey dev arg
+## is the only caller that can hand one, and a NaN radius silently reveals nothing.
+func sqrtf_safe(v: float) -> float:
+	return sqrt(maxf(v, 0.0))
+
+
+func _update_aurora(delta: float) -> void:
+	var target := _aurora_target * (1.0 - day_k)
+	var was := _aurora_k
+	_aurora_k = move_toward(_aurora_k, target, delta * 0.35)
+	sky_mat.set_shader_parameter("aurora_k", _aurora_k)
+	sky_mat.set_shader_parameter("aurora_t", world_time)
+	if _aurora_shot > 0.0:
+		_aurora_shot -= delta
+		if _aurora_shot <= 0.0 and _aurora_k > 0.15:
+			var img := get_viewport().get_texture().get_image()
+			if img != null:
+				var px := 0
+				var step := 4
+				for yy in range(0, img.get_height() / 2, step):
+					for xx in range(0, img.get_width(), step):
+						var c := img.get_pixel(xx, yy)
+						if c.g > c.r + 0.06 and c.g > c.b + 0.03 and c.g > 0.16:
+							px += 1
+				print("AURORA k=%.2f px=%d" % [_aurora_k, px * step * step])
+
+
 func _process(delta: float) -> void:
 	if _dev_hour > 0.0:
 		# Pin, do not just seed. The clock reaches the frame through more than one path, so
@@ -1385,6 +1483,7 @@ func _process(delta: float) -> void:
 			print("AIM moon=%s sun=%s pitch=%.2f yaw=%.2f fwd=%s" % [str(moon_dir), str(sun_dir_v),
 					rig.pitch, rig.yaw, str(-rig.cam.global_transform.basis.z)])
 	player.in_water = player.global_position.y < 0.35
+	_update_aurora(delta)
 	# The lamp lights itself when the ground goes dark - dusk, deep water, or under a roof of rock.
 	# A touch switch competing with the joystick was the wrong trade on a screen this size.
 	player.set_lantern_lit(_lantern_wanted())
@@ -2141,6 +2240,196 @@ func _build_moor() -> void:
 ## a mill with its wheel gone, a staithe leaned over the tarn, nine stones, a cold forge, nine sour
 ## apple trees, an owl oak, a well head, a log bridge, and bracken, because a wet hollow is green
 ## and brown before it is anything else.
+## Reeds, lily pads and drowned posts all live at or under the waterline, so they get their own
+## sampler: the island-wide one only looks for ground above water, which is exactly wrong for a
+## marsh. Positions come from the seeded generator, so the reeds are in the same place every run.
+func _water_spots(count: int, centre: Vector2, rmax: float, hmin: float, hmax: float) -> Array:
+	var spots: Array = []
+	var tries := 0
+	while spots.size() < count and tries < count * 80:
+		tries += 1
+		var a := _rng.randf() * TAU
+		var rr := sqrt(_rng.randf()) * rmax
+		var x := centre.x + cos(a) * rr
+		var z := centre.y + sin(a) * rr
+		var h := Island.height(x, z)
+		if h < hmin or h > hmax:
+			continue
+		spots.append({pos = Vector3(x, h, z), s = _rng.randf_range(0.7, 1.7), yaw = _rng.randf() * TAU})
+	return spots
+
+
+## Lantern Lake: a marsh country built at the water's edge and in it, because the point of the
+## region is that the ground gives out and you have to swim. The counts print at boot so a build
+## that quietly stopped placing anything is visible in a log, not in a screenshot someone has to
+## remember to compare.
+func _build_lake() -> void:
+	var wood := Art.mat(Color(0.40, 0.30, 0.20))
+	var wood_old := Art.mat(Color(0.29, 0.23, 0.17))
+	var stone := Art.mat(Color(0.48, 0.48, 0.45))
+	var stone_dark := Art.mat(Color(0.34, 0.34, 0.33))
+	var iron := Art.mat(Color(0.30, 0.28, 0.27), 0.7)
+	var canvas := Art.mat(Color(0.72, 0.66, 0.52))
+	var reed_mat := _foliage_mat(Color(0.45, 0.50, 0.25), 0.6)
+	var pad := _foliage_mat(Color(0.24, 0.40, 0.22), 0.35)
+	var needed := ["lake_boathouse", "lake_stilt_walk", "lake_ferry", "lake_mending_net",
+		"lake_spring_holes", "lake_drowned_fence", "lake_locksmith", "post_lake"]
+	for id in needed:
+		if not anchors.has(id):
+			printerr("LAKE missing anchor %s" % id)
+			return
+	# Boathouse: four posts, a roof, and a slipway that runs into the lake and stops being dry.
+	var b: Vector3 = anchors.lake_boathouse
+	for sx in [-1.5, 1.5]:
+		for sz in [-1.2, 1.2]:
+			Art.mesh_node(Art.cyl(0.14, 0.16, 3.0, 6), wood_old,
+				Art.xform(b + Vector3(sx, 0.6, sz)), self)
+	Art.mesh_node(Art.box(3.8, 0.22, 3.2), wood, Art.xform(b + Vector3(0, 1.9, 0)), self)
+	Art.mesh_node(Art.box(4.0, 0.2, 3.4), wood_old,
+		Art.xform(b + Vector3(0, 3.1, 0), 0.0, 1.0, Vector3(0.0, 0.0, 0.09)), self)
+	Art.mesh_node(Art.box(1.4, 0.16, 6.0), wood, Art.xform(b + Vector3(0, 1.55, 3.6), -0.12), self)
+	# The wherry, on a slipway rather than floating: the ferry is gone, and the boat is the memory.
+	var f: Vector3 = anchors.lake_ferry
+	Art.mesh_node(Art.box(1.5, 0.8, 5.2), wood, Art.xform(f + Vector3(0, 0.5, 0)), self)
+	Art.mesh_node(Art.box(1.7, 0.24, 5.4), wood_old, Art.xform(f + Vector3(0, 0.95, 0)), self)
+	Art.mesh_node(Art.box(0.16, 0.7, 5.0), wood_old, Art.xform(f + Vector3(0.78, 1.25, 0)), self)
+	Art.mesh_node(Art.box(0.16, 0.7, 5.0), wood_old, Art.xform(f + Vector3(-0.78, 1.25, 0)), self)
+	Art.mesh_node(Art.cyl(0.07, 0.07, 4.2, 6), wood_old, Art.xform(f + Vector3(0, 2.9, 0.4)), self)
+	Art.mesh_node(Art.box(1.9, 0.1, 2.6), canvas, Art.xform(f + Vector3(0, 3.4, 0.2), -0.1), self)
+	# Stilt walk: high planks on worn piles, with the third plank missing, because someone always
+	# knows which plank goes.
+	var w: Vector3 = anchors.lake_stilt_walk
+	for i in range(11):
+		var off := Vector3(0.0, 0.0, float(i) * 1.7)
+		Art.mesh_node(Art.box(1.5, 0.14, 1.55), wood, Art.xform(w + off + Vector3(0, 1.15, 0)), self)
+		if i % 2 == 0:
+			for sx in [-0.6, 0.6]:
+				Art.mesh_node(Art.cyl(0.1, 0.12, 2.2, 5), wood_old,
+					Art.xform(w + off + Vector3(sx, 0.05, 0)), self)
+	Art.mesh_node(Art.box(0.1, 0.9, 1.7), wood_old,
+		Art.xform(w + Vector3(0.7, 1.6, 8.5), 0.0, 1.0, Vector3(0.0, 0.0, 0.35)), self)
+	# Net shed and the nets themselves: hoops, and a mesh suggested by crossed battens.
+	var m: Vector3 = anchors.lake_mending_net
+	Art.mesh_node(Art.box(2.6, 1.8, 2.2), wood_old, Art.xform(m + Vector3(0, 0.9, 0)), self)
+	Art.mesh_node(Art.box(2.9, 0.2, 2.5), stone_dark, Art.xform(m + Vector3(0, 1.9, 0), 0.0, 1.0, Vector3(0.0, 0.0, 0.06)), self)
+	for i in range(4):
+		Art.mesh_node(Art.cyl(0.05, 0.05, 2.2, 5), wood,
+			Art.xform(m + Vector3(-1.8 + float(i) * 1.2, 1.1, 1.8), 0.0, 1.0, Vector3(0.0, 0.0, 0.5)), self)
+	Art.mesh_node(Art.box(4.4, 0.06, 0.06), wood, Art.xform(m + Vector3(0.0, 2.0, 1.8)), self)
+	# The springs: a ring of stones where the lake boils up cold and clear.
+	var sp: Vector3 = anchors.lake_spring_holes
+	for i in range(7):
+		var a := TAU * float(i) / 7.0
+		Art.mesh_node(Art.sph(0.34, 7, 5), stone,
+			Art.xform(sp + Vector3(cos(a) * 1.5, 0.1, sin(a) * 1.5)), self)
+	# Drowned fence: five stubs in a line under the water, third one still having its bar.
+	var df: Vector3 = anchors.lake_drowned_fence
+	for i in range(5):
+		var off := Vector3(cos(0.7) * float(i) * 1.6, 0.0, sin(0.7) * float(i) * 1.6)
+		Art.mesh_node(Art.box(0.16, 1.1, 0.16), wood_old, Art.xform(df + off + Vector3(0, -0.35, 0)), self)
+		if i == 2:
+			Art.mesh_node(Art.box(1.7, 0.1, 0.1), wood_old, Art.xform(df + off + Vector3(0.8, -0.1, 0)), self)
+	# The locksmith's slip: a stone apron, a ring, and a bench worn by sitting on it.
+	var lk: Vector3 = anchors.lake_locksmith
+	Art.mesh_node(Art.box(3.0, 0.3, 2.2), stone, Art.xform(lk + Vector3(0, 0.2, 0)), self)
+	Art.mesh_node(Art.cyl(0.3, 0.3, 0.12, 10), iron,
+		Art.xform(lk + Vector3(0.6, 0.52, 0.4), 0.0, 1.0, Vector3(1.57, 0.0, 0.0)), self)
+	Art.mesh_node(Art.box(1.6, 0.16, 0.5), wood, Art.xform(lk + Vector3(-0.4, 0.75, 0.6)), self)
+	_post_lake_marker(anchors.post_lake, stone, iron)
+	var reeds := _water_spots(760, Island.LAKE, Island.LAKE_R - 3.0, -0.9, 1.1)
+	_multi_mesh(Art.cone(0.09, 1.5, 4), reed_mat, reeds, 0.62, false, true)
+	var pads := _water_spots(120, Island.LAKE, Island.LAKE_WATER_R - 1.0, -4.0, -1.2)
+	_multi_mesh(Art.cyl(0.42, 0.42, 0.05, 7), pad, pads, 0.7, false, false)
+	print("LAKE landmarks=8 reeds=%d lily=%d" % [reeds.size(), pads.size()])
+
+
+func _post_lake_marker(at: Vector3, stone, iron) -> void:
+	# One of the five old survey posts, so the four of them out here look like the same hands made
+	# them: a stone stub, a brass cap, and a sighting notch facing the same way every time.
+	Art.mesh_node(Art.box(0.5, 1.5, 0.5), stone, Art.xform(at + Vector3(0, 0.75, 0)), self)
+	Art.mesh_node(Art.box(0.62, 0.14, 0.62), iron, Art.xform(at + Vector3(0, 1.56, 0)), self)
+	Art.mesh_node(Art.box(0.2, 0.1, 0.7), iron, Art.xform(at + Vector3(0, 1.3, 0)), self)
+
+
+## Old Peak: the finale. A cave you need a lamp for, a path that runs out into a climb, and the
+## observatory on a plateau above the cloud line. Nothing here is a wall or a menu: the gate at the
+## top is a door with a reason on it, and the reason is the survey you have been doing all game.
+func _build_peak() -> void:
+	var stone := Art.mat(Color(0.46, 0.46, 0.46))
+	var stone_dark := Art.mat(Color(0.30, 0.30, 0.32))
+	var rock := Art.mat(Color(0.40, 0.39, 0.40))
+	var wood := Art.mat(Color(0.38, 0.29, 0.20))
+	var bronze := Art.mat(Color(0.62, 0.46, 0.22), 0.9, Color(0.2, 0.13, 0.05))
+	var iron := Art.mat(Color(0.29, 0.28, 0.28), 0.8)
+	var needed := ["peak_observatory", "peak_tide_mouth", "peak_ledger_wall", "peak_summit_path",
+		"post_peak", "peak_cloud_box", "peak_north_bench", "peak_cold_chimney"]
+	for id in needed:
+		if not anchors.has(id):
+			printerr("PEAK missing anchor %s" % id)
+			return
+	# The observatory: a drum, a dome with its slit, and the tube still pointing at the gap.
+	var o: Vector3 = anchors.peak_observatory
+	Art.mesh_node(Art.cyl(2.6, 2.8, 4.6, 14), stone, Art.xform(o + Vector3(0, 2.3, 0)), self)
+	Art.mesh_node(Art.sph(2.7, 14, 8), stone_dark,
+		Art.xform(o + Vector3(0, 4.35, 0), 0.0, 0.86), self)
+	Art.mesh_node(Art.box(0.7, 2.4, 0.3), iron, Art.xform(o + Vector3(0, 5.6, 1.4), -0.5), self)
+	Art.mesh_node(Art.cyl(0.26, 0.3, 3.4, 8), bronze, Art.xform(o + Vector3(0, 5.2, 0.6), -0.9), self)
+	Art.mesh_node(Art.box(1.3, 2.2, 0.2), wood, Art.xform(o + Vector3(0, 1.1, 2.62)), self)
+	Art.mesh_node(Art.box(3.4, 0.24, 3.4), stone_dark, Art.xform(o + Vector3(0, 0.12, 0)), self)
+	# The cave: the height field dug the room, this puts the roof back over it and frames the
+	# mouth, so it reads as walking into rock rather than down a hole in the ground.
+	var cm: Vector3 = anchors.peak_tide_mouth
+	# PEAK_CAVE is a Vector2 on the map, and the roof wants a height, so the three parts are put
+	# together explicitly rather than added: this line is the roof over the room you walk into.
+	var roof_y := Island.height(Island.PEAK_CAVE.x, Island.PEAK_CAVE.y) + 0.55
+	Art.mesh_node(Art.box(23.0, 1.0, 21.0), rock,
+		Art.xform(Vector3(Island.PEAK_CAVE.x, roof_y, Island.PEAK_CAVE.y)), self)
+	for sx in [-2.6, 2.6]:
+		Art.mesh_node(Art.box(1.1, 4.2, 1.4), rock, Art.xform(cm + Vector3(sx, 2.1, 0.0)), self)
+	Art.mesh_node(Art.box(6.4, 1.0, 1.4), rock, Art.xform(cm + Vector3(0, 4.4, 0.0)), self)
+	# Inside: a bench, a crate of the spare lens, and a lamp that is the reason anyone can see.
+	var inb := cm + Vector3(0, 0, -6.0)
+	Art.mesh_node(Art.box(2.2, 0.2, 0.8), wood, Art.xform(inb + Vector3(-2.2, 0.8, 0)), self)
+	Art.mesh_node(Art.box(1.5, 1.1, 1.5), wood, Art.xform(inb + Vector3(2.4, 0.55, 0.6), 0.3), self)
+	var clamp := OmniLight3D.new()
+	clamp.position = inb + Vector3(0.0, 2.4, 0.0)
+	clamp.omni_range = 11.0
+	clamp.light_color = Color(1.0, 0.74, 0.42)
+	clamp.light_energy = 1.15
+	add_child(clamp)
+	lamps.append(clamp)
+	# The ledger wall: a shelf of cut shelves in the rock, where someone wrote the weather down.
+	var lw: Vector3 = anchors.peak_ledger_wall
+	for i in range(4):
+		Art.mesh_node(Art.box(3.2, 0.18, 0.5), stone_dark,
+			Art.xform(lw + Vector3(0, 0.7 + float(i) * 0.85, -float(i) * 0.1)), self)
+	# The summit path: cut steps and a handrail wire, until the steps stop and the climb starts.
+	var st: Vector3 = anchors.peak_summit_path
+	for i in range(9):
+		# Steps cut along the line to the observatory, each one sitting on the ground it was cut
+		# into rather than on a straight line between two points, which would float over the slope.
+		var xy := st.lerp(anchors.peak_observatory, float(i) / 16.0)
+		var p := Vector3(xy.x, Island.height(xy.x, xy.z), xy.z)
+		Art.mesh_node(Art.box(1.6, 0.2, 0.8), stone, Art.xform(p + Vector3(0, 0.12, 0)), self)
+		if i % 3 == 0:
+			Art.mesh_node(Art.cyl(0.07, 0.07, 1.2, 5), iron, Art.xform(p + Vector3(1.0, 0.7, 0)), self)
+	# The keepers' shelter, the cairn with its log book, the bench facing north, and the vent that
+	# never stopped breathing.
+	Art.mesh_node(Art.box(2.6, 1.6, 2.2), stone,
+		Art.xform(anchors.peak_north_bench + Vector3(2.6, 0.8, 0.0)), self)
+	Art.mesh_node(Art.box(1.4, 0.16, 0.5), wood, Art.xform(anchors.peak_north_bench + Vector3(0, 0.55, 0)), self)
+	var cb: Vector3 = anchors.peak_cloud_box
+	for i in range(4):
+		Art.mesh_node(Art.sph(0.4 - float(i) * 0.06, 7, 5), stone_dark,
+			Art.xform(cb + Vector3(0, 0.3 + float(i) * 0.5, 0)), self)
+	Art.mesh_node(Art.box(0.5, 0.3, 0.34), wood, Art.xform(cb + Vector3(0, 2.1, 0), 0.2), self)
+	var ch: Vector3 = anchors.peak_cold_chimney
+	Art.mesh_node(Art.box(1.2, 3.0, 1.2), stone_dark, Art.xform(ch + Vector3(0, 1.5, 0)), self)
+	Art.mesh_node(Art.box(0.7, 0.2, 0.7), iron, Art.xform(ch + Vector3(0, 3.05, 0)), self)
+	_post_lake_marker(anchors.post_peak, stone, bronze)
+	print("PEAK landmarks=8 cave_roof=1 observatory=1 lamps=%d" % lamps.size())
+
+
 func _build_hollow() -> void:
 	var stone := Art.mat(Color(0.47, 0.47, 0.44))
 	var stone_dark := Art.mat(Color(0.33, 0.33, 0.33))
@@ -2160,7 +2449,7 @@ func _build_hollow() -> void:
 	var m: Vector3 = anchors.hollow_mill
 	Art.mesh_node(Art.box(5.4, 3.0, 4.0), stone, Art.xform(m + Vector3(0, 1.5, 0)), self)
 	Art.mesh_node(Art.box(5.8, 0.35, 4.4), stone_dark,
-		Art.xform(m + Vector3(0, 3.2, 0), 0.0, 0.0, Vector3(0.0, 0.0, 0.10)), self)
+		Art.xform(m + Vector3(0, 3.2, 0), 0.0, 1.0, Vector3(0.0, 0.0, 0.10)), self)
 	Art.mesh_node(Art.box(1.2, 2.0, 0.3), wood, Art.xform(m + Vector3(-1.1, 1.0, 2.06)), self)
 	Art.mesh_node(Art.box(1.6, 0.28, 0.4), stone_dark, Art.xform(m + Vector3(-1.1, 2.15, 2.06)), self)
 	# The wheel stands off the road side, turned through 90 degrees so its face is visible from the
@@ -2199,9 +2488,9 @@ func _build_hollow() -> void:
 		var q := st + Vector3(float(i % 2) * 3.0 - 1.5, 0.0, float(i / 2) * 2.6 - 1.3)
 		q.y = Island.height(q.x, q.z)
 		Art.mesh_node(Art.cyl(0.13, 0.15, 2.0, 6), wood_old,
-			Art.xform(q + Vector3(0, 1.0, 0), 0.0, 0.0, Vector3(0.05, 0.0, 0.06)), self)
+			Art.xform(q + Vector3(0, 1.0, 0), 0.0, 1.0, Vector3(0.05, 0.0, 0.06)), self)
 	Art.mesh_node(Art.box(3.6, 0.18, 1.1), wood,
-		Art.xform(st + Vector3(0, 2.0, 0.0), 0.0, 0.0, Vector3(0.0, 0.0, -0.13)), self)
+		Art.xform(st + Vector3(0, 2.0, 0.0), 0.0, 1.0, Vector3(0.0, 0.0, -0.13)), self)
 	# Nine Pins: a ring that is not quite a ring, with the gap where the cart track goes through.
 	var pn: Vector3 = anchors.hollow_pins
 	for i in 9:
@@ -2236,7 +2525,7 @@ func _build_hollow() -> void:
 	var ow: Vector3 = anchors.hollow_owl
 	Art.mesh_node(Art.cyl(0.75, 1.05, 4.6, 8), wood_old, Art.xform(ow + Vector3(0, 2.3, 0)), self)
 	Art.mesh_node(Art.cyl(0.30, 0.42, 2.6, 6), wood_old,
-		Art.xform(ow + Vector3(0.9, 4.4, 0.2), 0.0, 0.0, Vector3(0.0, 0.0, -0.6)), self)
+		Art.xform(ow + Vector3(0.9, 4.4, 0.2), 0.0, 1.0, Vector3(0.0, 0.0, -0.6)), self)
 	Art.mesh_node(Art.sph(2.3, 8, 6), leaf_dark,
 		Art.xform(ow + Vector3(0, 5.4, 0), 0.0, 1.0, Vector3(1.1, 0.8, 1.1)), self)
 	Art.mesh_node(Art.box(0.8, 1.0, 0.5), wood, Art.xform(ow + Vector3(0.25, 3.1, 0.55)), self)
@@ -2323,6 +2612,8 @@ func survey_complete() -> bool:
 
 func _ability_ready(need: String) -> bool:
 	match need:
+		"survey":
+			return survey_complete()
 		"night":
 			return day_k < 0.34
 		"swim":
@@ -2341,6 +2632,18 @@ func _hint_need(need: String) -> void:
 		return
 	_need_hint[need] = 14.0
 	ui.show_toast(NEEDED_HINTS.get(need, "Not yet."))
+	if need == "survey":
+		# Say which country is short, in the atlas's own language: a locked door with no reason on
+		# it is a bug the player cannot tell apart from a wall.
+		var worst := ""
+		var low := 2.0
+		for r in Island.REGIONS:
+			var f := Atlas.region_pct(String(r.id))
+			if f < low:
+				low = f
+				worst = String(r.id)
+		print("GATE survey short=%s at=%d%% need=%d%% lantern=%d" % [
+			worst, int(low * 100.0), int(SUMMIT_SURVEY * 100.0), int(player.has_lantern)])
 	print("GATE need=%s missing=1 at=%s" % [need, str(player.global_position)])
 
 

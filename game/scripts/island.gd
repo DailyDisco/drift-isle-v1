@@ -407,6 +407,10 @@ const DISCOVERABLES := [
 
 	
 
+	
+
+	
+
 	# Lantern Lake and Old Peak:
 	# Placed on ground measured from the same height field the player walks: the grid dump
 	# (tools/region_grid.gd) feeds a layout pass that matches each find to terrain it needs,
@@ -577,8 +581,8 @@ const DISCOVERABLES := [
 		"text": "A stone stair cut into the north face, closed for a long time by a bar of rock that fitted its socket like a hand in a glove. The bar is out now, and the steps are worn by a great many more feet than any atlas accounts for."
 	},
 	{"id": "peak_observatory", "name": "The Old Observatory", "cat": "Views", "region": "peak",
-		"needs": "climb",
-		"x": -94.0, "z": -105.0, "r": 8.0,
+		"needs": "survey",
+		"x": -90.0, "z": -103.0, "r": 8.0,
 		"text": "The dome is open to the sky, the lens is clean, and the eye has been aimed at one exact patch of that sky for as long as anyone kept the place lit. There is a chair, and the seat is worn shiny at the one spot that looks out over the widest of the island's sky."
 	},
 	{"id": "peak_razor_edge", "name": "The Razor Edge", "cat": "Views", "region": "peak",
@@ -588,7 +592,7 @@ const DISCOVERABLES := [
 	},
 	{"id": "peak_kettle_ledge", "name": "The Kettle Ledge", "cat": "Places", "region": "peak",
 		"needs": "climb",
-		"x": -82.0, "z": -69.0, "r": 10.0,
+		"x": -80.0, "z": -71.0, "r": 10.0,
 		"text": "A ledge cut in three steps above the sea caves, wide enough for a lean and a kettle. The tide takes no notice of it at all, it is a green wall face-down all day and a good place to think, and the birds up on the spine judge your footwork from above."
 	},
 	{"id": "peak_bolt_step", "name": "The Bolt Step", "cat": "Curios", "region": "peak",
@@ -598,22 +602,22 @@ const DISCOVERABLES := [
 	},
 	{"id": "peak_small_grip", "name": "The Small Grip", "cat": "Curios", "region": "peak",
 		"needs": "climb",
-		"x": -76.0, "z": -85.0, "r": 6.0,
+		"x": -98.0, "z": -67.0, "r": 6.0,
 		"text": "Grips in the rock a child's hand apart, leading up to a tuft of the wind grass. The last one is worn shiny, the way a key wears a lock, and that is someone's whole story and a good one."
 	},
 	{"id": "peak_cloud_box", "name": "The Cloud Box", "cat": "Curios", "region": "peak",
 		"needs": "climb",
-		"x": -102.0, "z": -115.0, "r": 6.0,
+		"x": -104.0, "z": -74.0, "r": 6.0,
 		"text": "A cedar box on a cairn at the top of the ridge, still dry, holding a log book in a case of oiled hide. The ink smudged long ago but the dates are exact, and every entry is two words: clear, seen."
 	},
 	{"id": "peak_kite_line", "name": "The Kite Line", "cat": "Views", "region": "peak",
 		"needs": "glide",
-		"x": -88.0, "z": -94.0, "r": 8.0,
+		"x": -84.0, "z": -86.0, "r": 8.0,
 		"text": "A shelf where the wind fills, aimed straight at the ridge, with a chalked takeoff point worn to a groove by takeoffs. Stand on the mark and step off, and the line asks nothing of you but the landing: the other end of it is exactly the north bench."
 	},
 	{"id": "peak_cloud_gate", "name": "The Cloud Gate", "cat": "Views", "region": "peak",
 		"needs": "glide",
-		"x": -98.0, "z": -89.0, "r": 8.0,
+		"x": -94.0, "z": -88.0, "r": 8.0,
 		"text": "The last steep gap on the way to the top, where the cloud fills the gap whole and the out is a two-foot window of blue. A glider finds the drift through it; walkers go around the long way and say nothing about it, which is the right thing to do."
 	},
 	{"id": "peak_windside_thrush", "name": "The Wind-Side Thrush", "cat": "Creatures", "region": "peak",
@@ -629,11 +633,11 @@ const DISCOVERABLES := [
 		"text": "A grey-green lichen that grows in slow rings, one ring to two years, keeping time like an honest dial. The newest ring is still wet, and the rest of the cliff is older than the library of it."
 	},
 	{"id": "peak_cold_chimney", "name": "The Cold Chimney", "cat": "Curios", "region": "peak",
-		"x": -106.0, "z": -127.0, "r": 6.0,
+		"x": -76.0, "z": -131.0, "r": 6.0,
 		"text": "A chimney of three stones on the west shoulder, soot-black inside, never high enough to do anything. Someone, right up here, put the last fire out in the winter and left it to the west wind, and the stones still hold their shape."
 	},
 	{"id": "peak_north_bench", "name": "The North Bench", "cat": "Views", "region": "peak",
-		"x": -86.0, "z": -84.0, "r": 8.0,
+		"x": -86.0, "z": -64.0, "r": 8.0,
 		"text": "A bench cut into the north slope facing the widest patch of sky anywhere on the island. The seat is worn flat in one exact place and a little deeper in the middle, and whoever sat here was not waiting for anything with a name."
 	},
 	{"id": "peak_sky_loop", "name": "The Sky Loop", "cat": "Views", "region": "peak",
@@ -658,7 +662,7 @@ const DISCOVERABLES := [
 	},
 	{"id": "post_peak", "name": "First Survey Post", "cat": "Places", "region": "peak",
 		"needs": "climb",
-		"x": -92.0, "z": -66.0, "r": 10.0,
+		"x": -96.0, "z": -79.0, "r": 10.0,
 		"text": "The zero the whole island was measured from, on a shelf of rock with a sighting notch. Look through it and the harbour fits exactly, which is either engineering or stubbornness."
 	},
 	{"id": "peak_old_glass", "name": "The Spare Lens", "cat": "Curios", "region": "peak",
@@ -668,7 +672,7 @@ const DISCOVERABLES := [
 	},
 	{"id": "peak_swift_ledge", "name": "The Keeper's Ledge", "cat": "Views", "region": "peak",
 		"needs": "glide",
-		"x": -80.0, "z": -99.0, "r": 8.0,
+		"x": -74.0, "z": -94.0, "r": 8.0,
 		"text": "A ledge with a rope groove worn into its lip and a roof below it, three seconds away. The keepers had a fast way down and no interest in explaining it to visitors."
 	},
 	{"id": "lake_spring_holes", "name": "The Boils", "cat": "Curios", "region": "lake",
@@ -681,7 +685,7 @@ const DISCOVERABLES := [
 		"text": "Stubs in a straight line under the water, five of them, with a bar still lashed to the third. Someone fenced a field that is now the middle of a lake, and the fence is holding."
 	},
 	{"id": "stamina_1", "name": "The Keeper's Brine Flask", "cat": "Curios", "region": "peak",
-		"x": -84.0, "z": -60.0, "r": 6.0,
+		"x": -108.0, "z": -125.0, "r": 6.0,
 		"text": "Sealed with wax and still half full. It tastes of salt and heather and does exactly what the label promises: the next climb feels shorter than the last."
 	},
 	{"id": "stamina_2", "name": "Heather Flask", "cat": "Curios", "region": "moor",
@@ -774,6 +778,10 @@ const RESIDENTS := [
 		"Watch how the birds drop before they turn. They are reading the same air you are about to stand on.",
 		"Jump with your back to the wind and keep your feet quiet. The island catches anyone patient."],
 	 "note": "Reads the air off a gull whistle; taught the island to glide instead of fall."},
+	
+
+	
+
 	
 
 	

@@ -3,7 +3,7 @@ extends SceneTree
 ## Fails on: duplicate ids, bad categories, content that can never stand on ground.
 
 const Island := preload("res://scripts/island.gd")
-const NEEDS := ["none", "swim", "lantern", "climb", "glide", "night"]
+const NEEDS := ["none", "swim", "lantern", "climb", "glide", "night", "survey"]
 const GIFTS := ["snorkel", "lantern", "map_piece", "keepsake_only"]
 
 
