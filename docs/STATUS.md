@@ -329,11 +329,22 @@ build, flips the preset to AAB for one export and restores it afterwards, caps t
 minutes so a hung export cannot stall the pipeline, then opens the bundle and reports what is
 actually inside it:
 
-- artifact: `game-release.aab` ( 27M, 158 entries),
-  **debug-signed**, native libs: arm64-v8a.
+- artifact: `game-release.aab` (27M, 28,654,979 bytes, 158 entries, `BUNDLE-METADATA` present,
+  `base/manifest/AndroidManifest.xml` present), **debug-signed**, native libs: arm64-v8a.
+- **The artifact was rebuilt from current HEAD (`045e492`), and it had to be.** The AAB described
+  when store prep was committed was produced at 03:57, which predates Wren Hollow: the documented
+  artifact did not contain the third region, and the docs did not say so. `build/aab_rebuild.log` is
+  the rebuild - validator first (`61 entries (isle 20, moor 20, hollow 21), 0 errors`), then export,
+  then the self-report above. What is *not* claimed: any proof read out of the bundle itself. Poking
+  at it with `unzip -p ... | grep` for "Wren Hollow" or `hollow_mill` finds nothing, because the
+  exported scripts and PCK payload are packed, not plain text, so that probe is inconclusive rather
+  than reassuring. The guarantee is procedural: the same tree that validate.sh and the device gate
+  just passed is the tree the exporter read.
 - Installed on the test tablet and verified there: `adb -s TABLET_SERIAL shell dumpsys package
-  com.craftdigital.driftisle` reports `versionCode=2 minSdk=24 targetSdk=36 / versionName=0.2`, and
-  that is the build the 16-check device gate passed (57 PASS, zero `SCRIPT ERROR`).
+  com.craftdigital.driftisle` reports `versionCode=2 minSdk=24 targetSdk=36 / versionName=0.2`. That
+  dump is from the store-prep run, when the gate had 16 checks and gave 57 PASS. The gate is now 17
+  checks and the newest green run on this same tree is `build/verify_gate55.log` (68 PASS, EXIT=0,
+  day fps 56 against the enforced 55); the version on the tablet has not needed to change since.
 - The same APK measured with `aapt2 dump badging` declares **no `uses-permission` entries at all**,
   which is what makes the privacy declaration in `docs/PLAY-LISTING.md` ("data is not collected",
   nothing transmitted) a fact about the artifact rather than an intention.
