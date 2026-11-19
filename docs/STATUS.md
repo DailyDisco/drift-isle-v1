@@ -270,10 +270,12 @@ the build. The device gate reads `PERF` lines out of the game's own log and fail
 harbour sample drops below 55 fps, so this number is re-measured on every future change rather than
 being a note that goes stale:
 
-- harbour, daytime, all effects on: **57, 57 fps** (target 55+; gate threshold 55).
-- The same run keeps the frame time under the vsync budget at the moor round tower as well, because
-  the region adds geometry, not per-frame work: one more terrain height field at build time, and the
-  same materials, crystals and draw path as the island.
+- harbour, daytime, all effects on: **57 fps**, sampled twice in the run (the boot `PERF` line and
+  the daytime check after the sky relaunch). Target 55+, gate threshold 55.
+- The moor was not sampled separately: the contract names the harbour, and that is what the gate
+  measures. What the region adds is build-time geometry (one more height field, static meshes from
+  the existing kit), not per-frame work, so it is not expected to move the number - but that is an
+  expectation, not a measurement, and it is written as one.
 
 No optimisation pass was needed, which is worth stating so nobody goes looking for a commit that
 does not exist. What keeps the cost flat is structural: the terrain and the moor's landmarks are
