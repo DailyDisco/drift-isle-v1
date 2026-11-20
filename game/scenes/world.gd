@@ -473,6 +473,13 @@ func _ready() -> void:
 	progression_report()
 	if ua.has("--shot"):
 		_shot_at = 6.0
+		var sd := ua.find("--shotdelay")
+		if sd >= 0 and sd + 1 < ua.size():
+			# The ending holds its staged view for six seconds from a moment the fixed
+			# six-second shot cannot predict on slow boots. Let the harness aim the shot
+			# inside that window instead of racing it with screencap.
+			_shot_at = maxf(0.5, float(ua[sd + 1]))
+			print("SHOTDELAY at=%.1f" % _shot_at)
 	var gi := ua.find("--gear")
 	if gi >= 0 and gi + 1 < ua.size():
 		# Dev only: hand the player gear so the *systems* (deep water, dark caves, the summit
