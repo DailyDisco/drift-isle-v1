@@ -2,7 +2,10 @@ extends Node3D
 ## Drift Isle: the whole island is assembled procedurally at load from a fixed
 ## seed, so saves only need: found ids, fog mask, player position, clock.
 
-const TREE_COUNT := 150
+const BROAD_CAP := 64      # capacity guards, not placement: terrain rules pick the spots
+const FIR_CAP := 50
+const WIL_CAP := 16
+const MOOR_FIR_MAX := 8    # the moor is heather upland: nearly treeless, a few on the rim
 const ROCK_COUNT := 90
 const TUFT_COUNT := 420
 const FLOWER_COUNT := 150
@@ -425,7 +428,7 @@ func _ready() -> void:
 	_build_terrain()
 	_build_water()
 	_build_structures()
-	_build_props()
+	_build_foliage()
 	_build_sky()
 	_build_birds()
 	_build_campfire()
@@ -1245,7 +1248,7 @@ func _foliage_mat(col: Color, amp: float, emis: float = 0.04) -> ShaderMaterial:
 
 func _multi_mesh(mesh: Mesh, mat: Material, spots: Array, y_add: float, shadows: bool,
 		sway: bool = false, colors: PackedColorArray = PackedColorArray(),
-		custom: PackedColorArray = PackedColorArray()) -> MultiMeshInstance3D:
+		custom: PackedColorArray = PackedColorArray(), off: Vector3 = Vector3.ZERO) -> MultiMeshInstance3D:
 	if spots.is_empty():
 		return null
 	var mm := MultiMesh.new()
@@ -1259,7 +1262,9 @@ func _multi_mesh(mesh: Mesh, mat: Material, spots: Array, y_add: float, shadows:
 	for i in spots.size():
 		var d: Dictionary = spots[i]
 		var b := Basis(Vector3.UP, float(d.yaw)).scaled(Vector3(d.s, d.s, d.s))
-		mm.set_instance_transform(i, Transform3D(b, Vector3(d.pos) + Vector3(0, y_add * float(d.s), 0)))
+		# off is a local (rot-then-scale with the instance) offset, so stepped canopy
+		# blobs keep their position relative to the tree as it rotates and grows.
+		mm.set_instance_transform(i, Transform3D(b, Vector3(d.pos) + b * off + Vector3(0, y_add * float(d.s), 0)))
 		if sway:
 			var ph := fposmod(float(d.pos.x) * 0.137 + float(d.pos.z) * 0.211, 1.0)
 			mm.set_instance_custom_data(i, Color(ph, 0.0, 0.0, 1.0))
@@ -1275,30 +1280,108 @@ func _multi_mesh(mesh: Mesh, mat: Material, spots: Array, y_add: float, shadows:
 	return mmi
 
 
-func _build_props() -> void:
-	var trees := _scatter_spots(TREE_COUNT, 3.0, 13.5, 0.55, 14.0)
-	var conifers: Array = []
-	var leafy: Array = []
-	for i in trees.size():
-		if i % 4 == 3:
-			leafy.append(trees[i])
-		else:
-			conifers.append(trees[i])
-	# Trunks stay still, canopies sway: two stacked cones for the firs, a rounded crown
-	# for the meadow trees, so the forest is not one repeated silhouette.
-	_multi_mesh(Art.cyl(0.22, 0.34, 2.4, 6), Art.mat(Color(0.36, 0.25, 0.17)), trees, 1.2, true)
-	var greens := [Color(0.13, 0.33, 0.19), Color(0.19, 0.42, 0.22), Color(0.42, 0.33, 0.13)]
-	for v in 3:
-		var sub: Array = []
-		for i in conifers.size():
-			if i % 3 == v:
-				sub.append(conifers[i])
-		var m := _foliage_mat(greens[v], 0.10)
-		_multi_mesh(Art.cone(2.3, 3.4, 7), m, sub, 3.5, true, true)
-		_multi_mesh(Art.cone(1.5, 2.8, 7), m, sub, 5.7, true, true)
-	var leaf_mat := _foliage_mat(Color(0.28, 0.48, 0.24), 0.14)
-	_multi_mesh(Art.sph(1.8, 7, 4), leaf_mat, leafy, 4.2, true, true)
-	_multi_mesh(Art.sph(1.15, 7, 4), leaf_mat, leafy, 5.9, true, true)
+## Species placement reads the terrain, not a scatter count: willows within ~14 m of
+## the tarn and the lake (and its reed channel), firs above a height threshold on
+## steeper ground, broadleaf on the mid slopes. The caps only guard the draw budget.
+func _tree_spots() -> Dictionary:
+	var broad: Array = []
+	var fir: Array = []
+	var willow: Array = []
+	var moor_firs := 0
+	# Bounded: never more than 6000 candidate draws, and done as soon as every
+	# species is full or the draws run out.
+	for t in range(6000):
+		if broad.size() >= BROAD_CAP and fir.size() >= FIR_CAP and willow.size() >= WIL_CAP:
+			break
+		var x := _rng.randf_range(-150.0, 150.0)
+		var z := _rng.randf_range(-150.0, 150.0)
+		if Vector2(x, z).length() > 148.0:
+			continue
+		var h := Island.height(x, z)
+		var sl := Island.slope(x, z)
+		if h < 0.9 or sl > 0.9:
+			continue
+		if _near_anchor(x, z, 14.0):
+			# The discoverables ARE the shore: a flat 14 m berth would push every willow
+			# off the water. Willows get a tighter 7 m clearance instead of skipping here.
+			if not (Island.region_at(x, z) == "hollow" or Island.region_at(x, z) == "lake"):
+				continue
+			if Island.slope(x, z) > 0.5 or Island.wat_dist(x, z) > 7.0:
+				continue
+			var willow_clear := true
+			for aid in anchors:
+				var ap: Vector3 = anchors[aid]
+				if Vector2(x - ap.x, z - ap.z).length() < 7.0:
+					willow_clear = false
+					break
+			if not willow_clear:
+				continue
+			if willow.size() < WIL_CAP:
+				willow.append({pos = Vector3(x, h, z), s = _rng.randf_range(0.85, 1.35),
+					yaw = _rng.randf() * TAU})
+			continue
+		var reg := Island.region_at(x, z)
+		var spot := {pos = Vector3(x, h, z), s = 1.0, yaw = _rng.randf() * TAU}
+		# Willow: the water's edge on the hollow and the lake, in the ~14 m shore band.
+		if (reg == "hollow" or reg == "lake") and sl <= 0.5 and Island.wat_dist(x, z) <= 14.0:
+			if willow.size() < WIL_CAP:
+				spot.s = _rng.randf_range(0.85, 1.35)
+				willow.append(spot)
+			continue
+		# Fir: above the height threshold on steeper ground - the Old Peak's slopes
+		# and the moor's rims. The high heather moor itself stays treeless.
+		if h >= 9.5 and sl >= 0.30 and (reg == "isle" or reg == "peak" or reg == "moor"):
+			if reg == "moor" and (sl < 0.45 or moor_firs >= MOOR_FIR_MAX):
+				continue
+			if fir.size() < FIR_CAP:
+				spot.s = _rng.randf_range(0.8, 1.45)
+				fir.append(spot)
+				if reg == "moor":
+					moor_firs += 1
+			continue
+		# Broadleaf: the island's mid slopes, and the hollow's carr and orchard
+		# (the low slopes in the island's own region are the lowlands of those two bodies).
+		if sl <= 0.55 and (reg == "isle" or reg == "hollow") and broad.size() < BROAD_CAP:
+			if reg == "isle":
+				if h >= 3.0 and h <= 11.0:
+					spot.s = _rng.randf_range(0.75, 1.35)
+					broad.append(spot)
+			else:
+				var rp := Vector2(x, z).distance_to(Vector2(Island.HOLLOW_POND.x, Island.HOLLOW_POND.y))
+				if h >= 1.4 and h <= 8.5 and rp >= 13.0 and rp <= 40.0:
+					spot.s = _rng.randf_range(0.7, 1.3)
+					broad.append(spot)
+	return {broad = broad, fir = fir, willow = willow}
+
+
+## Authored trees (item 9): three species with real structure, placed by the terrain.
+## One MultiMesh per species per part, so the forest stays inside the draw budget no
+## matter how many trees the ground allows.
+func _build_foliage() -> void:
+	var sp := _tree_spots()
+	var broad: Array = sp.broad
+	var fir: Array = sp.fir
+	var willow: Array = sp.willow
+	# Trunks stay still, canopies sway.
+	# Broadleaf: tapered trunk, three offset canopy blobs at unequal heights.
+	_multi_mesh(Art.cyl(0.13, 0.30, 3.0, 6), Art.mat(Color(0.36, 0.25, 0.17)), broad, 1.5, true)
+	var broad_mat := _foliage_mat(Color(0.28, 0.48, 0.24), 0.14)
+	_multi_mesh(Art.sph(1.45, 7, 4), broad_mat, broad, 3.30, true, true, PackedColorArray(), PackedColorArray(), Vector3(0.55, 0.0, 0.35))
+	_multi_mesh(Art.sph(1.05, 6, 4), broad_mat, broad, 4.15, true, true, PackedColorArray(), PackedColorArray(), Vector3(-0.50, 0.0, 0.30))
+	_multi_mesh(Art.sph(0.70, 5, 3), broad_mat, broad, 2.70, true, true, PackedColorArray(), PackedColorArray(), Vector3(0.20, 0.0, -0.60))
+	# Conifer: trunk showing below the lowest skirt, three stacked cones of decreasing radius.
+	_multi_mesh(Art.cyl(0.13, 0.24, 2.6, 6), Art.mat(Color(0.36, 0.25, 0.17)), fir, 1.3, true)
+	var fir_mat := _foliage_mat(Color(0.13, 0.33, 0.19), 0.10)
+	_multi_mesh(Art.cone(2.1, 3.2, 7), fir_mat, fir, 2.95, true, true)
+	_multi_mesh(Art.cone(1.5, 2.9, 7), fir_mat, fir, 4.75, true, true)
+	_multi_mesh(Art.cone(0.95, 2.5, 7), fir_mat, fir, 6.50, true, true)
+	# Pollarded willow: short fat trunk, flat wide crown, by the water.
+	_multi_mesh(Art.cyl(0.26, 0.52, 1.7, 7), Art.mat(Color(0.36, 0.25, 0.17)), willow, 0.85, true)
+	var wil_crown := Art.sph(2.5, 8, 5)
+	wil_crown.height = 1.7
+	var wil_mat := _foliage_mat(Color(0.37, 0.47, 0.18), 0.12)
+	_multi_mesh(wil_crown, wil_mat, willow, 2.5, true, true)
+	print("TREES broad=%d fir=%d willow=%d" % [broad.size(), fir.size(), willow.size()])
 	_multi_mesh(Art.sph(0.6, 5, 3), Art.mat(Color(0.50, 0.48, 0.47)), _scatter_spots(ROCK_COUNT, 1.4, 16.0, 0.95, 5.0), 0.25, false)
 	_multi_mesh(Art.cone(0.17, 0.68, 5), _foliage_mat(Color(0.36, 0.56, 0.30), 0.24),
 		_scatter_spots(TUFT_COUNT, 2.0, 14.0, 0.85, 2.0), 0.28, false, true)

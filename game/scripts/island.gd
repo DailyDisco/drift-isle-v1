@@ -134,6 +134,16 @@ static func slope(x: float, z: float) -> float:
 	return Vector2(gx, gz).length() / (2.0 * e)
 
 
+## Metres outside the nearest water body the trees care about: the tarn, the open
+## lake, and the reed channel that runs from it to the loch. 0 = standing in water.
+static func wat_dist(x: float, z: float) -> float:
+	var dz2 := (x - HOLLOW_POND.x) * (x - HOLLOW_POND.x) + (z - HOLLOW_POND.y) * (z - HOLLOW_POND.y)
+	var dl2 := (x - LAKE.x) * (x - LAKE.x) + (z - LAKE.y) * (z - LAKE.y)
+	var dc := maxf(0.0, _dist_seg(Vector2(x, z), LAKE, LAKE_CHAN) - 6.0)
+	var d := minf(minf(dz2 - HOLLOW_POND_R * HOLLOW_POND_R, dl2 - LAKE_WATER_R * LAKE_WATER_R), dc * dc)
+	return sqrt(d) if d > 0.0 else 0.0
+
+
 ## Nearest ground point in the given height band, golden-angle spiral from the anchor.
 static func snap_to_land(x: float, z: float, min_h: float, max_h: float) -> Vector3:
 	for i in range(220):
