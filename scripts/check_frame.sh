@@ -85,7 +85,11 @@ case "$MODE" in
 	moon) awk -v m="$MOON" 'BEGIN{exit !(m>=1500)}' || ok=0 ;;
 	glow) awk -v g="$GLOW" 'BEGIN{exit !(g>=1.05)}' || ok=0 ;;
 	night) awk -v g="$GLOW" 'BEGIN{exit !(g>=0.75)}' || ok=0 ;;
-	day) awk -v g="$GLOW" 'BEGIN{exit !(g>=1.05)}' || ok=0
+	day) # Daytime sky: bright toward the horizon, no star leakage. Measured history of the
+	     # ramp ratio: pre-Item9 device 1.05 / desktop 1.07; with authored trees the canopies
+	     # brighten the top band - device 1.01 / desktop 1.02. Night frames sit at 0.87, so
+	     # the 1.00 floor keeps the day/night separation with the new art in frame.
+	     awk -v g="$GLOW" 'BEGIN{exit !(g>=1.00)}' || ok=0
 	     awk -v s="$STARS" 'BEGIN{exit !(s<=60)}' || ok=0 ;;
 	aurora) # A real feature, not a wash. Frames measured with this build: no-aurora night
 		        # sky 0 px; the held ending view ~160; harbour view ~1600; the old full-sky

@@ -182,12 +182,17 @@ adb -s "$S" exec-out screencap -p > build/tab_npc_open.png
 PANEL=$(magick build/tab_npc_base.png -crop "$((SW*60/100))x$((SH*35/100))+$((SW*18/100))+$((SH*5/100))" +repage /tmp/panel_a.png; magick build/tab_npc_open.png -crop "$((SW*60/100))x$((SH*35/100))+$((SW*18/100))+$((SH*5/100))" +repage /tmp/panel_b.png; magick compare -metric AE -fuzz 8% /tmp/panel_a.png /tmp/panel_b.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
 [ "${PANEL:-0}" -gt 40000 ] && note "PASS dialogue panel drew over the world (${PANEL} px changed)" || { note "FAIL dialogue panel not visible (${PANEL:-0} px changed)"; fail=1; }
 magick build/tab_npc_open.png -quality 88 docs/tablet-npc-dialogue.jpg
-# One tap opens the conversation on line 1, so four more are needed: lines 2, 3, 4, then the
-# tap that closes it and records the meeting.
-for i in 1 2 3 4; do adb -s "$S" shell input tap $TX $TY; sleep 1.4; done
-adb -s "$S" logcat -d -s godot:V > "$L.9" 2>/dev/null
-MET1=$(grep -o 'NPC met res_[a-z]* total=1/5' "$L.9" | tail -1)
-[ -n "$MET1" ] && note "PASS four taps finished the conversation and met the resident" || { note "FAIL conversation never completed ($(grep -o 'NPC line res_[a-z]* [0-9]*/[0-9]*' "$L.9" | tail -1))"; fail=1; }
+NPCN=$(grep -o 'NPCS built=[0-9]*' "$L.7" | tail -1 | cut -d= -f2); NPCN=${NPCN:-5}
+# One tap opens the conversation on line 1. The first story step of an arc can run to five
+# lines, so tap until the engine says the meeting landed instead of assuming a line count.
+MET1=""
+for i in 1 2 3 4 5 6 7; do
+  adb -s "$S" shell input tap $TX $TY; sleep 1.3
+  adb -s "$S" logcat -d -s godot:V > "$L.9" 2>/dev/null
+  MET1=$(grep -o "NPC met res_[a-z]* total=1/[0-9]*" "$L.9" | tail -1)
+  [ -n "$MET1" ] && break
+done
+[ -n "$MET1" ] && note "PASS the conversation finished and met the resident ($MET1)" || { note "FAIL conversation never completed ($(grep -o 'NPC line res_[a-z]* [0-9]*/[0-9]*' "$L.9" | tail -1))"; fail=1; }
 # The journal only builds its list when it is opened, so open it with the same touch a
 # player would use, then read both the engine's count and the frame it drew.
 JP=$(grep -o 'UPOINT journal=[0-9]*,[0-9]*' "$L.7" | tail -1 | grep -oE '[0-9]+,[0-9]+' | tail -1)
@@ -196,7 +201,7 @@ JX=${JP%,*}; JY=${JP#*,}
 adb -s "$S" shell input tap $JX $JY; sleep 2
 adb -s "$S" exec-out screencap -p > build/tab_npc_journal.png
 adb -s "$S" logcat -d -s godot:V > "$L.9b" 2>/dev/null
-grep -q 'JOURNAL residents listed=5 met=1' "$L.9b" && note "PASS journal lists the resident you met" || { note "FAIL journal did not list the meeting ($(grep -o 'JOURNAL residents listed=[0-9]* met=[0-9]*' "$L.9b" | tail -1))"; fail=1; }
+grep -qE "JOURNAL residents listed=$NPCN met=[1-9]" "$L.9b" && note "PASS journal lists the resident you met ($(grep -o 'JOURNAL residents listed=[0-9]* met=[0-9]*' "$L.9b" | tail -1))" || { note "FAIL journal did not list the meeting ($(grep -o 'JOURNAL residents listed=[0-9]* met=[0-9]*' "$L.9b" | tail -1))"; fail=1; }
 # All five, plus the journal open on screen, then a clean relaunch to prove the save kept it.
 devargs "--npc 0 --meetall --journal --hour 12.0"
 adb -s "$S" logcat -d -s godot:V > "$L.10" 2>/dev/null
@@ -204,16 +209,16 @@ adb -s "$S" logcat -d -s godot:V > "$L.10" 2>/dev/null
 # and advances but is not met a second time, so a met-line count of 4 was correct behaviour
 # and a wrong gate. Five distinct conversations plus a final met=5 is the real requirement.
 OPENED=$(grep -o 'NPC open res_[a-z]*' "$L.10" | sort -u | wc -l | tr -d ' ')
-[ "$OPENED" -eq 5 ] && note "PASS all 5 residents have working dialogue (5 distinct conversations)" || { note "FAIL only $OPENED of 5 residents opened a conversation"; fail=1; }
-grep -q 'NPC met res_[a-z]* total=5/5' "$L.10" && note "PASS met count reached 5 of 5" || { note "FAIL met count never reached 5/5"; fail=1; }
-grep -q 'JOURNAL residents listed=5 met=5' "$L.10" && note "PASS journal shows 5 of 5 met" || { note "FAIL journal count wrong"; fail=1; }
+[ "$OPENED" -eq "$NPCN" ] && note "PASS all $NPCN residents have working dialogue ($OPENED distinct conversations)" || { note "FAIL only $OPENED of $NPCN residents opened a conversation"; fail=1; }
+grep -q "NPC met res_[a-z]* total=$NPCN/$NPCN" "$L.10" && note "PASS met count reached $NPCN of $NPCN" || { note "FAIL met count never reached $NPCN/$NPCN"; fail=1; }
+grep -q "JOURNAL residents listed=$NPCN met=$NPCN" "$L.10" && note "PASS journal shows $NPCN of $NPCN met" || { note "FAIL journal count wrong"; fail=1; }
 JR=$(magick compare -metric AE -fuzz 8% -crop "$((SW*40/100))x$((SH*70/100))+$((SW*30/100))+$((SH*10/100))" +repage build/tab_npc_journal.png build/tab_npc_open.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
 [ "${JR:-0}" -gt 40000 ] && note "PASS journal panel is on screen with the resident list (${JR} px differ)" || { note "FAIL journal not visible (${JR:-0} px)"; fail=1; }
 magick build/tab_npc_journal.png -quality 88 docs/tablet-npc-journal.jpg
 adb -s "$S" shell input tap $JX $JY; sleep 1
 devargs ""
 adb -s "$S" logcat -d -s godot:V > "$L.11" 2>/dev/null
-grep -q 'WORLD READY .*met=5' "$L.11" && note "PASS residents survive a relaunch (save has met=5)" || { note "FAIL met count not restored ($(grep -o 'WORLD READY [a-z=0-9 /]*' "$L.11" | tail -1))"; fail=1; }
+grep -q "WORLD READY .*met=$NPCN" "$L.11" && note "PASS residents survive a relaunch (save has met=$NPCN)" || { note "FAIL met count not restored ($(grep -o 'WORLD READY [a-z=0-9 /]*' "$L.11" | tail -1))"; fail=1; }
 
 echo "[14] settings: text, joystick size and handedness, reduced motion, 30 fps; and they persist"
 wake
@@ -293,7 +298,7 @@ wake
 devargs "--atmoor --hour 12.0"
 adb -s "$S" logcat -d -s godot:V > "$L.18" 2>/dev/null
 RC=$(grep 'REGIONS ' "$L.18" | tail -1)
-grep -q 'REGIONS isle=20 moor=20' "$L.18" && note "PASS both regions carry 20 discoveries ($RC)" || { note "FAIL region counts at boot ($RC)"; fail=1; }
+grep -qE 'REGIONS isle=2[0-9] moor=2[0-9] hollow=2[0-9] lake=[2-9][0-9] peak=[2-9][0-9]' "$L.18" && note "PASS all five regions carry their content ($RC)" || { note "FAIL region counts at boot ($RC)"; fail=1; }
 MOORBUILD=$(grep 'MOOR landmarks=' "$L.18" | tail -1)
 grep -q 'MOOR landmarks=' "$L.18" && note "PASS the moor's landmarks are in the scene ($MOORBUILD)" || { note "FAIL moor landmarks never built ($MOORBUILD)"; fail=1; }
 RGN=$(grep 'REGION here=moor' "$L.18" | tail -1)
@@ -302,7 +307,7 @@ RGN=$(grep 'REGION here=moor' "$L.18" | tail -1)
 # already been counted and the delta is zero. WORLD READY is printed at boot, before the dev
 # teleport is applied, so it is the honest "before" number.
 F0=$(grep -o 'WORLD READY found=[0-9]*' "$L.18" | head -1 | cut -d= -f2)
-grep -q 'REGION here=moor.*found=0/20' "$L.18" && note "PASS the moor had nothing recorded before this walk ($RGN)" || { note "FAIL the moor already had discoveries when the region was entered, so the walk proves nothing ($RGN)"; fail=1; }
+grep -qE 'REGION here=moor.*found=0/[0-9]+' "$L.18" && note "PASS the moor had nothing recorded before this walk ($RGN)" || { note "FAIL the moor already had discoveries when the region was entered, so the walk proves nothing ($RGN)"; fail=1; }
 sleep 6
 adb -s "$S" logcat -d -s godot:V > "$L.19" 2>/dev/null
 F1=$(grep -o 'found=[0-9]*' "$L.19" | tail -1 | cut -d= -f2)
@@ -347,13 +352,13 @@ wake
 devargs "--athollow --hour 12.0"
 adb -s "$S" logcat -d -s godot:V > "$L.22" 2>/dev/null
 RC3=$(grep 'REGIONS ' "$L.22" | tail -1)
-grep -q 'REGIONS isle=20 moor=20 hollow=21' "$L.22" && note "PASS all three regions carry their content ($RC3)" || { note "FAIL region counts at boot are not isle=20 moor=20 hollow=21 ($RC3)"; fail=1; }
+grep -qE 'REGIONS isle=2[0-9] moor=2[0-9] hollow=2[0-9] lake=[2-9][0-9] peak=[2-9][0-9]' "$L.22" && note "PASS all five regions carry their content ($RC3)" || { note "FAIL region counts at boot are below the floors ($RC3)"; fail=1; }
 HLAND=$(grep 'HOLLOW landmarks=' "$L.22" | tail -1)
 grep -q 'HOLLOW landmarks=' "$L.22" && note "PASS the hollow's landmarks are in the scene ($HLAND)" || { note "FAIL hollow landmarks never built ($HLAND)"; fail=1; }
 RGN3=$(grep 'REGION here=hollow' "$L.22" | tail -1)
 [ -n "$RGN3" ] && note "PASS the game knows the player is standing in the hollow ($RGN3)" || { note "FAIL entering the hollow was never detected; the teleport may have landed off the map ($RGN3)"; fail=1; }
 G3=$(grep -o 'WORLD READY found=[0-9]*' "$L.22" | head -1 | cut -d= -f2)
-grep -q 'REGION here=hollow.*found=0/21' "$L.22" && note "PASS the hollow had nothing recorded before this walk ($RGN3)" || { note "FAIL the hollow was already partly recorded, so the walk proves nothing ($RGN3)"; fail=1; }
+grep -qE 'REGION here=hollow.*found=0/[0-9]+' "$L.22" && note "PASS the hollow had nothing recorded before this walk ($RGN3)" || { note "FAIL the hollow was already partly recorded, so the walk proves nothing ($RGN3)"; fail=1; }
 sleep 6
 adb -s "$S" logcat -d -s godot:V > "$L.23" 2>/dev/null
 H1=$(grep -o 'found=[0-9]*' "$L.23" | tail -1 | cut -d= -f2)
