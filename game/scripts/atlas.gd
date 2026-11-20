@@ -10,6 +10,18 @@ static var texture: ImageTexture
 static var blank := 0          # the exact packed bytes of "nobody has walked here yet"
 static var rev := 0            # fog revision: every reveal or stamp bumps it, so percentages
 static var cache := {}         # can be polled by the atlas panel without rescanning pixels
+## id -> {x, z, name, region}: the stamped finds the atlas can read on a tap. Kept out of the
+## fog image on purpose: inspection is a lookup of what was already stamped, so it costs the
+## panel nothing per frame and a save reload re-registers from the found list.
+static var landmarks := {}
+
+
+static func register_landmark(id: String, x: float, z: float, name: String, region: String) -> void:
+	landmarks[id] = {x = x, z = z, name = name, region = region}
+
+
+static func landmark_count() -> int:
+	return landmarks.size()
 
 
 static func ensure() -> void:

@@ -307,6 +307,7 @@ const NEEDED_HINTS := {
 }
 const GEAR_IDS := ["gloves", "cloak", "snorkel", "lantern"]
 const SUMMIT_SURVEY := 0.6     # every region's atlas must pass this line before the peak opens
+const TABLE_NEAR := 3.0       # stand this close to a found map table and the chart offers to carry you
 
 var _deep_hint := 0.0
 var _aurora_k := 0.0
@@ -380,6 +381,15 @@ var bird_t := 0.0      # bird clock: frozen while reduced motion is on
 var _dev_settings := false
 var _dev_hour := 0.0
 var _dev_clock_shown := false
+var _table_ids := PackedStringArray()
+var _dev_find := PackedStringArray()
+var _dev_travel_dest := ""
+var _dev_travel_t := 0.0
+var _dev_travel_done := false
+var _dev_atlas := false
+var _dev_atlas_t := 0.0
+var _dev_atlas_phase := 0
+var _dev_atlas_f := 0
 var sun_disc: MeshInstance3D
 var moon_disc: MeshInstance3D
 var moon_light: DirectionalLight3D
@@ -403,6 +413,13 @@ func _ready() -> void:
 	Art.init_vc()
 	_rng.seed = Island.SEED
 	Atlas.ensure()
+	# The map's tables: the forgotten survey stake in the isle plus that region's survey posts.
+	# Deriving the list from the content at boot (rather than a hardcoded roster) means a new
+	# post_* entry added later is a travel door without any further plumbing.
+	for e in Island.DISCOVERABLES:
+		var tid := String(e.id)
+		if tid == "survey" or tid.begins_with("post_"):
+			_table_ids.append(tid)
 	_build_env()
 	_build_content()
 	_build_terrain()
@@ -474,10 +491,10 @@ func _ready() -> void:
 	var at_x := INF
 	var at_z := INF
 	var ai := ua.find("--at")
-	if ai >= 0 and ai + 1 < ua.size():
+	if ai >= 0 and ai + 2 < ua.size():
 		var parts := String(ua[ai + 1]).split(",")
 		at_x = float(parts[0])
-		at_z = float(parts[1]) if parts.size() > 1 and ai + 2 < ua.size() else float(ua[ai + 2])
+		at_z = float(parts[1]) if parts.size() > 1 else float(ua[ai + 2])
 	var si := ua.find("--survey")
 	if si >= 0 and si + 1 < ua.size():
 		# Dev only, and never passed by the device gate: walk the atlas to a given percentage the
@@ -598,6 +615,36 @@ func _ready() -> void:
 	if ua.has("--talk"):
 		# Opens a conversation and leaves it up, so a still frame can show the panel.
 		_dev_talk = true
+	var fi := ua.find("--find")
+	if fi >= 0 and fi + 1 < ua.size():
+		# Dev only: record finds without walking to them, so the atlas's travel and inspect
+		# paths can be tested from a fresh save without replaying the island.
+		for t in String(ua[fi + 1]).split(","):
+			if t.strip_edges() != "":
+				_dev_find.append(t.strip_edges())
+	var ti := ua.find("--travel")
+	if ti >= 0 and ti + 1 < ua.size():
+		# Dev only: stand the player at a found table and press the atlas's travel button the
+		# way a thumb would; the gate reads TRAVEL and ATPOS off the log.
+		_dev_travel_dest = String(ua[ti + 1])
+		_dev_travel_t = 1.4
+		_dev_travel_done = false
+	if ua.has("--atlas"):
+		# Dev only: drive the atlas's touch model headless - pinch-zoom, drag-pan, tap a
+		# stamped mark - and print ATLASACT with the real numbers so a gate can read them.
+		_dev_atlas = true
+		_dev_atlas_t = 1.2
+		_dev_atlas_phase = 0
+		_dev_atlas_f = 0
+		if _dev_find.is_empty():
+			_dev_find.append("survey")   # a stamp must exist for the inspect to tap
+	# Applied here, after every arg that can yet add a find has said its piece: the stamps
+	# live in the saved fog image, but the names and regions have to be re-learned from the
+	# found list for the atlas to read them on a tap.
+	for id in SaveService.found:
+		_register_landmark(String(id))
+	for id in _dev_find:
+		_dev_find_id(String(id))
 	var ni := ua.find("--npc")
 	if ni >= 0 and ua.size() > ni + 1:
 		# Drop the player within earshot of resident N: the talk button is only reachable
@@ -835,6 +882,7 @@ func _on_content_body(body: Node3D, id: String) -> void:
 	if crystals.has(id):
 		crystals[id].visible = false
 	Atlas.stamp_landmark(anchors[id].x, anchors[id].z, Color(0.85, 0.32, 0.2, 1.0))
+	_register_landmark(id)
 	ui.hide_hint()
 	for e in Island.DISCOVERABLES:
 		if e.id == id:
@@ -842,8 +890,144 @@ func _on_content_body(body: Node3D, id: String) -> void:
 			ui.show_toast("Found: " + String(e.name) + ("\n" + soft if soft != "" else ""))
 	if chime_player != null:
 		chime_player.play()
-	ui.set_counter(SaveService.found_count(), SaveService.total_count())
+		ui.set_counter(SaveService.found_count(), SaveService.total_count())
 	_check_done()
+
+
+## The map's tables, in content order: the id is a table when it is the forgotten survey
+## stake in the isle or one of the region survey posts. A table is a door only after it has
+## been found - undiscovered, it is to the atlas exactly what it is to a first visitor:
+## nothing at all.
+func _is_table(id: String) -> bool:
+	return _table_ids.has(id)
+
+
+func table_ids() -> PackedStringArray:
+	return _table_ids
+
+
+func _register_landmark(id: String) -> void:
+	var e := Island.entry_by_id(id)
+	if e.is_empty():
+		return
+	var a: Vector3 = anchors.get(id, Vector3.INF)
+	if is_inf(a.x):
+		return
+	Atlas.register_landmark(String(e.id), a.x, a.z, String(e.name),
+		String(e.get("region", "isle")))
+
+
+## Which found table, if any, stands under the player's feet. "" means the atlas has no
+## business offering travel, whatever it has found.
+func near_table() -> String:
+	if player == null:
+		return ""
+	var p: Vector3 = player.global_position
+	for id in _table_ids:
+		if not SaveService.is_found(id):
+			continue
+		var a: Vector3 = anchors.get(id, Vector3.INF)
+		if is_inf(a.x):
+			continue
+		if Vector2(p.x - a.x, p.z - a.z).length() <= TABLE_NEAR:
+			return id
+	return ""
+
+
+## Fast travel, in the atlas's voice: the table underfoot and a found table elsewhere agree
+## that the chart will do the walking. The arrival is snapped to real ground with the same
+## helper every content anchor uses, so the player never lands in water or in a cliff, and
+## the position is saved - a relaunch wakes them where the chart left them.
+func fast_travel(to_id: String) -> bool:
+	var from_id := near_table()
+	if from_id == "" or from_id == to_id or not _is_table(to_id) or not SaveService.is_found(to_id):
+		print("TRAVEL refuse from=%s to=%s" % [from_id, to_id])
+		return false
+	var a: Vector3 = anchors.get(to_id, Vector3.INF)
+	var tp := Island.snap_to_land(a.x, a.z, 1.6, 24.0)
+	if is_inf(tp.x):
+		print("TRAVEL refuse noland from=%s to=%s" % [from_id, to_id])
+		return false
+	player.global_position = tp + Vector3(0.0, 0.4, 0.0)
+	player.velocity = Vector3.ZERO
+	var e := Island.entry_by_id(to_id)
+	print("TRAVEL from=%s to=%s" % [from_id, to_id])
+	print("ATPOS player=%s" % str(player.global_position))
+	ui.show_toast("The way is short when the chart remembers it: " + String(e.name) + ".")
+	# The road to the table is counted as walked, but only the small circle around the
+	# arrival - the path between the two still belongs to whoever walks it.
+	Atlas.reveal_world(tp.x, tp.z, 14.0)
+	SaveService.request_save(0.5)
+	return true
+
+
+func _pick_travel_from() -> String:
+	for id in _table_ids:
+		if id == _dev_travel_dest:
+			continue
+		if SaveService.is_found(id):
+			return id
+	return ""
+
+
+func _dev_find_id(id: String) -> void:
+	## Dev only. Records a find exactly the way walking up to it does; the only difference
+	## is that it never asked the player to be there.
+	if SaveService.is_found(id) or Island.entry_by_id(id).is_empty():
+		return
+	SaveService.mark_found(id)
+	player.grant(id)
+	if GEAR_IDS.has(id) or id.begins_with("stamina_"):
+		SaveService.grant_ability(id)
+	if crystals.has(id):
+		crystals[id].visible = false
+	var a: Vector3 = anchors.get(id, Vector3.INF)
+	if not is_inf(a.x):
+		Atlas.stamp_landmark(a.x, a.z, Color(0.85, 0.32, 0.2, 1.0))
+	_register_landmark(id)
+	ui.set_counter(SaveService.found_count(), SaveService.total_count())
+	print("DEVFOUND " + id)
+
+
+func _dev_atlas_run(delta: float) -> void:
+	## Dev only, headless for the atlas's touch model: open the panel, pinch-zoom, drag-pan,
+	## tap a stamped mark, and print ATLASACT with the real numbers so a gate can read them
+	## the same way it reads every other line in this file. Every step below calls the very
+	## function a finger would invoke, not a substitute.
+	if _dev_atlas_t > 0.0:
+		_dev_atlas_t -= delta
+		return
+	_dev_atlas_f += 1
+	match _dev_atlas_phase:
+		0:
+			ui.open_atlas()
+			_dev_atlas_phase = 1
+		1:
+			if _dev_atlas_f % 2 == 0:
+				# A pinch centred off the middle, so the zoom anchoring has to do real work.
+				ui.map_zoom_at(1.22, Vector2(340.0, 240.0))
+			if _dev_atlas_f >= 8:
+				_dev_atlas_phase = 2
+		2:
+			if _dev_atlas_f % 3 == 0:
+				ui.map_pan_by(Vector2(30.0, -16.0))
+			if _dev_atlas_f >= 16:
+				_dev_atlas_phase = 3
+		3:
+			var a: Vector3 = anchors.get("survey", Vector3.INF)
+			if not is_inf(a.x):
+				ui.map_tap(ui.map_screen_of_world(a.x, a.z))
+			_dev_atlas_phase = 4
+		4:
+			var p: Vector2 = ui.map_pan_now()
+			print("ATLASACT zoom=%.3f pan=%.0f,%.0f inspect=%s" % [
+				ui.map_zoom_now() - 1.0, p.x, p.y, ui.map_inspect_name()])
+			if ui.map_inspect_name() == "":
+				print("ATLASACTFAIL inspect=none land=%d" % Atlas.landmark_count())
+				_dev_atlas = false
+				return
+			ui.close_atlas()
+			_dev_atlas = false
 
 
 ## The ending: the observatory, the aurora, and then nothing at all happens to you, which is the
@@ -1555,6 +1739,26 @@ func _process(delta: float) -> void:
 			var ap: Vector3 = anchors[_dev_at_anchor]
 			player.global_position = ap + Vector3(0.0, 0.6, 0.0)
 			print("DEVAT %s=%s" % [_dev_at_anchor, str(ap)])
+	if _dev_travel_dest != "" and not _dev_travel_done:
+		# Dev only, end to end: stand the player at a found table, then let the atlas's own
+		# travel button do the walking. The handler a thumb would press is the one that moves
+		# the player, and the gate reads TRAVEL / ATPOS off the log.
+		_dev_travel_t -= delta
+		var from_id := _pick_travel_from()
+		if from_id != "" and anchors.has(from_id):
+			var ta: Vector3 = anchors[from_id]
+			if Vector2(player.global_position.x - ta.x, player.global_position.z - ta.z).length() > 1.5:
+				player.global_position = ta + Vector3(0.0, 0.4, 0.0)
+				print("TRAVELDEV at from=%s pos=%s" % [from_id, str(player.global_position)])
+		if _dev_travel_t <= 0.0:
+			_dev_travel_done = true
+			var dest := _dev_travel_dest
+			_dev_travel_dest = ""
+			ui.open_atlas()
+			ui.refresh_travel(true)
+			ui.atlas_travel(dest)
+	if _dev_atlas:
+		_dev_atlas_run(delta)
 	if _dev_deep > 0.0:
 		# Held the same way as the other dev teleports. This one deliberately skips snap_to_land,
 		# because the point is to be standing where no shore would put you: under the surface.

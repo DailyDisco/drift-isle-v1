@@ -18,9 +18,13 @@ var base_tex: ImageTexture
 var preview_fog: TextureRect
 var fullmap: Control
 var fullmap_holder: Control
+var fullmap_view: Control     # the 560x560 map area: pinch zoom, drag pan, tap to inspect
 var fullmap_fog: TextureRect
 var fullmap_base: TextureRect
 var player_dot: ColorRect
+var travel_box: VBoxContainer # one button per found table, offered only while at a found table
+var travel_hint: Label
+var inspect_label: Label      # name + region of the stamped mark under the last tap
 var journal: Control
 var journal_box: VBoxContainer
 var toast: Label
@@ -46,6 +50,19 @@ var region_legend: Label            # atlas footer: where you are, and how much 
 var cluster: HBoxContainer      # thumb cluster; settings moves it for handedness
 var cluster_anchor_left := Vector2(-620, -190)
 var _settings_open := false
+var _map_zoom := 1.0
+var _map_pan := Vector2.ZERO
+var _map_fingers := {}        # touch index -> {p: last known position, m: px dragged}
+var _map_pinch_d := 0.0
+var _map_pinch_mid := Vector2.ZERO
+var _map_mouse := {}          # left-drag anchor: {pos, pan}
+var _travel_t := 0.0
+var _travel_sig := ""
+var _inspect_name := ""
+const MAP_BASE := 560.0
+const MAP_C := Vector2(280.0, 280.0)   # centre of the map area, in map-area coordinates
+const MAP_ZMIN := 0.75
+const MAP_ZMAX := 4.0
 var _spot_rows := {}
 var _row_buttons := {}
 var _row_values := {}
@@ -366,6 +383,13 @@ func _process(delta: float) -> void:
 		var s := 560.0 / Island.MAP_SIZE
 		var c := Island.world_to_map(world.player.global_position.x, world.player.global_position.z)
 		player_dot.position = Vector2(c) * s - Vector2(6, 6)
+		# The travel rows change only when the feet or the found list do, but the feet move
+		# under the judgement, so the question is retried a few times a second - and then
+		# only the question: a cheap string signature, and a row rebuild on change.
+		_travel_t -= delta
+		if _travel_t <= 0.0:
+			_travel_t = 0.25
+			refresh_travel(false)
 
 
 # ---------------------------------------------------------------- input
@@ -512,18 +536,44 @@ func _build_fullmap() -> void:
 	var box := _panel("Atlas of Drift Isle")
 	fullmap = box.get_parent().get_parent()   # the CenterContainer
 	fullmap.visible = false
-	var holder := Control.new()
-	holder.custom_minimum_size = Vector2(560, 560)
-	box.add_child(holder)
-	fullmap_holder = holder
+	# The map area is one Control: zoom is its scale, pan is its position, so pinch and drag
+	# are GPU-side transforms of a single texture. No image work ever runs per frame - the
+	# texture itself only changes when the fog does, which walking already causes.
+	var center := CenterContainer.new()
+	center.custom_minimum_size = Vector2(0, MAP_BASE)
+	box.add_child(center)
+	fullmap_holder = Control.new()
+	fullmap_holder.custom_minimum_size = Vector2(MAP_BASE, MAP_BASE)
+	center.add_child(fullmap_holder)
+	fullmap_view = Control.new()
+	fullmap_view.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fullmap_view.pivot_offset = MAP_C
+	fullmap_view.mouse_filter = Control.MOUSE_FILTER_STOP
+	fullmap_view.gui_input.connect(_on_map_view_gui)
+	fullmap_holder.add_child(fullmap_view)
 	fullmap_base = TextureRect.new()
-	_preview_tex(holder, fullmap_base, false)
+	_preview_tex(fullmap_view, fullmap_base, false)
 	fullmap_fog = TextureRect.new()
-	_preview_tex(holder, fullmap_fog, true)
+	_preview_tex(fullmap_view, fullmap_fog, true)
 	player_dot = ColorRect.new()
 	player_dot.color = Color(0.95, 0.35, 0.2)
 	player_dot.size = Vector2(12, 12)
-	holder.add_child(player_dot)
+	fullmap_view.add_child(player_dot)
+	# Tap a stamped mark and it reads back: name and region, in small type under the map.
+	inspect_label = Label.new()
+	inspect_label.add_theme_font_size_override("font_size", 22)
+	inspect_label.add_theme_color_override("font_color", Color(0.30, 0.24, 0.16))
+	inspect_label.text = "Tap a stamped mark to read it."
+	box.add_child(inspect_label)
+	# Fast travel rows: built only while standing at a found table, one per other found table.
+	travel_hint = Label.new()
+	travel_hint.add_theme_font_size_override("font_size", 20)
+	travel_hint.add_theme_color_override("font_color", Color(0.42, 0.36, 0.28))
+	travel_hint.visible = false
+	box.add_child(travel_hint)
+	travel_box = VBoxContainer.new()
+	travel_box.add_theme_constant_override("separation", 8)
+	box.add_child(travel_box)
 	region_legend = Label.new()
 	region_legend.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	region_legend.add_theme_font_size_override("font_size", 20)
@@ -538,6 +588,230 @@ func _build_fullmap() -> void:
 func _toggle_fullmap() -> void:
 	fullmap.visible = not fullmap.visible
 	journal.visible = false
+	if fullmap.visible:
+		refresh_travel(true)
+
+
+func open_atlas() -> void:
+	## Open the atlas from code; the travel rows build themselves on the next refresh.
+	if fullmap == null or fullmap.visible:
+		return
+	_toggle_fullmap()
+
+
+func close_atlas() -> void:
+	if fullmap == null or not fullmap.visible:
+		return
+	_toggle_fullmap()
+
+
+func atlas_travel(to_id: String) -> void:
+	## The exact path the atlas's travel button follows: ask the world, which re-checks the
+	## feet, the discovery and the ground on the far side before anything moves.
+	if world == null:
+		return
+	if world.fast_travel(to_id):
+		refresh_travel(true)
+	else:
+		show_toast("The chart only carries you between places you have found yourself.")
+
+
+func refresh_travel(force: bool) -> void:
+	## Offer travel to every found table but the one underfoot. An undiscovered table offers
+	## nothing - no ghost button, no greyed line: from the chart's view it is not there yet.
+	if world == null or travel_box == null:
+		return
+	var near_id: String = world.near_table()
+	var found := PackedStringArray()
+	for id in world.table_ids():
+		if SaveService.is_found(String(id)):
+			found.append(String(id))
+	var offers := PackedStringArray()
+	if found.size() > 1:
+		for id in found:
+			if id != near_id:
+				offers.append(id)
+	var sig := near_id + "|" + ",".join(found)
+	if not force and sig == _travel_sig:
+		return
+	_travel_sig = sig
+	for c in travel_box.get_children():
+		c.free()
+	travel_hint.visible = false
+	if found.is_empty():
+		travel_hint.text = "Find a survey post and the chart will learn to carry you."
+		travel_hint.visible = true
+	elif near_id == "":
+		travel_hint.text = "Stand at a chart table to travel."
+		travel_hint.visible = true
+	else:
+		for id in offers:
+			var e := Island.entry_by_id(id)
+			var b := _btn("TRAVEL  " + String(e.name))
+			b.custom_minimum_size = Vector2(0, 52)
+			b.pressed.connect(atlas_travel.bind(id))
+			travel_box.add_child(b)
+	print("ATLAS travel near=%s offered=%s found=%d of %d tables" % [
+		near_id, ",".join(offers), found.size(), world.table_ids().size()])
+
+
+# ------------------------------------------------------------- the atlas's touch model
+## Pinch zoom (two fingers), drag to pan (one finger, or a held mouse button), and a tap that
+## reads the stamped mark under it. On desktop the wheel stands in for the pinch. All three
+## only touch the map view's scale and position - see _build_fullmap - so a held panel costs
+## the renderer what a single texture costs while the island renders behind it.
+
+func _on_map_view_gui(ev: InputEvent) -> void:
+	if ev is InputEventScreenTouch:
+		if ev.pressed:
+			# ScreenTouch carries no position, so the first drag delivers the finger's spot;
+			# a purely still finger never moves, and a still finger never pans either.
+			_map_fingers[ev.index] = {p = Vector2(INF, INF), m = 0.0}
+			if _map_fingers.size() == 2:
+				var ps := _two_fingers()
+				if ps[0] != Vector2(INF, INF) and ps[1] != Vector2(INF, INF):
+					_map_pinch_d = ps[0].distance_to(ps[1])
+					_map_pinch_mid = (ps[0] + ps[1]) * 0.5
+		else:
+			if _map_fingers.has(ev.index):
+				var f: Dictionary = _map_fingers[ev.index]
+				_map_fingers.erase(ev.index)
+				if _map_fingers.is_empty():
+					_map_pinch_d = 0.0
+					if float(f.m) < 10.0:
+						_map_tap_at(f.p)
+				elif _map_fingers.size() == 1:
+					_map_pinch_d = 0.0
+	elif ev is InputEventScreenDrag:
+		if _map_fingers.has(ev.index):
+			var f: Dictionary = _map_fingers[ev.index]
+			f.p = ev.position
+			f.m = float(f.m) + ev.relative.length()
+			_map_fingers[ev.index] = f
+			if _map_fingers.size() == 2:
+				var ps := _two_fingers()
+				if ps[0] == Vector2(INF, INF) or ps[1] == Vector2(INF, INF):
+					return
+				var d: float = ps[0].distance_to(ps[1])
+				var mid: Vector2 = (ps[0] + ps[1]) * 0.5
+				if _map_pinch_d > 1.0:
+					map_zoom_at(d / _map_pinch_d, mid)
+				map_pan_by(mid - _map_pinch_mid)
+				_map_pinch_d = d
+				_map_pinch_mid = mid
+			elif _map_fingers.size() == 1:
+				map_pan_by(ev.relative)
+	elif ev is InputEventMouseButton:
+		match ev.button_index:
+			MOUSE_BUTTON_WHEEL_UP:
+				# Desktop stand-in for the pinch: the same anchored zoom, one gesture short
+				# of a finger, which is how the panel gets tested at a desk.
+				map_zoom_at(1.18, ev.position)
+			MOUSE_BUTTON_WHEEL_DOWN:
+				map_zoom_at(1.0 / 1.18, ev.position)
+			MOUSE_BUTTON_LEFT:
+				if ev.pressed:
+					_map_mouse = {pos = ev.position, pan = _map_pan}
+				else:
+					if _map_mouse.has("pos"):
+						var p0: Vector2 = _map_mouse["pos"]
+						if p0.distance_to(ev.position) < 7.0:
+							map_tap(ev.position)
+					_map_mouse = {}
+	elif ev is InputEventMouseMotion:
+		if _map_mouse.has("pos") and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
+			var p0: Vector2 = _map_mouse["pos"]
+			var pan0: Vector2 = _map_mouse["pan"]
+			_map_pan = _clamp_pan(pan0 + (ev.position - p0))
+			_apply_map_view()
+
+
+func _two_fingers() -> Array:
+	var ks := _map_fingers.keys()
+	return [_map_fingers[ks[0]].p, _map_fingers[ks[1]].p]
+
+
+func map_zoom_at(f: float, s: Vector2) -> void:
+	## Zoom by f centred on point s (map-area coordinates): the mark under a finger stays
+	## under the finger while the rest of the world leans in.
+	var z2 := clampf(_map_zoom * f, MAP_ZMIN, MAP_ZMAX)
+	if z2 == _map_zoom:
+		return
+	_map_pan = (s - MAP_C) - (z2 / _map_zoom) * ((s - MAP_C) - _map_pan)
+	_map_zoom = z2
+	_apply_map_view()
+
+
+func map_pan_by(d: Vector2) -> void:
+	_map_pan = _clamp_pan(_map_pan + d)
+	_apply_map_view()
+
+
+## Where a world point sits in map-area coordinates under the current zoom and pan - the
+## same arithmetic a tap inverts, which is how the dev pass aims a tap at a stamp.
+func map_screen_of_world(wx: float, wz: float) -> Vector2:
+	var m := Vector2(Island.world_to_map(wx, wz)) * (MAP_BASE / float(Island.MAP_SIZE))
+	return MAP_C + (m - MAP_C) * _map_zoom + _map_pan
+
+
+func map_tap(s: Vector2) -> void:
+	## Read what is stamped under the tap: invert zoom and pan to map pixels, then look for
+	## the nearest registered landmark. A miss just clears the note; the map keeps its place.
+	_map_tap_at(s)
+
+
+func _map_tap_at(s: Vector2) -> void:
+	if s == Vector2(INF, INF) or world == null:
+		return
+	var m := (s - MAP_C - _map_pan) / _map_zoom + MAP_C
+	var mpx := m * (float(Island.MAP_SIZE) / MAP_BASE)
+	var tol := 14.0 * (float(Island.MAP_SIZE) / MAP_BASE)
+	var best := ""
+	var bestd := tol
+	for id in Atlas.landmarks:
+		var l: Dictionary = Atlas.landmarks[id]
+		var d := mpx.distance_to(Vector2(Island.world_to_map(float(l.x), float(l.z))))
+		if d < bestd:
+			bestd = d
+			best = String(id)
+	if best != "":
+		var e := Island.entry_by_id(best)
+		_inspect_name = String(e.name)
+		inspect_label.text = "%s  -  %s" % [
+			String(e.name), Island.region_name(String(e.get("region", "isle")))]
+		print("ATLAS inspect=\"%s\" region=%s id=%s d=%.1f" % [
+			String(e.name), String(e.get("region", "isle")), best, bestd])
+	else:
+		_inspect_name = ""
+		inspect_label.text = "Tap a stamped mark to read it."
+		print("ATLAS inspect=none")
+
+
+func _clamp_pan(p: Vector2) -> Vector2:
+	# The chart may wander off the panel a little, never so far it cannot find its way home.
+	var lim := MAP_C.x * (_map_zoom - 1.0) + 80.0
+	return Vector2(clampf(p.x, -lim, lim), clampf(p.y, -lim, lim))
+
+
+func _apply_map_view() -> void:
+	if fullmap_view == null:
+		return
+	_map_zoom = clampf(_map_zoom, MAP_ZMIN, MAP_ZMAX)
+	_map_pan = _clamp_pan(_map_pan)
+	fullmap_view.scale = Vector2(_map_zoom, _map_zoom)
+	fullmap_view.position = _map_pan
+
+
+func map_zoom_now() -> float:
+	return _map_zoom
+
+
+func map_pan_now() -> Vector2:
+	return _map_pan
+
+
+func map_inspect_name() -> String:
+	return _inspect_name
 
 
 ## The HUD is authored in a 1280x720 base space and stretched onto the panel by Godot, so
