@@ -53,7 +53,7 @@ GLOW=$(awk -v a="${HOR:-0}" -v b="${TOP:-0}" 'BEGIN{if(b<=0.0001)b=0.0001; print
 # average. Text export, not a histogram: the criterion is per-pixel channel order.
 AUR=-1; AUR_SHARE=-1
 if [ "$MODE" = aurora ]; then
-	magick "$F" -colorspace sRGB -crop ${CW}x$((H * 62 / 100))+${X}+${Y} +repage -scale 25% -depth 8 txt:- 2>/dev/null \
+	magick "$F" -colorspace sRGB -crop ${CW}x$((H * 62 / 100))+${X}+${Y} +repage -scale 25% -depth 8 -define txt:compliance=SVG txt:- 2>/dev/null \
 	> "$TMP/rgb.txt"
 	read -r AUR AUR_SHARE <<EOF2
 $(awk '
@@ -62,13 +62,13 @@ $(awk '
 	/^# Channel geometry:/ { next }
 	/^# Properties:/ { next }
 	/^# Comments:/ { next }
-	/^# [^:]*:$/ { capt = 1; next }
-	/^# / { if (!capt) { s = $NF + 0; if (s > 1) SCALE = s } ; next }
+	/^# / { next }            # SVG compliance pins values to 0-255; never sniff scale: a
+	                          # "# Signature: 456..." hex line once poisoned SCALE to 456 and
+	                          # a real tablet aurora frame scored green=0.
 	/^[0-9]+,[0-9]+:/ {
 		match($0, /\(([^)]*)\)/)
 		split(substr($0, RSTART + 1, RLENGTH - 2), c, ",")
-		if (SCALE == 0) SCALE = 65535
-		r = c[1] / SCALE; g = c[2] / SCALE; b = c[3] / SCALE
+		r = c[1] / 255; g = c[2] / 255; b = c[3] / 255
 		n++
 		if (g > r + 0.06 && g > b + 0.03 && g > 0.16) k++
 	}
@@ -91,11 +91,14 @@ case "$MODE" in
 	     # the 1.00 floor keeps the day/night separation with the new art in frame.
 	     awk -v g="$GLOW" 'BEGIN{exit !(g>=1.00)}' || ok=0
 	     awk -v s="$STARS" 'BEGIN{exit !(s<=60)}' || ok=0 ;;
-	aurora) # A real feature, not a wash. Frames measured with this build: no-aurora night
-		        # sky 0 px; the held ending view ~160; harbour view ~1600; the old full-sky
-		        # flood 380 at 55% share. Floor 40 samples (~700 full-frame), cap 55% share so
+	aurora) # A real feature, not a wash. Frames measured at TRUE 0-255 scale (SVG txt
+		        # compliance - an earlier scale-sniffing bug inflated these numbers ~14x on
+		        # frames whose Signature line began with digits): no-aurora night sky 0 px;
+		        # desktop held ending view 32; desktop mid-fade 8; TABLET held ending view
+		        # 1572 (2944x1840, denser curtain). Floor 20 separates real aurora from the
+		        # 0-px control; cap 55% share so
 		        # a pastel fog still fails while a low, partially-occluded curtain passes.
-		      awk -v a="$AUR" 'BEGIN{exit !(a>=40)}' || ok=0
+		      awk -v a="$AUR" 'BEGIN{exit !(a>=20)}' || ok=0
 		      awk -v s="$AUR_SHARE" 'BEGIN{exit !(s>=0 && s<=55)}' || ok=0 ;;
 	*) echo "unknown mode $MODE"; exit 2 ;;
 esac
