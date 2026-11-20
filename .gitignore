@@ -5,3 +5,4 @@ build/
 # Ad-hoc verification artifacts written beside scripts/verify_adhoc.sh
 scripts/hermes-verify-driftisle.log*
 scripts/hermes-verify-driftisle.png
+scripts/tablet-save-backup.json
