@@ -1,0 +1,17 @@
+after evidence: harbour, tablet TABLET_SERIAL, captured 2026-11-20 20:4x local
+supersedes md5 e6d1b1454200b3d2f6b1e36dfc641c96 (an intermediate build of the same art, before the
+specified grass value, the mottle amplitude and the smaller sail landed, and before Maren moved to
+110,91 after the harness proved the knowledge-free walk could not find her at 112,91).
+source: main tree commit a150031 plus the harbor_pass.sh probe fix.
+APK md5 c5ad402ad4d8038fc7f60b77182f0f91 (build/apk-after-final.apk), `adb install -r`, player data
+preserved.
+device state: low_power=0, battery 50, USB powered.
+frames 2944x1840: first-day 873017 B, first-dusk 1266899 B, dock-day 1053387 B, dock-dusk 1475810 B.
+Each shot asserts SAVE lane=harborpass and its CLOCK pinned hour (10.00 / 17.50).
+matched-heading proof: both builds log FACE at=(122.0, 0.0, 96.0) yaw=4.275..4.281 pitch=0.30, so
+dock-day/dock-dusk share position AND heading within 0.006 rad (0.3 degrees).
+fps: same pinned out-and-back walk, median 59.0 min 55 max 60 over 14 counted samples,
+     route pos=104,2,88 -> pos=104,2,88, found=1.
+clip: walk.mp4 50888940 B; `NPC met res_maren total=1/10` (tap proof `NPC open res_maren`) AND
+      `FOUND dock total=1/125`.
+player save: md5 a4c22fadab8e0b081908f0e26e55242a before and after (unchanged).

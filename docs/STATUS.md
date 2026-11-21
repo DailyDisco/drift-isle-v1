@@ -8,9 +8,10 @@ hand-written entries in total, with the validator refusing any region under 20 o
 anchor drifts into a neighbour. Ten residents with authored dialogue, five of them in the harbour,
 saved in the existing save file. Settings for text size, joystick size, handedness, reduced motion
 and 30 fps, applied under your finger and read back after a relaunch. Version 0.2 / code 2. Harbour
-frame rate on the scripted spawn-to-dock-and-back touch walk, measured on the tablet today with
-power save off: median 59.5 fps before the art pass and 59.0 after it (14 and 13 samples, min 54,
-max 61), so the whole look pass cost half a frame. `verify_adhoc.sh` last recorded 17 checks
+frame rate on the scripted spawn-to-dock-and-back touch walk, measured on the tablet with power save
+off: median 60.0 fps before the art pass (clean worktree at 9813214) and 59.0 after it (13 and 14
+samples, min 55, max 61), so the whole look pass costs one frame against a 55 fps gate.
+`verify_adhoc.sh` last recorded 17 checks
 (68 PASS, EXIT=0); it was not re-run in this pass, see the harbour section for why. An AAB builds
 end to end but is debug-signed, because there is no release keystore: see "Play internal-track prep".
 
@@ -491,3 +492,73 @@ from the image, and `game/tools/depth_probe.gd` is the regression check.
 
 Not claimed: that a player can find the snorkel or swim a real route (the lake region does not
 exist yet), and nothing in this section has been run on the tablet.
+
+## Harbour: the first five minutes (2026-11-20, commit a150031, device TABLET_SERIAL)
+
+Art direction pass only: no new gameplay, no new regions, global bloom still off, save format and
+progression untouched. Evidence in `docs/evidence/before/harbour/` and `docs/evidence/after/harbour/`,
+each with a `build.txt` naming the exact APK it came from.
+
+**What changed and why.** Filmic tonemap plus a contrast 1.06 / saturation 1.14 adjustment pass; warm
+horizon palette with the sunset window driven by the sun's own elevation; sun energy 0.55..1.35 with a
+golden-hour lift and an ambient dip so the warm key lands on the ground; shadow disc 5 to 2 degrees
+(the old shadows were "ambient-occlusion smudges"); grass `0.40, 0.53, 0.25` with `0.10` mottle split
+across two wavelengths; a new harbour lamp at 113,90 with one warm light; Maren moved to 110,91, beside
+the lamp she keeps; the spawn heading turned from the hillside to the dock, the wreck and the sea; the
+moored boat seated on the water with a small cream sail on its existing mast; find markers sized by
+kind and light shafts gated to 46 m (109 visible shafts at spawn became 4); touch look 0.0055 to
+0.0032 rad/px, so a 180 degree turn costs a third of the 2944 px panel instead of a fifth.
+
+**Maren's position was decided by the harness, not by taste.** At the first attempt, 112,91, the
+knowledge-free clip walk - a player who does not know where anyone is, walking forward and turning -
+ran the whole 80 seconds and reported `no 'NPC met'`. At 110,91 it meets her inside the first rounds.
+
+**Measured on the tablet, `low_power=0`, same scripted touch walk (spawn to dock head and back, camera
+heading pinned by `--face 122,96`):**
+
+| | samples (streaming excluded) | median | min | max | route |
+|---|---|---|---|---|---|
+| before (9813214 worktree) | 13 | 60.0 | 59 | 61 | 105,2,88 -> 104,2,88 |
+| after (a150031) | 14 | 59.0 | 55 | 60 | 104,2,88 -> 104,2,88 |
+
+The whole pass costs one frame; the gate is 55. The fullscreen grade is separately priced at 1 fps by
+the new `--noadjust` switch, which is the only reason it is allowed to stay.
+
+**Clip gates, both beats, both builds.** Before: `NPC met res_maren total=1/10` (tap proof
+`NPC open res_maren`) plus the engine's `found` counter rising 0 -> 1. After: the same meeting plus
+`FOUND dock total=1/125`. The check FAILS without an `NPC met` line; `found=1` alone is not a
+conversation, and the first version of the clip used horizontal swipes, which - the stick being
+screen-relative - meant the harness had been *strafing* for weeks and calling it a walk.
+
+**Frames.** Day and dusk from the same standing spot on both builds, every shot asserting
+`SAVE lane=harborpass` and its `CLOCK pinned hour=`. The dock pair is mechanically matched in heading
+as well as position: both builds log `FACE at=(122.0, 0.0, 96.0) yaw=4.275..4.281 pitch=0.30`. The
+spawn pair deliberately differs in heading - turning that first view toward the harbour *is* the
+change - so it is a composition comparison, not a lighting one. A blind read of the matched dusk pair
+confirmed: long directional shadows now ground every object, the lamp reads as a light instead of a
+grey pole, the eye lands on one lit cluster instead of wandering, and the warm key reaches the ground
+instead of staying in the sky.
+
+**Still wrong, and worth the next pass.** The broad ground plane is still a flat, cool matte sheet:
+the lamps cast no visible warm pool or falloff onto the sand, so at dusk the point lights read as
+emissive stickers above an unlit floor and the frame keeps a colour-temperature split (warm sky, muddy
+foreground). Warm bounce or a lamp light-pool is the highest-value remaining change. Separately, and
+measured only on the after build: **standing in the sea at the dock head drops to 46-52 fps**
+(`draw=377`, camera at water level) where the planks hold 60. Not attributed to this pass, but the
+harbour invites players to that water.
+
+**Player save: what happened, and the guard that came out of it.** Reinstalling a pre-change build to
+measure the baseline overwrote the play save once - that build has no `--lane`, so its `--fresh` test
+run was the player lane, and 17 finds and 74 days became a 2-find test save. It was restored from a
+copy the harness had already pulled (`found=17, day=74`, device md5 back to
+`a4c22fadab8e0b081908f0e26e55242a`, verified by pulling the file back). `scripts/harbor_pass.sh` now
+rescues the save to `build/save-vault/` before it touches the device, launches once *without* `--fresh`
+to probe whether the installed build honours `--lane`, and aborts - restoring the save - if it does not.
+That probe fired for real on the pristine 9813214 build today and refused the capture; the run in the
+table above is from the same worktree plus boot-time argument scaffolding, documented in
+`docs/evidence/before/harbour/build.txt`. Since then every pass reports `PASS player save untouched`.
+
+**Not done:** `verify_adhoc.sh` was not re-run in this pass. Its save rescue backs up
+`files/save.json` while the player lane writes `files/save_player.json`, so its `pm clear` step is a
+hazard to a real profile and needs fixing first. Also untouched by request: night sun and moon
+behaviour.

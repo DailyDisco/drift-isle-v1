@@ -128,7 +128,11 @@ else
 	note "note: no readable save_player.json to rescue (fresh profile?)"
 fi
 # Then ask the build, once, whether it can even be isolated - and believe the answer.
-probe() { wake; devargs "--fresh --lane $LANE --hour $DAY"; adb -s "$S" logcat -d -s godot:V > "$W/probe.log"; }
+# The probe deliberately launches WITHOUT --fresh. If the build turns out to ignore --lane, that
+# launch lands in the player lane, and a --fresh run there starts a virgin save and writes it over
+# the player's - which is the exact accident this guard exists to stop. Without --fresh the same
+# launch merely opens the real save and puts it back, and the rescue copy below is the backstop.
+probe() { wake; devargs "--lane $LANE --hour $DAY"; adb -s "$S" logcat -d -s godot:V > "$W/probe.log"; }
 probe
 if ! grep -q "SAVE lane=$LANE" "$W/probe.log"; then
 	adb -s "$S" shell am force-stop "$PKG"

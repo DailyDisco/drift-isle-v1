@@ -6,3 +6,7 @@ build/
 scripts/hermes-verify-driftisle.log*
 scripts/hermes-verify-driftisle.png
 scripts/tablet-save-backup.json
+
+# Harbour before/after walk clips stay on disk, not in history: this repo tracks stills and
+# text evidence only (zero video files tracked), and the two takes are ~100 MB together.
+docs/evidence/**/walk.mp4

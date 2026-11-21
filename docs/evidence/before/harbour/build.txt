@@ -1,0 +1,30 @@
+before evidence: harbour, tablet TABLET_SERIAL (Lenovo Idea Tab Pro, Android 16, Mali-G615 MC5)
+captured 2026-11-20 20:2x local by scripts/harbor_pass.sh TAG=before MODE=all
+supersedes an earlier set from this directory that was built by stashing the main tree; that method
+is replaced by the clean worktree below, because stashing the art also stashed the save-lane flag.
+
+source: clean detached git worktree at 9813214 ("build: aurora frame-gate reads true pixel scale"),
+        ~/Programming_Projects/cozy-base-9813214, with no harbour-pass art in it.
+APK actually used:
+  - pristine 9813214 build: md5 b24da256ff4bb42c1efe7da12d361695. It could NOT be captured: it has
+    no --lane support, so harbor_pass.sh's lane probe aborted before any shot, restored the play
+    save, and refused the pass. Installed, photographed as unusable for capture, kept for the record.
+  - capture build: the same worktree + dev-arg scaffolding ONLY (--lane / --face argument parsing;
+    no art, no FOUND print): md5 a1d8c8034e4c0f904deeec808b1251cf.
+    Why: Android cannot set DRIFT_SAVE, so a build without --lane runs every scripted --fresh test in
+    the PLAYER lane and overwrites the real save. The scaffolding is boot-time argument parsing; it
+    touches neither the rendering nor the perf path.
+    To rebuild: git worktree add --detach ../cozy-base-9813214 9813214; copy scripts/harbor_pass.sh
+    in; copy game/android/.build_version and game/android/build from the main tree (both gitignored,
+    the export fails without them); git apply build/scaffolding.patch; ./scripts/build_android.sh
+installed with `adb install -r` (player data preserved; no `pm clear`, no -d).
+device state: low_power=0 (pinned by the harness), battery 50, USB powered.
+frames 2944x1840; 4x SAVE lane=harborpass asserted per shot; CLOCK pinned hour=10.00 x2, 17.50 x2.
+fps: pinned heading (FACE yaw 4.276..4.281, pitch 0.30), spawn->dock->back touch walk,
+     median 60.0 min 59 max 61 over 13 counted samples (first 4 streaming samples excluded),
+     route pos=105,2,88 -> pos=104,2,88, found=1.
+clip: walk.mp4 51190096 B; `NPC met res_maren total=1/10` (tap proof `NPC open res_maren`);
+      discovery proven by the engine's found counter rising 0 -> 1, because this build predates the
+      FOUND print - the same outcome, judged on the log line that exists on this side of the pair.
+player save: files/save_player.json md5 a4c22fadab8e0b081908f0e26e55242a before and after.
+rescued copy: build/save-vault/worktree-pre-before-save_player.json
