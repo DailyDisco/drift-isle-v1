@@ -1,0 +1,3 @@
+docs/evidence/after/harbour/first-day.jpg          FRAMECHECK day stars=17 moon_area=14475 zenith=0.990075 horizon=0.9098 glow_k=0.92 aur_px=-1 aur_share=-1 FAIL
+docs/evidence/before/harbour/first-day.jpg         FRAMECHECK day stars=41 moon_area=15870 zenith=0.892733 horizon=0.899419 glow_k=1.01 aur_px=-1 aur_share=-1 OK
+build/tab_day_check.png                            FRAMECHECK day stars=9 moon_area=17778 zenith=0.984098 horizon=0.937127 glow_k=0.95 aur_px=-1 aur_share=-1 FAIL
