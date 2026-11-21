@@ -1,15 +1,18 @@
 # Drift Isle: build status
 
-Updated: 2026-11-19, after the third region and the store-prep pass.
+Updated: 2026-11-20, after the harbour first-five-minutes pass.
 
-**Current state in one paragraph.** Three regions on one walkable landmass - Drift Isle (20
-discoveries), Greydown Moor (20) and Wren Hollow (21), 61 hand-written entries in total, with the
-validator refusing any region under 20 or any entry whose anchor drifts into a neighbour. Five
-harbour residents with four authored lines each, saved in the existing save file. Settings for text
-size, joystick size, handedness, reduced motion and 30 fps, applied under your finger and read back
-after a relaunch. Version 0.2 / code 2, harbour 57 fps with everything in, and `verify_adhoc.sh`
-runs 17 checks (68 PASS, EXIT=0) on the tablet. An AAB builds end to end but is debug-signed,
-because there is no release keystore: see "Play internal-track prep".
+**Current state in one paragraph.** Five regions on one walkable landmass - Drift Isle (21
+discoveries), Greydown Moor (22), Wren Hollow (23), the Lake (29) and the Peak (30), 125
+hand-written entries in total, with the validator refusing any region under 20 or any entry whose
+anchor drifts into a neighbour. Ten residents with authored dialogue, five of them in the harbour,
+saved in the existing save file. Settings for text size, joystick size, handedness, reduced motion
+and 30 fps, applied under your finger and read back after a relaunch. Version 0.2 / code 2. Harbour
+frame rate on the scripted spawn-to-dock-and-back touch walk, measured on the tablet today with
+power save off: median 59.5 fps before the art pass and 59.0 after it (14 and 13 samples, min 54,
+max 61), so the whole look pass cost half a frame. `verify_adhoc.sh` last recorded 17 checks
+(68 PASS, EXIT=0); it was not re-run in this pass, see the harbour section for why. An AAB builds
+end to end but is debug-signed, because there is no release keystore: see "Play internal-track prep".
 
 The sections below are in the order they were verified, so the newest work is at the bottom and the
 summaries near the top describe the pass they were written in.

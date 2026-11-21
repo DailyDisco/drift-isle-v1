@@ -748,7 +748,16 @@ const REGIONS := [
 ## entry cannot quietly rot into a stub. shirt/hat are [r, g, b] so the const stays a plain
 ## constant expression.
 const RESIDENTS := [
-	{"id": "res_maren", "name": "Maren the Lamplighter", "x": 108.0, "z": 86.0,
+	# Maren used to stand at 108,86: four and a half metres from the spawn, so the literal first
+	# frame of the game raised a TALK button over her head and she had nothing to be standing
+	# *at*. She keeps the harbour lamp, so she is next to it now (see World.HARBOUR_LAMP, three
+	# metres away) on the path out to the dock. The exact spot was decided by the harness, not by
+	# taste: at the first attempt, 112,91, the knowledge-free clip creep - a player who does not
+	# know where anyone is, walking forward and turning - walked the whole 80 seconds and reported
+	# `no 'NPC met'`, while it met her on the old layout inside the first rounds. 110,91 is six and
+	# a half metres out, on the line the eye is already sent along, so the walk toward the light
+	# finds her without a tutorial and without a button in your face at spawn.
+	{"id": "res_maren", "name": "Maren the Lamplighter", "x": 110.0, "z": 91.0,
 	 "shirt": [0.72, 0.34, 0.27], "hat": [0.28, 0.22, 0.17],
 	 "lines": [
 		"You are the one the tide brought in. Well. The tide brings everyone eventually.",

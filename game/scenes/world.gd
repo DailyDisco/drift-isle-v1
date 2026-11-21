@@ -311,6 +311,9 @@ const NEEDED_HINTS := {
 const GEAR_IDS := ["gloves", "cloak", "snorkel", "lantern"]
 const SUMMIT_SURVEY := 0.6     # every region's atlas must pass this line before the peak opens
 const TABLE_NEAR := 3.0       # stand this close to a found map table and the chart offers to carry you
+const HARBOUR_LAMP := Vector2(113.0, 90.0)   # Maren's lamp, on the path down to the dock head
+const HARBOUR_LOOK_YAW := 4.294   # spawn heading: the bearing from the spawn to the dock head
+const SHAFT_NEAR := 46.0   # a find's light pillar stands this close to you, and no further
 
 var _deep_hint := 0.0
 var _aurora_k := 0.0
@@ -334,6 +337,8 @@ var beam_pivot: Node3D
 var beam: SpotLight3D
 var anchors := {}
 var crystals := {}
+var shafts := {}	# each find's pillar, shown only when you are near it
+var _collects: Array = []	# finds currently playing their collect beat
 var spinners := []
 var lamps := []
 var creature_nodes := []
@@ -358,6 +363,7 @@ var sun_dir_v := Vector3.UP
 var _dev_aim_moon := false
 var _dev_npc := -1
 var _dev_tp := 0.0
+var _dev_face := Vector3(INF, 0.0, INF)   # --face x,z: pinned camera heading for matched frames
 var _dev_deep := 0.0
 var _dev_at_anchor := ""  # dev teleport onto a discoverable's own crystal
 var _dev_meet_all := false
@@ -443,6 +449,14 @@ func _ready() -> void:
 	# dev switches honest about the same launch.
 	var ua := _dev_args()
 	var fresh := ua.has("--fresh")
+	var li := ua.find("--lane")
+	if li >= 0 and li + 1 < ua.size():
+		# Android has no way to set DRIFT_SAVE before Godot starts, so on a tablet every run
+		# would otherwise be the player lane, test runs included. This is the only channel
+		# that reaches the save path before it is opened: `--fresh --lane harbor` writes
+		# save_harbor.json and the player's own file is never touched.
+		SaveService.lane_override = String(ua[li + 1]).strip_edges()
+		print("SAVE lane=%s" % SaveService.lane())
 	if fresh:
 		print("FRESH save ignored by --fresh: this run cannot read the player's progress")
 	var loaded := false if fresh else SaveService.load_game()
@@ -505,6 +519,14 @@ func _ready() -> void:
 		var parts := String(ua[ai + 1]).split(",")
 		at_x = float(parts[0])
 		at_z = float(parts[1]) if parts.size() > 1 else float(ua[ai + 2])
+	# --face x,z: pin the camera heading toward a world point. A matched before/after frame
+	# needs the same ground AND the same heading, and on a tablet the gameplay rig is the only
+	# camera there is, so the heading has to come from the game rather than from a thumb.
+	var ffi := ua.find("--face")
+	if ffi >= 0 and ffi + 1 < ua.size():
+		var fp := String(ua[ffi + 1]).split(",")
+		if fp.size() > 1:
+			_dev_face = Vector3(float(fp[0]), 0.0, float(fp[1]))
 	var si := ua.find("--survey")
 	if si >= 0 and si + 1 < ua.size():
 		# Dev only, and never passed by the device gate: walk the atlas to a given percentage the
@@ -538,6 +560,12 @@ func _ready() -> void:
 	if ua.has("--cullback"):
 		Art.vc_mat().cull_mode = BaseMaterial3D.CULL_BACK
 		print("AB cullback")
+	if ua.has("--noadjust"):
+		# The grade (contrast + saturation) is a fullscreen adjustment pass. It is the cheapest
+		# thing in the pass to remove and the most expensive to guess about, so it gets a switch:
+		# the same instrument --glow and --shadowoff are, used once to put a number on the look.
+		env.adjustment_enabled = false
+		print("AB adjustoff")
 	if ua.has("--shadowoff"):
 		sun.shadow_enabled = false
 		print("AB shadowoff")
@@ -705,12 +733,27 @@ func _build_env() -> void:
 	env.fog_enabled = true
 	env.fog_sky_affect = 0.0
 	env.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	# A touch of grade, on purpose, and it is not a filter: filmic alone desaturates the pastel
+	# sky toward white, which is why the day frames read washed out and the horizon disappears.
+	# Contrast and saturation put the storybook palette back. This is a screen-space pass, not
+	# glow: bloom stays off, because glow was measured at -7 fps and 881 stars to 94
+	# (docs/ITEM9-SPEC.md). These are the only adjustment properties Godot 4.7 has -
+	# adjustment_enabled/brightness/contrast/saturation/color_correction. There is no
+	# adjustment_white_point: guessing it aborted _build_env before the sun existed, and one
+	# error here costs 1044 errors a run down the line.
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.06
+	env.adjustment_saturation = 1.14
 	var we := WorldEnvironment.new()
 	we.environment = env
 	add_child(we)
 	sun = DirectionalLight3D.new()
 	sun.shadow_enabled = true
-	sun.light_angular_distance = 5.0
+	# 5 degrees is the real sun's angular size, and on a stylized island it costs the very thing
+	# the pass is for: a frame review of the harbour called the shadows "smudges rather than
+	# form-defining shapes". A smaller disc is physically wrong by 3 degrees and reads as drawn
+	# light, which is what a storybook wants. Same cost, one line.
+	sun.light_angular_distance = 2.0
 	add_child(sun)
 
 
@@ -719,13 +762,21 @@ func _build_env() -> void:
 func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color:
 	if h < -0.4:
 		return Color(0.16, 0.33, 0.40)          # sand below the waterline
-	var grass := Color(0.36, 0.55, 0.28).lerp(Color(0.22, 0.40, 0.22), clampf((h - 1.5) / 14.0, 0.0, 1.0))
+	# The grass was 0.36/0.55/0.28: blue-dominant, which under a cool ambient rendered as mint and
+	# fought the warm sky in every dusk frame (ART-DIRECTION pillar 1 wants sage). The target is the
+	# specified 0.40/0.53/0.25: greener red, less blue, a hair less luminance, so the ground takes
+	# the warm key instead of reflecting the blue sky back at it.
+	var grass := Color(0.40, 0.53, 0.25).lerp(Color(0.22, 0.40, 0.22), clampf((h - 1.5) / 14.0, 0.0, 1.0))
 	var c := Color(0.90, 0.82, 0.60).lerp(grass, smoothstep(0.9, 2.7, h))
 	c = c.lerp(Color(0.50, 0.47, 0.45), smoothstep(0.55, 0.95, s))          # cliffs go rocky
 	c = c.lerp(Color(0.30, 0.34, 0.31), smoothstep(13.0, 19.5, h) * (1.0 - smoothstep(0.75, 1.05, s)))
 	c = c.lerp(Color(0.93, 0.95, 0.97), smoothstep(20.0, 24.5, h))          # snow on the peak
-	# A little mottling so large meadows do not read as one flat paint job.
-	return c.darkened(0.055 * (0.5 + 0.5 * sin(x * 0.31 + z * 0.17)))
+	# Mottling, at the specified 0.10 of peak darkening. The intent was already written here; the
+	# original 0.055 was too small to survive the filmic curve, so a wide meadow rendered as one flat
+	# value and the mid-ground had no shape. The 0.10 is split across two wavelengths (62/38) rather
+	# than spent on one, so the patches read meadow-sized instead of stripe-sized.
+	var mottle := 0.10
+	return c.darkened(mottle * (0.62 * (0.5 + 0.5 * sin(x * 0.31 + z * 0.17)) + 0.38 * (0.5 + 0.5 * sin(x * 0.061 - z * 0.043))))
 
 
 func _build_terrain() -> void:
@@ -850,13 +901,40 @@ func _build_content() -> void:
 		marker.position = p
 		marker.set_meta("y0", p.y)
 		marker.set_meta("ph", _rng.randf() * TAU)
+		# Hierarchy, not a checklist. Every one of the 125 finds used to carry the same crystal
+		# on the same 5 m pillar, so from any high ground the island showed a fence of identical
+		# pings and nothing was more worth walking to than anything else. Two changes: a Place is
+		# allowed to be a bigger object than a curiosity, and the pillar - the part that reads at
+		# 200 m - now only stands within SHAFT_NEAR of you, where it can honestly mean "this one,
+		# here". The crystal keeps glinting out there, so the far shore is not blank.
+		var big := 0.84   # `cs` is taken below by the CollisionShape3D, as everywhere in this loop
+		match String(e.cat):
+			"Places":
+				big = 1.24
+			"Views":
+				big = 1.05
+		# Size alone does not survive 120 m of island; colour does, and it is free. So the find
+		# markers are now a three-colour language that matches how the atlas already groups them:
+		# amber = a place, something with a story and a person in it; gold = a view, a reason to
+		# climb; pale sage = a curiosity, small and everywhere. A player who has found two of them
+		# can read the far shore without a single popup, which is the whole discovery ask. Pastel
+		# values only, per the art direction's no-neon rule.
+		var glow := Color(1.0, 0.70, 0.34)
+		match String(e.cat):
+			"Views":
+				glow = Color(1.0, 0.92, 0.58)
+			"Curios":
+				glow = Color(0.74, 0.98, 0.82)
 		var crystal_basis := Basis(Vector3.UP, 0.78) * Basis(Vector3.RIGHT, 0.62)
-		Art.mesh_node(Art.box(0.44, 0.44, 0.44),
-			Art.mat(Color(1.0, 0.95, 0.65), 2.4, Color(1.0, 0.85, 0.4)),
-			Transform3D(crystal_basis, Vector3(0, 0.78, 0)), marker)
-		Art.mesh_node(Art.cyl(0.3, 0.3, 5.0, 6),
-			Art.mat(Color(1.0, 0.97, 0.75), 0.9, Color(1.0, 0.9, 0.5), 0.16),
-			Transform3D(Basis.IDENTITY, Vector3(0, 2.5, 0)), marker, false)
+		Art.mesh_node(Art.box(0.44 * big, 0.44 * big, 0.44 * big),
+			Art.mat(Color(1.0, 0.95, 0.65), 2.4, glow),
+			Transform3D(crystal_basis, Vector3(0, 0.78 * big, 0)), marker)
+		var shaft := Art.mesh_node(Art.cyl(0.3 * big, 0.3 * big, 5.0 * big, 6),
+			Art.mat(Color(1.0, 0.97, 0.75), 0.9, glow, 0.16),
+			Transform3D(Basis.IDENTITY, Vector3(0, 2.5 * big, 0)), marker, false)
+		shaft.visible = false   # the distance gate in _process decides; boot must not flash 125 pillars
+		shafts[String(e.id)] = shaft
+		marker.set_meta("shaft", shaft)
 		var area := Area3D.new()
 		var cs := CollisionShape3D.new()
 		var sh := SphereShape3D.new()
@@ -884,13 +962,17 @@ func _on_content_body(body: Node3D, id: String) -> void:
 		return
 	if not SaveService.mark_found(id):
 		return
+	# The one line that proves a discovery happened when nobody is watching the screen, in the
+	# same shape as "NPC met". The capture harness gates on it; on a build without it the harness
+	# falls back to the PERF found= counter rising, so the before/after pair stays comparable.
+	print("FOUND %s total=%d/%d" % [id, SaveService.found_count(), SaveService.total_count()])
 	player.grant(id)
 	if GEAR_IDS.has(id) or String(id).begins_with("stamina_"):
 		SaveService.grant_ability(id)
 	if id == "peak_observatory":
 		_ending()
 	if crystals.has(id):
-		crystals[id].visible = false
+		_collect_beat(crystals[id])
 	Atlas.stamp_landmark(anchors[id].x, anchors[id].z, Color(0.85, 0.32, 0.2, 1.0))
 	_register_landmark(id)
 	ui.hide_hint()
@@ -902,6 +984,18 @@ func _on_content_body(body: Node3D, id: String) -> void:
 		chime_player.play()
 		ui.set_counter(SaveService.found_count(), SaveService.total_count())
 	_check_done()
+
+
+func _collect_beat(m: Node3D) -> void:
+	## A find answers when you reach it: the crystal lifts, opens, and is gone inside two thirds
+	## of a second, and its pillar goes out at once. Before this the marker simply switched off on
+	## the frame you entered, which is the least rewarding thing an object can do. No popup, no new
+	## UI: the reaction is in the world, next to the chime and the stamp on the atlas.
+	if m == null:
+		return
+	if m.has_meta("shaft"):
+		(m.get_meta("shaft") as Node3D).visible = false
+	_collects.append({"n": m, "t": 0.0})
 
 
 ## The map's tables, in content order: the id is a table when it is the forgotten survey
@@ -1101,6 +1195,7 @@ func _build_structures() -> void:
 	region_boot_report()
 	_build_dock(anchors.dock)
 	_build_wreck(anchors.wreck)
+	_build_harbour_lamp()
 
 
 func _build_lighthouse(at: Vector3) -> void:
@@ -1199,12 +1294,54 @@ func _build_dock(at: Vector3) -> void:
 	for i in 5:
 		Art.mesh_node(Art.box(0.3, 2.2, 0.3), Art.mat(Color(0.45, 0.34, 0.24)),
 			Art.xform(Vector3(0.9 if i % 2 == 0 else -0.9, -0.1, -2.0 - float(i) * 4.0)), n)
+	# The moored boat sat at local y 0.5, which is 0.5 m above the DOCK's ground - so in world space
+	# it hung about two metres above the sea, and a frame review of the dusk harbour described it
+	# accurately as "a red box that appears to float". It is a boat: it belongs on the water, so its
+	# height is taken from the sea level and not from the shore the dock is standing on.
+	# The mast alone also read as a stick; a hull with a sprit sail is the smallest shape that says
+	# "boat" against open water, and the harbour's far silhouette needed one.
 	var boat := Node3D.new()
-	boat.position = Vector3(2.4, 0.5, -11.0)
+	boat.position = Vector3(2.4, -at.y + 0.42, -11.0)
 	boat.rotate_y(0.4)
+	boat.rotate_z(0.035)   # riding at anchor, not parked on a showroom floor
 	n.add_child(boat)
 	Art.mesh_node(Art.box(1.7, 0.8, 4.2), Art.mat(Color(0.75, 0.35, 0.25)), Transform3D(Basis.IDENTITY, Vector3.ZERO), boat)
 	Art.mesh_node(Art.cyl(0.07, 0.09, 2.6, 6), Art.mat(Color(0.85, 0.82, 0.75)), Transform3D(Basis.IDENTITY, Vector3(0, 1.5, 0)), boat)
+	# A small cream sail on that mast: 1.35 x 0.85 against a 2.6 m mast, so it reads as a moored
+	# boat's Canvas rather than a second vertical taking the eye from the dock. Cream (pillar 1) at
+	# the same value as the mast, so the two read as one rig.
+	Art.mesh_node(Art.box(0.06, 1.35, 0.85), Art.mat(Color(0.93, 0.88, 0.76)),
+		Transform3D(Basis(Vector3.UP, 0.0), Vector3(0.30, 1.62, 0.15)), boat)
+
+
+## Maren's lamp. She has kept the harbour lamp lit every evening since before the player woke,
+## and the harbour had no lamp: the writing had a landmark and the scene did not. A post, a
+## globe and one small warm light on the path down to the dock, so at dusk the warmest thing in
+## the first frame is also the place a person is standing. Kit primitives, one shadowless
+## OmniLight on the existing day/night lamp modulation - no new system, no new verb.
+func _build_harbour_lamp() -> void:
+	var at := Island.snap_to_land(HARBOUR_LAMP.x, HARBOUR_LAMP.y, 1.2, 10.0)
+	if is_inf(at.x):
+		push_warning("harbour lamp has no ground at %s; skipped" % str(HARBOUR_LAMP))
+		return
+	var n := Node3D.new()
+	n.position = at
+	add_child(n)
+	Art.mesh_node(Art.cyl(0.09, 0.13, 3.4, 6), Art.mat(Color(0.32, 0.26, 0.20)),
+		Art.xform(Vector3(0, 1.7, 0)), n)
+	Art.mesh_node(Art.box(0.52, 0.52, 0.52), Art.mat(Color(1.0, 0.84, 0.52), 1.6, Color(1.0, 0.74, 0.36)),
+		Art.xform(Vector3(0, 3.6, 0)), n)
+	Art.mesh_node(Art.cone(0.44, 0.36, 6), Art.mat(Color(0.36, 0.24, 0.17)),
+		Art.xform(Vector3(0, 4.02, 0)), n)
+	var lamp := OmniLight3D.new()
+	lamp.position = Vector3(0, 3.5, 0)
+	lamp.omni_range = 11.0
+	lamp.omni_attenuation = 1.3
+	lamp.light_color = Color(1.0, 0.74, 0.42)
+	lamp.shadow_enabled = false
+	n.add_child(lamp)
+	lamps.append(lamp)
+	print("HARBOURLAMP at=%s" % str(at))
 
 
 func _build_wreck(at: Vector3) -> void:
@@ -1677,6 +1814,13 @@ func _build_player() -> void:
 	var spawn := Island.snap_to_land(104.0, 88.0, 2.0, 5.0)
 	player.global_position = spawn + Vector3(0, 0.4, 0)
 	rig = preload("res://scripts/camera_rig.gd").new()
+	# The first frame is the whole pitch, and it used to face inland: waking at the harbour and
+	# looking at a hillside meant a new player never saw the harbour - the dock, the boat, the
+	# people, Maren's lamp. HARBOUR_LOOK_YAW is the bearing from the spawn to the dock head,
+	# atan2(122-104, 96-88) + PI, which is the same expression --face prints (yaw=4.294), so the
+	# evidence shots and the game cannot drift apart. Set before add_child on purpose: rig._ready
+	# copies yaw into its smoothing value, and a heading set afterwards swings round on screen.
+	rig.yaw = HARBOUR_LOOK_YAW
 	add_child(rig)
 
 
@@ -1793,6 +1937,34 @@ func _process(delta: float) -> void:
 		if s.visible:
 			s.rotate_y(1.4 * delta * motion_k)
 			s.position.y = float(s.get_meta("y0")) + 0.14 * sin(world_time * 2.0 + float(s.get_meta("ph")))
+	# Find pillars are a near-field language: they stand while "here, this one" is true and go
+	# out when it is not, which is what stops a hillside reading as a wall of identical pings.
+	# The count is printed so a frame review argues with a number, not an impression.
+	var near_shafts := 0
+	for fid in shafts:
+		var sh: Node3D = shafts[fid]
+		var want: bool = player.global_position.distance_squared_to(sh.global_position) < SHAFT_NEAR * SHAFT_NEAR
+		if sh.visible != want:
+			sh.visible = want
+		if want:
+			near_shafts += 1
+	if Engine.get_frames_drawn() % 150 == 0:
+		print("MARK near=%d of=%d r=%.0f" % [near_shafts, shafts.size(), SHAFT_NEAR])
+	if not _collects.is_empty():
+		var keep: Array = []
+		for c in _collects:
+			c["t"] = float(c["t"]) + delta
+			var k: float = float(c["t"]) / 0.62
+			var n: Node3D = c["n"]
+			if k >= 1.0:
+				n.visible = false
+				n.scale = Vector3.ONE
+				n.position.y = float(n.get_meta("y0"))
+				continue
+			n.scale = Vector3.ONE * (1.0 + 0.9 * sin(k * PI))
+			n.position.y = float(n.get_meta("y0")) + 1.25 * k
+			keep.append(c)
+		_collects = keep
 	_update_daylight()
 	if _dev_aim_moon:
 		# Sit slightly below the moon so a night frame keeps the horizon glow in shot too.
@@ -1816,6 +1988,18 @@ func _process(delta: float) -> void:
 		_need_hint[k] = maxf(0.0, float(_need_hint[k]) - delta)
 	player.cam_yaw = rig.get_yaw()
 	rig.target = player.global_position
+	if not is_inf(_dev_face.x):
+		# Pinned heading for matched device frames. face_dir takes pitch from the target's
+		# elevation, and a level target would tilt the view slightly up, so the calm gameplay
+		# pitch goes back: the character stays low in frame and the shot is what a player
+		# would really see standing there. The line is printed so a before/after pair can be
+		# proven to share one heading rather than trusted to have one.
+		rig.hold()
+		rig.face_dir(_dev_face - player.global_position)
+		rig.pitch = 0.30
+		if Engine.get_frames_drawn() % 90 == 0:
+			print("FACE at=%s yaw=%.3f pitch=%.2f player=%s" % [
+				str(_dev_face), rig.yaw, rig.pitch, str(player.global_position)])
 
 	if _dev_tp > 0.0:
 		# Held for most of a second: the restored save position lands after _ready, so a
@@ -2075,14 +2259,27 @@ func _update_daylight() -> void:
 
 	sun.rotation_degrees = Vector3(-rad_to_deg(asin(clampf(elev, -1.0, 1.0))), 30.0 - 60.0 * frac, 0.0)
 	# Night is moonlit, not black: a cozy game has to stay readable after dark.
-	sun.light_energy = lerpf(0.50, 1.2, day_k)
-	sun.light_color = Color(0.60, 0.72, 1.0).lerp(Color(1.0, 0.98, 0.94), day_k)
+	# A real golden hour needs the low sun to LAND, and it did not: at hour 17.50 the key measured
+	# 1.08 against an ambient of 0.68, so the ground stayed a neutral sheet under a gold sky and a
+	# frame review put it exactly right - "the warm sunset key still isn't landing". The sun now
+	# peaks in the golden window instead of at noon (up to +25%) and the sky fill steps back for it
+	# (up to -18%). Both are driven by the sunset term that already exists, so nothing new is
+	# tracked, and noon and midnight are untouched because the term is zero at both.
+	sun.light_energy = lerpf(0.55, 1.35, day_k)
+	sun.light_color = Color(0.60, 0.72, 1.0).lerp(Color(1.0, 0.94, 0.83), day_k)
 
-	var top := Color(0.030, 0.055, 0.135).lerp(Color(0.33, 0.56, 0.85), day_k)
-	var horiz := Color(0.085, 0.135, 0.255).lerp(Color(0.82, 0.88, 0.94), day_k)
-	var sunset := clampf(1.0 - absf(elev - 0.10) / 0.20, 0.0, 1.0)
-	horiz = horiz.lerp(Color(0.98, 0.55, 0.32), sunset * 0.65)
+	# Warm highlights, cool sky fill (ART-DIRECTION pillar 1). The day horizon used to be a cold
+	# 0.82/0.88/0.94 that matched the sea and the clouds so closely that land, water and sky
+	# merged into one washed sheet; cream against a deeper sky blue puts the horizon back.
+	var top := Color(0.030, 0.055, 0.135).lerp(Color(0.29, 0.52, 0.83), day_k)
+	var horiz := Color(0.085, 0.135, 0.255).lerp(Color(0.94, 0.85, 0.70), day_k)
+	# The golden window widened: the old one was centred on elevation 0.10 and only 0.20 wide,
+	# which at a 24-hour clock is barely 80 minutes. Measured at 18.90 the term was already zero,
+	# so dusk arrived with no warmth in it at all.
+	var sunset := clampf(1.0 - absf(elev - 0.06) / 0.26, 0.0, 1.0)
+	horiz = horiz.lerp(Color(0.99, 0.56, 0.31), sunset * 0.72)
 	sun.light_color = sun.light_color.lerp(Color(1.0, 0.62, 0.40), clampf(sunset * 0.85, 0.0, 1.0))
+	sun.light_energy *= 1.0 + sunset * 0.25
 
 	# The sky is ours now, so the palette is pushed into the shader instead of onto a
 	# ProceduralSkyMaterial. `to_sun` drives both discs as well, so they can never drift
@@ -2105,7 +2302,9 @@ func _update_daylight() -> void:
 	sky_mat.set_shader_parameter("mw_k", clampf(1.0 - day_k * 1.5, 0.0, 1.0) * 0.45)
 	env.fog_light_color = horiz
 	env.fog_density = lerpf(0.0026, 0.0006, day_k)
-	env.ambient_light_energy = lerpf(0.88, 0.92, day_k)
+	# Night is moonlit, not black, so the floor stays generous; but at golden hour the sky fill used
+	# to wash out the only interesting light in the scene, so it makes room for the low sun.
+	env.ambient_light_energy = lerpf(0.60, 0.72, day_k) * (1.0 - sunset * 0.18)
 	water_mat.set_shader_parameter("day_k", day_k)
 	water_mat.set_shader_parameter("sky_col", Vector3(horiz.r, horiz.g, horiz.b))
 	water_far_mat.set_shader_parameter("day_k", day_k)

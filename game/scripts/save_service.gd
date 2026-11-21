@@ -12,7 +12,17 @@ extends Node
 const LANE_DEFAULT := "player"
 const LEGACY_PATH := "user://save.json"
 
+# Android gives an app no way to set an environment variable before Godot starts, so the
+# `DRIFT_SAVE` lane above is unreachable on a tablet: every run there is the player lane,
+# including a scripted test run. `--lane NAME` (debug builds only, read from dev_args.txt
+# before anything is loaded) sets the same isolation for device runs, so a harness pass with
+# `--fresh --lane harbor` writes save_harbor.json and the player's own file is never opened
+# for writing. Same rule as the desktop lane, reached by the only channel Android has.
+static var lane_override := ""
+
 static func lane() -> String:
+	if lane_override != "":
+		return lane_override
 	var v := OS.get_environment("DRIFT_SAVE")
 	return v if v != "" else LANE_DEFAULT
 

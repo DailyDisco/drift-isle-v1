@@ -37,8 +37,13 @@ func hold() -> void:
 
 
 func drag(dx: float, dy: float) -> void:
-	yaw -= dx * 0.0055
-	pitch = clampf(pitch + dy * 0.0045, -0.90, 1.10)
+	# 0.0055 rad/px was a 180 degree turn in 571 px of drag on a 2944 px panel - about a fifth
+	# of the screen's width. On a tablet that is a whip, and a cozy game spends more time looking
+	# at things than dodging them, so the turn is roughly halved: 180 degrees for about a third
+	# of the screen width, with pitch eased a little less than yaw so framing a landmark at the
+	# top of a hill stays easier than spinning on the spot.
+	yaw -= dx * 0.0032
+	pitch = clampf(pitch + dy * 0.0034, -0.90, 1.10)
 	_idle = 0.0
 
 
