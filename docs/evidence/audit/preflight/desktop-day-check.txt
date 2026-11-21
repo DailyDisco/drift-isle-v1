@@ -1,0 +1,1 @@
+FRAMECHECK day stars=43 moon_area=3097 zenith=0.890625 horizon=0.874042 glow_k=0.98 aur_px=-1 aur_share=-1 FAIL

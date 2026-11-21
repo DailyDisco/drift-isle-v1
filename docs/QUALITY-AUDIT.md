@@ -75,6 +75,24 @@ caught it with the weaker of two available metrics.
 Frame: `docs/evidence/audit/preflight/day-frame-fail.jpg`. Night frame from the same run, which
 passes: `night-frame.jpg`.
 
+### The same regression reproduces on the desktop renderer
+
+Not device-specific, so it is a look change in the scene, not a mobile rendering path:
+
+```
+SNAPSHOT=1 WAIT=22 EXTRA="--shot --hour 12.0" ./scripts/run_desktop.sh
+FRAMECHECK day stars=43 ... zenith=0.890625 horizon=0.874042 glow_k=0.98 FAIL
+```
+
+Measured from the desk lane's own save position (`-118,11,-69`, not the spawn), so it is a second
+viewpoint agreeing with the first, not a matched frame. Output:
+`docs/evidence/audit/preflight/desktop-day-check.txt`, frame `desktop-day-hour12.jpg`.
+
+Harness pitfall for whoever retries: `EXTRA` **replaces** the script's default `--shot`, so
+`EXTRA="--hour 12.0"` runs the game and silently writes no frame, leaving the previous
+`build/shot.png` on disk to be judged as if it were fresh. Always pass `--shot` explicitly and
+check the file's mtime and the `SHOTSAVED` line before trusting a frame.
+
 ### Likely cause in code
 
 Not claimed as proven; it is the change set that moved the number:
@@ -192,6 +210,8 @@ have measured against. None of them is a substitute for the probe the brief aske
 | `docs/evidence/audit/preflight/day-frame-fail.jpg` | the exact frame the failing check judged |
 | `docs/evidence/audit/preflight/night-frame.jpg` | the night frame from the same run, which passes |
 | `docs/evidence/audit/preflight/day-ramp-ab.txt` | the same day check on before/after harbour evidence and on today's frame |
+| `docs/evidence/audit/preflight/desktop-day-check.txt` | the day check on a fresh desktop frame at hour 12 (also FAIL) |
+| `docs/evidence/audit/preflight/desktop-day-hour12.jpg` | that desktop frame |
 | `build/save-vault/audit-pre.json` | the player save as rescued before the gate (md5 `a4c22fadab8e0b081908f0e26e55242a`) |
 | `build/save-vault/audit-pre-save.json` | `files/save.json` as rescued before the gate |
 | `build/save-vault/live-now.json` | what `files/save_player.json` contains right now (test data) |
