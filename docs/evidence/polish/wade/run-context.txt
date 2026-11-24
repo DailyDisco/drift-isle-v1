@@ -1,0 +1,2 @@
+BATTERY_START=level:48
+BATTERY_END=level:47

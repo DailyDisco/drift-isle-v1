@@ -1,0 +1,27 @@
+# Invalid test, kept because it says something about the instrument.
+
+`DEVICE=TABLET_SERIAL ROUTE=at HOUR=10 AT=-60,60 ATFACE=-60,110 DUR=75 CONFIGS="base wateroff shadowoff"`, hour 10,
+tablet 48% to 47%. The plan was to park the camera in the wading state (the height bucket that dips 29% of the
+time) and bill water against shadows there. It did not do that.
+
+The engine's own line for where the teleport put the player:
+
+    pos=-58,2,56
+
+y=2 means the player was clamped onto the shore above the water, so all three rows are dry-state measurements
+and the height tally agrees (`y 2-4 (eye height on shore)` for every sample of all three configs):
+
+| config | fps med/min | draw | prim | VRAM | under-55 |
+|---|---|---|---|---|---|
+| base | 60/59 | 265 | 254,206 | 219.2 | 1 sample of 33, a single-frame load hitch |
+| water off | 60/59 | 264 | 245,756 | 219.2 | 0% of 34 |
+| shadows off | 60/59 | 196 | 154,242 | 209.2 | 0% of 33 |
+
+Two things follow. `--at` places the player on the walkable surface the engine considers standing ground, so a
+coordinate at the edge of water silently becomes a shore test rather than a water test - the park proof line
+has to be read for its `y`, not just its `x,z`, which is now what `session_stats.py`'s height tally shows for
+any log. And 254,206 in-frame primitives at 60/59 fps is a second independent confirmation that primitive
+count is not the binding constraint on this device (the session's own gate number is 230k).
+
+To measure the wading state the run has to be at a coordinate whose walkable surface is already below the
+water line, and `-91,98` is the coordinate the sessions actually dipped at; see `docs/evidence/polish/spot/`.

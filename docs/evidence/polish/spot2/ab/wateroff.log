@@ -1,0 +1,148 @@
+--------- beginning of main
+11-24 03:32:21.913 19037 19090 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-24 03:32:21.953 19037 19090 I godot   : Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-24 03:32:22.368 19037 19090 I godot   : 
+11-24 03:32:25.017 19037 19090 I godot   : MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-24 03:32:25.017 19037 19090 I godot   : MOOR landmarks=7 heather=281 tufts
+11-24 03:32:25.092 19037 19090 I godot   : MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-24 03:32:25.106 19037 19090 I godot   : MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-24 03:32:25.106 19037 19090 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-24 03:32:25.171 19037 19090 I godot   : MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-24 03:32:25.173 19037 19090 I godot   : MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-24 03:32:25.173 19037 19090 I godot   : LAKE landmarks=8 reeds=760 lily=120
+11-24 03:32:25.176 19037 19090 I godot   : PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-24 03:32:25.176 19037 19090 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-24 03:32:25.177 19037 19090 I godot   : HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-24 03:32:25.348 19037 19090 I godot   : MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-24 03:32:25.371 19037 19090 I godot   : MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-24 03:32:25.371 19037 19090 I godot   : MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-24 03:32:25.371 19037 19090 I godot   : MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-24 03:32:25.371 19037 19090 I godot   : MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-24 03:32:25.394 19037 19090 I godot   : MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-24 03:32:25.394 19037 19090 I godot   : MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-24 03:32:25.394 19037 19090 I godot   : MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-24 03:32:25.395 19037 19090 I godot   : MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-24 03:32:25.418 19037 19090 I godot   : MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-24 03:32:25.418 19037 19090 I godot   : TREES broad=64 fir=50 willow=5
+11-24 03:32:25.424 19037 19090 I godot   : MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-24 03:32:25.473 19037 19090 I godot   : MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-24 03:32:25.500 19037 19090 I godot   : MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-24 03:32:25.526 19037 19090 I godot   : MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-24 03:32:25.552 19037 19090 I godot   : MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-24 03:32:25.554 19037 19090 I godot   : MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-24 03:32:25.555 19037 19090 I godot   : MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-24 03:32:25.555 19037 19090 I godot   : MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-24 03:32:25.555 19037 19090 I godot   : MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-24 03:32:25.614 19037 19090 I godot   : MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-24 03:32:25.624 19037 19090 I godot   : MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-24 03:32:25.624 19037 19090 I godot   : MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-24 03:32:25.625 19037 19090 I godot   : MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-24 03:32:25.661 19037 19090 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-24 03:32:25.666 19037 19090 I godot   : DEVARGS ["--fresh", "--lane", "polish", "--hour", "10.00", "--at", "-91,98", "--face", "-140,60", "--abilities", "--wateroff"]
+11-24 03:32:25.667 19037 19090 I godot   : SAVE lane=polish
+11-24 03:32:25.667 19037 19090 I godot   : FRESH save ignored by --fresh: this run cannot read the player's progress
+11-24 03:32:29.092 19037 19090 I godot   : PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-24 03:32:29.092 19037 19090 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-24 03:32:29.093 19037 19090 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-24 03:32:29.093 19037 19090 E godot   :    GDScript backtrace (most recent call first):
+11-24 03:32:29.093 19037 19090 E godot   :        [0] _ready (res://scenes/world.gd:570)
+11-24 03:32:29.093 19037 19090 I godot   : SCALING fsr 0.78
+11-24 03:32:29.093 19037 19090 I godot   : AB wateroff
+11-24 03:32:29.093 19037 19090 I godot   : PLAYER gloves=1
+11-24 03:32:29.093 19037 19090 I godot   : PLAYER cloak=1
+11-24 03:32:29.093 19037 19090 I godot   : ABILITIES granted climb=true glide=true
+11-24 03:32:29.094 19037 19090 I godot   : MOTION reduced=false k=1.0
+11-24 03:32:29.101 19037 19090 I godot   : NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+11-24 03:32:29.101 19037 19090 I godot   : STORIES residents=10 with_story=10 pending=10 keepsakes=0
+11-24 03:32:29.101 19037 19090 I godot   : DEVAT player=(-85.89645, 2.086582, 92.92124)
+11-24 03:32:29.101 19037 19090 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(-85.89645, 2.086582, 92.92124)
+11-24 03:32:29.101 19037 19090 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-24 03:32:29.144 19037 19090 I godot   : FOUND hollow_kiln total=1/125
+11-24 03:32:29.189 19037 19090 I godot   : CLOCK pinned hour=10.00
+11-24 03:32:29.189 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:29.190 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.846582, 92.92124)
+11-24 03:32:29.190 19037 19090 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-24 03:32:29.190 19037 19090 I godot   : REGION here=isle name=Drift Isle found=0/21
+11-24 03:32:32.946 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:33.199 19037 19090 I godot   : PERF fps=60 draw=101 prim=213348 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:33.697 19037 19090 I godot   : UPOINT journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575 scale=2.300
+11-24 03:32:33.946 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:34.447 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:35.214 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:35.947 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:36.445 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:37.231 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:37.447 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:38.946 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:38.947 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:39.247 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:40.446 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:41.264 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:41.446 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:41.945 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:43.279 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:43.445 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:43.946 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:44.946 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:45.297 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:46.445 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:46.446 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:47.316 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:47.945 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:48.945 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:49.330 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:49.446 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:50.945 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:51.346 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:51.446 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:52.454 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:53.366 19037 19090 I godot   : PERF fps=59 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:53.946 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:53.947 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:55.387 19037 19090 I godot   : PERF fps=61 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:55.447 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:56.452 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:56.950 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:57.399 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:58.449 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:32:58.952 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:32:59.415 19037 19090 I godot   : PERF fps=61 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:32:59.951 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:01.419 19037 19090 I godot   : PERF fps=61 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:01.457 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:01.457 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:02.952 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:03.437 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:03.956 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:04.459 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:05.454 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:05.955 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:06.459 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:07.453 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:07.476 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:08.955 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:08.955 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:09.499 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:10.457 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:11.457 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:11.502 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:11.971 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:13.470 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:13.499 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:13.971 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:14.965 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:15.526 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:16.473 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:16.473 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:17.539 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:17.977 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:18.969 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:19.472 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:19.556 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:20.973 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:21.470 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:21.572 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:22.471 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)
+11-24 03:33:23.593 19037 19090 I godot   : PERF fps=60 draw=99 prim=213256 vram=219.2 found=1 pos=-86,2,93 stam=100 climb=0 glide=0
+11-24 03:33:23.975 19037 19090 I godot   : MARK near=14 of=109 r=46
+11-24 03:33:23.975 19037 19090 I godot   : FACE at=(-140.0, 0.0, 60.0) yaw=1.024 pitch=0.30 player=(-85.89645, 1.714043, 92.92124)

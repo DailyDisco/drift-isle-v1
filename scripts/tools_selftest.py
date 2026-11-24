@@ -4,7 +4,7 @@ adb in a temporary bin dir, and the parsers run on synthetic logs plus the commi
 device suite (that is scripts/verify_adhoc.sh, which needs the tablet and the save rescue) and it is not
 scripts/validate.sh either.
 
-    scripts/tools_selftest.py            # 20 checks, a few seconds, no tablet
+    scripts/tools_selftest.py            # 23 checks, a few seconds, no tablet
 
 It exists because the frame-budget work leans on these tools for every number in
 docs/POLISH-REPORT.md, and each of them was rewritten under time pressure at least once, twice with
@@ -29,10 +29,10 @@ res = []
 check = lambda name, ok, detail="": res.append((name, bool(ok), detail))
 
 
-def perf(fps, x=-60.0, z=120.0):
+def perf(fps, x=-60.0, z=120.0, y=3.0):
     """A log whose PERF lines carry exactly these fps values, one per second, standing at pos."""
     return "".join("11-24 10:%02d:%02d.000 I/godot (1): PERF fps=%d draw=100 prim=900 vram=212.7 "
-                   "found=12 pos=%.0f,3,%.0f\n" % (i // 60, i % 60, f, x, z)
+                   "found=12 pos=%.0f,%.0f,%.0f\n" % (i // 60, i % 60, f, x, y, z)
                    for i, f in enumerate(fps))
 
 
@@ -97,6 +97,29 @@ try:
     check("T20 the dip-minutes evidence reproduces, including the 63.3% minute at the shoreline",
           "455 samples over 914 s, 56 under-55" in mint and "63.3%" in mint
           and "161342" in mint.splitlines()[-2], mint.strip().splitlines()[-2][:52])
+    # Height and speed are the two axes that finally located the session's dips, so both are pinned here on
+    # a log with a known shape: twelve samples wading (y=-1), six of them low, twelve on shore (y=3) with none,
+    # all standing. Twenty-plus samples because report() refuses a smaller run rather than quoting a median of
+    # three frames, and speed is then measured over the 23 intervals between them.
+    wet = "".join("11-24 10:00:%02d.000 I/godot (1): PERF fps=%d draw=100 prim=900 vram=212.7 "
+                  "found=12 pos=-60,%.0f,120\n" % (i, f, y) for i, (f, y) in enumerate(
+                      [(50, -1)] * 6 + [(60, -1)] * 6 + [(60, 3)] * 12))
+    wp = os.path.join(W, "wet.log")
+    open(wp, "w").write(wet)
+    wout = stats("s=" + wp)
+    check("T21 the wading state is billed apart: dips at y=-1 land in the water bucket, not the shore one",
+          "below 0 (in water) 50%/12" in wout and "(eye height on shore) 0%/12" in wout,
+          [l for l in wout.splitlines() if "player height" in l][0][-52:])
+    check("T22 fps is also billed against ground speed, so a standing run cannot look like a driven one",
+          "still <0.5 m/s n=23 under55=22%" in wout,
+          [l for l in wout.splitlines() if "speed:" in l][0][-44:])
+    drive = "".join("11-24 10:00:%02d.000 I/godot (1): PERF fps=60 draw=100 prim=900 vram=212.7 "
+                    "found=12 pos=%.0f,3,60\n" % (i, -60 + 8 * i) for i in range(24))
+    dp = os.path.join(W, "drive.log")
+    open(dp, "w").write(drive)
+    check("T23 8 m covered between 1-second samples bills as running; standing samples never do",
+          "run 3-8 n=23" in stats("s=" + dp) and "still <0.5 m/s n=59" in stats("s=" + p),
+          stats("s=" + dp).splitlines()[-1][-44:])
     # shell=True on a pipeline of constants only (interpreter, repo script, path made above); nothing
     # user-supplied reaches it. This guards a real annoyance: piping the report into head tracebacked.
     pipe = subprocess.run("%s %s s=%s | head -1" % (sys.executable, STATS, p), shell=True,

@@ -20,6 +20,7 @@ Append #SECONDS to a path to measure only that final window. Use it whenever two
 lengths of run: the scripted route ends on high ground, so a short log is a different PART of the
 island as well as a smaller sample, and shares taken over whole files compare apples to oranges.
 """
+import datetime
 import math
 import os
 import re
@@ -27,6 +28,9 @@ import statistics
 import sys
 
 UNDER = 55
+# Below this many PERF samples the tools refuse to quote a number rather than median three frames. Both the
+# stats and the speed table use it, so a run either answers a question or says it cannot.
+MIN_SAMPLES = 20
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 
@@ -52,18 +56,24 @@ def window(text, tail_s):
 
 
 def samples(text):
-    """(fps, draw, prim, vram, found, x, z, shafts_near) for each PERF line."""
+    """(fps, draw, prim, vram, found, x, z, shafts_near, y) for each PERF line.
+
+    `y` is appended rather than sitting between x and z, so every index into this tuple that predates it keeps
+    its meaning. It is the player's height, and it is the difference between "standing on the rock looking at
+    the water" and "standing in it": the coordinates the session spent its worst minute at read y=-1.
+    """
     marks = [(m.start(), int(m.group(1))) for m in re.finditer(r"MARK near=(\d+) of=", text)]
     out = []
     for m in re.finditer(r"PERF fps=(\d+) draw=(\d+) prim=(\d+) vram=([\d.]+) found=(\d+)"
-                         r" pos=(-?[\d.]+),-?[\d.]+,(-?[\d.]+)", text):
+                         r" pos=(-?[\d.]+),(-?[\d.]+),(-?[\d.]+)", text):
         shafts = 0
         for pos, cnt in marks:
             if pos >= m.start():
                 break
             shafts = cnt
         out.append((int(m.group(1)), int(m.group(2)), int(m.group(3)), float(m.group(4)),
-                    int(m.group(5)), float(m.group(6)), float(m.group(7)), shafts))
+                    int(m.group(5)), float(m.group(6)), float(m.group(8)), shafts,
+                    float(m.group(7))))
     return out
 
 
@@ -81,7 +91,7 @@ def tally(rows, key, label, top=8):
 
 def report(label, text):
     rows = samples(text)
-    if len(rows) < 20:
+    if len(rows) < MIN_SAMPLES:
         print("%-18s only %d PERF samples, not enough to take a median" % (label, len(rows)))
         return
     fps, draw, prim = [r[0] for r in rows], [r[1] for r in rows], [r[2] for r in rows]
@@ -102,6 +112,54 @@ def report(label, text):
     tally(rows, lambda r: "shafts " + ("0-5" if r[7] < 6 else "6-11" if r[7] < 12
                                        else "12-19" if r[7] < 20 else "20+"), "shaft density")
     tally(rows, lambda r: "found %d+" % (r[4] // 10 * 10), "route stage", top=5)
+    tally(rows, lambda r: "y " + ("below 0 (in water)" if r[8] < 0 else "0-2" if r[8] < 2
+                                  else "2-4 (eye height on shore)" if r[8] < 4 else "4+ (above shore)"),
+          "player height")
+
+
+def stamp(line):
+    """logcat's leading `MM-DD HH:MM:SS.mmm` as a datetime, or None if the line is not one. The year is a
+    placeholder because callers only ever subtract two of these; a log that crosses midnight would give a
+    negative interval, which the sessions and runs here (15 minutes, afternoon) never do."""
+    try:
+        return datetime.datetime.strptime("2000 " + line[:18], "%Y %m-%d %H:%M:%S.%f")
+    except ValueError:
+        return None
+
+
+def speed_table(label, text):
+    """How fast the player was moving when the frames went missing.
+
+    Every `--demo` run in this report turned out to be stationary, which is why nothing in the frame stats
+    explained the session's dips: the numbers were billed in the same place at the same angle. This bills fps
+    against ground speed, derived from the position each PERF line already carries, so a run that is actually
+    being driven can be told apart from one that is standing in the right scenery.
+    """
+    rows = []
+    for line in text.splitlines():
+        t = stamp(line) if "PERF" in line else None
+        if t:
+            got = samples(line)
+            if got:
+                rows.append((t, got[0]))
+    moves = []  # (m/s, fps) of each sample after the first, fps billed to the interval that reached it
+    for (t0, r0), (t1, r1) in zip(rows, rows[1:]):
+        dt = (t1 - t0).total_seconds()
+        if dt > 0:
+            moves.append((math.hypot(r1[5] - r0[5], r1[6] - r0[6]) / dt, r1[0]))
+    if len(rows) < MIN_SAMPLES:
+        print("%-18s too few timed PERF samples for a speed table" % label)
+        return
+    buckets = [("still <0.5 m/s", -1.0, 0.5), ("walk 0.5-3", 0.5, 3.0),
+               ("run 3-8", 3.0, 8.0), ("fast >8", 8.0, float("inf"))]
+    cells = [("%s n=%d under%d=%.0f%%" % (name.strip(), len(v), UNDER,
+                                          100.0 * sum(1 for f in v if f < UNDER) / len(v))
+              if v else "%s n=0" % name.strip())
+             for name, v in ((n, [f for s, f in moves if lo < s <= hi]) for n, lo, hi in buckets)]
+    low = [s for s, f in moves if f < UNDER]
+    print("%-18s speed: %s  |  median %.1f m/s while dipping vs %.1f m/s overall" % (
+        label, "  ".join(cells), statistics.median(low) if low else 0.0,
+        statistics.median([s for s, _ in moves])))
 
 
 for arg in sys.argv[1:]:
@@ -112,6 +170,8 @@ for arg in sys.argv[1:]:
         tail, label = int(sec), label + "<%ss" % sec
     try:
         with open(path, errors="replace") as fh:
-            report(label, window(fh.read(), tail))
+            text = window(fh.read(), tail)
+        report(label, text)
+        speed_table(label, text)
     except BrokenPipeError:
         sys.exit(0)  # a reader such as `head` stopped reading; not our problem

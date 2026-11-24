@@ -1,0 +1,24 @@
+# Replay of the touch-driven session at a matched, higher charge.
+
+`OUT=docs/evidence/polish/replay1 LANE=polishreplay scripts/audit_probe.sh session`, one 15-minute session on
+the same build as the floor session (`world.gd` untouched since the chunking revert), `CLOCK pinned
+hour=10.00` in both logs (the `hour=8.00` on the `WORLD READY` line is the value before the pin lands),
+driven by injected touches, tablet **unplugged**, battery 60% to 52% across the run.
+
+What it decides, and what it said:
+
+* The battery / clock-clamp idea. The floor session ran at 34% and every clean A/B run here at 48-60%. This
+  replay dips anyway: **458 samples, 38 under-55 (8.3%), fps minimum 50**, against the floor session's 12.3%
+  and 45. Fewer, same shape. So the dips are the game's, not a low-cell clamp. The floor session's 12.3% stays
+  the reference number because the gates were set against it.
+* Paging. `mem.tsv` is `scripts/mem_watch.sh` at 2 s intervals through the run: `majflt 0 -> 6`, ~941 MB
+  resident, 9 MB swapped. The game is not being paged; the tablet's 2.15 GB of used swap belongs to other
+  applications.
+* Movement. No: `session_stats.py` speed table gives 13% under-55 standing still against 3% running.
+* The player's height, which no tool here read before this: 18% under-55 at `y=-1` (the wading state) against
+  1% standing on shore at 2-4 m. See "The dips are a state, not a place" in `docs/POLISH-REPORT.md`.
+
+Files: `session/engine.log` (the engine's own log, streamed with `logcat -v time`), `probe.log` (the probe's
+phase summary: 34 finds, no resident met), `mem.tsv` (paging samples), `run-context.txt` (battery at both
+ends, `PROBE_EXIT=0`). The player save was untouched by the run: the probe takes its own rescue and restores,
+and the device md5 is unchanged at the next boundary.

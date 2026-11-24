@@ -322,6 +322,14 @@ the same touch-driven session at the current charge: if the bad minute comes bac
 is the game, if it does not, Phase 1's floor was measured on a clamped tablet and the numbers above need a
 second pass at a matched charge.
 
+Paging, the other thing the frame stats cannot see, is already excluded for the game itself. The tablet runs
+hot on memory - 7.5 of 7.8 GB used and 2.15 GB of swap in use while this is measured - but `scripts/mem_watch.sh`
+reading `/proc/<pid>/stat` shows the game with **6 major faults** in total since launch, 961 MB resident and
+9.7 MB swapped out. Those gigabytes of swap belong to other applications; the game's pages stay where they
+are, so the dips are not the kernel fetching the game back from storage. SurfaceFlinger sitting at 50% CPU
+and `logd` at 14% (this harness streams `logcat` continuously, which is not free) are noted as costs of the
+measurement itself, present in every run here, dipping and clean alike.
+
 Two corrections to earlier claims in this report, both mine. First, `DUR` was not truncating the attribution
 runs: the `--demo` "route" is a **10-second** scripted climb (`DEMO DONE` 10 s after the first sample), and
 140 of the 146 samples in a 300 s run are taken standing still after it finishes. Every `--demo` row in this
@@ -330,6 +338,71 @@ island, which is exactly why it repeats to the unit. Second, the hour-10 movemen
 previous commit did not test movement or the cove either: its footprint is x -117..104, z -72..88, its
 closest approach to the cove is **108 m**, and it reached `found=2`. So it shows the standing baseline is
 clean at hour 10 (0 under-55 in 146 samples) and nothing about the coast.
+
+### The dips are a state, not a place: the player's height predicts them
+
+The replay of the touch-driven session at a matched, higher charge decides the battery question, and the
+answer is no: **458 samples, 38 under-55, 8.3%** (against the floor session's 12.3%), fps minimum 50, dips
+again along the west and south shore, tablet unplugged and falling 60% to 52%. The pattern is the game's, not
+a clamped cell. Paging is out too: `scripts/mem_watch.sh` sampled `/proc` every 2 s through that replay and
+the game took **6 major faults in total** (`majflt 0 -> 6`), 941 MB resident, 9 MB swapped, while the tablet
+as a whole sits at 7.5 of 7.8 GB used with 2.15 GB of swap belonging to other applications.
+
+Two axes were missing from `session_stats.py`, and adding them located the problem in one pass. First ground
+speed, from the position each PERF line already carries. The dips are not movement at all, they are the
+opposite: in the floor session, samples taken standing still (<0.5 m/s) dip in **22%** of cases, walking in
+13%, and actually running (3-8 m/s) in **4%**, with median 0.5 m/s while dipping against 2.0 m/s overall. The
+replay repeats it (13% still, 3% running).
+
+Then the player's height, which the log has always carried as the middle number of `pos=x,y,z` and which this
+project's tooling had been throwing away:
+
+| player height | floor session | replay |
+|---|---|---|
+| below 0 (the wading state) | **29%** under-55, n=138 | **18%**, n=169 |
+| 0 to 2 m | 14%, n=87 | 13%, n=47 |
+| 2 to 4 m (standing on shore) | 3%, n=119 | 1%, n=88 |
+| above 4 m | 1%, n=111 | 0%, n=154 |
+
+Every wet sample reads exactly `y=-1`, so this is a discrete state, not terrain height, and it is monotone
+across two independent sessions. It also explains why nothing reproduced it: the parked runs stand at y=3 and
+the `--demo` runs sit at y=3, so every clean row in this report was measured in the dry state. And it corrects
+the coastline story - the wading samples cluster at inland water as much as at the sea (`-60,60` by the
+hollow, `-60,30` by the stones, `-140,-90` below the peak), so the route's dips followed the shore only
+because that is where the route crossed water.
+
+Before anyone books the water as the cost, though: **the state is not sufficient, and the height is a
+correlate, not the mechanism.** Broken into 4 m cells, the wading samples split into cheap and expensive
+places, sharply:
+
+| wading cell | samples | of those, under-55 |
+|---|---|---|
+| `-136,-92` (below the peak) | 46 | **0** |
+| `-56,64` (by the hollow) | 29 | **0** |
+| `-56,28` (by the stones) | 19 | **0** |
+| `-92,96` (cove mouth) | 22 | **20** |
+| `-16,96` | 13 | 7 |
+
+Standing in water is free in three of the five cells and nearly fatal in one. And parking the camera at
+`-60,60` to test the state came back telling me the state cannot be parked into from there: the engine's own
+line reads `pos=-58,2,56`, i.e. the teleport clamped the player onto the shore above the water, and the row
+it produced (60/59 fps, 265 draws, 254,206 primitives, one load-frame sample under 55 in 33) is a dry-state
+measurement like every other clean row here. `docs/evidence/polish/wade/` keeps it as an invalid test, not as
+a result.
+
+So the honest narrowing is a coordinate, not a system: `-91,98`, where 20 of the 22 samples the sessions took
+there fell under 55 fps, at 91%. Two park runs from that exact spot, hour 10, facing the cove and facing out
+to sea (`docs/evidence/polish/spot/`, `spot2/`) came back clean and empty-handed for the same reason as the
+first: the engine slides a teleport onto standing ground, and both runs report
+`DEVAT player=(-85.90, 2.09, 92.92)`, 7 m up the beach at y=2.09. **The wading state cannot be parked into at
+all**, which is the instrument's limit, not the island's: `--at` is a walker's position, not a swimmer's. The
+same run also lost its second config mid-flight (`spot2` tabulated `base` and nothing else), so the
+attribution there is single-row and quoted as such.
+
+The state is therefore only reachable by walking into it, and the only driver that does that is the scripted
+session. The attribution runs there now as two adjacent 15-minute sessions on the same build, same hour, same
+charge band, one launched with `--wateroff` (`scripts/audit_probe.sh` grew an `EXTRA` argument for exactly
+this, empty by default) and one unchanged as the control, so the comparison is made in the state that dips.
 
 ### 🚩 Finding Phase 4 has to open with: the HUD holds 62% of video memory
 

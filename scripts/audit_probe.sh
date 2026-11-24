@@ -237,7 +237,9 @@ phase_controls() {
 phase_session() {
 	begin session
 	mkdir -p "$OUT/session"
-	devargs "--fresh --lane $LANE --hour 10"
+	# EXTRA appends engine dev switches (EXTRA="--wateroff") so a full scripted session can be replayed with
+	# one system hidden; empty by default, which is every session run in this repository so far.
+	devargs "--fresh --lane $LANE --hour 10 ${EXTRA:-}"
 	display_live || die "session: panel not repainting"
 	# the engine log is the continuous record of the whole run
 	( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2>/dev/null ) &
