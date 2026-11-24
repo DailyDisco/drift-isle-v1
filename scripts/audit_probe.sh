@@ -238,8 +238,10 @@ phase_session() {
 	begin session
 	mkdir -p "$OUT/session"
 	# EXTRA appends engine dev switches (EXTRA="--wateroff") so a full scripted session can be replayed with
-	# one system hidden; empty by default, which is every session run in this repository so far.
-	devargs "--fresh --lane $LANE --hour 10 ${EXTRA:-}"
+	# one system hidden. `${EXTRA:+ $EXTRA}` rather than `${EXTRA:-}` so that an unset EXTRA leaves the
+	# argument file byte-identical to every session run recorded in this repository, trailing space included
+	# in what is not written.
+	devargs "--fresh --lane $LANE --hour 10${EXTRA:+ $EXTRA}"
 	display_live || die "session: panel not repainting"
 	# the engine log is the continuous record of the whole run
 	( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2>/dev/null ) &

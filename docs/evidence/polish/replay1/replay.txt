@@ -11,9 +11,11 @@ What it decides, and what it said:
   replay dips anyway: **458 samples, 38 under-55 (8.3%), fps minimum 50**, against the floor session's 12.3%
   and 45. Fewer, same shape. So the dips are the game's, not a low-cell clamp. The floor session's 12.3% stays
   the reference number because the gates were set against it.
-* Paging. `mem.tsv` is `scripts/mem_watch.sh` at 2 s intervals through the run: `majflt 0 -> 6`, ~941 MB
-  resident, 9 MB swapped. The game is not being paged; the tablet's 2.15 GB of used swap belongs to other
-  applications.
+* Paging. `mem.tsv` is `scripts/mem_watch.sh` at 2 s intervals through the run: the game's cumulative major
+  page faults read 6 at the sampler's first row and 6 again 287 samples later, ~941 MB resident, 9 MB swapped.
+  The game is not being paged at all during a session; the tablet's 2.15 GB of used swap belongs to other
+  applications. (Read as `majflt 0 -> 6` this looked like six faults taken during the run; it is not, the
+  sampler attached after they had happened.)
 * Movement. No: `session_stats.py` speed table gives 13% under-55 standing still against 3% running.
 * The player's height, which no tool here read before this: 18% under-55 at `y=-1` (the wading state) against
   1% standing on shore at 2-4 m. See "The dips are a state, not a place" in `docs/POLISH-REPORT.md`.

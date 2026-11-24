@@ -345,8 +345,11 @@ The replay of the touch-driven session at a matched, higher charge decides the b
 answer is no: **458 samples, 38 under-55, 8.3%** (against the floor session's 12.3%), fps minimum 50, dips
 again along the west and south shore, tablet unplugged and falling 60% to 52%. The pattern is the game's, not
 a clamped cell. Paging is out too: `scripts/mem_watch.sh` sampled `/proc` every 2 s through that replay and
-the game took **6 major faults in total** (`majflt 0 -> 6`), 941 MB resident, 9 MB swapped, while the tablet
-as a whole sits at 7.5 of 7.8 GB used with 2.15 GB of swap belonging to other applications.
+the game's cumulative major page faults read **6 at the sampler's first row and 6 again 287 samples later**,
+so nothing at all was fetched back from storage during the run; 941 MB resident, 9 MB swapped. The tablet as a
+whole sits at 7.5 of 7.8 GB used with 2.15 GB of swap, all of which belongs to other applications. (An earlier
+draft of this paragraph wrote that as `majflt 0 -> 6`, which was the sampler attaching after the six faults had
+already happened, not the run taking six; corrected here rather than quietly.)
 
 Two axes were missing from `session_stats.py`, and adding them located the problem in one pass. First ground
 speed, from the position each PERF line already carries. The dips are not movement at all, they are the
