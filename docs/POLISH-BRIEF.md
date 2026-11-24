@@ -126,6 +126,27 @@ Gamepad (new, Bluetooth controllers on Android and desktop):
 
 ## Acceptance (the goal is done only when every line holds, with evidence)
 
+### Amendment - owner decision, 2026-11-24 (this governs where it disagrees with the list below)
+
+1. **Draw calls are report-only, not a gate.** 187 draw calls held 60/59 fps on the attribution route,
+   so the `<= 100` line is withdrawn: no structural rebuild is to be chased for it. What still gates:
+   no single step above twice the median, and the draw median stays at or below the **183** goal-start
+   baseline.
+2. **Perf floor for every later change** is no regression from the Phase 1 final session: under-55 share
+   `<= 12.3%`, fps min `>= 48`, median `>= 58`, primitives `<= 230k`, VRAM `< 250 MB`. The `<= 5%`
+   under-55 line stays as the stretch target, not the floor.
+3. **First work item, bounded:** one culling try - split the large canopy MultiMesh layers into spatial
+   chunks with their own bounds and visibility ranges, aimed at the dips near discoverables #11 and #12.
+   Two attempts maximum; keep it only if it measurably lowers the under-55 share.
+4. **Then, in this order:** Phase 2 look, Phase 3 touch plus gamepad, Phase 4 UI - Phase 4 opening with
+   the HUD video-memory breakdown (the HUD holds 132.8 MB of the 212.7 MB in use). Every look change is
+   measured and reverted if it breaks the floor in (2).
+
+Done when this file's amended Acceptance items are each met with evidence in `docs/POLISH-REPORT.md`,
+`DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` exits 0, and the player save md5 is unchanged. Approved
+without asking again: `./scripts/validate.sh`, the brief's device scripts on `TABLET_SERIAL`, local commits.
+Still not allowed: spending, accounts, publishing, git history rewrites.
+
 - [ ] Perf, final 15-minute session after all phases: at most 5% of samples under 55 fps, minimum at
       least 48, median at least 58; primitives median at most 230k; draw calls median at most 100 and
       no single step above twice the median; VRAM under 250 MB.
