@@ -126,21 +126,25 @@ Gamepad (new, Bluetooth controllers on Android and desktop):
 
 ## Acceptance (the goal is done only when every line holds, with evidence)
 
-### Amendment - owner decision, 2026-11-24 (this governs where it disagrees with the list below)
+### Amendment - owner decision, 2026-11-24, corrected the same day (this governs where it disagrees with the list below)
 
-1. **Draw calls are report-only, not a gate.** 187 draw calls held 60/59 fps on the attribution route,
-   so the `<= 100` line is withdrawn: no structural rebuild is to be chased for it. What still gates:
-   no single step above twice the median, and the draw median stays at or below the **183** goal-start
-   baseline.
-2. **Perf floor for every later change** is no regression from the Phase 1 final session: under-55 share
-   `<= 12.3%`, fps min `>= 48`, median `>= 58`, primitives `<= 230k`, VRAM `< 250 MB`. The `<= 5%`
-   under-55 line stays as the stretch target, not the floor.
-3. **First work item, bounded:** one culling try - split the large canopy MultiMesh layers into spatial
-   chunks with their own bounds and visibility ranges, aimed at the dips near discoverables #11 and #12.
-   Two attempts maximum; keep it only if it measurably lowers the under-55 share.
+1. **Draw calls are report-only.** 187 draw calls held 60/59 fps on the attribution route, so the
+   `<= 100` line is withdrawn with no replacement ceiling: no median cap, no step gate, and no structural
+   rebuild to chase a draw number. Record draw median and max for every measured change.
+2. **Perf floor for every later change**, judged on a 15-minute session against the Phase 1 final
+   session: fps median `>= 58`, under-55 share `<= 12.3%`, primitives median `<= 230k`, VRAM `< 250 MB`.
+   Same-build sessions ranged 8.0% to 12.3% under 55 (final, replay2, replay3), so **a floor miss counts
+   only if a second confirm session on the same build also misses**. fps minimum is a single-sample
+   statistic: reported, not gated. The `<= 5%` under-55 line stays the stretch target, not the floor.
+   This replaces the fps-minimum and draw-call clauses of the first Acceptance item below.
+3. **Culling try: done.** Spatially chunked canopy layers were measured and reverted in `32b3ff0` (fewer
+   primitives, worse dips). The dip investigation is closed: hiding water did not significantly change the
+   dips (11.3% vs 8.0% under 55, p about 0.1). The dips stay an open perf item in the report; no further
+   investigation in this goal.
 4. **Then, in this order:** Phase 2 look, Phase 3 touch plus gamepad, Phase 4 UI - Phase 4 opening with
    the HUD video-memory breakdown (the HUD holds 132.8 MB of the 212.7 MB in use). Every look change is
-   measured and reverted if it breaks the floor in (2).
+   measured against the floor in (2); a confirmed miss that two corrections do not recover is reverted
+   and recorded with its numbers.
 
 Done when this file's amended Acceptance items are each met with evidence in `docs/POLISH-REPORT.md`,
 `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` exits 0, and the player save md5 is unchanged. Approved

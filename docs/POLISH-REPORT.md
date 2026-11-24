@@ -436,10 +436,12 @@ against and each change costs a measured run to keep:
 | 4 | storybook material: wrap lighting, vertex-colour gradients, subtle noise on terrain, props, foliage | **highest**: it re-shades the largest surfaces in the frame | attribution A/B per material family, session if it survives |
 | 5 | water: depth gradient, shoreline foam, wet sand, glints, no near/far seam, lake shallows | unknown, deliberately last: the frame hotspot found above sits at the cove mouth at the waterline | the water A/B below must land first, and its answer decides what is allowed to get more expensive here |
 
-Two rules carried into every row, from the amendment and from Phase 1's costs: a look change is kept only if
-the session still holds under-55 at or below 12.3%, fps minimum at or above 48, median at or above 58,
-primitives at or below 230k and VRAM below 250 MB, with no draw step over 2x median; and if a change breaks the
-floor and two corrections do not recover it, it is reverted and recorded with its numbers rather than nursed.
+Rules carried into every row, from the corrected amendment (`docs/POLISH-BRIEF.md`, Acceptance): a look
+change is kept if a 15-minute session holds fps median at or above 58, under-55 at or below 12.3%,
+primitives at or below 230k and VRAM below 250 MB. A miss counts only if a second confirm session on the
+same build also misses, because same-build sessions ranged 8.0% to 12.3% under 55. fps minimum and draw
+calls are recorded, not gated. A confirmed miss that two corrections do not recover is reverted and
+recorded with its numbers rather than nursed.
 
 ### Look side-effects of the Phase 1 cuts, checked on frames
 
