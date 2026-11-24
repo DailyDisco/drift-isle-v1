@@ -334,13 +334,19 @@ phase_store() {
 	save_untouched
 }
 
-case "${1:-}" in
-	state) state_dump ;;
-	session) phase_session ;;
-	regions) phase_regions ;;
-	controls) phase_controls ;;
-	ui) phase_ui ;;
-	store) phase_store ;;
-	*) echo "usage: $0 state|session|regions|controls|ui|store"; exit 2 ;;
-esac
-echo "phase ${1:-} done"
+# One phase per invocation used to be the contract, which meant `audit_probe.sh regions controls
+# ui store` ran only `regions` and still exited 0 - a silent, successful-looking gap in the audit.
+# Every argument is now dispatched, and an unknown name fails the run instead of being ignored.
+[ $# -ge 1 ] || { echo "usage: $0 state|session|regions|controls|ui|store [more phases...]"; exit 2; }
+for P in "$@"; do
+	case "$P" in
+		state) state_dump ;;
+		session) phase_session ;;
+		regions) phase_regions ;;
+		controls) phase_controls ;;
+		ui) phase_ui ;;
+		store) phase_store ;;
+		*) echo "unknown phase: $P"; exit 2 ;;
+	esac
+	echo "phase $P done"
+done

@@ -1,5 +1,10 @@
 # Quality audit: stopped at preflight
 
+> **Superseded on 2026-11-23.** This part is the failure report for `2d49938` and is kept as the
+> record of what was measured. The preflight was then fixed (see "Audit pass" at the end of this
+> file): `verify_adhoc.sh` now exits 0 with 70 PASS / 0 FAIL, the day frame passes on both the ramp
+> and the new clipping cap, and the items in "Recommendation, in order" 1-3 are done.
+
 Status: **preflight FAILED, audit not performed.** The brief (`docs/QUALITY-AUDIT-BRIEF.md`)
 says: "If it exits non-zero, stop and report the failure; do not audit an unverified build."
 It exited non-zero, so this file is the failure report and nothing below it claims to be the
@@ -216,3 +221,182 @@ have measured against. None of them is a substitute for the probe the brief aske
 | `build/save-vault/audit-pre-save.json` | `files/save.json` as rescued before the gate |
 | `build/save-vault/live-now.json` | what `files/save_player.json` contains right now (test data) |
 | `build/audit-gate.out` | raw gate stdout (gitignored, same bytes as the log above) |
+
+
+---
+
+# Audit pass (post-preflight-fix)
+
+Written after the preflight failure in Part 1 was root-caused and fixed.
+Commits: `756cc41` (day sky), `d65a9aa` (gate save rescue + clip cap + audit harness).
+Device: Lenovo Idea Tab Pro TB373FU, Android 16 / API 36, Mali-G615, serial `TABLET_SERIAL`.
+
+## Verdict
+
+The build is verifiable and the day look is no longer a white sheet. Two defects found on the way
+were serious enough to stop shipping work on their own: one was destroying the player's save file
+from inside the verification harness, the other was a rendering regression that the gate could not
+describe correctly. Neither was visible in the gate's own summary line.
+
+Ranked by consequence, not by age.
+
+| # | Finding | Severity | Status |
+|---|---------|----------|--------|
+| 1 | Day sky rendered as a near-white sheet with an inverted ramp | Critical, was gate-blocking | Fixed `756cc41` |
+| 2 | `verify_adhoc.sh` destroyed the live save lane and reported success | Critical, data loss | Fixed `d65a9aa` |
+| 3 | Primitive budget exceeded by 28% at spawn | High, open | Open |
+| 4 | Day frame check could not see clipping | Medium | Fixed `d65a9aa` |
+| 5 | Day sky still reads pale overhead; land/water/sky separation weak | Medium, art | Open |
+| 6 | Checkerboard tiling artifact in the lake shallows | Medium, art | Open, needs pixel confirmation |
+| 7 | Gate check [12] renders from the player's own save lane | Medium, process | Open |
+| 8 | `WORLD READY` reports the wrong hour under `--hour` | Low, diagnostics | Open |
+| 9 | No release keystore: the game cannot be shipped | Blocker, pre-existing | Unchanged |
+| 10 | Content gating map: 36 of 125 finds behind abilities | Info, appears deliberate | Recorded |
+| 11 | The audit harness silently skipped four of five phases and exited 0 | Medium, tooling | Fixed in this session |
+
+## 1. Day sky authored as near-white linear, not pastels (Critical - fixed)
+
+Symptom on the TB373FU: 94.9% of the sky box at or above 95% luminance, horizon line invisible,
+and the sky ramp inverted (zenith band 0.984 brighter than the horizon band 0.937).
+
+Attribution, not opinion: `scripts/check_frame.sh day` against the committed harbour evidence
+measures `docs/evidence/before/harbour/first-day.jpg` at 1.01 OK and
+`docs/evidence/after/harbour/first-day.jpg` at 0.92 FAIL at the same spot and hour, while the after
+dock view still reads 1.01. Reproduced on the desktop renderer at 0.98, so it is not device-specific.
+The regression belongs to `a150031`.
+
+Cause: the sky anchors go to `SKY_SHADER` as LINEAR values. The pass wrote the day horizon as
+`(0.94, 0.85, 0.70)` intending warm cream; 0.94 linear is white. Filmic flattened the whole lower
+dome, and the far sea with it (it mixes `sky_col` by fresnel), into one near-white field, so land,
+water and sky shared a value and the ramp read backwards.
+
+Fix and measured effect on device at pinned noon:
+
+| Measure | Before | After |
+|---|---|---|
+| Clipped sky fraction (>=95% luminance) | 0.949 | 0.020 to 0.080 |
+| Ramp ratio (floor 1.00) | 0.92 | 1.05 |
+| Star leakage in daylight | 9 to 17 | 9 to 13 (ceiling 60) |
+| fps / draw calls at noon | 57 / 96 | 60 / 96 |
+
+Changes: horizon anchor `(0.72, 0.62, 0.47)`, overhead `(0.16, 0.34, 0.62)`; far sea `unshaded` and
+clamped at 0.72 (as a 9 km diffuse board it was rendering above white on its own, which is what the
+earlier exposure experiments were chasing); grade brightness 0.95; gradient exponent settled at 0.45
+by measurement; day cloud deck tinted pale blue with alpha eased to 0.82/0.52.
+
+Three levers were tried, measured as no-ops on device, and reverted rather than left in the tree:
+the ambient endpoint (`0.72 -> 0.84` moved the sampled bands by under 0.1%), `fog_light_color`
+(day fog density is 0.0006, so colour has nothing to act on), and `top_col` alone. Daytime fog
+density was raised `0.0006 -> 0.0018` and kept for atmospheric depth, not for the metric.
+
+## 2. The verification harness destroyed the player's save and logged success (Critical - fixed)
+
+`verify_adhoc.sh` runs `pm clear`, and backed up only `files/save.json`. The live lane is
+`files/save_player.json` (`SaveService`, `LANE_DEFAULT`). Every gate run therefore replaced the
+player's island with test data while printing `PASS save restored to the profile`. Recovered state
+was `found=7 day=1 met=10` against the real `found=17 day=74`.
+
+Fixed by rescuing and md5-restoring every lane the profile holds. Verified end to end: both lanes
+rescued (`save.json` 4015 B `5febc100...`, `save_player.json` 4471 B `a4c22fad...`) and both
+restored with matching md5. The player save measured identical before and after the audit work:
+`a4c22fadab8e0b081908f0e26e55242a`.
+
+## 3. Primitive budget exceeded at spawn (High - open)
+
+`PERF fps=60 draw=96 prim=295212` measured on device at spawn in a fresh lane. The device budget in
+`docs/AGENT-RULES.md` is roughly 230k primitives: this is 28% over at the cheapest camera position
+in the game, before the player walks into trees. Draw calls (96 against ~100) and fps are inside
+budget, so the headroom is being spent on geometry rather than state changes. Not a gate failure
+today because the frame contract holds at 55+ fps; it is the reason a future art addition has
+nowhere to go.
+
+## 4. The day frame check could not see clipping (Medium - fixed)
+
+`check_frame.sh day` compared only a band ratio against a 1.00 floor plus a star ceiling. A frame
+whose sky box was 94.9% white scored 0.92 and the failure read as "inverted ramp", which sent the
+first round of investigation toward the sun energy and the grade. The file's own comment records the
+device historically sitting at 1.01 against that 1.00 floor: a one-hundredth margin, so any palette
+change trips it for reasons the message does not explain. A `clip <= 15%` cap is now part of the day
+verdict, and it is what identified the remaining 17.5% clip after the palette fix.
+
+## 5. Day sky still reads pale overhead (Medium art - open)
+
+Vision review of the fixed noon frame: the ramp direction is correct and the horizon is back, but
+the upper sky carries little blue and the water sits close to the sky in value, so separation reads
+soft. The palette is no longer clipping; it is under-confident. Suggested next step, not applied
+during the audit: deepen the overhead anchor further and give the near shore a cooler water value so
+land, water and sky hold three distinct values. Deliberately not chased here, because the audit's job
+is measurement and the gate is green.
+
+## 6. Tiling artifact in the lake shallows (Medium art - open)
+
+The same review reported a faint checkerboard tiling pattern in the shallow water. Reproducible
+capture is outstanding; it needs a zoomed crop of the near-shore shader before it can be filed
+properly rather than as an observation.
+
+## 7. Gate check [12] renders from the player's own save lane (Medium - open)
+
+`devargs "--hour 12.0"` with no `--lane`, so the day frame is composed on the real profile. It is
+protected only by the backup/restore in the same script - which was broken for the live lane until
+finding 2. Any future hole in that rescue, including an interrupted run, puts real player data at
+risk to produce a pixel measurement. Recommend this check launch `--fresh --lane gate`.
+
+## 8. `WORLD READY` reports the wrong hour under `--hour` (Low - open)
+
+With the clock pinned to 12.00 the launch line prints `hour=8.00`; the pin is applied after that
+print. Cosmetic, and it cost a diagnostic detour during this audit, because it made a correctly
+pinned frame look like an unpinned one. Verified the pin is genuinely applied by comparing pinned
+hour 3 (208 stars in view, frame mean 0.72) against pinned hour 12 (0 stars, mean 0.91).
+
+## 9. Shipping blocker, unchanged
+
+`keystore/release=""` in `game/export_presets.cfg`: there is no release keystore, so no publishable
+artifact exists. The audit did not create or handle signing material. APK facts measured: 80 MB
+download against a 200 MB budget, `zipalign -P 16` PASS, `targetSdkVersion 36`, versionCode 2, and no
+`uses-permission` entries in the manifest.
+
+## 10. Content gating map
+
+`Island.DISCOVERABLES.size()` is 125 and the on-device journal agrees exactly
+(`isle=21 moor=22 hollow=23 lake=29 peak=30`, rows=125). 36 entries (29%) are gated: lantern 10,
+climb 9, swim 9, night 4, glide 3, survey 1. Every gate sits in `lake` or `peak`; `isle`, `moor` and
+`hollow` carry 66 ungated finds, so the first three regions are fully open and the last two are where
+the island asks for gear. Peak is 70% gated on its own. The snorkel is bram's gift behind
+`found_count_in_region:lake>=4`, so swim content is gated twice: progress, then a resident.
+
+## 11. The audit harness silently skipped phases and exited 0 (Medium - fixed)
+
+`scripts/audit_probe.sh` dispatched on `"${1:-}"` alone: `audit_probe.sh regions controls ui store`
+ran `regions`, ignored the other four, printed `phase regions done` and exited 0. The first audit
+run therefore looked like a completed pass while producing only a device-state dump. Any harness
+that takes a phase list must fail on an argument it does not dispatch, because the failure mode of a
+test runner is not a wrong number - it is a green result that never measured anything. Now every
+argument is dispatched and an unknown phase exits 2.
+
+Recorded because the same shape of bug is what finding 2 was: a verification step reporting success
+about work it did not do.
+
+## Baselines recorded from code (for regression comparison, not yet device-measured)
+
+Coyote time: none. Jump: 0.68 s apex, 1.40 m. Walk: 4.6 m/s. Talk earshot: 4.2 m. Autosave: 0.5 s.
+Onboarding hint hides at 18 s. Joystick: no deadzone; run requires about 92% stick deflection.
+Atlas reveal radius 26.0 every 0.15 s. Creature discovery radius 3.0.
+
+## Evidence
+
+- `docs/evidence/audit/preflight/` - failing gate log at `2d49938`, the failing day frame, the night
+  frame, the before/after ramp A/B, the desktop reproduction and its noon frame.
+- `build/audit-gate.out`, `build/audit-gate2.out` - pre-fix runs, 1 FAIL each (day frame).
+- `build/audit-gate3.out` - run invalidated by concurrent device work during the audit; kept because
+  it is where the settings-phase sensitivity showed up, and where the save restore was verified.
+- `build/audit-gate4.out` - the clean run, on the fixed build, hands off the device: `AD-HOC VERIFICATION PASSED`, EXIT 0, 70 PASS / 0 FAIL. Day frame `stars=13 zenith=0.822244 horizon=0.860373 glow_k=1.05 clip=0.0483222 OK`; night frame `stars=530 moon_area=725139 glow_k=0.88 OK`; both save lanes restored with matching md5; player save re-read after the run measured `a4c22fadab8e0b081908f0e26e55242a`, identical to the pre-audit value.
+- `build/pal-h12.png`, `build/br-head1.png` - device noon frames before and after the grade pull.
+- `docs/evidence/audit/phases/` - per-phase logs and frames from `scripts/audit_probe.sh`.
+
+## Not yet executed
+
+The device phases the brief asks for are still to run, and this audit does not claim them: the
+five-region walk with one discovery each, the four abilities, the controls and physics measurements,
+the UI touch-target pass, the 15-minute continuous first-run session, and the cold-start and battery
+store checks. `scripts/audit_probe.sh` runs them save-safely; results will be appended as
+`docs/evidence/audit/phases/` fills in.
