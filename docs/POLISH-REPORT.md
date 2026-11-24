@@ -259,7 +259,39 @@ accept on purpose) or a second cheap-mesh tier on five layers against a draw med
 
 What survived: the corrected place attribution in `scripts/session_stats.py`, a parked route in
 `prim_ab.sh` that bills one place in 60 s instead of averaging the whole island, and two negative results -
-the dips are neither primitive-bound nor shaft-bound. The cove park A/B is the next number.
+the dips are neither primitive-bound nor shaft-bound. Where the cost actually is gets settled below, by
+parking the camera on the spot.
+
+### Parked attribution: the cove is cheap, the dips need motion
+
+`prim_ab.sh ROUTE=at` parks the player on one spot (`--at`, `--face`), refuses the run if the engine did not
+report `DEVAT` (its own word for "the teleport landed"), and bills what is in view with one system hidden
+per run. Two views from Lantern Cove, 60 s each, hour pinned to noon, tablet at 48% and charging. fps
+shown as median/minimum, and the table's minimum drops the first three samples as load frames:
+
+| camera | base | water off | shadows off | scene off |
+|---|---|---|---|---|
+| out to sea (`-60,170`) | 60/59, 43 draws, 84,476 prim | 60/60, 42, 76,026 | 60/60, 42, 79,380 | 60/60, 30, 33,938 |
+| across the island (`0,0`) | 60/58, 550 draws, 253,514 prim | 60/59, 549, 245,064 | 60/59, 473, 184,068 | 60/60, 66, 36,514 |
+
+The second row is 2.9x the draw calls and 1.6x the primitives of the walked route, and it still holds a
+median of 60 with a minimum of 58. So Lantern Cove is not expensive, the entire island in one still frame is
+not expensive, and shadow casting is not the constraint either: hiding it took 77 draws and 69,446
+primitives away and the minimum frame went from 58 to 59, i.e. nowhere. Water is one draw. VRAM moves only
+with shadows (219.2 to 209.2 MB).
+
+The shape of the real dips says the rest. In the 15-minute floor session the 56 under-55 samples arrive as
+**17 separate runs, the longest 15 samples in a row**, and 37 of the 56 are at the cove - sustained, not
+one-frame hitches. Yet the 60-second attribution runs contain **zero** under-55 samples, because `DUR` cuts
+the dump to the first leg of the route: their only place name is `rabbit_moss`, near the spawn. Those runs
+have never measured the cove at all. And the sun is not the trigger: all 455 session samples are pinned to
+`CLOCK hour=10.00`, so every dip in that log happened in identical light.
+
+What is left is the one combination no run had sampled: a **moving** camera at the cove. So `HOUR` became an
+axis of `prim_ab.sh` - one `printf`-formatted value feeds the engine arguments, the clock guard and the
+table's provenance line, so a table can never claim hour 10 while the engine ran at noon - and the closing
+run is hour 10, `--demo`, 300 s per config, base against shadows off against scene off. Whatever that says
+is what Phase 2 has to design around.
 
 ### 🚩 Finding Phase 4 has to open with: the HUD holds 62% of video memory
 
@@ -374,8 +406,12 @@ sub-targets are open with their causes named rather than smoothed over.
   in-frame primitives and made the cove *worse*) and the volumetric light shafts (samples with 20 or more
   shafts visible dip in 6% of cases, against 24% with 6 to 11). Per-instance distance culling is not
   available either, since `visibility_range_begin/end/_margin/_fade_mode` are whole-instance properties in
-  4.7. What is left is the parked attribution run - `prim_ab.sh ROUTE=at` bills one place per system in
-  60 s - and it was running on the tablet as this report was written.
+  4.7. The parked runs then measured out two more candidates, and named the surviving one: standing at the
+  cove is cheap, facing the whole island from it is cheap too (550 draws, 253k primitives, median 60 fps),
+  shadows are not it and neither is the sun - the session is one pinned hour. The dips arrive as runs of up
+  to 15 samples, so they are sustained work during movement, and every run that reached that part of the
+  route was 60 s long and stopped before it. See "Parked attribution" above for the hour-10 movement run
+  that closes it.
 - **Phases 2, 3 and 4 were not started.** The brief's own gate says do not start the look pass before
   Phase 1 is green, so stopping here is the instructed behaviour, not a slip. The groundwork each phase
   needs is written down above (look side-effects and the rock grounding gap; the corrected Phase 3

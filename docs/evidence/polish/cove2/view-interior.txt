@@ -1,0 +1,23 @@
+# Cove park A/B, second view: same spot, camera turned the other way.
+
+# Parked at Lantern Cove (-60,120) facing the island centre (0,0), 60 s per config, hour pinned 12.00,
+# commit 5e03002, tablet 48% and charging. Table: ab/attribution.tsv, engine's proof of where the player
+# stood: park-proof-interior.txt.
+
+  base       fps 60/58  draw 550/550  prim 253514/253514  vram 219.2  n=24
+  wateroff   fps 60/59  draw 549/549  prim 245064/245064  vram 219.2  n=23
+  shadowoff  fps 60/59  draw 473/473  prim 184068/184068  vram 209.2  n=23
+  noscene    fps 60/60  draw 66/66    prim 36514/36514    vram 209.2  n=23
+
+# Against the same spot facing the sea (docs/evidence/polish/cove): 43 draws and 84,476 primitives. Facing
+# the island the camera carries 2.9x the draw calls of the walked route and 1.6x its primitives, and the
+# frame rate does not care: median 60, minimum 58.
+
+# What this rules out, all at the place where the session dips most:
+#   - the place itself (the sea view from it is nearly empty: 30 draws with the scene hidden),
+#   - steady view cost (550 draws is the most expensive still frame found so far),
+#   - shadow casting (77 draws and 69,446 primitives cheaper, minimum 58 to 59),
+#   - water (one draw).
+# What it cannot rule out, because a parked player has none of it: motion. The session's dips come in runs
+# of up to 15 samples, so they are sustained work during the walk, at hour 10, in a part of the route no
+# 60-second run has reached.

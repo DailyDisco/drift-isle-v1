@@ -1,0 +1,6 @@
+# Frame-budget attribution (TABLET_SERIAL, commit 5e03002, hour pinned 12.0, route at parked at -60,120 facing 0,0, 60s per run, medians of the engine PERF line, one system hidden per run)
+config	flags	fps_med	fps_min	draw_med	draw_max	prim_med	prim_max	vram_med	samples
+base	-	60	58	550	550	253514	253514	219.2	24
+wateroff	--wateroff	60	59	549	549	245064	245064	219.2	23
+shadowoff	--shadowoff	60	59	473	473	184068	184068	209.2	23
+noscene	--noscene	60	60	66	66	36514	36514	209.2	23

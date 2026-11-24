@@ -30,6 +30,9 @@ OUT=${OUT:-docs/evidence/polish}
 ACTIVITY=$PKG/com.godot.game.GodotAppLauncher
 W=${W:-build/ab}   # overridable so a stubbed test run can never share scratch with a live one
 DUR=${DUR:-90}
+HOUR=${HOUR:-12.0}   # engine clock to pin. The 15-min session runs at hour 10, so reproducing its dips
+                     # needs this axis: shadows are short at noon and long at ten.
+HOURF=$(printf '%.2f' "$HOUR")   # one value for the args, the guard and the table
 CONFIGS=${CONFIGS:-"base skioff wateroff grassoff shadowoff noadjust"}
 ROUTE=${ROUTE:-demo}      # demo = walk the scripted route; at = stand still on one spot
 AT=${AT:--60,120}         # where to stand for ROUTE=at (Lantern Cove, the measured dip spot)
@@ -51,7 +54,7 @@ case "$ROUTE" in
 	*)    die "unknown ROUTE '$ROUTE' (demo at)" ;;
 esac
 TSV=$OUT/ab/attribution.tsv
-HDR="# Frame-budget attribution ($S, commit $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty), hour pinned 12.0, route $ROUTE$( [ "$ROUTE" = at ] && echo " parked at $AT facing $ATFACE"), ${DUR}s per run, medians of the engine PERF line, one system hidden per run)"
+HDR="# Frame-budget attribution ($S, commit $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty), hour pinned $HOURF, route $ROUTE$( [ "$ROUTE" = at ] && echo " parked at $AT facing $ATFACE"), ${DUR}s per run, medians of the engine PERF line, one system hidden per run)"
 # The provenance line belongs IN the table: it is what tells a reader next month which build, hour and
 # route a row came from. It had been computed and quietly dropped, which is why no table in
 # docs/evidence/polish/ carries one. Written only when the table is created, so a second invocation
@@ -62,7 +65,7 @@ run() {
 	local label="$1"; shift
 	local flags="$*"
 	adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1
-	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour 12.0 $ROUTEFLAGS --abilities $flags\" > files/dev_args.txt'" \
+	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour $HOURF $ROUTEFLAGS --abilities $flags\" > files/dev_args.txt'" \
 		|| die "$label: could not write dev args"
 	adb -s "$S" logcat -c >/dev/null 2>&1
 	adb -s "$S" shell am start -S -n "$ACTIVITY" >/dev/null 2>&1 || die "$label: launch failed"
@@ -70,7 +73,8 @@ run() {
 	sleep "$DUR"
 	adb -s "$S" logcat -d -s godot:V > "$W/$label.log" 2>/dev/null
 	grep -q "SAVE lane=$LANE" "$W/$label.log" || die "$label: engine is not in lane '$LANE'"
-	grep -q "CLOCK pinned hour=12.00" "$W/$label.log" || die "$label: clock is not pinned to noon"
+	grep -q "CLOCK pinned hour=$HOURF" "$W/$label.log" \
+		|| die "$label: clock is not pinned to hour $HOURF"
 	# The route prints "DEMO climb start", "DEMO climb y0=", "DEMO glide start", "DEMO DONE"
 	# (world.gd:2133-2152) and "DEMOFAIL no cliff found" when it cannot even begin - the marker has
 	# a space, not an underscore, which is why the first version of this guard scored zero markers

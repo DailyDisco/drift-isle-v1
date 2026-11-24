@@ -1,0 +1,6 @@
+# Cove park A/B, first view: parked at the cove (-60,120) facing the shore/sea (-60,170).
+# fps median 60 and only 43 draws: standing here looking out is trivial. So the cove's under-55
+# frames are not a property of the place, they are what the moving player sees from it.
+# The row below is the base row from docs/evidence/polish/cove/ab/attribution.tsv, with the
+# engine's own proof of where the player stood:
+11-24 01:32:43.083 22983 23044 I godot   : PERF fps=60 draw=43 prim=84476 vram=219.2 found=1 pos=-60,2,120 stam=100 climb=0 glide=0

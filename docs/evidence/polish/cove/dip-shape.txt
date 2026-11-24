@@ -1,0 +1,27 @@
+# Are the low frames sustained load or one-frame hitches? This decides the fix.
+
+# Command:
+$ scripts/dip_shape.py docs/evidence/polish/final/session/engine.log \
+    build/ab5/base.log build/ab5/noscene.log build/ab9/base.log build/ab10/base.log
+# ab5 = 60s scripted route, same build, base then scene hidden (first leg of the walk only)
+# ab9 = parked at Lantern Cove facing the sea; ab10 = parked there facing the island interior
+
+engine.log               n=455  fps 48/60  low 56 in 17 run(s), longest 15  draws med 149  places {'cove': 37, 'rabbit_pip': 7, 'cloak': 4, 'hollow': 3, 'survey': 2}
+base.log                 n=41   fps 59/60  low 0 in 0 run(s), longest 0  draws med 187  places {}
+noscene.log              n=41   fps 49/60  low 1 in 1 run(s), longest 1  draws med 93  places {'res_maren': 1}
+base.log                 n=26   fps 58/60  low 0 in 0 run(s), longest 0  draws med 43  places {}
+base.log                 n=27   fps 44/60  low 1 in 1 run(s), longest 1  draws med 550  places {'cove': 1}
+
+# Reading.
+#
+# The floor session's 56 low samples are 17 separate runs, the longest 15 samples in a row. Sustained, so
+# this is work the tablet cannot do for a stretch, not a hitch. 37 of the 56 sit at Lantern Cove.
+#
+# The two parked runs and the 60-second route runs contain almost nothing: one low sample each in the two
+# that have any, and both are single samples in their log's opening seconds - the load frame. The park
+# tables drop the first three samples for that reason, which is why docs/evidence/polish/cove2 shows
+# "fps 60/58" while this tool, which counts every sample, prints 44 for the same log.
+#
+# The 60-second route logs never reached the cove at all: their only place name is rabbit_moss near the
+# spawn, and DUR cut the logcat dump at the first leg. So no run so far has sampled a moving camera at
+# the place where the session actually dips.
