@@ -190,7 +190,9 @@ paragraph above: the merge that closes the target has hundreds of small nodes to
 ### Cull attempt (amendment item 3): chunked canopy, tried and reverted
 
 Split the large canopy MultiMesh layers into spatial cells so each cell carries its own bounds and
-visibility range, aimed at the dips near discoverables #11 and #12. The rule as built: split a layer only
+visibility range, aimed at the dips the amendment names. (That discoverable numbering came from the
+attribution key corrected at the end of this section - the dips have a place, and it is Lantern Cove.)
+The rule as built: split a layer only
 if it casts shadows and holds at least 50 instances; 42.5 m cells (340 m island into 8 x 8); each cell a
 `MultiMeshInstance3D` positioned at the cell centre with its instances stored relative to it;
 `visibility_range_end = 150`, `end_margin = 25`, `fade_mode = Self`. Cells and not layers, because Godot
@@ -221,27 +223,43 @@ so the comparison below is on matched windows - the last ~7 minutes of each, 209
 | chunked, same window | 22.7% | 48 / 60 | 138 / 333 | **2.41x median** | 128,738 |
 
 Both things that matter went the wrong way: the under-55 share the amendment asks me to lower rose, and the
-one draw rule the amendment kept ("no single step over 2x median") broke. Region by region the damage sits
-where the change was supposed to pay: #12 went from 19% of its samples under 55 (31 samples) to 93% (15
-samples), and #16 and #18 reached 83% and 78%. Honest limits on this table: the two sessions ran at
-different battery levels (34% against 48%, both plugged in), and the chunked log is a 7-minute window
-rather than 15. Matching the window removes the route difference; it does not remove the battery one. What
-keeps the direction trustworthy is that the fps *median* is 60 in both, which is not what a throttle looks
-like, and the draw-step break is code-caused and battery-independent.
+one draw rule the amendment kept ("no single step over 2x median") broke. Honest limits on this table: the
+two sessions ran at different battery levels (34% against 48%, both plugged in), and the chunked log is a
+7-minute window rather than 15. Matching the window removes the route difference; it does not remove the
+battery one. What keeps the direction trustworthy is that the fps *median* is 60 in both, which is not what
+a throttle looks like, and the draw-step break is code-caused and battery-independent.
 
-Why it fails, and why the second allowed attempt was not spent tuning it: the island is 340 m across and
-the dip regions look *at* the far tree belt rather than away from it, so the belt sits inside the fade band.
-A fading MultiMesh is drawn twice, so a camera moving through that boundary pays extra items at precisely
-the frames that were already the worst, and halving the primitives there changed nothing - those regions
-were never primitive-bound. Doing it properly instead means a hard cutoff (the far treeline pops out, a look
-regression Phase 2 would have to accept deliberately) or a second cheap-mesh tier at range, which roughly
-doubles the item count on five layers against a draw median already at 149 under a 183 ceiling. If the
-owner wants the second attempt spent regardless, it is exactly: `fade_mode = Disabled`, `margin = 0`,
-85 m cells, `end = 300`, measured the same way.
+**Correction, and where the dips actually are.** This section first placed the damage "at region #12", and
+the Phase 1 note near the end of this report repeats that numbering. It was wrong: the table was keyed on
+the `MARK near=N of=M r=46` line, where `r` is the constant `SHAFT_NEAR` and `near` counts the light shafts
+visible inside it. That is a density proxy, not a place, and those numbers were never discoverable numbers.
+`scripts/session_stats.py` now places every sample by the position each `PERF` line already carries, against
+the discoverable coordinates read out of `island.gd` at run time. Share of samples under 55, taken within
+60 m of that find:
 
-What survived: the matched-window and per-region parser, and the finding that the dips are not
-primitive-bound, which moves Phase 2 away from geometry reduction. Measuring what #12 actually costs needs
-a way to park the camera inside one region, which Phase 2 needs anyway, so that comes next.
+| run | by place |
+|---|---|
+| Phase 1 floor session (455 samples) | **cove 39% of 96**, bluff 14% of 14, rabbit_pip 13% of 54, res_maren 9% of 11, cloak 8% of 49, survey 5% of 37, hollow 4% of 80, stones 0% of 59 |
+| Phase 1, last 7 min (209) | cove 33% of 67, rabbit_pip 8% of 39, everything else 0% |
+| chunked, same window (207) | **cove 73% of 48**, survey 31% of 32, rabbit_pip 7% of 14, bell 7% of 14 |
+
+The dip has one address, Lantern Cove, and the chunking made the cove worse rather than better. The
+shaft-density axis survives as an axis and points the other way: samples with 20 or more shafts visible are
+under 55 in 6% of cases, samples with 6 to 11 in 24%, so the volumetric shafts are not the cost either.
+
+Why the cull lost, as far as these measurements carry the claim: primitives halved and no frame rate moved
+anywhere, so primitive count is not what binds this island, while the added items are real (draws +16% on
+the fixed route, and the peak step breaking the 2x rule) - a fading MultiMesh is drawn twice, which is the
+plain explanation for paying more items to draw less geometry. What makes the cove specifically expensive is
+not established, and the second allowed attempt was deliberately not spent on another guess. The two
+candidate fixes cost either a visible pop on the far treeline (a look regression Phase 2 would have to
+accept on purpose) or a second cheap-mesh tier on five layers against a draw median already at 149 under a
+183 ceiling. If the owner wants that attempt spent regardless, it is exactly: `fade_mode = Disabled`,
+`margin = 0`, 85 m cells, `end = 300`, measured the same way.
+
+What survived: the corrected place attribution in `scripts/session_stats.py`, a parked route in
+`prim_ab.sh` that bills one place in 60 s instead of averaging the whole island, and two negative results -
+the dips are neither primitive-bound nor shaft-bound. The cove park A/B is the next number.
 
 ### 🚩 Finding Phase 4 has to open with: the HUD holds 62% of video memory
 
@@ -348,14 +366,16 @@ sub-targets are open with their causes named rather than smoothed over.
   is not shadow work. Not yet attributed to a system; the instrument that would settle it is
   measured above: HUD ~18 draws, standing scenery ~94, a ~75-draw floor. Scenery plus HUD is already 112,
   so closing it means merging the scenery into fewer drawn items - a structural change, not a cut.
-- **12.3% of samples under 55 fps vs <= 5%.** Place-bound, not time-bound: 38% of the 45 samples near
-  discoverable #12 sit under 55, 24% of 37 near #11, while 15 other regions never dip, so it is not
-  thermal. The brief lists LOD distance as an allowed lever, and the honest note on it is that the engine
-  does not offer what the lever sounds like: `visibility_range_begin/end/_margin/_fade_mode` exist in 4.7
-  (read in-engine; defaults 0 / 0 / DISABLED) but they are whole-instance properties, so a MultiMesh layer
-  whose bounding box spans the island cannot be distance-culled per instance with them. What would work is
-  per-instance distance culling or splitting the big canopy layers into spatially chunked MultiMeshes with
-  their own bounds. Not tried, and not claimed.
+- **12.3% of samples under 55 fps vs <= 5%.** Place-bound, not time-bound, and the place is **Lantern
+  Cove**: 39% of the 96 samples taken within 60 m of it sit under 55, while the hollow (80 samples) and the
+  standing stones (59) never dip at all, so it is not thermal. An earlier version of this line blamed
+  "discoverable #12" and "#11", which came from a misread log key - the correction is in the cull-attempt
+  section above. Two candidate causes have been measured out: primitive count (chunking the canopy halved
+  in-frame primitives and made the cove *worse*) and the volumetric light shafts (samples with 20 or more
+  shafts visible dip in 6% of cases, against 24% with 6 to 11). Per-instance distance culling is not
+  available either, since `visibility_range_begin/end/_margin/_fade_mode` are whole-instance properties in
+  4.7. What is left is the parked attribution run - `prim_ab.sh ROUTE=at` bills one place per system in
+  60 s - and it was running on the tablet as this report was written.
 - **Phases 2, 3 and 4 were not started.** The brief's own gate says do not start the look pass before
   Phase 1 is green, so stopping here is the instructed behaviour, not a slip. The groundwork each phase
   needs is written down above (look side-effects and the rock grounding gap; the corrected Phase 3

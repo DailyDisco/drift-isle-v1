@@ -10,6 +10,14 @@
 #
 #   ./scripts/prim_ab.sh                 all six configs
 #   DUR=120 CONFIGS="base grassoff" ./scripts/prim_ab.sh
+#   DUR=60 ROUTE=at CONFIGS="base wateroff noscene" ./scripts/prim_ab.sh
+#
+# ROUTE=at parks the player on one spot (AT=x,z, looking toward ATFACE=x,z, default Lantern Cove)
+# instead of walking the scripted route, and swaps the route guard for a park guard: the engine has to
+# print DEVAT and the last PERF position has to still be that spot. Use it to bill a place, because a
+# session median hides a local cost - the cove holds 39% of its samples under 55 while the island
+# median sits at 60 fps - and a 60 s park run answers in five minutes what a 15 min session only
+# answers in the average.
 #
 # Save-safe by construction: every launch is `--fresh --lane polish`, the run aborts if the
 # engine did not report that lane, and the player's own save md5 is checked before and after.
@@ -23,6 +31,9 @@ ACTIVITY=$PKG/com.godot.game.GodotAppLauncher
 W=${W:-build/ab}   # overridable so a stubbed test run can never share scratch with a live one
 DUR=${DUR:-90}
 CONFIGS=${CONFIGS:-"base skioff wateroff grassoff shadowoff noadjust"}
+ROUTE=${ROUTE:-demo}      # demo = walk the scripted route; at = stand still on one spot
+AT=${AT:--60,120}         # where to stand for ROUTE=at (Lantern Cove, the measured dip spot)
+ATFACE=${ATFACE:--60,170} # and which way to look from there (out to sea)
 mkdir -p "$W" "$OUT/ab"
 
 die() { echo "AB ABORT: $1"; exit 1; }
@@ -34,15 +45,24 @@ wake() {
 }
 
 MD5_PRE=$(player_md5)
+case "$ROUTE" in
+	demo) ROUTEFLAGS="--demo" ;;
+	at)   ROUTEFLAGS="--at $AT --face $ATFACE" ;;
+	*)    die "unknown ROUTE '$ROUTE' (demo at)" ;;
+esac
 TSV=$OUT/ab/attribution.tsv
-[ -f "$TSV" ] || printf "config\tflags\tfps_med\tfps_min\tdraw_med\tdraw_max\tprim_med\tprim_max\tvram_med\tsamples\n" > "$TSV"
-HDR="# Frame-budget attribution ($S, commit $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty), hour pinned 12.0, scripted --demo route, ${DUR}s per run, medians of the engine PERF line, one system hidden per run)"
+HDR="# Frame-budget attribution ($S, commit $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty), hour pinned 12.0, route $ROUTE$( [ "$ROUTE" = at ] && echo " parked at $AT facing $ATFACE"), ${DUR}s per run, medians of the engine PERF line, one system hidden per run)"
+# The provenance line belongs IN the table: it is what tells a reader next month which build, hour and
+# route a row came from. It had been computed and quietly dropped, which is why no table in
+# docs/evidence/polish/ carries one. Written only when the table is created, so a second invocation
+# appending to the same OUT still keeps the rows of the first.
+[ -f "$TSV" ] || { printf "%s\n" "$HDR"; printf "config\tflags\tfps_med\tfps_min\tdraw_med\tdraw_max\tprim_med\tprim_max\tvram_med\tsamples\n"; } > "$TSV"
 
 run() {
 	local label="$1"; shift
 	local flags="$*"
 	adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1
-	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour 12.0 --demo --abilities $flags\" > files/dev_args.txt'" \
+	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour 12.0 $ROUTEFLAGS --abilities $flags\" > files/dev_args.txt'" \
 		|| die "$label: could not write dev args"
 	adb -s "$S" logcat -c >/dev/null 2>&1
 	adb -s "$S" shell am start -S -n "$ACTIVITY" >/dev/null 2>&1 || die "$label: launch failed"
@@ -56,10 +76,19 @@ run() {
 	# a space, not an underscore, which is why the first version of this guard scored zero markers
 	# on a route that was running fine. Two markers minimum: a route that starts and then stands
 	# still (no gloves, no cloak) would otherwise bill a parked player as a cheap frame budget.
-	grep -q "DEMOFAIL" "$W/$label.log" && die "$label: the scripted route gave up (DEMOFAIL no cliff found)"
-	local nd; nd=$(grep -c "DEMO " "$W/$label.log")
-	[ "$nd" -ge 2 ] || die "$label: only $nd DEMO markers, the scripted route never really ran"
-	grep "DEMO " "$W/$label.log" > "$W/$label.demo.txt" 2>/dev/null
+	if [ "$ROUTE" = demo ]; then
+		grep -q "DEMOFAIL" "$W/$label.log" && die "$label: the scripted route gave up (DEMOFAIL no cliff found)"
+		local nd; nd=$(grep -c "DEMO " "$W/$label.log")
+		[ "$nd" -ge 2 ] || die "$label: only $nd DEMO markers, the scripted route never really ran"
+		grep "DEMO " "$W/$label.log" > "$W/$label.demo.txt" 2>/dev/null
+	else
+		# Parked: DEVAT is the engine's own word for "the --at teleport landed" (world.gd:743), and
+		# the last PERF position is kept as proof the player was still there when the samples were
+		# taken. Without this a run that failed to move off the spawn point would bill the harbour.
+		grep -q "DEVAT player=" "$W/$label.log" \
+			|| die "$label: no DEVAT line, the parked player never landed at $AT"
+		grep "PERF " "$W/$label.log" | tail -1 > "$W/$label.park.txt" 2>/dev/null
+	fi
 	local n; n=$(grep -c "PERF " "$W/$label.log")
 	[ "$n" -ge 15 ] || die "$label: only $n PERF samples, too few to take a median"
 	python3 - "$label" "$flags" "$W/$label.log" "$TSV" <<'PY'

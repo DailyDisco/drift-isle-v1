@@ -1,15 +1,27 @@
-# Matched-window comparison behind the cull-attempt section of docs/POLISH-REPORT.md.
-# Phase 1 end session ran at battery level 34, the chunked session at 48, both plugged in.
-# The chunked run's engine.log holds only its last ~7 min (logcat collector), so both sides are
-# cut to the same final window. Command:
+# Matched-window comparison and place attribution behind the cull-attempt section of docs/POLISH-REPORT.md.
+# Phase 1 end session ran at battery level 34, the chunked session at 48, both plugged in. The
+# chunked run's engine.log holds only its last ~7 min (logcat collector), so both sides are cut to
+# the same final window. Commands:
 
 $ scripts/session_stats.py phase1-final=docs/evidence/polish/final/session/engine.log \
     phase1-last7min=docs/evidence/polish/final/session/engine.log#420 \
     chunked=docs/evidence/polish/chunk1/session/engine.log
 
-phase1-final   n=455  under55=12.3%  fps 48/60/61  draw 59/149/250  worst draw step=1.68x median  prim 85330/213822/256106  vram 212.8
-               low-frame regions: #32 50%/6, #12 38%/45, #9 33%/9, #5 27%/11, #11 24%/37, #3 22%/9, #18 18%/11, #27 17%/24
+# CORRECTION: the first version of this file, and of the report, labelled the 'near find' rows as
+# numbered regions (#11, #12, #16...). Those numbers came from the MARK log line, whose 'near' is
+# the count of visible light shafts and whose 'r' is the constant SHAFT_NEAR=46. Not locations.
+# 'near find' below is real: it places each PERF line's own pos= against the discoverable
+# coordinates read out of game/scripts/island.gd.
+
+phase1-final       n=455  under55=12.3%  fps 48/60/61  draw 59/149/250  worst draw step=1.68x median  prim 85330/213822/256106  vram 212.8
+    near find     cove 39%/96, bluff 14%/14, rabbit_pip 13%/54, res_maren 9%/11, cloak 8%/49, survey 5%/37, hollow 4%/80, stones 0%/59
+    shaft density shafts 6-11 24%/68, shafts 12-19 16%/143, shafts 0-5 9%/75, shafts 20+ 6%/169
+    route stage   found 10+ 36%/25, found 20+ 21%/92, found 30+ 11%/237, found 0+ 3%/101
 phase1-last7min<420s n=209  under55=12.0%  fps 50/60/61  draw 71/157/232  worst draw step=1.48x median  prim 85330/223088/253606  vram 212.8
-               low-frame regions: #11 43%/21, #18 22%/9, #12 19%/31, #27 17%/18, #13 12%/26, #29 0%/19, #26 0%/13, #30 0%/8
-chunked        n=207  under55=22.7%  fps 48/60/61  draw 60/138/333  worst draw step=2.41x median  prim 69922/128738/191762  vram 212.8
-               low-frame regions: #12 93%/15, #16 83%/6, #18 78%/9, #31 25%/16, #29 22%/18, #10 14%/14, #2 12%/8, #30 12%/17
+    near find     cove 33%/67, rabbit_pip 8%/39, hollow 0%/47, stones 0%/29, cloak 0%/21, survey 0%/6
+    shaft density shafts 6-11 43%/21, shafts 12-19 14%/88, shafts 20+ 4%/100
+    route stage   found 30+ 12%/209
+chunked            n=207  under55=22.7%  fps 48/60/61  draw 60/138/333  worst draw step=2.41x median  prim 69922/128738/191762  vram 212.8
+    near find     cove 73%/48, survey 31%/32, rabbit_pip 7%/14, bell 7%/14, hollow 0%/29, stones 0%/11, res_maren 0%/11, easel 0%/11
+    shaft density shafts 12-19 68%/44, shafts 20+ 15%/82, shafts 6-11 14%/29, shafts 0-5 2%/52
+    route stage   found 10+ 42%/24, found 20+ 39%/67, found 0+ 11%/101, found 30+ 0%/15
