@@ -136,17 +136,59 @@ Measured on the same instrument (`docs/evidence/polish/cut3/ab/attribution.tsv`,
 | VRAM median | 212.7 MB | 212.7 MB | 212.7 MB | < 250 MB |
 
 The primitive budget is met with room to spare, which is exactly the headroom the Phase 2 look pass
-needs. Draw calls are not: 187 against ~100. With shadows off the same build reports 158, so the main
-pass itself is over budget before a single shadow is drawn, and 158 does not reconcile with what the
-world is built from: a boot census counts 28 instanced layers (`mm-layers.txt`), `world.gd` creates
-six `MeshInstance3D` nodes in total, plus terrain, water and sky. That is a few dozen, not 158, and
-the difference has not been attributed. The obvious candidates are the code-built HUD (every Control
-in the canvas item list is its own draw) and the sky/cloud shells, but a first attempt to explain
-this line as "many separate kit nodes" was wrong - the code does not contain many separate kit nodes
-- so the number stays unexplained rather than confidently wrong. The instrument that would settle it
-is two more A/B toggles in the existing block at `world.gd:563-596` (`--nohud`, `--nokit`), one build
-and two 90-second runs. This is the open item for Phase 1, and it is the reason Phase 1 is reported
-as partially green rather than green.
+needs. Draw calls are not, and that gap is now measured rather than guessed - see the two sections
+below.
+
+### Cut 3: tried, reverted (cascade count)
+
+`sun.directional_shadow_mode = SHADOW_PARALLEL_2_SPLITS` (the default is 4 splits). The idea was that
+each caster is drawn once per cascade, so two cascades should halve the shadow draws. Measured on the
+tablet (`docs/evidence/polish/cut4/ab/attribution.tsv`, 90 s, battery 33%, `CLOCK pinned`, md5
+unchanged):
+
+| | primitives | draw calls | fps med / min |
+|---|---|---|---|
+| 4 splits (kept) | 159,706 | **187** | 60 / 59 |
+| 2 splits (reverted) | 137,842 | **196** | 60 / 59 |
+
+Primitives fell 13.7%; draw calls *rose* 9. The split fractions are 0.1 / 0.2 / 0.5 of `max_distance`,
+so with four splits the near cascades cover 5 m and 10 m and cull nearly everything at a 12 m camera;
+drop to two splits and one cascade spans 10 m to 50 m, which every tree and prop falls inside. Coverage
+bills the draws, not cascade count. Reverted, because primitives were already inside budget and draw
+calls were the target being missed. Both the reasoning and the measurement are kept as a code comment at
+`world.gd:806` so nobody tries it again on the argument.
+
+### Draw-call attribution: why <= 100 is not a cut away
+
+Two more dev switches exist for this question (`--nohud` hides the CanvasLayer, `--noscene` hides every
+world child except the player, terrain and water; `world.gd:585`), measured in
+`docs/evidence/polish/draw1/ab/attribution.tsv`, 90 s each, `AB nohud hud_hidden=1` in the log so the
+switch is known to have taken effect, save md5 unchanged:
+
+| config | draw calls | primitives | VRAM MB |
+|---|---|---|---|
+| base | 187 | 159,706 | 212.7 |
+| `--nohud` | 169 | 158,802 | **79.9** |
+| `--noscene` | 93 | 38,446 | 202.7 |
+
+The frame therefore splits into **standing scenery ~94 draws** (187 - 93), **HUD ~18** (187 - 169) and a
+**floor of ~75** (terrain, water, player, sky, post passes, canvas) that no content edit touches. Scenery
+plus HUD is already 112, so the target cannot be met by trimming: it needs the scenery drawn as fewer
+items - merged meshes, or the 28 instanced layers merged down to a handful per material. That is a
+structural change to how the island is drawn, not a polish cut, and it is the honest reason the target is
+missed instead of a number I can tune. The earlier "many separate kit nodes" sentence in this report was
+wrong and is superseded by this table.
+
+### 🚩 Finding Phase 4 has to open with: the HUD holds 62% of video memory
+
+Hiding the HUD takes reported video memory from **212.7 MB to 79.9 MB**. The map textures are not the
+reason - `Island.MAP_SIZE` is 384 (`island.gd:8`), so the base map and fog mask are 384² and 0.6 MB each
+(`atlas.gd:30`), which I checked before writing this. What the CanvasLayer makes the renderer keep is
+still unidentified: a full-resolution 2944x1840 canvas buffer and per-Control texture atlases are
+candidates, and that is a hypothesis, not a measurement. Phase 4 should print the breakdown
+(`Performance.RENDER_TEXTURE_MEM_USED`, `RENDER_TEXTURE_STATIC_MEM_USED`,
+`RENDER_TEXTURE_DYNAMIC_MEM_USED`, `RENDER_VERTEX_MEM_USED`) before restyling anything, because the
+<250 MB target is currently met with only 37 MB of margin and all of that margin sits in the HUD.
 
 ## Phase 2: the look pass
 
@@ -240,13 +282,16 @@ sub-targets are open with their causes named rather than smoothed over.
 
 - **Draw calls 149 vs <= 100.** Measured cause: the main pass alone is 158 on the same build, so this
   is not shadow work. Not yet attributed to a system; the instrument that would settle it is
-  `--nohud` / `--nokit` toggles in the existing A/B block (`world.gd:563-596`).
-- **12.3% of samples under 55 fps vs <= 5%.** These are place-bound, not time-bound: the frame counter
-  holds 60 fps outright at most stops, but the stretch where the marker sits near discoverable #12
-  spends 38% of its 45 samples under 55, and near #11 spends 24% of 37. There the 148-instance carr
-  canopy and the broadleaf/fir trunks + primary crowns still draw twice. The next lever is a
-  visibility-range (`visibility_range_max`) on the far canopy layers, which the brief lists as an
-  allowed lever and which has not been tried.
+  measured above: HUD ~18 draws, standing scenery ~94, a ~75-draw floor. Scenery plus HUD is already 112,
+  so closing it means merging the scenery into fewer drawn items - a structural change, not a cut.
+- **12.3% of samples under 55 fps vs <= 5%.** Place-bound, not time-bound: 38% of the 45 samples near
+  discoverable #12 sit under 55, 24% of 37 near #11, while 15 other regions never dip, so it is not
+  thermal. The brief lists LOD distance as an allowed lever, and the honest note on it is that the engine
+  does not offer what the lever sounds like: `visibility_range_begin/end/_margin/_fade_mode` exist in 4.7
+  (read in-engine; defaults 0 / 0 / DISABLED) but they are whole-instance properties, so a MultiMesh layer
+  whose bounding box spans the island cannot be distance-culled per instance with them. What would work is
+  per-instance distance culling or splitting the big canopy layers into spatially chunked MultiMeshes with
+  their own bounds. Not tried, and not claimed.
 - **Phases 2, 3 and 4 were not started.** The brief's own gate says do not start the look pass before
   Phase 1 is green, so stopping here is the instructed behaviour, not a slip. The groundwork each phase
   needs is written down above (look side-effects and the rock grounding gap; the corrected Phase 3

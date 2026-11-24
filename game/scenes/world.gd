@@ -596,6 +596,26 @@ func _ready() -> void:
 			if c is MultiMeshInstance3D and c.multimesh.instance_count < 500:
 				c.visible = false
 		print("AB grassoff")
+	if ua.has("--nohud"):
+		# Draw-call attribution (POLISH-BRIEF Phase 1). The main pass reports 158 draw calls with the
+		# shadow pass off, and 28 instanced layers plus six MeshInstance3D nodes do not add up to that,
+		# so the remainder is either the code-built HUD (every Control is its own canvas draw) or the
+		# 3D scene. This switch buys the first half of that answer: whatever survives is the HUD.
+		if ui != null:
+			ui.visible = false
+			print("AB nohud hud_hidden=1")
+		else:
+			print("AB nohud ui IS NULL - toggle ran too early, the number below means nothing")
+	if ua.has("--noscene"):
+		# ...and this buys the other half: everything standing in the world goes away, the player stays
+		# so the camera and the HUD still behave normally. base minus noscene is what the scenery costs
+		# in draw calls; what is left is the HUD plus the ground plane plus the water.
+		var hidden := 0
+		for c in get_children():
+			if c is Node3D and c != player and c.name != "terrain" and c != water_node:
+				c.visible = false
+				hidden += 1
+		print("AB noscene hidden=%d of children=%d" % [hidden, get_child_count()])
 	if ua.has("--abilities"):
 		player.grant("gloves")
 		player.grant("cloak")
@@ -786,6 +806,13 @@ func _build_env() -> void:
 	# the fade already covers.
 	sun.directional_shadow_max_distance = 50.0
 	sun.directional_shadow_fade_start = 0.7
+	# Tried and reverted (docs/POLISH-REPORT.md, cut 3): PSSM 2 splits instead of the default 4. The
+	# reasoning was that each caster is drawn once per cascade, so fewer cascades means fewer draw calls.
+	# Measured on the tablet it did the opposite: primitives fell 159,706 -> 137,842 but draw calls ROSE
+	# 187 -> 196. The split fractions are 0.1/0.2/0.5 of max_distance, so the near cascades cover 5 m and
+	# 10 m and cull most of the scene; drop to two splits and a single cascade now spans 10 m to 50 m,
+	# which every tree and prop falls inside. Cascade count is not what billed the draws - coverage is.
+	# Primitives were already inside budget, draws were not, so the default four splits stays.
 	add_child(sun)
 
 

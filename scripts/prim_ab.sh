@@ -95,7 +95,9 @@ for c in $CONFIGS; do
 		grassoff)  run grassoff "--grassoff" ;;
 		shadowoff) run shadowoff "--shadowoff" ;;
 		noadjust)  run noadjust "--noadjust" ;;
-		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust)" ;;
+		nohud)     run nohud "--nohud" ;;
+		noscene)   run noscene "--noscene" ;;
+		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust nohud noscene)" ;;
 	esac
 done
 

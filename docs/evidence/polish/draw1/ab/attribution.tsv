@@ -1,0 +1,4 @@
+config	flags	fps_med	fps_min	draw_med	draw_max	prim_med	prim_max	vram_med	samples
+base	-	60	59	187	188	159706	164300	212.7	38
+nohud	--nohud	60	59	169	169	158802	163302	79.9	38
+noscene	--noscene	60	60	93	97	38446	38552	202.7	38
