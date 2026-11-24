@@ -4,9 +4,9 @@ adb in a temporary bin dir, and the parsers run on synthetic logs plus the commi
 device suite (that is scripts/verify_adhoc.sh, which needs the tablet and the save rescue) and it is not
 scripts/validate.sh either.
 
-    scripts/tools_selftest.py            # 15 checks, a few seconds, no tablet
+    scripts/tools_selftest.py            # 20 checks, a few seconds, no tablet
 
-It exists because the frame-budget work leans on these three tools for every number in
+It exists because the frame-budget work leans on these tools for every number in
 docs/POLISH-REPORT.md, and each of them was rewritten under time pressure at least once, twice with
 findings already quoted from a broken version. What it holds is the behaviour a silent break would cost
 hours to notice: what a sample is, where it happened, whether low frames run together, and whether a
@@ -92,6 +92,11 @@ try:
     open(p, "w").write(perf([60] * 60))
     check("T11 a tail window cuts a long log (boundary inclusive) so unequal runs stay comparable",
           "n=60" in stats("s=" + p) and "n=26" in stats("s=" + p + "#25"))
+    mint = subprocess.run([sys.executable, os.path.join(REPO, "scripts/minute_table.py"), SESSION_LOG],
+                          capture_output=True, text=True).stdout
+    check("T20 the dip-minutes evidence reproduces, including the 63.3% minute at the shoreline",
+          "455 samples over 914 s, 56 under-55" in mint and "63.3%" in mint
+          and "161342" in mint.splitlines()[-2], mint.strip().splitlines()[-2][:52])
     # shell=True on a pipeline of constants only (interpreter, repo script, path made above); nothing
     # user-supplied reaches it. This guards a real annoyance: piping the report into head tracebacked.
     pipe = subprocess.run("%s %s s=%s | head -1" % (sys.executable, STATS, p), shell=True,

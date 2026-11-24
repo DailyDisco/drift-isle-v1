@@ -262,7 +262,7 @@ What survived: the corrected place attribution in `scripts/session_stats.py`, a 
 the dips are neither primitive-bound nor shaft-bound. Where the cost actually is gets settled below, by
 parking the camera on the spot.
 
-### Parked attribution: the cove is cheap, the dips need motion
+### Parked attribution: nothing in the render stats explains the dips
 
 `prim_ab.sh ROUTE=at` parks the player on one spot (`--at`, `--face`), refuses the run if the engine did not
 report `DEVAT` (its own word for "the teleport landed"), and bills what is in view with one system hidden
@@ -274,24 +274,50 @@ shown as median/minimum, and the table's minimum drops the first three samples a
 | out to sea (`-60,170`) | 60/59, 43 draws, 84,476 prim | 60/60, 42, 76,026 | 60/60, 42, 79,380 | 60/60, 30, 33,938 |
 | across the island (`0,0`) | 60/58, 550 draws, 253,514 prim | 60/59, 549, 245,064 | 60/59, 473, 184,068 | 60/60, 66, 36,514 |
 
-The second row is 2.9x the draw calls and 1.6x the primitives of the walked route, and it still holds a
-median of 60 with a minimum of 58. So Lantern Cove is not expensive, the entire island in one still frame is
-not expensive, and shadow casting is not the constraint either: hiding it took 77 draws and 69,446
-primitives away and the minimum frame went from 58 to 59, i.e. nowhere. Water is one draw. VRAM moves only
-with shadows (219.2 to 209.2 MB).
+The second row is 2.9x the draw calls and 1.6x the primitives of the standing baseline, and it still holds a
+median of 60 with a minimum of 58. Lantern Cove is not expensive, the entire island in one still frame is not
+expensive, and shadow casting is not the constraint either: hiding it took 77 draws and 69,446 primitives
+away and the minimum frame went from 58 to 59, i.e. nowhere. Water is one draw. VRAM moves only with shadows
+(219.2 to 209.2 MB).
 
-The shape of the real dips says the rest. In the 15-minute floor session the 56 under-55 samples arrive as
-**17 separate runs, the longest 15 samples in a row**, and 37 of the 56 are at the cove - sustained, not
-one-frame hitches. Yet the 60-second attribution runs contain **zero** under-55 samples, because `DUR` cuts
-the dump to the first leg of the route: their only place name is `rabbit_moss`, near the spawn. Those runs
-have never measured the cove at all. And the sun is not the trigger: all 455 session samples are pinned to
-`CLOCK hour=10.00`, so every dip in that log happened in identical light.
+The shape of the real dips rules out the rest of the obvious list. In the 15-minute floor session the 56
+under-55 samples arrive as **17 separate runs, the longest 15 samples in a row** (so: sustained, not
+one-frame hitches), 37 of them at the cove, and they correlate with **nothing the engine bills**.
 
-What is left is the one combination no run had sampled: a **moving** camera at the cove. So `HOUR` became an
-axis of `prim_ab.sh` - one `printf`-formatted value feeds the engine arguments, the clock guard and the
-table's provenance line, so a table can never claim hour 10 while the engine ran at noon - and the closing
-run is hour 10, `--demo`, 300 s per config, base against shadows off against scene off. Whatever that says
-is what Phase 2 has to design around.
+| in-frame primitives | n | fps median | under-55 |
+|---|---|---|---|
+| 120-150k | 74 | 59 | 14.9% |
+| 150-180k | 60 | 58 | 18.3% |
+| 180-200k | 44 | 60 | 25.0% |
+| 200-240k | 248 | 60 | **7.7%** |
+
+The worst bucket is not the heaviest, and the heaviest bucket is the *best*, so primitive count is not the
+driver. The same 150-180k bucket in the standing run holds 0.0% under-55 over 143 samples. No logged event
+triggers them either: of the 17 runs, 13 have no engine event of any kind within 2 s before them; the only
+kind that appears more often than chance is `TRAVERSE` (4 runs against 1.6 expected). And the sun is not the
+trigger: all 455 samples are pinned to `CLOCK hour=10.00`.
+
+What the session does that no A/B run does is walk the island on injected touches, and the dips follow the
+**coastline**, not the render stats. Minute by minute (n=30 samples each): 20%, 41%, 20%, 10% under-55 in
+minutes 3-6 while the player worked along the west and south shore, then 0%, 0%, 0%, 10%, 10%, 0% in minutes
+7-13 while standing inland at primitives of 220-230k, i.e. heavier than any dipped minute.
+
+The worst minute of the whole session is the giveaway: **63.3% under-55 at 103 draws and 161k primitives**,
+the cheapest frame in the log. Its lines show the drive script stuck against a blocked traversal at the
+water's edge, `TRAVERSE deep-block` and `GATE need=swim missing=1` at the same coordinates over and over,
+`stam` swinging 82-124 as the input kept pushing, the player fixed at `pos=-40,-1,137`, and fps sitting at
+50-53 while draws fell as low as 71. A frame that cheap cannot be geometry-bound. The surviving hypothesis
+is fill/shading cost at the waterline at a grazing view angle, which neither draw calls nor primitive counts
+measure: they count vertices, not pixels.
+
+Two corrections to earlier claims in this report, both mine. First, `DUR` was not truncating the attribution
+runs: the `--demo` "route" is a **10-second** scripted climb (`DEMO DONE` 10 s after the first sample), and
+140 of the 146 samples in a 300 s run are taken standing still after it finishes. Every `--demo` row in this
+report, including the 187-draw baseline, is therefore a *stationary* measurement in the harbour half of the
+island, which is exactly why it repeats to the unit. Second, the hour-10 movement run written up in the
+previous commit did not test movement or the cove either: its footprint is x -117..104, z -72..88, its
+closest approach to the cove is **108 m**, and it reached `found=2`. So it shows the standing baseline is
+clean at hour 10 (0 under-55 in 146 samples) and nothing about the coast.
 
 ### 🚩 Finding Phase 4 has to open with: the HUD holds 62% of video memory
 
@@ -409,9 +435,11 @@ sub-targets are open with their causes named rather than smoothed over.
   4.7. The parked runs then measured out two more candidates, and named the surviving one: standing at the
   cove is cheap, facing the whole island from it is cheap too (550 draws, 253k primitives, median 60 fps),
   shadows are not it and neither is the sun - the session is one pinned hour. The dips arrive as runs of up
-  to 15 samples, so they are sustained work during movement, and every run that reached that part of the
-  route was 60 s long and stopped before it. See "Parked attribution" above for the hour-10 movement run
-  that closes it.
+  to 15 samples, and they track the coastline rather than any billed quantity: the heaviest primitive bucket
+  in the session dips least (7.7%), the cheapest minute in it dips most (63.3%, at 103 draws), and no logged
+  event precedes 13 of the 17 runs. The survivor is fill/shading at the waterline, which draw calls and
+  primitive counts do not measure. See "Parked attribution" above, and `docs/evidence/polish/shore/` for the
+  parked-at-the-blocked-traversal A/B that tests it.
 - **Phases 2, 3 and 4 were not started.** The brief's own gate says do not start the look pass before
   Phase 1 is green, so stopping here is the instructed behaviour, not a slip. The groundwork each phase
   needs is written down above (look side-effects and the rock grounding gap; the corrected Phase 3
