@@ -1,0 +1,15 @@
+# Matched-window comparison behind the cull-attempt section of docs/POLISH-REPORT.md.
+# Phase 1 end session ran at battery level 34, the chunked session at 48, both plugged in.
+# The chunked run's engine.log holds only its last ~7 min (logcat collector), so both sides are
+# cut to the same final window. Command:
+
+$ scripts/session_stats.py phase1-final=docs/evidence/polish/final/session/engine.log \
+    phase1-last7min=docs/evidence/polish/final/session/engine.log#420 \
+    chunked=docs/evidence/polish/chunk1/session/engine.log
+
+phase1-final   n=455  under55=12.3%  fps 48/60/61  draw 59/149/250  worst draw step=1.68x median  prim 85330/213822/256106  vram 212.8
+               low-frame regions: #32 50%/6, #12 38%/45, #9 33%/9, #5 27%/11, #11 24%/37, #3 22%/9, #18 18%/11, #27 17%/24
+phase1-last7min<420s n=209  under55=12.0%  fps 50/60/61  draw 71/157/232  worst draw step=1.48x median  prim 85330/223088/253606  vram 212.8
+               low-frame regions: #11 43%/21, #18 22%/9, #12 19%/31, #27 17%/18, #13 12%/26, #29 0%/19, #26 0%/13, #30 0%/8
+chunked        n=207  under55=22.7%  fps 48/60/61  draw 60/138/333  worst draw step=2.41x median  prim 69922/128738/191762  vram 212.8
+               low-frame regions: #12 93%/15, #16 83%/6, #18 78%/9, #31 25%/16, #29 22%/18, #10 14%/14, #2 12%/8, #30 12%/17

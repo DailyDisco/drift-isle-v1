@@ -85,7 +85,7 @@ Three things follow from that table, and none of them was visible from the code:
   within 0.01%), so the Phase 2 look pass does not have to buy its grade back in frames.
 
 A second instrument, `MM` lines printed by `world.gd` at boot (census in
-`docs/evidence/polish/ab/mm-layers.txt`): 28 instanced layers, 3,235 instances, of which **614 cast
+`docs/evidence/polish/ab/mm-layers.txt`): 28 instanced layers, 3,334 instances, of which **614 cast
 shadows** - 148 carr canopies in the hollow, four layers x 64 broadleaf, four layers x 50 firs, and
 10 hero willows. Trees are 19% of the instances and 96% of the shadow casters.
 
@@ -186,6 +186,62 @@ inside loops. Two honest notes on that number: it counts children of every class
 included, not only drawn items), and the drawn subset is therefore unknown; the 94-draw figure above is
 the measured visual cost and is the number to argue from. Either way it corrects the mental model in the
 paragraph above: the merge that closes the target has hundreds of small nodes to fold up, not a handful.
+
+### Cull attempt (amendment item 3): chunked canopy, tried and reverted
+
+Split the large canopy MultiMesh layers into spatial cells so each cell carries its own bounds and
+visibility range, aimed at the dips near discoverables #11 and #12. The rule as built: split a layer only
+if it casts shadows and holds at least 50 instances; 42.5 m cells (340 m island into 8 x 8); each cell a
+`MultiMeshInstance3D` positioned at the cell centre with its instances stored relative to it;
+`visibility_range_end = 150`, `end_margin = 25`, `fade_mode = Self`. Cells and not layers, because Godot
+culls a MultiMesh as ONE item and `MultiMeshInstance3D.get_aabb()` answers a zero box however far apart
+the instances are (probed on 4.7.2) - a whole-island layer has no honest distance for a range to be
+measured against. Boot census with the change: carr canopy `148 -> 5 cells`, broadleaf `64 -> 21`, fir
+`50 -> 17`, five layers becoming 104 items, all 3,334 instances preserved (checked against
+`ab/mm-layers.txt`, and headless-boot verified 12/12 before the run).
+
+Fixed 90 s route, `docs/evidence/polish/chunk2/ab/attribution.tsv` against
+`docs/evidence/polish/chunk1/ab/attribution.tsv`, same build either side apart from the chunking:
+
+| | primitives | draw calls | fps med / min |
+|---|---|---|---|
+| whole layers (kept) | 159,706 | **187** | 60 / 59 |
+| chunked and ranged (reverted) | 116,906 | **217** | 60 / 59 |
+
+Primitives fell 27%, draw calls rose 16%, the frame rate did not move. After the revert the base row came
+back as 187 / 159,706, identical to the Phase 1 end state, so the A/B is clean at both ends.
+
+The 15-minute session decided it. That run's engine log lost its first ~7 minutes to the logcat collector,
+so the comparison below is on matched windows - the last ~7 minutes of each, 209 against 207 samples, from
+`docs/evidence/polish/{final,chunk1}/session/engine.log`:
+
+| window | share under 55 fps | fps min / med | draw med / max | worst draw step | prim med |
+|---|---|---|---|---|---|
+| Phase 1 end, last 7 min | 12.0% | 50 / 60 | 157 / 232 | 1.48x median | 223,088 |
+| chunked, same window | 22.7% | 48 / 60 | 138 / 333 | **2.41x median** | 128,738 |
+
+Both things that matter went the wrong way: the under-55 share the amendment asks me to lower rose, and the
+one draw rule the amendment kept ("no single step over 2x median") broke. Region by region the damage sits
+where the change was supposed to pay: #12 went from 19% of its samples under 55 (31 samples) to 93% (15
+samples), and #16 and #18 reached 83% and 78%. Honest limits on this table: the two sessions ran at
+different battery levels (34% against 48%, both plugged in), and the chunked log is a 7-minute window
+rather than 15. Matching the window removes the route difference; it does not remove the battery one. What
+keeps the direction trustworthy is that the fps *median* is 60 in both, which is not what a throttle looks
+like, and the draw-step break is code-caused and battery-independent.
+
+Why it fails, and why the second allowed attempt was not spent tuning it: the island is 340 m across and
+the dip regions look *at* the far tree belt rather than away from it, so the belt sits inside the fade band.
+A fading MultiMesh is drawn twice, so a camera moving through that boundary pays extra items at precisely
+the frames that were already the worst, and halving the primitives there changed nothing - those regions
+were never primitive-bound. Doing it properly instead means a hard cutoff (the far treeline pops out, a look
+regression Phase 2 would have to accept deliberately) or a second cheap-mesh tier at range, which roughly
+doubles the item count on five layers against a draw median already at 149 under a 183 ceiling. If the
+owner wants the second attempt spent regardless, it is exactly: `fade_mode = Disabled`, `margin = 0`,
+85 m cells, `end = 300`, measured the same way.
+
+What survived: the matched-window and per-region parser, and the finding that the dips are not
+primitive-bound, which moves Phase 2 away from geometry reduction. Measuring what #12 actually costs needs
+a way to park the camera inside one region, which Phase 2 needs anyway, so that comes next.
 
 ### 🚩 Finding Phase 4 has to open with: the HUD holds 62% of video memory
 
