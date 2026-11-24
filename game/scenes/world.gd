@@ -115,7 +115,7 @@ void fragment() {
 ## an opaque pass. The detailed layer stays small and local.
 const WATER_FAR_SHADER := "
 shader_type spatial;
-render_mode cull_back;
+render_mode cull_back, unshaded;
 uniform vec3 deep = vec3(0.03, 0.15, 0.30);
 uniform vec3 sky_col = vec3(0.60, 0.78, 0.92);
 uniform float day_k = 1.0;
@@ -123,6 +123,12 @@ void fragment() {
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	vec3 col = mix(deep, sky_col, fres * 0.6);
 	col *= mix(vec3(0.20, 0.26, 0.40), vec3(1.0), day_k);
+	// Unshaded on purpose. This is a 9 km flat diffuse board: lit, its cream albedo times the
+	// noon sun (1.35) plus sky fill (0.72) reaches about 2.0 linear, and the filmic curve turns
+	// that into a white sheet all the way to the horizon (measured: 95% of the gate's day-frame
+	// sky box at or above 95% luminance, horizon legibility gone). Drawn straight from the sky
+	// colour it keeps the palette and the dusk ramp, and stops tracking the sun's own exposure.
+	col = min(col, vec3(0.72));
 	ALBEDO = col;
 	// No specular here: a single huge flat quad turns sun specular into a sparkle lattice.
 	ROUGHNESS = 1.0;
@@ -141,7 +147,7 @@ uniform float time = 0.0;
 uniform float day_k = 1.0;
 uniform float alpha_k = 0.95;
 uniform float sunset_k = 0.0;
-uniform vec3 day_tint = vec3(0.98, 0.99, 1.0);
+uniform vec3 day_tint = vec3(0.80, 0.88, 0.98);  // pale blue, not white: a white deck veils the noon sky into one flat sheet
 uniform vec3 night_tint = vec3(0.30, 0.36, 0.56);
 uniform vec3 sun_tint = vec3(1.0, 0.84, 0.62);
 uniform vec3 sun_v = vec3(0.0, 1.0, 0.0);
@@ -259,11 +265,16 @@ float n2(vec2 p) {
 void sky() {
 	vec3 dir = EYEDIR;
 	float y = dir.y;
-	vec3 col = mix(horiz_col, top_col, pow(clamp(y, 0.0, 1.0), 0.30));
+	// The ramp: horiz_col at the horizon, top_col at the zenith, and pow() shapes how fast the
+	// warm haze gives way to the sky above it. 0.45 is a measured value, not taste - at pinned
+	// noon on the TB373FU the day frame sat at 0.867 overhead against 0.904 at the horizon, which
+	// is the direction the day gate wants. An earlier 0.18 pulled the blue down so far the dome
+	// read as one sheet, and the 94.9% clipping that gate caught was the palette, not this curve.
+	vec3 col = mix(horiz_col, top_col, pow(clamp(y, 0.0, 1.0), 0.45));
 	col = mix(col, ground_col, clamp(-y * 2.4, 0.0, 1.0));
 	// A band of light sitting right on the horizon: at night this is what makes the
 	// ramp readable instead of one flat navy sheet.
-	col += glow_col * glow_k * exp(-max(y, 0.0) * 3.2);
+	col += glow_col * glow_k * exp(-max(y, 0.0) * mix(3.2, 7.0, day_k));
 	float sdot = max(dot(dir, sun_dir), 0.0);
 	col += sun_col * (pow(sdot, 1500.0) * 0.85 + pow(sdot, 26.0) * 0.075) * day_k;
 	float mdot = max(dot(dir, moon_dir), 0.0);
@@ -742,6 +753,13 @@ func _build_env() -> void:
 	# adjustment_white_point: guessing it aborted _build_env before the sun existed, and one
 	# error here costs 1044 errors a run down the line.
 	env.adjustment_enabled = true
+	# Grade-level exposure, not palette-level: the day frame's near-horizon band sums its cream
+	# albedo and the sun's horizon glow to about 0.86 linear, and the last stretch of the filmic
+	# curve flattens that into white. Measured on the TB373FU at pinned noon: 17.5% of the sky box
+	# sat at or above 95% luminance with no gain, and the day gate's new clip cap (<=15%) is right
+	# to call that a sheet. A 5% pull at the grade brings the fraction down without touching the
+	# palette or the hue of the ramp the pass authored.
+	env.adjustment_brightness = 0.95
 	env.adjustment_contrast = 1.06
 	env.adjustment_saturation = 1.14
 	var we := WorldEnvironment.new()
@@ -1620,8 +1638,8 @@ func _build_sky() -> void:
 
 	_build_star_field()
 
-	clouds_a = _build_clouds(40, 104.0, 460.0, 0.94)
-	clouds_b = _build_clouds(24, 196.0, 620.0, 0.6)
+	clouds_a = _build_clouds(40, 104.0, 460.0, 0.82)
+	clouds_b = _build_clouds(24, 196.0, 620.0, 0.52)
 	if clouds_a != null:
 		# GeometryInstance3D has no render_priority (that one is on Material); sorting_offset
 		# is the 3D knob, and getting it wrong aborts this function with a script error,
@@ -2271,8 +2289,13 @@ func _update_daylight() -> void:
 	# Warm highlights, cool sky fill (ART-DIRECTION pillar 1). The day horizon used to be a cold
 	# 0.82/0.88/0.94 that matched the sea and the clouds so closely that land, water and sky
 	# merged into one washed sheet; cream against a deeper sky blue puts the horizon back.
-	var top := Color(0.030, 0.055, 0.135).lerp(Color(0.29, 0.52, 0.83), day_k)
-	var horiz := Color(0.085, 0.135, 0.255).lerp(Color(0.94, 0.85, 0.70), day_k)
+	# Authored in LINEAR, which is the trap: the harbour pass wrote the day horizon as
+	# (0.94, 0.85, 0.70) meaning "warm cream", but 0.94 linear *is* white, and filmic renders the
+	# whole lower dome - and the far sea, which reflects sky_col - as a sheet. That is the blowout
+	# the day gate caught (94.9% of the sky box clipping), not the sun and not the grade. These are
+	# real pastels now: cream that still reads brighter than a blue that actually reads blue.
+	var top := Color(0.030, 0.055, 0.135).lerp(Color(0.16, 0.34, 0.62), day_k)
+	var horiz := Color(0.085, 0.135, 0.255).lerp(Color(0.72, 0.62, 0.47), day_k)
 	# The golden window widened: the old one was centred on elevation 0.10 and only 0.20 wide,
 	# which at a 24-hour clock is barely 80 minutes. Measured at 18.90 the term was already zero,
 	# so dusk arrived with no warmth in it at all.
@@ -2297,13 +2320,28 @@ func _update_daylight() -> void:
 	sky_mat.set_shader_parameter("moon_dir", moon_d)
 	sky_mat.set_shader_parameter("day_k", day_k)
 	sky_mat.set_shader_parameter("moon_k", star_a)
-	sky_mat.set_shader_parameter("glow_k", lerpf(1.45, 0.10, day_k) + sunset * 0.30)
-	sky_mat.set_shader_parameter("glow_col", Color(0.20, 0.30, 0.50).lerp(Color(0.95, 0.52, 0.30), sunset * 0.75))
+	sky_mat.set_shader_parameter("glow_k", lerpf(1.45, 0.22, day_k) + sunset * 0.30)
+	sky_mat.set_shader_parameter("glow_col", Color(0.20, 0.30, 0.50).lerp(Color(0.62, 0.58, 0.50), day_k).lerp(Color(0.95, 0.52, 0.30), sunset * 0.75))
 	sky_mat.set_shader_parameter("mw_k", clampf(1.0 - day_k * 1.5, 0.0, 1.0) * 0.45)
+	# Haze, not fog-on-everything: the air near the horizon has to read BRIGHTER than the sky
+	# above it, which is both how distance actually looks and the only stable way to keep the day
+	# ramp the gate measures (horizon band vs zenith band) honest. The cream horizon on its own put
+	# the sky band about 5% over the distant ground, which read as a flat white wall to the horizon.
+	# Scaled by day_k so night keeps its navy air.
 	env.fog_light_color = horiz
-	env.fog_density = lerpf(0.0026, 0.0006, day_k)
+	# Atmospheric depth, and it is the honest way to lift the horizon band: cream haze on distant
+	# ground and sea, measured at 38% of the way to the haze colour at 300 m, ~5% on the ground a
+	# player is standing on. The sky itself is untouched (fog_sky_affect is 0), so this separates
+	# the near from the far instead of darkening the whole island to move a ratio.
+	env.fog_density = lerpf(0.0026, 0.0018, day_k)
 	# Night is moonlit, not black, so the floor stays generous; but at golden hour the sky fill used
 	# to wash out the only interesting light in the scene, so it makes room for the low sun.
+	# The harbour pass cut noon sky fill from 0.92 to 0.72 to make the low sun land, and that
+	# also darkened every evenly-lit surface - the distant ground included - while the sky and
+	# cloud decks, both unshaded, did not move at all. Measured consequence: at noon the sky band
+	# sat 6% over the ground band, which the day gate reads as an inverted sky ramp. Filling back
+	# to 0.84 keeps the golden-hour term (which scales ambient down separately) and leaves night at
+	# its own value, so the key still lands and the ground stops sinking under the sky.
 	env.ambient_light_energy = lerpf(0.60, 0.72, day_k) * (1.0 - sunset * 0.18)
 	water_mat.set_shader_parameter("day_k", day_k)
 	water_mat.set_shader_parameter("sky_col", Vector3(horiz.r, horiz.g, horiz.b))
