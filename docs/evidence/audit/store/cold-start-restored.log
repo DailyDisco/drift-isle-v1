@@ -1,0 +1,16 @@
+--------- beginning of main
+11-23 20:48:05.818 21457 21502 I godot   : PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-23 20:48:05.818 21457 21502 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-23 20:48:05.818 21457 21502 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-23 20:48:05.818 21457 21502 E godot   :    GDScript backtrace (most recent call first):
+11-23 20:48:05.818 21457 21502 E godot   :        [0] _ready (res://scenes/world.gd:568)
+11-23 20:48:05.818 21457 21502 I godot   : SCALING fsr 0.78
+11-23 20:48:05.819 21457 21502 I godot   : MOTION reduced=false k=1.0
+11-23 20:48:05.826 21457 21502 I godot   : NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+11-23 20:48:05.826 21457 21502 I godot   : STORIES residents=10 with_story=10 pending=10 keepsakes=0
+11-23 20:48:05.827 21457 21502 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-23 20:48:05.827 21457 21502 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-23 20:48:05.875 21457 21502 I godot   : CLOCK pinned hour=10.00
+11-23 20:48:05.876 21457 21502 I godot   : MARK near=4 of=109 r=46
+11-23 20:48:05.876 21457 21502 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 20:48:05.877 21457 21502 I godot   : REGION here=isle name=Drift Isle found=0/21

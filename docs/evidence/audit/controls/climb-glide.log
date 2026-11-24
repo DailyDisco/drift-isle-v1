@@ -1,0 +1,182 @@
+--------- beginning of main
+11-23 20:32:25.370 15478 15524 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-23 20:32:25.433 15478 15524 I godot   : Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-23 20:32:25.952 15478 15524 I godot   : 
+11-23 20:32:29.287 15478 15524 I godot   : MOOR landmarks=7 heather=281 tufts
+11-23 20:32:29.396 15478 15524 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-23 20:32:29.477 15478 15524 I godot   : LAKE landmarks=8 reeds=760 lily=120
+11-23 20:32:29.480 15478 15524 I godot   : PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-23 20:32:29.481 15478 15524 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-23 20:32:29.482 15478 15524 I godot   : HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-23 20:32:29.770 15478 15524 I godot   : TREES broad=64 fir=50 willow=5
+11-23 20:32:30.056 15478 15524 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 20:32:30.061 15478 15524 I godot   : DEVARGS ["--fresh", "--lane", "audit", "--demo", "--abilities", "--hour", "10"]
+11-23 20:32:30.061 15478 15524 I godot   : SAVE lane=audit
+11-23 20:32:30.061 15478 15524 I godot   : FRESH save ignored by --fresh: this run cannot read the player's progress
+11-23 20:32:33.810 15478 15524 I godot   : PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-23 20:32:33.810 15478 15524 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-23 20:32:33.810 15478 15524 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-23 20:32:33.810 15478 15524 E godot   :    GDScript backtrace (most recent call first):
+11-23 20:32:33.810 15478 15524 E godot   :        [0] _ready (res://scenes/world.gd:568)
+11-23 20:32:33.810 15478 15524 I godot   : SCALING fsr 0.78
+11-23 20:32:33.810 15478 15524 I godot   : PLAYER gloves=1
+11-23 20:32:33.810 15478 15524 I godot   : PLAYER cloak=1
+11-23 20:32:33.810 15478 15524 I godot   : ABILITIES granted climb=true glide=true
+11-23 20:32:33.812 15478 15524 I godot   : MOTION reduced=false k=1.0
+11-23 20:32:33.820 15478 15524 I godot   : NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+11-23 20:32:33.820 15478 15524 I godot   : STORIES residents=10 with_story=10 pending=10 keepsakes=0
+11-23 20:32:33.820 15478 15524 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-23 20:32:33.820 15478 15524 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-23 20:32:33.864 15478 15524 I godot   : CLOCK pinned hour=10.00
+11-23 20:32:33.864 15478 15524 I godot   : MARK near=4 of=109 r=46
+11-23 20:32:33.865 15478 15524 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 20:32:33.865 15478 15524 I godot   : REGION here=isle name=Drift Isle found=0/21
+11-23 20:32:38.085 15478 15524 I godot   : PERF fps=54 draw=88 prim=276878 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:32:38.585 15478 15524 I godot   : UPOINT journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575 scale=2.300
+11-23 20:32:38.602 15478 15524 I godot   : DEMO climb start at=(-118.7574, 10.2139, -68.65587)
+11-23 20:32:38.615 15478 15524 I godot   : TRAVERSE climb stam=99 at=(-118.7518, 10.26057, -68.66142)
+11-23 20:32:38.618 15478 15524 I godot   : ATLAS footer="Old Peak  -  0 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-23 20:32:38.619 15478 15524 I godot   : REGION here=peak name=Old Peak found=0/30
+11-23 20:32:38.686 15478 15524 I godot   : FOUND peak_cloud_box total=1/125
+11-23 20:32:38.686 15478 15524 I godot   : FOUND peak_summit_path total=2/125
+11-23 20:32:38.872 15478 15524 I godot   : MARK near=9 of=109 r=46
+11-23 20:32:40.089 15478 15524 I godot   : PERF fps=59 draw=654 prim=421874 vram=212.7 found=2 pos=-117,14,-70 stam=71 climb=1 glide=0
+11-23 20:32:41.372 15478 15524 I godot   : MARK near=10 of=109 r=46
+11-23 20:32:42.106 15478 15524 I godot   : PERF fps=60 draw=643 prim=416184 vram=212.7 found=2 pos=-115,20,-72 stam=33 climb=1 glide=0
+11-23 20:32:43.605 15478 15524 I godot   : DEMO climb y0=10.2 y1=24.2 climbing=true
+11-23 20:32:43.605 15478 15524 I godot   : DEMO glide start at=(0.0, 34.0, 0.0)
+11-23 20:32:43.619 15478 15524 I godot   : TRAVERSE glide stam=4 at=(0.007222, 33.99333, -0.007222)
+11-23 20:32:43.622 15478 15524 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 20:32:43.622 15478 15524 I godot   : REGION here=isle name=Drift Isle found=0/21
+11-23 20:32:43.873 15478 15524 I godot   : MARK near=0 of=109 r=46
+11-23 20:32:44.102 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 32.93499, 2.601666)
+11-23 20:32:44.122 15478 15524 I godot   : PERF fps=60 draw=203 prim=328706 vram=212.7 found=2 pos=0,33,3 stam=0 climb=0 glide=1
+11-23 20:32:44.152 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 32.81332, 2.995833)
+11-23 20:32:44.202 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 32.69165, 3.3875)
+11-23 20:32:44.252 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 32.56999, 3.776666)
+11-23 20:32:44.303 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 32.44832, 4.163333)
+11-23 20:32:44.352 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 32.32666, 4.547499)
+11-23 20:32:44.402 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 32.20499, 4.929166)
+11-23 20:32:44.453 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 32.08332, 5.308332)
+11-23 20:32:44.502 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 31.96166, 5.684999)
+11-23 20:32:44.552 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 31.83999, 6.059165)
+11-23 20:32:44.603 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 31.71832, 6.430832)
+11-23 20:32:44.653 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 31.59665, 6.799998)
+11-23 20:32:44.702 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 31.47499, 7.166665)
+11-23 20:32:44.752 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 31.35332, 7.530831)
+11-23 20:32:44.802 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 31.23165, 7.892498)
+11-23 20:32:44.852 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 31.10998, 8.251663)
+11-23 20:32:44.902 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 30.98831, 8.60833)
+11-23 20:32:44.952 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 30.86665, 8.962497)
+11-23 20:32:45.002 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 30.74498, 9.314163)
+11-23 20:32:45.052 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 30.62331, 9.663329)
+11-23 20:32:45.102 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 30.50164, 10.00999)
+11-23 20:32:45.152 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 30.37997, 10.35416)
+11-23 20:32:45.202 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 30.25831, 10.69583)
+11-23 20:32:45.252 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 30.13664, 11.03499)
+11-23 20:32:45.302 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 30.01497, 11.37166)
+11-23 20:32:45.352 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 29.8933, 11.70583)
+11-23 20:32:45.402 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 29.77164, 12.03749)
+11-23 20:32:45.452 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 29.64997, 12.36666)
+11-23 20:32:45.502 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 29.5283, 12.69332)
+11-23 20:32:45.552 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 29.40663, 13.01749)
+11-23 20:32:45.602 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 29.28496, 13.33916)
+11-23 20:32:45.653 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 29.1633, 13.65832)
+11-23 20:32:45.702 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 29.04163, 13.97499)
+11-23 20:32:45.752 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 28.91996, 14.28915)
+11-23 20:32:45.802 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 28.79829, 14.60082)
+11-23 20:32:45.852 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 28.67662, 14.90998)
+11-23 20:32:45.902 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 28.55496, 15.21665)
+11-23 20:32:45.952 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 28.43329, 15.52081)
+11-23 20:32:46.002 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 28.31162, 15.82248)
+11-23 20:32:46.052 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 28.18995, 16.12164)
+11-23 20:32:46.102 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 28.06828, 16.41831)
+11-23 20:32:46.140 15478 15524 I godot   : PERF fps=60 draw=222 prim=352986 vram=212.7 found=2 pos=0,28,17 stam=0 climb=0 glide=0
+11-23 20:32:46.152 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 27.94662, 16.71247)
+11-23 20:32:46.202 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 27.82495, 17.00414)
+11-23 20:32:46.252 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 27.70328, 17.29331)
+11-23 20:32:46.302 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 27.58161, 17.57997)
+11-23 20:32:46.352 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 27.45995, 17.86414)
+11-23 20:32:46.372 15478 15524 I godot   : MARK near=0 of=109 r=46
+11-23 20:32:46.402 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 27.33828, 18.1458)
+11-23 20:32:46.452 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 27.21661, 18.42496)
+11-23 20:32:46.502 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 27.09494, 18.70163)
+11-23 20:32:46.552 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 26.97327, 18.9758)
+11-23 20:32:46.602 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 26.85161, 19.24746)
+11-23 20:32:46.652 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 26.72994, 19.51663)
+11-23 20:32:46.702 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 26.60827, 19.78329)
+11-23 20:32:46.752 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 26.4866, 20.04746)
+11-23 20:32:46.802 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 26.36493, 20.30912)
+11-23 20:32:46.852 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 26.24327, 20.56829)
+11-23 20:32:46.902 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 26.1216, 20.82495)
+11-23 20:32:46.952 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 25.99993, 21.07912)
+11-23 20:32:47.003 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 25.87826, 21.33134)
+11-23 20:32:47.053 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 25.7566, 21.583)
+11-23 20:32:47.102 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 25.63493, 21.83467)
+11-23 20:32:47.152 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 25.51326, 22.08633)
+11-23 20:32:47.203 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 25.39159, 22.338)
+11-23 20:32:47.252 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 25.26992, 22.58966)
+11-23 20:32:47.302 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 25.14826, 22.84133)
+11-23 20:32:47.352 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 25.02659, 23.09299)
+11-23 20:32:47.402 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 24.90492, 23.34466)
+11-23 20:32:47.452 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 24.78325, 23.59632)
+11-23 20:32:47.502 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 24.66158, 23.84799)
+11-23 20:32:47.552 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 24.53992, 24.09965)
+11-23 20:32:47.602 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 24.41825, 24.35132)
+11-23 20:32:47.652 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 24.29658, 24.60298)
+11-23 20:32:47.702 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 24.17491, 24.85465)
+11-23 20:32:47.752 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 24.05325, 25.10631)
+11-23 20:32:47.802 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 23.93158, 25.35798)
+11-23 20:32:47.852 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 23.80991, 25.60964)
+11-23 20:32:47.902 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 23.68824, 25.86131)
+11-23 20:32:47.952 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 23.56657, 26.11297)
+11-23 20:32:48.002 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 23.44491, 26.36464)
+11-23 20:32:48.054 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 23.32324, 26.6163)
+11-23 20:32:48.102 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 23.20157, 26.86797)
+11-23 20:32:48.152 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 23.0799, 27.11963)
+11-23 20:32:48.157 15478 15524 I godot   : PERF fps=60 draw=223 prim=336298 vram=212.7 found=2 pos=0,23,27 stam=0 climb=0 glide=1
+11-23 20:32:48.202 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 22.95823, 27.3713)
+11-23 20:32:48.252 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 22.83657, 27.62296)
+11-23 20:32:48.302 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 22.7149, 27.87463)
+11-23 20:32:48.352 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 22.59323, 28.1263)
+11-23 20:32:48.402 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 22.47156, 28.37796)
+11-23 20:32:48.452 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 22.3499, 28.62963)
+11-23 20:32:48.502 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 22.22823, 28.88129)
+11-23 20:32:48.552 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 22.10656, 29.13296)
+11-23 20:32:48.602 15478 15524 I godot   : TRAVERSE glide stam=0 at=(0.007222, 21.98489, 29.38462)
+11-23 20:32:48.622 15478 15524 I godot   : DEMO glide y0=34.0 y1=21.9 rate=2.41 gliding=true
+11-23 20:32:48.622 15478 15524 I godot   : DEMO DONE
+11-23 20:32:48.872 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:32:50.175 15478 15524 I godot   : PERF fps=60 draw=221 prim=337528 vram=212.7 found=2 pos=0,14,30 stam=37 climb=0 glide=0
+11-23 20:32:51.373 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:32:52.190 15478 15524 I godot   : PERF fps=60 draw=221 prim=337528 vram=212.7 found=2 pos=0,14,30 stam=85 climb=0 glide=0
+11-23 20:32:53.872 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:32:54.206 15478 15524 I godot   : PERF fps=60 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:32:56.226 15478 15524 I godot   : PERF fps=60 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:32:56.419 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:32:58.242 15478 15524 I godot   : PERF fps=58 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:32:59.040 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:00.221 15478 15524 I godot   : PERF fps=58 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:01.611 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:02.232 15478 15524 I godot   : PERF fps=59 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:04.175 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:04.241 15478 15524 I godot   : PERF fps=59 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:06.279 15478 15524 I godot   : PERF fps=58 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:06.719 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:08.294 15478 15524 I godot   : PERF fps=58 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:09.264 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:10.307 15478 15524 I godot   : PERF fps=58 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:11.802 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:12.328 15478 15524 I godot   : PERF fps=59 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:14.331 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:14.332 15478 15524 I godot   : PERF fps=60 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:16.359 15478 15524 I godot   : PERF fps=60 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:16.849 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:18.371 15478 15524 I godot   : PERF fps=59 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:19.381 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:20.385 15478 15524 I godot   : PERF fps=60 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:21.922 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:22.405 15478 15524 I godot   : PERF fps=59 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:24.418 15478 15524 I godot   : PERF fps=58 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0
+11-23 20:33:24.477 15478 15524 I godot   : MARK near=6 of=109 r=46
+11-23 20:33:26.426 15478 15524 I godot   : PERF fps=59 draw=221 prim=337538 vram=212.7 found=2 pos=0,14,30 stam=100 climb=0 glide=0

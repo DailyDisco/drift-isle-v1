@@ -1,0 +1,113 @@
+--------- beginning of main
+11-23 20:34:56.355 16325 16369 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-23 20:34:56.404 16325 16369 I godot   : Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-23 20:34:56.942 16325 16369 I godot   : 
+11-23 20:35:00.293 16325 16369 I godot   : MOOR landmarks=7 heather=281 tufts
+11-23 20:35:00.400 16325 16369 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-23 20:35:00.480 16325 16369 I godot   : LAKE landmarks=8 reeds=760 lily=120
+11-23 20:35:00.483 16325 16369 I godot   : PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-23 20:35:00.483 16325 16369 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-23 20:35:00.485 16325 16369 I godot   : HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-23 20:35:00.774 16325 16369 I godot   : TREES broad=64 fir=50 willow=5
+11-23 20:35:01.069 16325 16369 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 20:35:01.074 16325 16369 I godot   : DEVARGS ["--fresh", "--lane", "audit", "--npc", "0", "--hour", "12"]
+11-23 20:35:01.075 16325 16369 I godot   : SAVE lane=audit
+11-23 20:35:01.075 16325 16369 I godot   : FRESH save ignored by --fresh: this run cannot read the player's progress
+11-23 20:35:04.829 16325 16369 I godot   : PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-23 20:35:04.829 16325 16369 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-23 20:35:04.829 16325 16369 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-23 20:35:04.829 16325 16369 E godot   :    GDScript backtrace (most recent call first):
+11-23 20:35:04.829 16325 16369 E godot   :        [0] _ready (res://scenes/world.gd:568)
+11-23 20:35:04.829 16325 16369 I godot   : SCALING fsr 0.78
+11-23 20:35:04.831 16325 16369 I godot   : MOTION reduced=false k=1.0
+11-23 20:35:04.838 16325 16369 I godot   : NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+11-23 20:35:04.838 16325 16369 I godot   : STORIES residents=10 with_story=10 pending=10 keepsakes=0
+11-23 20:35:04.838 16325 16369 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-23 20:35:04.838 16325 16369 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-23 20:35:04.886 16325 16369 I godot   : CLOCK pinned hour=12.00
+11-23 20:35:04.886 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:04.886 16325 16369 I godot   : NPC near res_maren dist=2.4
+11-23 20:35:04.887 16325 16369 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 20:35:04.887 16325 16369 I godot   : REGION here=isle name=Drift Isle found=0/21
+11-23 20:35:04.888 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:07.979 16325 16369 I godot   : FOUND dock total=1/125
+11-23 20:35:08.875 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:09.727 16325 16369 I godot   : PERF fps=60 draw=274 prim=337460 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:09.893 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:10.227 16325 16369 I godot   : UPOINT journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575 scale=2.300
+11-23 20:35:10.523 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:10.895 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:11.740 16325 16369 I godot   : PERF fps=60 draw=272 prim=337396 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:11.907 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:12.924 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:13.023 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:13.757 16325 16369 I godot   : PERF fps=60 draw=272 prim=337396 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:13.940 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:14.958 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:15.523 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:15.774 16325 16369 I godot   : PERF fps=60 draw=267 prim=337832 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:15.975 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:16.991 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:17.792 16325 16369 I godot   : PERF fps=60 draw=267 prim=338112 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:18.008 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:18.025 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:19.009 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:19.808 16325 16369 I godot   : PERF fps=60 draw=266 prim=338204 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:20.007 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:20.523 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:21.024 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:21.831 16325 16369 I godot   : PERF fps=60 draw=264 prim=338216 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:22.056 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:23.057 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:23.072 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:23.857 16325 16369 I godot   : PERF fps=57 draw=257 prim=333584 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:24.072 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:25.080 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:25.713 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:25.857 16325 16369 I godot   : PERF fps=56 draw=255 prim=333662 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:26.089 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:27.121 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:27.872 16325 16369 I godot   : PERF fps=48 draw=252 prim=333606 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:28.115 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:28.740 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:29.118 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:29.875 16325 16369 I godot   : PERF fps=50 draw=247 prim=333582 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:30.134 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:31.148 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:31.717 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:31.875 16325 16369 I godot   : PERF fps=50 draw=247 prim=333582 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:32.161 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:33.177 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:33.898 16325 16369 I godot   : PERF fps=51 draw=247 prim=333678 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:34.200 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:34.592 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:35.218 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:35.899 16325 16369 I godot   : PERF fps=52 draw=245 prim=333582 vram=219.2 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:36.234 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:37.237 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:37.348 16325 16369 I godot   : TALK press dlg=false target=res_maren
+11-23 20:35:37.349 16325 16369 I godot   : NPC open res_maren lines=5 step=res_maren/harbor_light ready=1
+11-23 20:35:37.481 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:37.915 16325 16369 I godot   : PERF fps=56 draw=250 prim=334188 vram=221.8 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:38.255 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:39.270 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:39.916 16325 16369 I godot   : PERF fps=52 draw=250 prim=334188 vram=221.8 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:40.236 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:40.276 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:41.179 16325 16369 I godot   : TALK press dlg=true target=res_maren
+11-23 20:35:41.179 16325 16369 I godot   : NPC line res_maren 2/5
+11-23 20:35:41.287 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:41.919 16325 16369 I godot   : PERF fps=54 draw=250 prim=334198 vram=221.8 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:42.295 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:42.639 16325 16369 I godot   : TALK press dlg=true target=res_maren
+11-23 20:35:42.640 16325 16369 I godot   : NPC line res_maren 3/5
+11-23 20:35:43.115 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:43.312 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:43.932 16325 16369 I godot   : PERF fps=53 draw=249 prim=334258 vram=221.8 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:43.975 16325 16369 I godot   : TALK press dlg=true target=res_maren
+11-23 20:35:43.975 16325 16369 I godot   : NPC line res_maren 4/5
+11-23 20:35:44.298 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:45.312 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-23 20:35:45.894 16325 16369 I godot   : MARK near=4 of=109 r=46
+11-23 20:35:45.954 16325 16369 I godot   : PERF fps=54 draw=249 prim=334160 vram=221.8 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-23 20:35:46.332 16325 16369 I godot   : TALKPOINT 1656 1219 scale=2.300

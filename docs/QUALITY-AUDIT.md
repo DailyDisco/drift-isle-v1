@@ -253,6 +253,7 @@ Ranked by consequence, not by age.
 | 9 | No release keystore: the game cannot be shipped | Blocker, pre-existing | Unchanged |
 | 10 | Content gating map: 36 of 125 finds behind abilities | Info, appears deliberate | Recorded |
 | 11 | The audit harness silently skipped four of five phases and exited 0 | Medium, tooling | Fixed in this session |
+| 12 | Harness cold-start phase timed a resume, not a boot, and erased its own evidence | Medium, tooling | Fixed in this session |
 
 ## 1. Day sky authored as near-white linear, not pastels (Critical - fixed)
 
@@ -376,7 +377,65 @@ argument is dispatched and an unknown phase exits 2.
 Recorded because the same shape of bug is what finding 2 was: a verification step reporting success
 about work it did not do.
 
-## Baselines recorded from code (for regression comparison, not yet device-measured)
+## Device phase results (`scripts/audit_probe.sh`, disposable `audit` lane)
+
+All phases launch `--fresh --lane audit` and assert `SAVE lane=audit` before judging anything, then
+re-read the player save. Measured repeatedly: `player save md5 unchanged
+(a4c22fadab8e0b081908f0e26e55242a)`. Evidence lands in `docs/evidence/audit/{state,regions,controls,
+ui,store,session}/`, each region and control with a frame, an mp4, an fps sample and the engine log.
+
+### Regions: one real discovery per region, all five
+
+Teleported onto a real ungated `DISCOVERABLES` entry in each region (its own `x,z` and radius, not
+scenery). Every region recorded a genuine proximity discovery:
+
+| region | find used | position | discovery | fps |
+|---|---|---|---|---|
+| isle | `hut` | 88, 80 | `found=1` | 59 |
+| moor | `moor_peat` | 86, -70 | `found=1` | 58 |
+| hollow | `post_hollow` | -36, 84 | `found=1` | 58 |
+| lake | `lake_drinking_flats` | -26, 96 | `found=1` | 58 |
+| peak | `peak_wind_grass` | -116, -117 | `found=1` | 56 |
+
+56-59 fps across the island with the new sky, so finding 3 (primitive count) is not yet costing
+frames; the peak is the coldest sample and also the densest region.
+
+### Abilities and controls, measured
+
+- Climb: `DEMO climb y0=10.2 y1=24.2 climbing=true` - 14.0 m of ascent, stamina still 99 on arrival.
+- Glide: `DEMO glide y0=34.0 y1=21.9 rate=2.41 gliding=true` - a 2.41 m/s descent, matching the
+  contract. The following `TRAVERSE glide stam=0` lines are the finding: a 12 m glide empties the
+  whole stamina bar, so glide range is a stamina question, not an airtime question.
+- Swim rule, both directions, at 3.26 m depth: without the snorkel `swim=0 blocked=1 can_swim=0`;
+  with it `swim=1 blocked=0 can_swim=1`. The turn-back is a real rule, not a soft stop.
+- Dialogue by real touch: taps at the engine-reported `TALKPOINT 1656 1219 scale=2.300` advanced
+  `NPC line res_maren 3/5` then `4/5`, and the 300 ms debounce meant four taps produced two line
+  advances - one tap cannot skip a line.
+
+### UI
+
+Eight frames in `docs/evidence/audit/ui/`: `hud-day`, `hud-night`, `journal`, `atlas`, `settings`,
+`dialogue`, `discovery-toast`, and a `phone-2400x1080` aspect-ratio frame.
+
+### Store / cold start
+
+Two defects in the harness, both measurement-integrity rather than game defects, and both found
+because the harness refuses to trust an engine line it cannot see.
+
+1. The phase originally produced a cold start by deleting `files/dev_args.txt`. With no dev args the
+   game opens `files/save_player.json` - the player's own island - and autosaves into it within 0.5 s.
+   The lane guard aborted it. A cold-start number is not worth a real save, so both measurements now
+   run inside the audit lane; a genuine first-install boot stays the gate's check [5], which is
+   allowed to `pm clear` because it holds a rescue.
+2. `cold_start()` then called the harness's own `devargs()` helper, which writes the args *and
+   launches*, and only then ran `logcat -c` - deleting the boot lines its own lane guard needed, which
+   is what the abort was actually reporting. And the launch it timed was a second `monkey`, which does
+   not restart a live app: it resumes the existing task. So the "cold start" being measured was the
+   time to foreground an already-running game, which would have been a plausible, wrong number.
+   Rewritten to write args, clear the log, then `am start -S` (stops the package as part of starting
+   it) and time that boot, with the lane assertion checked against the boot log it just captured.
+
+## Baselines recorded from code, now checked against device measurements
 
 Coyote time: none. Jump: 0.68 s apex, 1.40 m. Walk: 4.6 m/s. Talk earshot: 4.2 m. Autosave: 0.5 s.
 Onboarding hint hides at 18 s. Joystick: no deadzone; run requires about 92% stick deflection.
@@ -391,7 +450,7 @@ Atlas reveal radius 26.0 every 0.15 s. Creature discovery radius 3.0.
   it is where the settings-phase sensitivity showed up, and where the save restore was verified.
 - `build/audit-gate4.out` - the clean run, on the fixed build, hands off the device: `AD-HOC VERIFICATION PASSED`, EXIT 0, 70 PASS / 0 FAIL. Day frame `stars=13 zenith=0.822244 horizon=0.860373 glow_k=1.05 clip=0.0483222 OK`; night frame `stars=530 moon_area=725139 glow_k=0.88 OK`; both save lanes restored with matching md5; player save re-read after the run measured `a4c22fadab8e0b081908f0e26e55242a`, identical to the pre-audit value.
 - `build/pal-h12.png`, `build/br-head1.png` - device noon frames before and after the grade pull.
-- `docs/evidence/audit/phases/` - per-phase logs and frames from `scripts/audit_probe.sh`.
+- `docs/evidence/audit/{state,regions,controls,ui,store,session}/` - the audit harness output: per-region frame, mp4, fps sample and engine log; per-control mp4 and log; the eight UI frames.
 
 ## Not yet executed
 

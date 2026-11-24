@@ -1,0 +1,31 @@
+--------- beginning of main
+11-23 20:39:24.985 18552 18600 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-23 20:39:25.064 18552 18600 I godot   : Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-23 20:39:25.652 18552 18600 I godot   : 
+11-23 20:39:28.797 18552 18600 I godot   : MOOR landmarks=7 heather=281 tufts
+11-23 20:39:28.903 18552 18600 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-23 20:39:28.979 18552 18600 I godot   : LAKE landmarks=8 reeds=760 lily=120
+11-23 20:39:28.982 18552 18600 I godot   : PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-23 20:39:28.983 18552 18600 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-23 20:39:28.984 18552 18600 I godot   : HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-23 20:39:29.267 18552 18600 I godot   : TREES broad=64 fir=50 willow=5
+11-23 20:39:29.547 18552 18600 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 20:39:29.553 18552 18600 I godot   : PROGRESS loaded abil=2 quest=0 flags=0
+11-23 20:39:29.553 18552 18600 I godot   : SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60
+11-23 20:39:29.554 18552 18600 I godot   : PLAYER flask=1 stamina_max=112
+11-23 20:39:29.554 18552 18600 I godot   : PLAYER lantern=1
+11-23 20:39:33.166 18552 18600 I godot   : PROGRESS abil=2 swim=0 lantern=1 climb=0 glide=0 mapped isle=39% moor=25% hollow=2% lake=0% peak=98%
+11-23 20:39:33.166 18552 18600 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-23 20:39:33.166 18552 18600 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-23 20:39:33.166 18552 18600 E godot   :    GDScript backtrace (most recent call first):
+11-23 20:39:33.166 18552 18600 E godot   :        [0] _ready (res://scenes/world.gd:568)
+11-23 20:39:33.166 18552 18600 I godot   : SCALING fsr 0.78
+11-23 20:39:33.168 18552 18600 I godot   : MOTION reduced=false k=1.0
+11-23 20:39:33.175 18552 18600 I godot   : NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+11-23 20:39:33.175 18552 18600 I godot   : STORIES residents=10 with_story=10 pending=10 keepsakes=0
+11-23 20:39:33.175 18552 18600 I godot   : WORLD READY found=17 total=125 met=0 loaded=true hour=9.42 player=(22.65213, 8.428535, -79.36227)
+11-23 20:39:33.175 18552 18600 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-23 20:39:33.249 18552 18600 I godot   : MARK near=4 of=109 r=46
+11-23 20:39:33.249 18552 18600 I godot   : LANTERN lit=0
+11-23 20:39:33.249 18552 18600 I godot   : ATLAS footer="Drift Isle  -  2 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 20:39:33.249 18552 18600 I godot   : REGION here=isle name=Drift Isle found=2/21

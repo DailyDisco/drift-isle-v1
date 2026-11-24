@@ -1,0 +1,34 @@
+--------- beginning of main
+11-23 20:47:00.260 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:01.630 20674 20729 I godot   : PERF fps=56 draw=85 prim=272620 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:02.795 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:03.571 20674 20729 I godot   : PERF fps=61 draw=85 prim=272286 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:05.382 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:05.601 20674 20729 I godot   : PERF fps=57 draw=85 prim=272214 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:07.651 20674 20729 I godot   : PERF fps=58 draw=83 prim=272010 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:08.000 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:09.649 20674 20729 I godot   : PERF fps=57 draw=83 prim=271974 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:10.811 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:11.675 20674 20729 I godot   : PERF fps=45 draw=83 prim=271974 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:13.689 20674 20729 I godot   : PERF fps=45 draw=83 prim=271974 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:14.204 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:15.692 20674 20729 I godot   : PERF fps=45 draw=83 prim=272010 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:17.687 20674 20729 I godot   : PERF fps=41 draw=83 prim=272022 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:17.700 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:19.698 20674 20729 I godot   : PERF fps=44 draw=83 prim=272022 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:21.129 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:21.718 20674 20729 I godot   : PERF fps=43 draw=83 prim=272070 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:23.745 20674 20729 I godot   : PERF fps=44 draw=83 prim=272070 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:24.499 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:25.730 20674 20729 I godot   : PERF fps=45 draw=83 prim=274230 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:27.752 20674 20729 I godot   : PERF fps=44 draw=83 prim=274558 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:27.892 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:29.750 20674 20729 I godot   : PERF fps=44 draw=84 prim=274714 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:31.318 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:31.767 20674 20729 I godot   : PERF fps=43 draw=84 prim=276814 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:33.796 20674 20729 I godot   : PERF fps=41 draw=85 prim=276826 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:34.812 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:35.783 20674 20729 I godot   : PERF fps=42 draw=85 prim=278926 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:37.795 20674 20729 I godot   : PERF fps=45 draw=85 prim=280726 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 20:47:38.194 20674 20729 I godot   : MARK near=4 of=109 r=46
+11-23 20:47:39.831 20674 20729 I godot   : PERF fps=45 draw=86 prim=280966 vram=216.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0

@@ -307,20 +307,37 @@ phase_ui() {
 phase_store() {
 	begin store
 	mkdir -p "$OUT/store"
-	adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1
-	adb -s "$S" shell "run-as $PKG sh -c 'rm -f files/dev_args.txt'" >/dev/null 2>&1
-	adb -s "$S" logcat -c >/dev/null 2>&1
-	local t0; t0=$(python3 -c "import time;print(int(time.time()*1000))")
-	adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
-	local waited=0
-	while [ $waited -lt 40 ]; do
-		sleep 1; waited=$((waited+1))
-		if adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -q "WORLD READY"; then break; fi
-	done
-	local t1; t1=$(python3 -c "import time;print(int(time.time()*1000))")
-	adb -s "$S" logcat -d -s godot:V > "$OUT/store/cold-start.log" 2>/dev/null
-	{ echo "cold start (launch -> WORLD READY): $((t1-t0)) ms over $waited s of polling"
-	  grep -E "VERSION|WORLD READY|SCALING|PERF" "$OUT/store/cold-start.log" | head -6 | sed 's/^/  /'
+	# This phase used to `rm -f files/dev_args.txt` to get a true cold start, which the lane guard
+	# aborted - correctly. With no dev_args the game opens files/save_player.json, the player's own
+	# island, and starts autosaving into it. A cold-start measurement is not worth a real save, so
+	# both cold starts below stay inside the audit lane: one empty, one restored. A genuine
+	# first-install boot is measured by the gate's own check [5], which does hold a `pm clear`.
+	cold_start() { # $1 = devargs, $2 = label
+		# Three bugs lived here. (1) It called devargs(), which writes the args AND launches, then
+		# cleared logcat afterwards - erasing the very boot lines the lane guard needs, so the guard
+		# aborted blaming the lane. (2) The timed launch was a second `monkey`, which does not restart
+		# a live app, so the "cold start" number was the time to resume an already-running game.
+		# (3) Both failures looked like engine problems. Now: write args, clear the log, then
+		# `am start -S`, which stops the package as part of starting it, and time that boot.
+		adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1; sleep 1
+		adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1\" > files/dev_args.txt'" >/dev/null 2>&1
+		adb -s "$S" shell logcat -c >/dev/null 2>&1
+		local t0; t0=$(python3 -c "import time;print(int(time.time()*1000))")
+		adb -s "$S" shell am start -S -n "$PKG/com.godot.game.GodotAppLauncher" >/dev/null 2>&1
+		local waited=0
+		while [ $waited -lt 40 ]; do
+			sleep 1; waited=$((waited+1))
+			if adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -q "WORLD READY"; then break; fi
+			done
+		local t1; t1=$(python3 -c "import time;print(int(time.time()*1000))")
+		adb -s "$S" logcat -d -s godot:V > "$OUT/store/cold-start-$2.log" 2>/dev/null
+		grep -q "SAVE lane=$LANE" "$OUT/store/cold-start-$2.log" \
+			|| { tail -6 "$OUT/store/cold-start-$2.log"; die "cold start $2: engine is not in lane '$LANE'"; }
+		echo "cold start [$2] launch -> WORLD READY: $((t1-t0)) ms (${waited}s of polling)"
+	}
+	{ cold_start "--fresh --lane $LANE" fresh
+	  cold_start "--lane $LANE" restored
+	  grep -E "VERSION|WORLD READY|SCALING|SAVE|PERF" "$OUT/store/cold-start-fresh.log" | head -8 | sed 's/^/  /'
 	  echo "installed APK on device: $(adb -s "$S" shell dumpsys package $PKG | grep -m1 -oE 'codePath=[^ ]*' | tr -d '\r')"
 	  echo "build/game-debug.apk: $(du -h build/game-debug.apk | cut -f1)  ($(stat -f %z build/game-debug.apk) B)"
 	  echo "release AAB (debug-signed, see docs/PLAY-LISTING.md): $(du -h build/*.aab 2>/dev/null | head -1)"
