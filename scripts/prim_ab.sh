@@ -1,0 +1,102 @@
+#!/bin/bash
+# Frame-budget attribution for docs/POLISH-BRIEF.md Phase 1.
+#
+# The brief asks which system the primitives and draw calls actually belong to, and forbids
+# guessing at a look change. The engine already carries per-system A/B switches (--skioff,
+# --wateroff, --grassoff, --shadowoff, --noadjust) and a scripted walk (--demo), so the honest
+# instrument is: same build, same pinned hour, same scripted route, one system hidden per run,
+# and take the median of the engine's own PERF lines. Whatever drops when a system goes away is
+# what that system was costing.
+#
+#   ./scripts/prim_ab.sh                 all six configs
+#   DUR=120 CONFIGS="base grassoff" ./scripts/prim_ab.sh
+#
+# Save-safe by construction: every launch is `--fresh --lane polish`, the run aborts if the
+# engine did not report that lane, and the player's own save md5 is checked before and after.
+set -u
+cd "$(git rev-parse --show-toplevel)"
+S=${DEVICE:-TABLET_SERIAL}
+PKG=com.craftdigital.driftisle
+LANE=${LANE:-polish}
+OUT=${OUT:-docs/evidence/polish}
+ACTIVITY=$PKG/com.godot.game.GodotAppLauncher
+W=build/ab
+DUR=${DUR:-90}
+CONFIGS=${CONFIGS:-"base skioff wateroff grassoff shadowoff noadjust"}
+mkdir -p "$W" "$OUT/ab"
+
+die() { echo "AB ABORT: $1"; exit 1; }
+player_md5() { adb -s "$S" exec-out "run-as $PKG cat files/save_player.json" 2>/dev/null | md5 | tr -d ' '; }
+wake() {
+	adb -s "$S" shell settings put system screen_off_timeout 2147473647 >/dev/null 2>&1
+	adb -s "$S" shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1; sleep 1
+	adb -s "$S" shell wm dismiss-keyguard >/dev/null 2>&1; sleep 1
+}
+
+MD5_PRE=$(player_md5)
+TSV=$OUT/ab/attribution.tsv
+[ -f "$TSV" ] || printf "config\tflags\tfps_med\tfps_min\tdraw_med\tdraw_max\tprim_med\tprim_max\tvram_med\tsamples\n" > "$TSV"
+HDR="# Frame-budget attribution ($S, commit $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty), hour pinned 12.0, scripted --demo route, ${DUR}s per run, medians of the engine PERF line, one system hidden per run)"
+
+run() {
+	local label="$1"; shift
+	local flags="$*"
+	adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1
+	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour 12.0 --demo --abilities $flags\" > files/dev_args.txt'" \
+		|| die "$label: could not write dev args"
+	adb -s "$S" logcat -c >/dev/null 2>&1
+	adb -s "$S" shell am start -S -n "$ACTIVITY" >/dev/null 2>&1 || die "$label: launch failed"
+	wake
+	sleep "$DUR"
+	adb -s "$S" logcat -d -s godot:V > "$W/$label.log" 2>/dev/null
+	grep -q "SAVE lane=$LANE" "$W/$label.log" || die "$label: engine is not in lane '$LANE'"
+	grep -q "CLOCK pinned hour=12.00" "$W/$label.log" || die "$label: clock is not pinned to noon"
+	# Three DEMO_ markers, not one: a route that prints DEMO_START and then stands still (no
+	# gloves, no cloak, so the climb step is a no-op) would otherwise score a parked player and
+	# look like a cheap frame budget.
+	local nd; nd=$(grep -c "DEMO_" "$W/$label.log")
+	[ "$nd" -ge 3 ] || die "$label: only $nd DEMO_ markers, the scripted route never really ran"
+	grep "DEMO_" "$W/$label.log" > "$W/$label.demo.txt" 2>/dev/null
+	local n; n=$(grep -c "PERF " "$W/$label.log")
+	[ "$n" -ge 15 ] || die "$label: only $n PERF samples, too few to take a median"
+	python3 - "$label" "$flags" "$W/$label.log" "$TSV" <<'PY'
+import re, statistics, sys
+label, flags, log, tsv = sys.argv[1:5]
+fps, draw, prim, vram = [], [], [], []
+for ln in open(log, errors="ignore"):
+    m = re.search(r"PERF fps=(\d+) draw=(\d+) prim=(\d+) vram=([\d.]+)", ln)
+    if m:
+        fps.append(int(m.group(1))); draw.append(int(m.group(2)))
+        prim.append(int(m.group(3))); vram.append(float(m.group(4)))
+# The first samples are the load frame and the route has not started yet; drop the first three
+# so a run is compared against the same part of the walk as every other run.
+fps, draw, prim, vram = fps[3:], draw[3:], prim[3:], vram[3:]
+row = [label, flags or "-", str(int(statistics.median(fps))), str(min(fps)),
+       str(int(statistics.median(draw))), str(max(draw)),
+       str(int(statistics.median(prim))), str(max(prim)),
+       "%.1f" % statistics.median(vram), str(len(fps))]
+open(tsv, "a").write("\t".join(row) + "\n")
+print("  %-10s fps %s (min %s)  draw %s (max %s)  prim %s (max %s)  vram %s  n=%d" % tuple(row[:1] + row[2:]))
+PY
+	adb -s "$S" shell "run-as $PKG sh -c 'rm -f files/dev_args.txt'" >/dev/null 2>&1
+	adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1
+}
+
+echo "== prim/draw attribution, lane $LANE, ${DUR}s per config =="
+for c in $CONFIGS; do
+	case "$c" in
+		base)      run base "" ;;
+		skioff)    run skioff "--skioff" ;;
+		wateroff)  run wateroff "--wateroff" ;;
+		grassoff)  run grassoff "--grassoff" ;;
+		shadowoff) run shadowoff "--shadowoff" ;;
+		noadjust)  run noadjust "--noadjust" ;;
+		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust)" ;;
+	esac
+done
+
+MD5_POST=$(player_md5)
+echo "player save md5 pre=$MD5_PRE post=$MD5_POST"
+[ "$MD5_PRE" = "$MD5_POST" ] || die "player save changed during attribution ($MD5_PRE -> $MD5_POST)"
+echo "table: $TSV"
+echo "AB DONE"
