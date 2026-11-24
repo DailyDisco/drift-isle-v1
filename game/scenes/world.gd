@@ -254,6 +254,7 @@ uniform float glow_k = 0.0;
 uniform float mw_k = 0.0;
 uniform float aurora_k = 0.0;
 uniform float aurora_t = 0.0;
+uniform float sky_ramp_exp = 0.45;   // how fast the dome turns from horizon cream to zenith blue
 float h21(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 float n2(vec2 p) {
 	vec2 i = floor(p);
@@ -270,7 +271,7 @@ void sky() {
 	// noon on the TB373FU the day frame sat at 0.867 overhead against 0.904 at the horizon, which
 	// is the direction the day gate wants. An earlier 0.18 pulled the blue down so far the dome
 	// read as one sheet, and the 94.9% clipping that gate caught was the palette, not this curve.
-	vec3 col = mix(horiz_col, top_col, pow(clamp(y, 0.0, 1.0), 0.45));
+	vec3 col = mix(horiz_col, top_col, pow(clamp(y, 0.0, 1.0), sky_ramp_exp));
 	col = mix(col, ground_col, clamp(-y * 2.4, 0.0, 1.0));
 	// A band of light sitting right on the horizon: at night this is what makes the
 	// ramp readable instead of one flat navy sheet.
@@ -329,6 +330,14 @@ const SHAFT_NEAR := 46.0   # a find's light pillar stands this close to you, and
 var _deep_hint := 0.0
 var _aurora_k := 0.0
 var _aurora_target := 0.0
+## Phase 2 row 3: the noon dome is one sheet. On a harbour day frame the top band measures 79 against
+## the low sky's 89 - ten points of sRGB for the whole height of the sky, with the far sea inside that
+## same band - so "three distinct values at noon" is not met by palette alone. Two knobs, each priced
+## against frames on one build rather than asserted: `sky_ramp_exp` pulls the zenith colour down the
+## dome, `zenith_deepen` darkens the noon zenith itself. Both act through day_k, so the dusk and night
+## ramps that the night gate is tuned on come through untouched.
+var sky_ramp_exp := 0.45
+var zenith_deepen := 0.0
 var _aurora_shot := 0.0
 var _ending_view_t := 0.0        # seconds the ending still holds the view on the aurora
 var _ending_dir := Vector3.ZERO
@@ -603,6 +612,17 @@ func _ready() -> void:
 			print("AB fov=%.1f" % rig.cam.fov)
 		else:
 			print("AB fov rig IS NULL - toggle ran too early")
+	var rampi := ua.find("--ramp")
+	if rampi >= 0 and rampi + 1 < ua.size():
+		# Row 3's first lever: the exponent on the horizon-to-zenith ramp. Lower reaches the blue lower
+		# in the dome, which is where the day gate's own zenith box and the noon eye both sit.
+		sky_ramp_exp = float(ua[rampi + 1])
+		print("AB ramp exponent=%.3f (authored 0.450)" % sky_ramp_exp)
+	var vari := ua.find("--zenith")
+	if vari >= 0 and vari + 1 < ua.size():
+		# Row 3's second lever: deepen the noon zenith itself rather than move the ramp.
+		zenith_deepen = float(ua[vari + 1])
+		print("AB zenith deepen=%.2f (0 = authored)" % zenith_deepen)
 	if ua.has("--nofog"):
 		# Phase 2 row 2's third item, and it is a price rather than a feature: the depth haze already
 		# exists and the harbour pass tuned it (fog_sky_affect 0 so the sky keeps its own ramp, density
@@ -2426,6 +2446,10 @@ func _update_daylight() -> void:
 	# still owes a genuinely deeper noon zenith; this records that this one-number attempt is not it.
 	var top := Color(0.030, 0.055, 0.135).lerp(Color(0.16, 0.34, 0.62), day_k)
 	var horiz := Color(0.085, 0.135, 0.255).lerp(Color(0.72, 0.62, 0.47), day_k)
+	# Noon only: deepen the zenith toward itself so the dome carries three readable values - zenith,
+	# mid, horizon - instead of one cream sheet. day_k weights it, so dusk and night keep their ramps.
+	if zenith_deepen > 0.0:
+		top = top.lerp(top * 0.62, zenith_deepen * day_k)
 	# The golden window widened: the old one was centred on elevation 0.10 and only 0.20 wide,
 	# which at a 24-hour clock is barely 80 minutes. Measured at 18.90 the term was already zero,
 	# so dusk arrived with no warmth in it at all.
@@ -2450,6 +2474,7 @@ func _update_daylight() -> void:
 	sky_mat.set_shader_parameter("moon_dir", moon_d)
 	sky_mat.set_shader_parameter("day_k", day_k)
 	sky_mat.set_shader_parameter("moon_k", star_a)
+	sky_mat.set_shader_parameter("sky_ramp_exp", sky_ramp_exp)
 	sky_mat.set_shader_parameter("glow_k", lerpf(1.45, 0.22, day_k) + sunset * 0.30)
 	sky_mat.set_shader_parameter("glow_col", Color(0.20, 0.30, 0.50).lerp(Color(0.62, 0.58, 0.50), day_k).lerp(Color(0.95, 0.52, 0.30), sunset * 0.75))
 	sky_mat.set_shader_parameter("mw_k", clampf(1.0 - day_k * 1.5, 0.0, 1.0) * 0.45)

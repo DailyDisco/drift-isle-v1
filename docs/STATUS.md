@@ -90,7 +90,7 @@ summaries near the top describe the pass they were written in.
 
 **Measured on the tablet:** 56-58 fps in daylight and 57 fps at pinned midnight with the new sky,
 57-60 draw calls at night, 274k-306k primitives, ~208 MB VRAM. Desktop (M1 Max): 45-57 fps at
-1280x720. A/B flags: `--skioff --wateroff --grassoff --cullback --shadowoff --norim --tonemap --novig --nofog --fov --fullres`.
+1280x720. A/B flags: `--skioff --wateroff --grassoff --cullback --shadowoff --norim --tonemap --novig --nofog --fov --ramp --zenith --fullres`.
 
 **Build pipeline:** Godot 4.7.2 + Gradle AAB-capable debug APK (80 MB, arm64-v8a), target SDK 36,
 min SDK 24, app category Game, 16 KB page alignment verified (`zipalign -c -P 16` passes).
@@ -116,7 +116,8 @@ build (EXIT=0, 68 PASS, 2026-11-19, tablet `TABLET_SERIAL`, log `build/verify_it
 checks, 15 the moor, 16 the hollow, 17 the script-error sweep; the list below keeps the wording of
 the run it describes and the numbers come from the newest log.
 
-1. `./scripts/validate.sh` parses every script and proves all discoverables stand on ground.
+1. `./scripts/validate.sh` parses every script, proves all discoverables stand on ground, and boots the
+   world scene once headless so a shader that lives inside a `.gd` string has to compile.
 2. Traversal demo: climb gained **8.2 m**, glide fall rate **2.28 m/s** (free fall would be ~45),
    demo ran to completion.
 3. Clean Gradle APK build (80 MB).
@@ -184,7 +185,11 @@ same build prices it in the attribution table) and `--tonemap linear|reinhard|fi
 `TonemapMode`, printed as `was=/now=` because this engine has no Neutral and a mis-read enum must not pass
 unnoticed). Phase 2 row 2 added `--novig` (the pillar 9 vignette, now disabled by default), `--nofog` (the
 depth haze off, the haze's own floor row) and `--fov <n>` (any vertical FOV on one build, printed as
-`AB fov=`), each with an arm in `scripts/prim_ab.sh`. The build also prints `UPOINT journal=x,y ...` and
+`AB fov=`), each with an arm in `scripts/prim_ab.sh`. Phase 2 row 3 added `--ramp <exponent>` (the sky
+shader's horizon-to-zenith `pow()`, authored 0.450) and `--zenith <0..1>` (darken the noon zenith toward
+itself, weighted by `day_k` so the dusk and night ramps are untouched), also armed in `prim_ab.sh`. Both are
+measured and **not shipped** - at the spawn framing they buy no dome spread at all, and the sea and land
+bands lose about 0.7 points paying for it. The build also prints `UPOINT journal=x,y ...` and
 `TALKPOINT x y`: the HUD is authored in a 1280x720 base space and stretched by Godot, so the only
 reliable tap coordinates are the ones the engine reports (a `wm size` calculation tapped 600 px
 away from the button on the first attempt).

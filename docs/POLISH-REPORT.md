@@ -444,7 +444,9 @@ calls are recorded, not gated. A confirmed miss that two corrections do not reco
 recorded with its numbers rather than nursed.
 
 Status of the five rows: **1 kept**, **2 measured and reverted** (both its look items priced on the
-floor and neither kept: see the row 2 section), 3 to 5 not started. The look item Phase 1 carried in as its own first
+floor and neither kept: see the row 2 section), **3 in progress** (two levers priced and not kept,
+night/moon/stars verified passing on the device, the noon merge handed to row 5: see the row 3
+section), 4 and 5 not started. The look item Phase 1 carried in as its own first
 look item - rocks and small props have never cast, so they read as floating - is still owed, and it is owed
 as a decision, not a default: real cast shadows for the ~90 rock instances, or radial contact decals under
 them. It is not silently folded into row 1, because it is geometry, not an Environment change.
@@ -717,6 +719,98 @@ timed out - so the retuned constants are carried instead by the engine's own lin
 and on the tablet: `VIGNETTE stops=3 offsets=[0.0, 0.66000002622604, 1.0] edge_a=0.12 fill=1` with no script
 error and `WORLD READY`, plus `VALIDATE OK` and 23/23. This is an ad-hoc pass, not suite green: the tablet's
 `scripts/verify_adhoc.sh` is still owed at the Phase 2 exit, and the verifier's V5 bug is owed a fix.
+
+### Row 3 (sky): two levers priced, nothing shipped, and the noon merge turns out not to be the sky's
+
+**In progress at the end of this pass. No look change is shipped by this row; the defaults are the
+authored values and the committed code adds measurement instruments only.** Two things came out of it, one
+about the sky and two about the harness, and the harness ones matter more.
+
+**The gates row 3 owns already pass.** `scripts/verify_adhoc.sh` was run end to end against the committed
+state of row 2 and finished `AD-HOC VERIFICATION PASSED`, `VERIFY_EXIT=0` (battery 37 to 38%, player save
+md5 `8a2544c11f9ec4a3863ddc4eefe863cc` before and after, both saves restored from the device backup). Its
+night-sky step is the one row 3 was going to have to win:
+
+| gate (one tablet frame, clock pinned 24.00, camera pinned at the moon) | measured | floor | verdict |
+| --- | --- | --- | --- |
+| stars in view, engine count | **584 of 2200** | 100+ | pass |
+| star blobs, pixel count (`check_frame night`) | **521** | 100+ | pass |
+| moon blob (`check_frame moon`, `moon_area`) | **725334 px** | present | pass |
+| night ramp (`zenith/horizon` = 0.569/0.502) | **1.13** | 0.75+ | pass |
+| day no-regression, same script | stars 5, glow_k **1.07**, clip 2.7%, fps 60 | ramp 1.00+, no leakage | pass |
+
+So "moon and 100+ stars" is met on the device today and needs no work; it stays on the checklist as
+verified-by-gate rather than open. The day step's `glow_k` here is **1.07** where the harbour pass measures
+**1.02** on the same build: two poses, two numbers, which is the FOV/pose sensitivity row 2 found, confirmed
+by a second instrument.
+
+**What the day gate's boxes actually sample, measured.** `check_frame day` cuts its TOP band from frame y
+5-14.5% and its HOR band from y 52-62%. The capture poses pitch down at the sea, so the horizon line lands
+near the top of the frame: TOP is the near-horizon sky (where the horizon glow lives) and HOR is **sea and
+land, below the horizon**. The labels are misnomers and `glow_k` is really sea-over-sky. A band profile of
+the committed noon frame makes the geometry plain (sRGB mean, frame-height percent):
+
+| frame | y5 | y15 | y25 | y45 | y55 | y80 (land) | dome spread y25-y5 | sky/sea y25-y55 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `p2row2keep/first-day` (spawn view) | 78.6 | 85.2 | 89.3 | 87.3 | 85.9 | 65.6 | **10.7** | **3.4** |
+| `p2row2keep/dock-day` | 71.9 | 81.0 | 88.8 | 87.7 | 86.1 | 65.6 | **16.9** | **2.7** |
+
+**Two levers, one build, priced as frames rather than argued.** Row 3 grew `--ramp <exponent>` (the shader's
+horizon-to-zenith `pow()`, authored 0.45) and `--zenith <0..1>` (darkens the noon zenith toward itself,
+weighted by `day_k` so dusk and night keep their ramps), each with a `prim_ab.sh` arm, both printing their
+own `AB ...` line:
+
+| build | first-day spread | dock-day spread | sea band y55 | day gate (all six frames) |
+| --- | --- | --- | --- | --- |
+| authored (`p2row2keep`) | 10.7 | 16.9 | 85.9 | glow_k 1.02 / 1.15, OK |
+| `--ramp 0.32` | 10.7 | **19.2** | 85.5 | 1.02 / 1.18, OK |
+| `--zenith 0.6` | 10.5 | 17.3 | 85.2 | 1.02 / 1.15, OK |
+| both | 10.5 | **20.0** | 85.1 | 1.02 / 1.19, OK |
+
+Read honestly: the levers are **weak and pose-dependent**. At the dock view they buy +2.3 to +3.1 points of
+dome spread; at the spawn view - the framing the player actually opens on - they buy **nothing**, and they
+take about 0.7 points off the sea and land bands on the way, because `top` feeds the whole ramp. That is the
+same wall row 2 hit from the other side: the noon dome's shape is set by how far up the frame the horizon
+cream reaches, not by the zenith endpoint or the ramp exponent. Neither lever is shipped, and the third one
+that would actually test that - narrowing the horizon glow band itself (the `exp(-((y-horizon_y)*7.0)^2)`
+width in the sky shader) - is the next thing to try, not this pair.
+
+**And the merge the eye reads as "flat noon" is at the sea line, not in the dome.** A vision read of the
+committed spawn frame: "only about two to three clearly distinct tonal values are readable ... sky and sea
+largely merge into one pale value band, separated only by the thin foam line at the shoreline, not by a true
+value contrast." The numbers agree (sky/sea delta 2.7-3.4 points). So "three distinct values at noon" is not
+obtainable from the sky alone; it needs row 5's water to hold its own value against the horizon. That handoff
+is row 5's, and the same read adds a second item for it: with the depth haze off (`p2nofog`) the far water
+keeps its teal and separates *better*, so the haze's colour, not its density, is part of the merge.
+The same read also records that no cloud puffs are visible at this framing at all - the sky reads as a
+featureless gradient - which is checklist row 6's problem, and a framing/coverage problem rather than an
+edge-softness one.
+
+**Two harness bugs, both found because of this row, both fixed.**
+
+1. **A piped gate is not a gate.** `./scripts/validate.sh 2>&1 | tail -1 && ./scripts/build_android.sh 2>&1
+   | tail -1 && adb install ...` reads the exit code of `tail`, so a failing validate *and* a failing build
+   both passed, `install -r` reinstalled the **previous** APK, and the whole first attempt at this row's
+   frames came from a stale build that reproduced the previous metrics to four decimals. It looked exactly
+   like "the switches do nothing", which is the most convincing kind of wrong result. `build_android.sh`
+   already refuses to export an unvalidated tree; it was my invocation that threw that away. Every chained
+   command in this pass now runs the gates bare with `set -o pipefail` and redirects to a log.
+2. **`validate.sh` could not see a broken shader, and said `VALIDATE OK` over a black sky.** A comment added
+   inside the sky shader's GLSL string used `#` instead of `//`; the tokenizer rejected it (`Unknown
+   character #35`), the dome rendered near-black (`zenith` 0.74 to 0.08, star blobs 5 to 44 against the dark,
+   98.7% of the frame's pixels changed), and neither validate stage noticed because neither boots the world
+   scene - the same class of hole this repo already closed for scripts. `validate.sh` now has a third stage
+   that boots the scene headless on `--lane validate` and fails on `SHADER ERROR` / `SCRIPT ERROR` or a
+   missing `WORLD READY`. Proven both ways rather than asserted: with the shader fixed it prints
+   `BOOT OK ... VALIDATE OK` and exits 0; with the bad comment restored it exits **1** and prints the shader
+   error. The headless renderer is the dummy backend, so this catches tokenizer and parse-level shader
+   faults; a GPU-only compile failure would still only show on the tablet.
+
+Voided evidence is not kept: the stale-APK frames and both black-dome frame sets were deleted before this
+commit, and the numbers above come from the rebuilt, reinstalled, switch-verified build (`AB ramp
+exponent=0.320`, `AB zenith deepen=0.60` in the run log, `HARBOUR PASS OK` x3, player save md5 unchanged,
+battery 40-42%). `docs/evidence/polish/{p3ramp32,p3zen6,p3both}` are the surviving twelve stills, all six
+day frames passing `check_frame day`.
 
 ## Phase 3: touch and gamepad
 
