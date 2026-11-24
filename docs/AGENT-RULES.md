@@ -10,6 +10,7 @@ assembled procedurally at load from a fixed seed in `game/scenes/world.gd`.
 | What | Command |
 |---|---|
 | Validate content + parse all scripts | `./scripts/validate.sh` |
+| Self-test the frame-budget tools (no tablet needed) | `python3 scripts/tools_selftest.py` |
 | Build debug APK | `./scripts/build_android.sh` |
 | Install + launch on tablet + screenshot | `./scripts/deploy_tablet.sh` |
 | Play on the Mac (WASD + mouse, F5 saves) | `./scripts/run_desktop.sh` |
