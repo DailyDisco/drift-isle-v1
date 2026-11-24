@@ -344,12 +344,16 @@ The same review reported a faint checkerboard tiling pattern in the shallow wate
 capture is outstanding; it needs a zoomed crop of the near-shore shader before it can be filed
 properly rather than as an observation.
 
-## 7. Gate check [12] renders from the player's own save lane (Medium - open)
+## 7. Gate check [12] renders from the player's own save lane (High - fixed)
 
-`devargs "--hour 12.0"` with no `--lane`, so the day frame is composed on the real profile. It is
-protected only by the backup/restore in the same script - which was broken for the live lane until
-finding 2. Any future hole in that rescue, including an interrupted run, puts real player data at
-risk to produce a pixel measurement. Recommend this check launch `--fresh --lane gate`.
+`devargs "--hour 12.0"` with no `--lane`, so the day frame is composed on the default save lane.
+Corrected mechanism, having now read the whole gate: `pm clear` runs first and a rescue copy is
+held, so the player's *data* was never live in that profile. What the check actually depended on was
+the restore step at the end of the same script, the very step that was silently failing and destroying
+`files/save_player.json` until finding 2 fixed it. So this is a rescue-chain dependency, not a
+live-data bug, and my earlier wording overstated it. Fixed with the safety commit: check [12] now
+launches `--fresh --lane gate`. Checks [13] and [14] deliberately keep the default lane because
+proving residents and settings persist into the real save is the behaviour under test there.
 
 ## 8. `WORLD READY` reports the wrong hour under `--hour` (Low - open)
 

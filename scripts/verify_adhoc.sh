@@ -148,7 +148,11 @@ echo "[12] daytime no-regression: no star leakage, sky still brightens to the ho
 # the pinned dark night frame moved only 1.4-3.6 k px out of 5.4 M: the panel was painting, the
 # scene simply had nothing high-contrast to move. Same 5000 px bar as always, honest backdrop.
 wake
-devargs "--hour 12.0"
+# The pixel judgement below is about the sky, not about anyone's save, so it must not render from
+# the player's own lane. The profile was `pm clear`ed and a rescue is held, so this was never raw
+# data at risk - but one broken restore in that chain and a screenshot check is writing into the
+# player's island (audit finding 7). A disposable lane costs nothing and removes the dependency.
+devargs "--fresh --lane gate --hour 12.0"
 adb -s "$S" logcat -d -s godot:V > "$L.6" 2>/dev/null
 adb -s "$S" exec-out screencap -p > build/tab_day_check.png
 DFPS=$(grep -o 'fps=[0-9]*' "$L.6" | tail -1 | cut -d= -f2)

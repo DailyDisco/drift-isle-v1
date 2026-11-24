@@ -17,7 +17,7 @@ cd "$(git rev-parse --show-toplevel)"
 S=${DEVICE:-TABLET_SERIAL}
 PKG=com.craftdigital.driftisle
 LANE=${LANE:-audit}
-OUT=docs/evidence/audit
+OUT=${OUT:-docs/evidence/audit}   # overridable: the polish goal runs it with OUT=docs/evidence/polish
 W=build/audit
 SAVE_MD5_PRE=""
 mkdir -p "$W"
