@@ -49,6 +49,12 @@ TOP=$(magick "$TMP/blur.png" -crop ${CW}x${BAND}+0+0 +repage -format "%[fx:mean]
 HOR=$(magick "$TMP/blur.png" -gravity South -crop ${CW}x${BAND}+0+0 +repage -format "%[fx:mean]" info:)
 GLOW=$(awk -v a="${HOR:-0}" -v b="${TOP:-0}" 'BEGIN{if(b<=0.0001)b=0.0001; printf "%.2f", a/b}')
 
+# Clipping: the share of the UNBLURRED sky box sitting at or above 95% luminance. The ramp
+# ratio can be satisfied by a frame whose sky is simply blown out - a day frame with both bands
+# pinned at white still reports ~1.00 - so the ratio alone let a 95%-clipped noon frame through
+# the door (docs/QUALITY-AUDIT.md). This is the metric that actually measures what a player sees.
+CLIP=$(magick "$F" -crop ${CW}x${CH}+${X}+${Y} +repage -colorspace Gray -threshold 95% -format "%[fx:mean]" info:)
+
 # Aurora: a green-dominant feature counted off raw RGB, every 4th pixel of a 4x4 box
 # average. Text export, not a histogram: the criterion is per-pixel channel order.
 AUR=-1; AUR_SHARE=-1
@@ -90,7 +96,9 @@ case "$MODE" in
 	     # brighten the top band - device 1.01 / desktop 1.02. Night frames sit at 0.87, so
 	     # the 1.00 floor keeps the day/night separation with the new art in frame.
 	     awk -v g="$GLOW" 'BEGIN{exit !(g>=1.00)}' || ok=0
-	     awk -v s="$STARS" 'BEGIN{exit !(s<=60)}' || ok=0 ;;
+	     awk -v s="$STARS" 'BEGIN{exit !(s<=60)}' || ok=0
+	     # A daytime sky may not be a white sheet: at most 15% of the sky box may clip.
+	     awk -v c="$CLIP" 'BEGIN{exit !(c<=0.15)}' || ok=0 ;;
 	aurora) # A real feature, not a wash. Frames measured at TRUE 0-255 scale (SVG txt
 		        # compliance - an earlier scale-sniffing bug inflated these numbers ~14x on
 		        # frames whose Signature line began with digits): no-aurora night sky 0 px;
@@ -102,7 +110,7 @@ case "$MODE" in
 		      awk -v s="$AUR_SHARE" 'BEGIN{exit !(s>=0 && s<=55)}' || ok=0 ;;
 	*) echo "unknown mode $MODE"; exit 2 ;;
 esac
-echo "FRAMECHECK $MODE stars=$STARS moon_area=$MOON zenith=${TOP} horizon=${HOR} glow_k=$GLOW aur_px=$AUR aur_share=$AUR_SHARE $( [ $ok -eq 1 ] && echo OK || echo FAIL )"
+echo "FRAMECHECK $MODE stars=$STARS moon_area=$MOON zenith=${TOP} horizon=${HOR} glow_k=$GLOW clip=${CLIP} aur_px=$AUR aur_share=$AUR_SHARE $( [ $ok -eq 1 ] && echo OK || echo FAIL )"
 # Exit status is the shell's, not the flag's: 0 = frame passed. (The flag is 1 on pass,
 # so a plain `exit $ok` here inverted the result and would have failed the whole suite.)
 [ $ok -eq 1 ] && exit 0 || exit 1

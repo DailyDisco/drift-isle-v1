@@ -20,14 +20,20 @@ if [ "$U" != "0" ]; then
 	echo "ABORT: this tablet cannot bring a secondary user to the foreground from adb; the isolated lane would run as user 0 anyway. Use the user-0 lane: the script backs the save up out of the profile first and restores it at the end."
 	exit 2
 fi
-SAVEBK="$D/tablet-save-backup.json"
 adb -s "$S" shell am force-stop "$PKG"
-if adb -s "$S" exec-out "run-as $PKG cat files/save.json" > "$SAVEBK" 2>/dev/null && [ -s "$SAVEBK" ] && grep -q '"day"' "$SAVEBK"; then
-	note() { echo "  $1"; }   # (the real note() is defined below; this one only covers the head)
-	echo "  save rescue: $(wc -c < "$SAVEBK") bytes copied to $SAVEBK (md5 $(md5 -q "$SAVEBK"))"
-else
-	rm -f "$SAVEBK"; echo "  save rescue: no save in the profile (nothing to restore later)"
-fi
+# pm clear below deletes the whole app-private files/ dir, so EVERY save the game can write has
+# to leave the device first and come back at the end. The live lane on this build is
+# save_player.json (SaveService.LANE_DEFAULT); the legacy profile save is save.json. Rescuing
+# only save.json meant a verification run deleted the player's real island and left its own test
+# progress in place, with this script reporting "save restored" the whole time.
+for SV in save.json save_player.json; do
+	SB="$D/tablet-save-backup-${SV%.json}.json"
+	if adb -s "$S" exec-out "run-as $PKG cat files/$SV" > "$SB" 2>/dev/null && [ -s "$SB" ] && grep -q '"day"' "$SB"; then
+		echo "  save rescue: $SV $(wc -c < "$SB") bytes -> $SB (md5 $(md5 -q "$SB"))"
+	else
+		rm -f "$SB"; echo "  save rescue: no $SV in the profile (nothing to restore for it)"
+	fi
+done
 L=$D/hermes-verify-driftisle.log; fail=0; note(){ echo "  $1"; }
 # One script error per frame fills the default logcat ring in seconds and the evidence from
 # the checks below scrolls out of it, so give the buffer room to keep the whole run.
@@ -416,17 +422,22 @@ fi
 adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'rm -f files/dev_args.txt'" >/dev/null 2>&1
 note "dev_args cleared; app left installed and pinned to normal time"
 
-# Give the human their island back. pm clear wiped the profile; the save that was in it is
-# only bytes until it is put back, so this is the half of the rescue that counts.
-if [ -f "$SAVEBK" ]; then
-	adb -s "$S" push "$SAVEBK" /data/local/tmp/sv.json >/dev/null 2>&1
-	if adb -s "$S" shell "run-as $PKG sh -c 'cp /data/local/tmp/sv.json files/save.json && md5sum files/save.json'" 2>/dev/null | grep -qi "$(md5 -q "$SAVEBK" | cut -c1-8)"; then
-		note "PASS save restored to the profile (md5 matches $SAVEBK)"
+# Give the human their island back. pm clear wiped the profile; the saves that were in it are
+# only bytes until they are put back, so this is the half of the rescue that counts. Both lanes
+# are restored, and each one is verified by md5: the legacy profile save and the live lane the
+# game actually writes. A run that leaves either one behind has damaged the player's game.
+adb -s "$S" shell am force-stop "$PKG"
+for SV in save.json save_player.json; do
+	SB="$D/tablet-save-backup-${SV%.json}.json"
+	[ -f "$SB" ] || continue
+	adb -s "$S" push "$SB" /data/local/tmp/sv.json >/dev/null 2>&1
+	if adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && cp /data/local/tmp/sv.json files/$SV && md5sum files/$SV'" 2>/dev/null | grep -qi "$(md5 -q "$SB" | cut -c1-8)"; then
+		note "PASS $SV restored to the profile (md5 matches $SB)"
 	else
-		note "FAIL save restore did not verify - the backup is at $SAVEBK, do not launch the game before putting it back"
+		note "FAIL $SV restore did not verify - the backup is at $SB, do not launch the game before putting it back"
 		fail=1
 	fi
 	adb -s "$S" shell rm /data/local/tmp/sv.json >/dev/null 2>&1
-fi
+done
 
 echo; [ $fail -eq 0 ] && echo "AD-HOC VERIFICATION PASSED" || echo "AD-HOC VERIFICATION FAILED"; exit $fail

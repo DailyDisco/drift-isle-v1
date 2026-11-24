@@ -5,7 +5,9 @@ build/
 # Ad-hoc verification artifacts written beside scripts/verify_adhoc.sh
 scripts/hermes-verify-driftisle.log*
 scripts/hermes-verify-driftisle.png
-scripts/tablet-save-backup.json
+# The gate rescues every save lane the profile holds (save.json + the live
+# save_player.json), so the ignore rule has to cover all of their backups, not one filename.
+scripts/tablet-save-backup*.json
 
 # Harbour before/after walk clips stay on disk, not in history: this repo tracks stills and
 # text evidence only (zero video files tracked), and the two takes are ~100 MB together.
