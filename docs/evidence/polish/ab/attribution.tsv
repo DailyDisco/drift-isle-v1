@@ -1,0 +1,7 @@
+config	flags	fps_med	fps_min	draw_med	draw_max	prim_med	prim_max	vram_med	samples
+base	-	60	59	258	274	329582	329584	212.7	38
+skioff	--skioff	60	59	257	274	321902	321904	212.7	37
+wateroff	--wateroff	60	59	256	273	295782	295784	212.7	37
+grassoff	--grassoff	60	57	229	246	184710	184712	212.7	38
+shadowoff	--shadowoff	60	59	158	162	117308	134214	202.7	37
+noadjust	--noadjust	60	58	258	275	329582	329582	212.7	38

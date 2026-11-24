@@ -1,0 +1,2 @@
+config	flags	fps_med	fps_min	draw_med	draw_max	prim_med	prim_max	vram_med	samples
+base	-	60	59	189	190	273406	273408	212.7	38

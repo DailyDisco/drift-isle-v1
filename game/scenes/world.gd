@@ -424,6 +424,8 @@ var glow_mats := []
 var _foliage_cache := {}
 var _demo_t := -1.0
 var _demo_on := false
+var _mm_inst_sum := 0      # instances across every MultiMesh layer, counted at build (dev census)
+var _mm_shadow_inst := 0   # of those, the ones the sun's shadow pass draws a second time
 var _demo_phase := 0
 var _demo_y0 := 0.0
 var _demo_hold := 0.0
@@ -772,6 +774,18 @@ func _build_env() -> void:
 	# form-defining shapes". A smaller disc is physically wrong by 3 degrees and reads as drawn
 	# light, which is what a storybook wants. Same cost, one line.
 	sun.light_angular_distance = 2.0
+	# Frame budget, Phase 1 (POLISH-BRIEF). The engine defaults the shadow range to 100 m spread over
+	# four cascades, which is wider than half the island, so nearly everything on screen is drawn a
+	# second time into the shadow map. The measured A/B prices that pass on its own: 212,274 of the
+	# 329,582 primitives in frame and 100 of 258 draw calls (shadowoff row,
+	# docs/evidence/polish/ab/attribution.tsv - 329,582 -> 117,308 prim, 258 -> 158 draw). Halving the
+	# range takes every caster past 50 m out of all four cascades, and because the same atlas now
+	# covers half the distance what survives is *sharper*, not softer: the range was making the
+	# smudges, not the light disc. fade_start keeps the last 30% a soft fade so nothing pops at the
+	# edge of the range, and blend_splits stays off because blending costs a pass to hide a seam that
+	# the fade already covers.
+	sun.directional_shadow_max_distance = 50.0
+	sun.directional_shadow_fade_start = 0.7
 	add_child(sun)
 
 
@@ -827,6 +841,15 @@ func _build_terrain() -> void:
 	mi.name = "terrain"
 	mi.mesh = st.commit()
 	mi.material_override = Art.vc_mat()
+	# Frame budget, Phase 1, cut 2. The terrain is one mesh of 110 x 110 quads = 24,200 triangles, and
+	# it was casting: four cascades over one 24,200-triangle mesh is the bulk of the 156,098 primitives
+	# the shadow pass still charged after cut 1 (docs/evidence/polish/cut2/ab/attribution.tsv: base
+	# 273,406 primitives against 117,308 with --shadowoff, for only 31 draw calls - a per-cascade cost
+	# only a single big mesh can have). A heightmap this smooth has nothing to shadow but itself, and
+	# the island's depth read comes from the shapes standing on it: the ground still *receives* every
+	# tree, hut and rock shadow, it just stops drawing itself into the shadow map twice over. The water
+	# plane below gets the same treatment for the same reason, with less to argue about.
+	mi.cast_shadow = MeshInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
 
 	var sb := StaticBody3D.new()
@@ -889,6 +912,10 @@ func _build_water() -> void:
 	water_node = MeshInstance3D.new()
 	water_node.mesh = pm
 	water_node.material_override = water_mat
+	# Frame budget, Phase 1, cut 2 (see the terrain above): a flat plane has no silhouette worth
+	# drawing into four shadow cascades, and it still receives the shade of the dock, the jetty posts
+	# and the willows over it.
+	water_node.cast_shadow = MeshInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(water_node)
 
 
@@ -1434,6 +1461,20 @@ func _multi_mesh(mesh: Mesh, mat: Material, spots: Array, y_add: float, shadows:
 			mm.set_instance_custom_data(i, custom[i])
 		if colors.size() == spots.size():
 			mm.set_instance_color(i, colors[i])
+	# DEV census for the frame budget (POLISH-BRIEF Phase 1). Godot culls a MultiMesh as ONE item,
+	# so a layer's cost is whatever it holds whenever it is on screen at all, and a layer with
+	# cast_shadow on is drawn a second time by the sun. Triangles per instance are NOT printed:
+	# 4.7 removed PrimitiveMesh.create_surface() and the surface_get_array_len() pair answers zero
+	# for primitive meshes, so a runtime count is not readable here - an earlier version of this
+	# line printed tris=0 for all 28 layers and taught nothing. The tris-weighted numbers come from
+	# the measured A/B instead (shadowoff: 329,582 -> 117,308 in-frame, draw 258 -> 158).
+	_mm_inst_sum += spots.size()
+	if shadows:
+		_mm_shadow_inst += spots.size()
+	print("MM inst=%d shadow=%d inst_sum=%d shadow_inst=%d mesh=%s h=%s seg=%s rings=%s" % [
+		spots.size(), 1 if shadows else 0, _mm_inst_sum, _mm_shadow_inst,
+		mesh.get_class(), str(mesh.get("height")),
+		str(mesh.get("radial_segments")), str(mesh.get("rings"))])
 	var mmi := MultiMeshInstance3D.new()
 	mmi.multimesh = mm
 	mmi.material_override = mat   # without this every instanced prop renders default grey
@@ -1526,17 +1567,25 @@ func _build_foliage() -> void:
 	var willow: Array = sp.willow
 	# Trunks stay still, canopies sway.
 	# Broadleaf: tapered trunk, three offset canopy blobs at unequal heights.
+	# Frame budget, Phase 1: only the trunk and the largest blob cast. The two smaller blobs sit
+	# inside the silhouette the big one already throws, so their shadow is spent on ground the tree
+	# is already darkening, while the shadow pass charges their triangles again (see the shadowoff
+	# A/B row). 228 of the island's 614 shadow-casting instances are these secondary blobs and the
+	# two upper fir skirts below.
 	_multi_mesh(Art.cyl(0.13, 0.30, 3.0, 6), Art.mat(Color(0.36, 0.25, 0.17)), broad, 1.5, true)
 	var broad_mat := _foliage_mat(Color(0.28, 0.48, 0.24), 0.14)
 	_multi_mesh(Art.sph(1.45, 7, 4), broad_mat, broad, 3.30, true, true, PackedColorArray(), PackedColorArray(), Vector3(0.55, 0.0, 0.35))
-	_multi_mesh(Art.sph(1.05, 6, 4), broad_mat, broad, 4.15, true, true, PackedColorArray(), PackedColorArray(), Vector3(-0.50, 0.0, 0.30))
-	_multi_mesh(Art.sph(0.70, 5, 3), broad_mat, broad, 2.70, true, true, PackedColorArray(), PackedColorArray(), Vector3(0.20, 0.0, -0.60))
+	_multi_mesh(Art.sph(1.05, 6, 4), broad_mat, broad, 4.15, false, true, PackedColorArray(), PackedColorArray(), Vector3(-0.50, 0.0, 0.30))
+	_multi_mesh(Art.sph(0.70, 5, 3), broad_mat, broad, 2.70, false, true, PackedColorArray(), PackedColorArray(), Vector3(0.20, 0.0, -0.60))
 	# Conifer: trunk showing below the lowest skirt, three stacked cones of decreasing radius.
+	# The lowest skirt is what puts shade on the ground under the tree, so it keeps casting; the two
+	# upper skirts are silhouette against sky and their shadow lands inside the patch the first one
+	# already covers.
 	_multi_mesh(Art.cyl(0.13, 0.24, 2.6, 6), Art.mat(Color(0.36, 0.25, 0.17)), fir, 1.3, true)
 	var fir_mat := _foliage_mat(Color(0.13, 0.33, 0.19), 0.10)
 	_multi_mesh(Art.cone(2.1, 3.2, 7), fir_mat, fir, 2.95, true, true)
-	_multi_mesh(Art.cone(1.5, 2.9, 7), fir_mat, fir, 4.75, true, true)
-	_multi_mesh(Art.cone(0.95, 2.5, 7), fir_mat, fir, 6.50, true, true)
+	_multi_mesh(Art.cone(1.5, 2.9, 7), fir_mat, fir, 4.75, false, true)
+	_multi_mesh(Art.cone(0.95, 2.5, 7), fir_mat, fir, 6.50, false, true)
 	# Pollarded willow: short fat trunk, flat wide crown, by the water.
 	_multi_mesh(Art.cyl(0.26, 0.52, 1.7, 7), Art.mat(Color(0.36, 0.25, 0.17)), willow, 0.85, true)
 	var wil_crown := Art.sph(2.5, 8, 5)

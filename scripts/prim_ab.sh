@@ -79,8 +79,9 @@ row = [label, flags or "-", str(int(statistics.median(fps))), str(min(fps)),
        str(int(statistics.median(prim))), str(max(prim)),
        "%.1f" % statistics.median(vram), str(len(fps))]
 open(tsv, "a").write("\t".join(row) + "\n")
-print("  %-10s fps %s (min %s)  draw %s (max %s)  prim %s (max %s)  vram %s  n=%d" % tuple(row[:1] + row[2:]))
+print("  %-10s fps %s/%s  draw %s/%s  prim %s/%s  vram %s  n=%s" % tuple([label] + row[2:]))
 PY
+	[ $? -eq 0 ] || die "$label: the PERF parser failed, so this config contributed no row"
 	adb -s "$S" shell "run-as $PKG sh -c 'rm -f files/dev_args.txt'" >/dev/null 2>&1
 	adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1
 }
