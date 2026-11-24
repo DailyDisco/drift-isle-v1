@@ -1,5 +1,5 @@
-captured 2026-11-23 20:49:03 -0600  device TABLET_SERIAL
-commit 60624f5-dirty
+captured 2026-11-23 20:49:32 -0600  device TABLET_SERIAL
+commit 4285046-dirty
 low_power=0
 AC powered: false
 USB powered: true

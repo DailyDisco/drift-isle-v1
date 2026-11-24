@@ -233,10 +233,16 @@ Device: Lenovo Idea Tab Pro TB373FU, Android 16 / API 36, Mali-G615, serial `TAB
 
 ## Verdict
 
-The build is verifiable and the day look is no longer a white sheet. Two defects found on the way
-were serious enough to stop shipping work on their own: one was destroying the player's save file
-from inside the verification harness, the other was a rendering regression that the gate could not
-describe correctly. Neither was visible in the gate's own summary line.
+Preflight is green (`verify_adhoc.sh` EXIT 0, 70 PASS / 0 FAIL) and every phase in the brief has been
+executed on the target tablet. The game is not shippable for two reasons that predate this audit - no
+release keystore (finding 9) - and one that the audit discovered: **the frame contract is met only
+where the gate looks.** Median 55 fps with 44% of a real 15-minute session under the 55 floor, and a
+first-run boot of 10.4 s against a published "starts in under 10 seconds" requirement.
+
+Two defects found along the way were serious enough to stop shipping work on their own: one was
+destroying the player's save file from inside the verification harness, the other a rendering
+regression the gate described wrongly. Neither was visible in the gate's own summary line - which is
+the pattern running through this whole audit: **the measurement was greener than the game.**
 
 Ranked by consequence, not by age.
 
@@ -252,6 +258,9 @@ Ranked by consequence, not by age.
 | 8 | `WORLD READY` reports the wrong hour under `--hour` | Low, diagnostics | Open |
 | 9 | No release keystore; the existing AAB is debug-signed | Blocker, pre-existing | Unchanged |
 | 13 | First-run boot 10.4 s misses the Play Families under-10 s requirement | High, open | Open |
+| 14 | Free roam below the 55 fps floor in 44% of samples | High, open | Open |
+| 15 | Draw calls spike to 659 (6.6x budget) on one step | Medium, open | Open |
+| 16 | Dialogue unreachable by the automated session probe (0 of 3 taps) | Medium, needs human | Open |
 | 10 | Content gating map: 36 of 125 finds behind abilities | Info, appears deliberate | Recorded |
 | 11 | The audit harness silently skipped four of five phases and exited 0 | Medium, tooling | Fixed in this session |
 | 12 | Harness cold-start phase timed a resume, not a boot, and erased its own evidence | Medium, tooling | Fixed in this session |
@@ -303,14 +312,13 @@ rescued (`save.json` 4015 B `5febc100...`, `save_player.json` 4471 B `a4c22fad..
 restored with matching md5. The player save measured identical before and after the audit work:
 `a4c22fadab8e0b081908f0e26e55242a`.
 
-## 3. Primitive budget exceeded at spawn (High - open)
+## 3. Frame budget is already spent before the player moves (High - open)
 
-`PERF fps=60 draw=96 prim=295212` measured on device at spawn in a fresh lane. The device budget in
-`docs/AGENT-RULES.md` is roughly 230k primitives: this is 28% over at the cheapest camera position
-in the game, before the player walks into trees. Draw calls (96 against ~100) and fps are inside
-budget, so the headroom is being spent on geometry rather than state changes. Not a gate failure
-today because the frame contract holds at 55+ fps; it is the reason a future art addition has
-nowhere to go.
+At spawn in a fresh lane the game reports `PERF fps=60 draw=96 prim=295212` - the ~230k primitive
+budget in `docs/AGENT-RULES.md` is exceeded by 28% at the cheapest camera position in the game, and
+draw calls (96 against ~100) are already at the ceiling. So the headroom is gone before anyone walks
+into a tree, which is the real problem: it is not a spike, it is the baseline. See finding 14 for what
+happens once the player actually moves.
 
 ## 4. The day frame check could not see clipping (Medium - fixed)
 
@@ -411,8 +419,10 @@ scenery). Every region recorded a genuine proximity discovery:
 | lake | `lake_drinking_flats` | -26, 96 | `found=1` | 58 |
 | peak | `peak_wind_grass` | -116, -117 | `found=1` | 56 |
 
-56-59 fps across the island with the new sky, so finding 3 (primitive count) is not yet costing
-frames; the peak is the coldest sample and also the densest region.
+56-59 fps across the island with the new sky. Read these as *static-position* samples: each one is a
+still camera in one region, and every one of them passes. The 15-minute free-roam session (finding 14)
+is the honest frame-rate verdict, and it does not hold that line - I wrote the earlier version of this
+sentence before the session data existed, and it was wrong as a generalisation.
 
 ### Abilities and controls, measured
 
@@ -430,6 +440,43 @@ frames; the peak is the coldest sample and also the densest region.
 
 Eight frames in `docs/evidence/audit/ui/`: `hud-day`, `hud-night`, `journal`, `atlas`, `settings`,
 `dialogue`, `discovery-toast`, and a `phone-2400x1080` aspect-ratio frame.
+
+### 15-minute first-run session (the phase that found the most)
+
+One continuous 15-minute run, `--fresh --lane audit`, recorded (`session/seg1-3.mp4`), engine log
+streamed to `docs/evidence/audit/session/engine.log` (475 `PERF` samples), taps issued at the
+engine-reported UI coordinates.
+
+| measure | value | budget / contract |
+|---|---|---|
+| fps min / median | **41 / 55** | 60 target, 55 gate floor |
+| share of samples under 55 fps | **44.2%** | should be ~0 |
+| share under 50 fps | 18.5% | - |
+| primitives min / median / max | 201,964 / **309,752** / 418,334 | ~230k - over in 99% of samples |
+| draw calls min / median / **max** | 42 / 146 / **659** | ~100 |
+| VRAM | 212.8 MB steady | <250 MB |
+| discoveries | 5 in 15 min: `dock`, `bottle`, `bell`, `wreck`, `hut` | first at +3 s after `WORLD READY` |
+| script / shader errors | **0** | 0 |
+| residents approached | 4 (`maren`, `osric`, `pell`, `nettle`), nearest 3.7 m | talk earshot 4.2 m |
+| dialogue opened by probe taps | **0 of 3 taps**, `TALKPOINT` advertised 84 times | - |
+
+Two things this phase proves positively: the onboarding hook works (a discovery lands 3 seconds after
+spawn, five in fifteen minutes, no errors, no stalls), and the deep-water rule fires naturally during
+free roam (`TRAVERSE deep-block at=(95.74, -0.83, 120.07)`), so the swim boundary is felt, not just
+unit-tested.
+
+The draw-call spike is narrow and reproducible in one step:
+
+```
+PERF fps=51 draw=141 prim=300418 ... pos=96,-1,119
+PERF fps=46 draw=659 prim=400900 ... pos=97,-0,118     <- 4.6x the draw budget, 6.6x on one step
+PERF fps=60 draw=56  prim=304928 ... pos=98,1,115
+```
+
+One step on the sand near the dock and the frame goes from 141 to 659 draw calls, 300k to 401k
+primitives, and back again on the next step. `MARK near=4 of=109 r=46` sits directly above it, so the
+suspect is the proximity-marker pass drawing per-nearby-point geometry rather than batching; that is a
+hypothesis, not a conclusion, and it is the cheapest lead in this audit.
 
 ### Store / cold start
 
@@ -449,6 +496,30 @@ because the harness refuses to trust an engine line it cannot see.
    Rewritten to write args, clear the log, then `am start -S` (stops the package as part of starting
    it) and time that boot, with the lane assertion checked against the boot log it just captured.
 
+## 14. Free roam sits below the frame contract 44% of the time (High - open)
+
+The gate's fps contract (floor 55) is measured at one static harbour camera and passes at 57-60. In a
+15-minute free-roam session the median is 55 and 44.2% of 475 samples are below the floor, minimum 41.
+The contract is therefore being met by the position the gate happens to look at, not by the game. A
+gate that samples one static frame cannot see this, which is why the session phase exists and why its
+numbers, not the gate's, should be quoted as the frame-rate answer.
+
+## 15. Draw calls spike 6.6x over budget on a single step (Medium - open)
+
+Median 146 draw calls against a ~100 budget, peaking at 659 at `pos=97,-0,118` next to the dock and
+returning to 56 one step later. See the session section for the three-line trace. Leads: the
+proximity-marker pass (`MARK near=4 of=109`) and whatever it instantiates per nearby point.
+
+## 16. Dialogue is not verifiable by the automated session probe (Medium - open)
+
+Over 15 minutes the engine advertised the talk button 84 times and the player walked to within 3.7 m of
+four residents - inside the 4.2 m earshot - yet three probe taps at the reported coordinate produced no
+`TALK press` at all, while the same tap in the controls phase (player teleported into earshot) advanced
+`res_maren` through its lines. Either the tap is ignored while the walk-drag is live, or the session
+probe's tap timing is wrong. Not closable automatically: a human has to walk up to someone once. Worth
+the 30 seconds, because the resident/story layer is the heart of this game and a dead tap on the talk
+button would be the worst kind of bug to ship.
+
 ## Baselines recorded from code, now checked against device measurements
 
 Coyote time: none. Jump: 0.68 s apex, 1.40 m. Walk: 4.6 m/s. Talk earshot: 4.2 m. Autosave: 0.5 s.
@@ -466,10 +537,22 @@ Atlas reveal radius 26.0 every 0.15 s. Creature discovery radius 3.0.
 - `build/pal-h12.png`, `build/br-head1.png` - device noon frames before and after the grade pull.
 - `docs/evidence/audit/{state,regions,controls,ui,store,session}/` - the audit harness output: per-region frame, mp4, fps sample and engine log; per-control mp4 and log; the eight UI frames.
 
-## Not yet executed
+## Coverage, and what this audit did not establish
 
-The device phases the brief asks for are still to run, and this audit does not claim them: the
-five-region walk with one discovery each, the four abilities, the controls and physics measurements,
-the UI touch-target pass, the 15-minute continuous first-run session, and the cold-start and battery
-store checks. `scripts/audit_probe.sh` runs them save-safely; results will be appended as
-`docs/evidence/audit/phases/` fills in.
+Executed on the TB373FU: preflight gate (green), device state, all five regions with a real discovery
+each, climb and glide, the snorkel rule both directions, walk/run/jump/camera/talk, the 15-minute
+continuous first run, UI frames including a 2400x1080 phone aspect, cold start, packaging and store
+artefacts. Every phase asserted `SAVE lane=audit` and re-read the player save; it measured
+`a4c22fadab8e0b081908f0e26e55242a` unchanged throughout.
+
+Not established, honestly:
+- **Touch-target sizing in physical units.** The probe taps engine-reported coordinates, which proves
+  reachability, not that a target is 9 mm wide; findings on button size need a measurement pass.
+- **Whether the session talk taps failing is a game bug or a probe bug** (finding 16). One minute with
+  a human finger closes it.
+- **Battery drain per hour.** The tablet ran unplugged from 29% during the phases; the harness records
+  level but not a per-hour rate over a controlled interval.
+- **First-install behaviour.** Deliberately not probed: it requires `pm clear`, which is the gate's
+  job because the gate holds a save rescue.
+- Nothing here was measured on a second device or a cheap tablet, which is what the Families contract
+  actually asks about.
