@@ -110,4 +110,8 @@ for arg in sys.argv[1:]:
     if "#" in path:
         path, sec = path.split("#", 1)
         tail, label = int(sec), label + "<%ss" % sec
-    report(label, window(open(path, errors="replace").read(), tail))
+    try:
+        with open(path, errors="replace") as fh:
+            report(label, window(fh.read(), tail))
+    except BrokenPipeError:
+        sys.exit(0)  # a reader such as `head` stopped reading; not our problem
