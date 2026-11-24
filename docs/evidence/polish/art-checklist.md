@@ -29,7 +29,7 @@ Verification vocabulary used below:
 | 9 | Water: depth gradient, shoreline foam, wet sand, glints, no visible near/far seam; far sea blends into horizon fog | ART-DIRECTION pillar 6 | `frame` shoreline close-up and a sea-level look; `vision` on the seam band | open |
 | 10 | Character: readable silhouette, friendly face, hair or hat, scarf or cloak, warm outfit, rim light | ART-DIRECTION pillar 7 | `frame` character close-up, day and dusk | open |
 | 11 | UI: parchment map with ink lines, terrain, discovery icons, player marker; smaller soft buttons; stamina integrated; journal on paper | ART-DIRECTION pillar 8 | `frame` journal + atlas open; `compare` against the pre-pass frames | open |
-| 12 | Camera: slightly lower FOV, gentle vignette and depth haze, framing that shows character and landscape | ART-DIRECTION pillar 9 | `frame` default gameplay framing; `vision` for the vignette | open |
+| 12 | Camera: slightly lower FOV, gentle vignette and depth haze, framing that shows character and landscape | ART-DIRECTION pillar 9 | `frame` default gameplay framing; `vision` for the vignette | partial: haze measured free (`haze1/ab`, `p2nofog/`); FOV 56 framed and priced but blocked by the day gate's FOV-dependent box (`p2fov62/` vs `p2row2b/`, glow_k 0.99); vignette measured out at 12-33 pts under-55 (`p2row2novigsession`) |
 | 13 | No black outlines or hard cel bands | ART-DIRECTION anti-goal | `vision` on any silhouette edge at 100% | open |
 | 14 | No giant anime eyes or full chibi | ART-DIRECTION anti-goal | `frame` character close-up | open |
 | 15 | No neon, grimdark, photoreal or high-contrast epic lighting | ART-DIRECTION anti-goal | `check_frame day` clip fraction + `frame` all three hours | open |

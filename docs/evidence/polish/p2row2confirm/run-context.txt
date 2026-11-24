@@ -1,0 +1,25 @@
+BATTERY_START=  level: 34
+phase session: lane=polishp2row2c save md5 8a2544c11f9ec4a3863ddc4eefe863cc
+-- session segment 1 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/p2row2confirm/session/seg1.mp4 59059439 B / 120s
+  tapped TALK at 1656,1219
+-- session segment 2 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/p2row2confirm/session/seg2.mp4 60665792 B / 120s
+  tapped TALK at 1656,1219
+-- session segment 3 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/p2row2confirm/session/seg3.mp4 57819908 B / 120s
+  tapped TALK at 1656,1219
+-- session: 518s more play, no recording
+./scripts/audit_probe.sh: line 237: 34320 Terminated: 15          ( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2> /dev/null )
+session start epoch 1795548376
+first FOUND   : 11-24 13:26:20.252 I/godot   ( 3656): FOUND dock total=1/125
+first NPC open: none
+first NPC met : none
+found total   : found=37
+wall minutes  : 15
+  11-24 13:25:59.860 I/godot   ( 3656): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-24 13:26:04.540 I/godot   ( 3656): UPOINT journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575 scale=2.300
+  player save md5 unchanged (8a2544c11f9ec4a3863ddc4eefe863cc)
+phase session done
+PROBE_EXIT=0
+BATTERY_END=  level: 34

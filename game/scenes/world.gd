@@ -585,6 +585,32 @@ func _ready() -> void:
 		# attribution table. Art.set_rim walks the material cache, so it works after the build.
 		Art.set_rim(false)
 		print("AB norim rimmed=%d" % Art._mats.size())
+	if ua.has("--novig"):
+		# Phase 2 row 2. The vignette is one full-resolution blended quad, which is fill, which is the
+		# one quantity PERF does not report - so it gets the same treatment as the rim: hide it on the
+		# same build and read the difference.
+		if ui != null and ui.vignette != null:
+			ui.vignette.visible = false
+			print("AB novig")
+		else:
+			print("AB novig vignette absent (VIGNETTE_ENABLED is false, so this build already ships none)")
+	var fovi := ua.find("--fov")
+	if fovi >= 0 and fovi + 1 < ua.size():
+		# Framing has to be comparable without a rebuild, the same reason --tonemap exists: two frames
+		# from two builds differ by more than the framing. Camera3D.fov is vertical.
+		if rig != null and rig.cam != null:
+			rig.cam.fov = float(ua[fovi + 1])
+			print("AB fov=%.1f" % rig.cam.fov)
+		else:
+			print("AB fov rig IS NULL - toggle ran too early")
+	if ua.has("--nofog"):
+		# Phase 2 row 2's third item, and it is a price rather than a feature: the depth haze already
+		# exists and the harbour pass tuned it (fog_sky_affect 0 so the sky keeps its own ramp, density
+		# lerped by day_k, colour keyed to the horizon). So this row's duty is to record what that haze
+		# costs on the floor, the same service `--skioff` is for row 3, and to leave the tuning alone
+		# unless a frame says otherwise.
+		env.fog_enabled = false
+		print("AB nofog fog_enabled=%s" % str(env.fog_enabled))
 	var tmi := ua.find("--tonemap")
 	if tmi >= 0 and tmi + 1 < ua.size():
 		# The day frame clips at the sea and the horizon (docs/evidence/polish/p2before), and the
@@ -2391,6 +2417,13 @@ func _update_daylight() -> void:
 	# whole lower dome - and the far sea, which reflects sky_col - as a sheet. That is the blowout
 	# the day gate caught (94.9% of the sky box clipping), not the sun and not the grade. These are
 	# real pastels now: cream that still reads brighter than a blue that actually reads blue.
+	# Deepened at Phase 2 row 2's exit and then given back (0.16, 0.34, 0.62 -> 0.138, 0.29, 0.53 -> back).
+	# It was pulled forward to repair the day gate after the vignette was measured out: at the narrower FOV
+	# the gate's frame-relative zenith box sat on a creamier slice of the dome and the ramp read 0.99
+	# against its 1.00 floor. Measured leverage of this endpoint on that box: 0.8627 -> 0.8590, about
+	# 0.4%, because the box sits low in the dome where the horizon cream still dominates. So the endpoint
+	# is not the lever, and the box's problem is the FOV, not the palette: the FOV went back instead. Row 3
+	# still owes a genuinely deeper noon zenith; this records that this one-number attempt is not it.
 	var top := Color(0.030, 0.055, 0.135).lerp(Color(0.16, 0.34, 0.62), day_k)
 	var horiz := Color(0.085, 0.135, 0.255).lerp(Color(0.72, 0.62, 0.47), day_k)
 	# The golden window widened: the old one was centred on elevation 0.10 and only 0.20 wide,

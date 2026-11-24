@@ -10,6 +10,17 @@ var _reduced_motion := false
 var world
 var pad: Control
 var root: Control
+var vignette: TextureRect      # pillar 9's gentle vignette; `--novig` hides it to price itself
+const VIGNETTE_ENABLED := false  # Phase 2 row 2 measured it out, not in. One blended quad at panel
+                                 # resolution costs the frame 12 to 33 points of under-55 on this GPU
+                                 # (same build, same route, `--novig` session 12.0% against 23.9% and
+                                 # 45.0% with it on, in-water share held at ~35% across all three).
+                                 # The look is kept as code because pillar 9 still asks for it and
+                                 # Phase 4 is the pass that may find somewhere cheaper to put it.
+const VIG_EDGE_A := 0.12       # alpha at the frame edge and corners. The first tuning was 0.16 and the
+                               # tablet read of it (Phase 2 row 2, docs/POLISH-REPORT.md) measured -13% at
+                               # the top edge against -0.7% at the centre and called the top band muddy
+                               # over the HUD safe area, so the falloff starts later and lands softer.
 var joy_center := Vector2.ZERO
 var joy_pos := Vector2.ZERO
 var joy_id := -1
@@ -83,6 +94,10 @@ func setup(w) -> void:
 	root.theme = th
 	add_child(root)
 
+	# Before `pad`, on purpose: see _build_vignette.
+	if VIGNETTE_ENABLED:
+		_build_vignette()
+
 	pad = Control.new()
 	pad.set_anchors_preset(Control.PRESET_FULL_RECT)
 	pad.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -93,6 +108,43 @@ func setup(w) -> void:
 	_build_hud()
 	_build_fullmap()
 	_build_journal()
+
+
+func _build_vignette() -> void:
+	# Pillar 9's gentle vignette (docs/ART-DIRECTION.md). The Mobile renderer has no vignette control
+	# and the adjustment pass has no such property - adjustment_enabled/brightness/contrast/saturation/
+	# color_correction is the whole set, and Phase 1 already learned the hard way that guessing a second
+	# one aborts the build - so it is one screen-sized quad under the whole HUD instead of a post pass.
+	# It is added BEFORE `pad` so it can neither eat a tap (every HUD coordinate in this repo is sacred)
+	# nor dim the joystick, the buttons or the text, all of which draw over it.
+	# The cost is fill: one blended quad at panel resolution, 2944x1840, on a GPU where the frame's worst
+	# hotspot is fill at the waterline. So it is priced like a cut and not like an opinion: `--novig`
+	# feeds scripts/prim_ab.sh, and the 15-minute session is the pixel-bearing half of the answer.
+	# The Gradient trap: assigning `colors` resizes `offsets` to match, so a three-stop gradient written
+	# colours-then-offsets quietly becomes a two-stop one. Offsets first, then colours.
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.66, 1.0])
+	g.colors = PackedColorArray([
+		Color(0.10, 0.06, 0.04, 0.0),
+		Color(0.10, 0.06, 0.04, 0.02),
+		Color(0.10, 0.06, 0.04, VIG_EDGE_A),
+	])
+	var tex := GradientTexture2D.new()
+	tex.gradient = g
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(0.5, 1.0)
+	tex.width = 256    # 1.6:1, the panel's own aspect, so the radial falloff is an ellipse that
+	tex.height = 160   # matches the screen instead of a circle stretched across it
+	vignette = TextureRect.new()
+	vignette.texture = tex
+	vignette.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	vignette.stretch_mode = TextureRect.STRETCH_SCALE
+	vignette.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.add_child(vignette)
+	print("VIGNETTE stops=%d offsets=%s edge_a=%.2f fill=%d" % [
+		g.colors.size(), str(g.offsets), VIG_EDGE_A, int(tex.fill)])
 
 
 func _build_hud() -> void:

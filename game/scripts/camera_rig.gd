@@ -8,6 +8,14 @@ var pitch := 0.30
 var dist := 10.0
 
 var cam: Camera3D
+const BASE_FOV := 62.0   # ART-DIRECTION pillar 9 asks for a lower FOV, and 56.0 was built, framed and
+                         # priced (docs/POLISH-REPORT.md row 2: tighter composition, draw medians 145 ->
+                         # 133, no session cost) but then reverted: at 56 the day frame's own gate falls to
+                         # glow_k 0.99 (floor 1.00), because `check_frame` samples a frame-relative box and
+                         # a narrower FOV moves that box to a lower, creamier slice of the dome. The only
+                         # honest levers left were the noon horizon glow (the historic washout) or an
+                         # overlay (measured at 12-33 points of frame rate), so the framing gain waits for
+                         # the gate question to be settled. `--fov 56` reproduces the experiment on any build.
 var _yaw_s := 0.0
 var _pitch_s := 0.30
 var _idle := 99.0
@@ -16,7 +24,7 @@ var _reduced := false
 
 func _ready() -> void:
 	cam = Camera3D.new()
-	cam.fov = 62.0
+	cam.fov = BASE_FOV
 	cam.current = true
 	add_child(cam)
 	_yaw_s = yaw

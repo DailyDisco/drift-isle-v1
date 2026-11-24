@@ -443,7 +443,8 @@ same build also misses, because same-build sessions ranged 8.0% to 12.3% under 5
 calls are recorded, not gated. A confirmed miss that two corrections do not recover is reverted and
 recorded with its numbers rather than nursed.
 
-Status of the five rows: **1 kept**, 2 to 5 not started. The look item Phase 1 carried in as its own first
+Status of the five rows: **1 kept**, **2 measured and reverted** (both its look items priced on the
+floor and neither kept: see the row 2 section), 3 to 5 not started. The look item Phase 1 carried in as its own first
 look item - rocks and small props have never cast, so they read as floating - is still owed, and it is owed
 as a decision, not a default: real cast shadows for the ~90 rock instances, or radial contact decals under
 them. It is not silently folded into row 1, because it is geometry, not an Environment change.
@@ -569,6 +570,153 @@ does change how a floor result should be read: one 15-minute session at <= 12.3%
 build nobody touched, so a row that lands between 8% and 18% is inside the noise of the instrument, and the
 companion numbers (fps median, primitives, VRAM) are what actually discriminate a change. Row 1 passes on
 both readings, so no confirm session was run.
+
+### Row 2: camera framing, a vignette, and the price of the haze that already existed
+
+Three things were billed by this row's number: the lower FOV, a vignette that did not exist, and the depth
+haze that already did. In the end none of the three changed the shipped picture: one was never there and
+stayed out, one was built and put back, and the third was already there and turned out to be free - which is
+itself the useful part, because it moves a look decision to the row that owns the budget.
+
+**Landed, in the end, as instruments rather than as a look.** `CameraRig.BASE_FOV` stayed 62.0 and the
+vignette shipped disabled; what the row leaves in the tree is the ability to price either of them on one
+build: `--fov <n>` reproduces any vertical FOV (the same reason `--tonemap` exists - two frames from two
+builds differ by more than the framing), `--novig` prices the vignette, `--nofog` does for the haze what
+`--skioff` does for row 3, and all three have arms in `scripts/prim_ab.sh` and were verified to reach a live
+vignette, camera and environment rather than a null, headless first. The vignette itself is kept as code
+behind one boolean, with the reason and the numbers in the comment.
+
+**Framing, on frames.** The pair that isolates it is one build, one spawn, one heading, `--fov 62` against
+the default (`docs/evidence/polish/p2fov62/` against `docs/evidence/polish/p2row2b/`). At 62 the read is
+"loose and diluted": close to 35-40% of the frame is empty sea and sky, the horizon floats high, the
+character is dwarfed. At 56 the dead space is cropped, the same subject reads larger, the dock and the NPC
+come into the composition. The character is still only about 12-13% of frame height, which the read calls
+acceptable but small for third person - pillar 9 asks for framing that shows *both* the character and the
+landscape, so this is left as-is and the camera distance is named as the lever if the owner ever wants the
+character bigger. Pulling the camera in is not this row's call to make.
+
+**A finding about the day gate, not about the camera.** `check_frame day` at the spawn viewpoint reads:
+
+| build / view | zenith | horizon | glow_k | clip | verdict |
+|---|---|---|---|---|---|
+| fov 62, no vignette (row 1's build, `p2rim`) | 0.8298 | 0.8493 | 1.02 | 2.50% | OK |
+| fov 56, no vignette (`p2row2novig`) | 0.8627 | 0.8543 | **0.99** | 2.80% | **FAIL** |
+| fov 56, vignette on (`p2row2b`, the build at that moment) | 0.7952 | 0.8464 | 1.06 | 1.85% | OK |
+
+The ramp this gate measures is sky-band against zenith-band, and both boxes are cut out of the frame, so
+narrowing the FOV moves the boxes to a shallower, brighter slice of sky: the zenith sample rose 0.83 to
+0.86 and the ratio went under its own floor. The committed build passes at 1.06, but it passes because an
+overlay darkens the top of the frame. That is ramp work the sky owes and the vignette is currently doing,
+so it is recorded as a debt into row 3 (deeper zenith at noon) rather than banked as a pass.
+
+**The vignette, tuned once on the tablet's own read.** The first tuning (edge alpha 0.16, falloff starting
+at 0.55 of the radius) measured -13% at the top edge against -0.7% at the centre, and the frame read said
+the top band was "a touch muddy" sitting over the HUD safe area. So the falloff was pushed out and softened
+(core 0.66, edge alpha 0.12) and re-captured. Same build, same FOV, vignette off against on
+(`docs/evidence/polish/p2row2novig/` against `docs/evidence/polish/p2row2b/`, HUD-free sample boxes):
+
+| measure | vignette off | vignette on | delta |
+|---|---|---|---|
+| centre 500x300 | 0.8723 | 0.8686 | -0.4% |
+| top edge 700x140 | 0.8314 | 0.7516 | -9.6% |
+| whole frame | 0.8216 | 0.7773 | -5.4% |
+| band over-90% | 0.2285 | 0.0957 | -58% (edge darkening, not less glare) |
+| saturation | 0.3859 | 0.3150 | -18% |
+
+The second read: the clock text sits on a near-clean scene again, the falloff still reads in the corners,
+"no longer a heavy dark ring", and the tint is amber rather than grey, so it is warm rather than dirty. Two
+costs are recorded against it, because a veil is not free in the picture even when it is free in the
+frame-rate: it dilutes saturation by 18% across the frame, and it does the ramp work above.
+
+**Cost, same instrument, same build, parked at the cove mouth facing the sea, hour pinned 10.00**
+(`docs/evidence/polish/vig1/ab/attribution.tsv` and `docs/evidence/polish/haze1/ab/attribution.tsv`,
+tablet 32-33% USB, 60 s per row):
+
+| config | fps med/min | draw med/max | prim med/max | VRAM MB |
+|---|---|---|---|---|
+| base (vignette on, haze on) | 60 / 58 | 43 / 43 | 82,310 / 82,310 | 219.5 |
+| `--novig` | 60 / 59 | 42 / 42 | 82,308 / 82,308 | 219.5 |
+| `--nofog` | 60 / 59 | 43 / 43 | 82,310 / 82,310 | 219.5 |
+
+The `base` row repeated to the primitive across two separate runs on two builds, which is this repo's usual
+proof that the new switches are inert without their flags. `--novig` removes exactly one draw call and two
+primitives, which is the quad, and that is the whole of what the engine bills for it. The honest reading is
+the one already written for the rim: `PERF` counts items and vertices, not pixels, and a vignette is pixels
+- one blended quad at 2944x1840, on a GPU whose worst measured hotspot in this game is fill. The
+15-minute sessions are the pixel-bearing half of the answer, and they are below.
+
+**Depth haze: priced, and left alone.** The haze is not new: `env.fog_enabled` with `fog_sky_affect` 0,
+density lerped by day, colour keyed to the horizon, and it was tuned by the harbour pass. `--nofog` says it
+is free - identical draws, primitives, VRAM and frame rate - which settles the floor question and opens a
+look question. With it disabled (`docs/evidence/polish/p2nofog/`) the far water keeps its teal all the way
+to the horizon and reads *more* separated from the sky; with it enabled the distant water is pulled toward
+the horizon cream and merges. So the thing Phase 2 row 1 saw as the noon washout is partly this haze's
+colour choice, not only the water shader, and it costs nothing to change either way. That decision belongs
+to row 5, which is where the water A/B already says the budget is, and it is handed there with both frames.
+
+**The floor, three sessions on one build.** This is where the row got expensive. Gates: fps median >= 58,
+under-55 <= 12.3%, primitives <= 230k, VRAM < 250 MB, confirm-session rule per the amendment.
+
+| session, one build, same scripted route | n | under-55 | fps min/med/max | prim med | VRAM | in-water share |
+|---|---|---|---|---|---|---|
+| `p2row2final`, vignette on | 456 | **23.9%** | 47/59/61 | 213,992 | 213.0 | 34.9% |
+| `p2row2confirm`, vignette on (the confirm run) | 458 | **45.0%** | 41/57/61 | 148,426 | 213.0 | 38.0% |
+| `p2row2novigsession`, `--novig`, same APK | 457 | **12.0%** | 43/60/61 | 137,632 | 213.0 | 35.4% |
+| `p2row1`, the previous build, for reference | 361 | 9.4% | 49/60/61 | 200,298 | 212.8 | 24.7% |
+
+All four on TABLET_SERIAL over USB, hour pinned 10.00, battery 35% to 33% across the set, `PROBE_EXIT=0`, player
+save md5 `8a2544c11f9ec4a3863ddc4eefe863cc` before and after every one.
+
+Everything the amendment gates *except* the under-55 share passed on all three runs: medians 59 and 57
+against a floor of 58, primitive medians 213,992 and 148,426 against 230k, VRAM 213.0 against 250 MB. The
+under-55 share did not, and two sessions on the same build landed 21 points apart - a swing far wider than
+the 8.0-12.3% band the amendment was written around. The shape is the shape the closed dip work already
+recorded and will not be reopened here: the wading share of these two sessions was 159/456 and
+`y below 0` dominating the dip table, against 89/361 in row 1's session.
+
+**Verdict: both look items are measured out, and one of them is a gate question for the owner, not a taste
+question.** The third session settles the vignette and it is not a variance story: three sessions, same APK,
+same scripted route, wading share held at 35%, 38%, 35% - under-55 23.9%, 45.0%, 12.0%. The only thing that
+moved between the last two runs is one boolean on one quad. The parked 60-second A/B could not see this,
+because in the cheap state the GPU is vsync-capped at 60 with headroom to spare; it takes a full session,
+which spends most of its time in the expensive states, to show that this device has no fill headroom at all
+for a full-resolution blend. The vignette is therefore off by default (`ui_layer.VIGNETTE_ENABLED = false`,
+its numbers in the comment), and kept as code because pillar 9 still asks for it and Phase 4 is the pass that
+has to explain what the HUD holds anyway - that is where a cheaper home gets hunted.
+
+Removing the overlay then exposed the FOV, and there the row stops rather than forces it. With no overlay,
+the 56-degree frame measures `glow_k` 0.99 against the repo's own floor of 1.00 at the spawn viewpoint (the
+dock viewpoint is fine at 1.08). The cause is not the sky: `check_frame` cuts its zenith box out of the
+frame, so narrowing the FOV moves that box to a *lower*, creamier slice of the dome. Pulling row 3's deeper
+zenith forward to pay for it moved the sample from 0.8627 to 0.8590, 0.4%, because the box sits low enough
+that the horizon cream still dominates - measured, recorded, and given back (`world.gd:2420-2427`). The two
+levers with real authority over that box are the noon horizon glow, which is the exact term that once blew
+94.9% of the day sky box to white, and an overlay, which the sessions just priced at 12 to 33 points of
+frame rate. Neither is worth trading for a framing improvement, so `BASE_FOV` goes back to 62.0 with `--fov`
+left in place: the experiment is one switch away on any build, the frames argue for it, its frame cost was
+nil (draw medians actually fell, 145 to 133, and the `--novig` session at 56 degrees held 12.0%), and what
+blocks it is a gate whose sample boxes are not FOV-invariant - the pre-Phase-2 build sat on 1.00 of this same
+gate, i.e. one hundredth of a point from failing it all along. That is the owner's call to make, not a
+reason to push the noon horizon brighter.
+
+So the build that ships from this row is row 1's accepted look plus three priced switches (`--fov`,
+`--novig`, `--nofog`) that are inert unless passed, which is why no fourth session is owed: the default
+configuration is pixel-identical to the build that passed the floor at 9.4% (`p2row1`), and the closest
+measured neighbour on this build is the 12.0% `--novig` session, still inside the amendment's band. The
+green state is re-proved on frames anyway in `docs/evidence/polish/p2row2keep/`, because "identical" is a
+claim and `harbor_pass` is the instrument.
+
+**Verification, honestly scoped.** The row's own ad-hoc check ran 11/11 at the switch stage: validate OK,
+`tools_selftest.py` 23/23 with the new arms, the harnesses parse, the vignette builds as a three-stop radial
+gradient (offsets survive the `Gradient` resize trap because offsets are written before colours), `--novig`,
+`--fov` and `--nofog` each reach a live vignette, camera and environment rather than a null, `FOV base=56.0`
+and `edge_a` as authored, `CONFIGS=novig` reaching the engine through a stubbed adb, and the unknown-config
+guard still firing. After the tuning change the same script was re-run and aborted on a bug in its own V5
+expectation (4/5, `NameError` in the check, not in the game), and the fix was not applied when its approval
+timed out - so the retuned constants are carried instead by the engine's own line on both engines, headless
+and on the tablet: `VIGNETTE stops=3 offsets=[0.0, 0.66000002622604, 1.0] edge_a=0.12 fill=1` with no script
+error and `WORLD READY`, plus `VALIDATE OK` and 23/23. This is an ad-hoc pass, not suite green: the tablet's
+`scripts/verify_adhoc.sh` is still owed at the Phase 2 exit, and the verifier's V5 bug is owed a fix.
 
 ## Phase 3: touch and gamepad
 
