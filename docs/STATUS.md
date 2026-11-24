@@ -90,7 +90,7 @@ summaries near the top describe the pass they were written in.
 
 **Measured on the tablet:** 56-58 fps in daylight and 57 fps at pinned midnight with the new sky,
 57-60 draw calls at night, 274k-306k primitives, ~208 MB VRAM. Desktop (M1 Max): 45-57 fps at
-1280x720. A/B flags: `--skioff --wateroff --grassoff --cullback --shadowoff --fullres`.
+1280x720. A/B flags: `--skioff --wateroff --grassoff --cullback --shadowoff --norim --tonemap --fullres`.
 
 **Build pipeline:** Godot 4.7.2 + Gradle AAB-capable debug APK (80 MB, arm64-v8a), target SDK 36,
 min SDK 24, app category Game, 16 KB page alignment verified (`zipalign -c -P 16` passes).
@@ -179,7 +179,10 @@ adb -s TABLET_SERIAL shell "run-as com.craftdigital.driftisle sh -c 'echo \"--lo
 
 `--npc N` stands you next to resident N, `--talk` opens their conversation and leaves it up,
 `--meetall` drives every resident through the real conversation path, `--journal` opens the Field
-Journal, and `--lookmoon` frames the moon. The build also prints `UPOINT journal=x,y ...` and
+Journal, and `--lookmoon` frames the moon. The look pass added `--norim` (pillar 2's rim light off, so the
+same build prices it in the attribution table) and `--tonemap linear|reinhard|filmic|aces|agx` (the engine's
+`TonemapMode`, printed as `was=/now=` because this engine has no Neutral and a mis-read enum must not pass
+unnoticed). The build also prints `UPOINT journal=x,y ...` and
 `TALKPOINT x y`: the HUD is authored in a 1280x720 base space and stretched by Godot, so the only
 reliable tap coordinates are the ones the engine reports (a `wm size` calculation tapped 600 px
 away from the button on the first attempt).

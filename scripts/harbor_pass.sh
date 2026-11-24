@@ -151,10 +151,14 @@ note "PASS lane probe: this build honours --lane, so no run below can reach the 
 
 if [ "$MODE" = all ] || [ "$MODE" = frames ]; then
 	echo "[frames] same spot, day and dusk, fresh save each launch"
-	shot first-day  "--hour $DAY"
-	shot first-dusk "--hour $DUSK"
-	shot dock-day   "--hour $DAY $FACE_DOCK"
-	shot dock-dusk  "--hour $DUSK $FACE_DOCK"
+	# EXTRA appends engine dev switches (EXTRA="--tonemap aces") so several look candidates can be
+	# photographed from ONE build, which is the only way the comparison is honest: a rebuild per
+	# candidate would move the battery and the temperature between every pair of frames. It is part
+	# of every shot below, because a "same spot" set that differs in more than the spot is not one.
+	shot first-day  "--hour $DAY${EXTRA:+ $EXTRA}"
+	shot first-dusk "--hour $DUSK${EXTRA:+ $EXTRA}"
+	shot dock-day   "--hour $DAY $FACE_DOCK${EXTRA:+ $EXTRA}"
+	shot dock-dusk  "--hour $DUSK $FACE_DOCK${EXTRA:+ $EXTRA}"
 	wake
 	if display_live; then note "PASS panel is live (a drag moved the frame)"; else note "FAIL panel not updating"; fail=1; fi
 fi

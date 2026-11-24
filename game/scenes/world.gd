@@ -579,6 +579,27 @@ func _ready() -> void:
 		# the same instrument --glow and --shadowoff are, used once to put a number on the look.
 		env.adjustment_enabled = false
 		print("AB adjustoff")
+	if ua.has("--norim"):
+		# Phase 2 row 1 (POLISH-BRIEF). The rim light is per-pixel work on every prop, tree and the
+		# character, so it is priced like everything else in this repo: one build, this switch, the
+		# attribution table. Art.set_rim walks the material cache, so it works after the build.
+		Art.set_rim(false)
+		print("AB norim rimmed=%d" % Art._mats.size())
+	var tmi := ua.find("--tonemap")
+	if tmi >= 0 and tmi + 1 < ua.size():
+		# The day frame clips at the sea and the horizon (docs/evidence/polish/p2before), and the
+		# tonemapping curve is the lever that decides how hard highlights roll off. Three candidate
+		# curves from ONE build beats three builds: the ints are the engine's TonemapMode order, read
+		# off the `tonemap_mode` property hint_string on 4.7.2 ("Linear,Reinhard,Filmic,ACES,AgX";
+		# there is no Neutral in this engine, guessing it aborts _ready).
+		var modes := {"linear": 0, "reinhard": 1, "filmic": 2, "aces": 3, "agx": 4}
+		var key := String(ua[tmi + 1]).to_lower()
+		if modes.has(key):
+			var was := int(env.tonemap_mode)
+			env.tonemap_mode = modes[key]
+			print("AB tonemap=%s was=%d now=%d" % [key, was, int(env.tonemap_mode)])
+		else:
+			print("AB tonemap UNKNOWN '%s' (linear reinhard filmic aces agx)" % key)
 	if ua.has("--shadowoff"):
 		sun.shadow_enabled = false
 		print("AB shadowoff")

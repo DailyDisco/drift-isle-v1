@@ -420,7 +420,7 @@ candidates, and that is a hypothesis, not a measurement. Phase 4 should print th
 
 ## Phase 2: the look pass
 
-Starting. The brief's gate - do not begin the look before Phase 1 is green - is now met: the Phase 1 floor is
+Under way: row 1 is kept on the floor, rows 2 to 5 are not started. The brief's gate - do not begin the look before Phase 1 is green - is now met: the Phase 1 floor is
 recorded and every later change is judged against it, not against a fresh number. Checklist of
 tablet-verifiable rules is already written: `docs/evidence/polish/art-checklist.md` (30 rows, one
 ART-DIRECTION rule each, one closed by measured supersession: WorldEnvironment glow costs 27 fps on this GPU).
@@ -443,6 +443,11 @@ same build also misses, because same-build sessions ranged 8.0% to 12.3% under 5
 calls are recorded, not gated. A confirmed miss that two corrections do not recover is reverted and
 recorded with its numbers rather than nursed.
 
+Status of the five rows: **1 kept**, 2 to 5 not started. The look item Phase 1 carried in as its own first
+look item - rocks and small props have never cast, so they read as floating - is still owed, and it is owed
+as a decision, not a default: real cast shadows for the ~90 rock instances, or radial contact decals under
+them. It is not silently folded into row 1, because it is geometry, not an Environment change.
+
 ### Look side-effects of the Phase 1 cuts, checked on frames
 
 Cuts that touch shadows are look changes, so frames were pulled from the recorded sessions before and
@@ -462,6 +467,108 @@ after (`ffmpeg -ss` out of the session segments) and read back. What the frames 
   affordable: cut 2 freed enough budget that ~90 rock instances are a rounding error. Carried into
   Phase 2 as the first look item, with the choice stated as real cast shadows for rocks versus cheap
   radial contact decals under them.
+
+### Row 1: tonemap and adjustments, warm sun with cool fill, gentle rim light
+
+**Kept on the floor.** One 15-minute scripted session on the changed build passes every amended gate on
+its first run, so the amendment's confirm-session clause was not needed
+(`docs/evidence/polish/p2row1/`, tablet TABLET_SERIAL, hour pinned 10.00, battery 32% USB, `PROBE_EXIT=0`,
+`found=40`, player save md5 `8a2544c11f9ec4a3863ddc4eefe863cc` before and after):
+
+| measure | floor | this session | Phase 1 floor session | verdict |
+|---|---|---|---|---|
+| fps median | >= 58 | **60** | 60 | pass |
+| under-55 share | <= 12.3% | **9.4%** (n=361) | 12.3% (n=455) | pass |
+| primitives median | <= 230k | **200,298** | 213,822 | pass |
+| VRAM | < 250 MB | **212.8** | 212.8 | pass |
+| fps minimum | reported | 49 | 45 | report-only |
+| draw med/max | reported | 145 / 248 | 149 / 250 | report-only |
+| worst draw step | reported | 1.71x | 1.68x | report-only |
+
+`scripts/session_stats.py` on the last seven minutes: 3.8% under-55, against the floor session's 12.0% on
+the same window rule. The shape is the one already recorded - 26% under-55 while `y below 0` (wading)
+against 0% above shore, 15% standing still against 3% running - and per the amendment that stays an open
+perf item, not a subject for more investigation here. One honest caveat about the sample: this session's
+log carries 361 PERF samples where the floor session carried 455, because the `logcat` collector lost
+roughly two minutes of the run again. The medians are unaffected by how many samples survive; the
+under-55 *share* is the number that moves when the collector eats the head of a run, and it ate the head
+here.
+
+Landed: the rim light. Kept unchanged on measurement, not by default: the tonemap and the grade.
+
+**The rim light (new).** Pillar 2's rim was the one item in this row that did not exist: `Art.mat()` built
+every shaded surface on the island as `roughness 1.0`, full diffuse, no edge. It is now a material property
+rather than a shader (`game/scripts/art.gd:7-31`), because the engine's rim term is a Fresnel edge coloured
+by the light that casts it, so the existing warm sun draws a warm edge and the moon a cool one with nothing
+new tracked per hour. Two surfaces are deliberately excluded: emissive props (lamps, windows, the beacon)
+already are their own light, and the terrain is never rimmed - it is vertex-lit, and a Fresnel edge on a
+grazing plane sits exactly at the waterline angle the dip measurements keep landing on.
+
+Cost, same instrument, same build, hour pinned 12.00 on the fixed route
+(`docs/evidence/polish/rim1/ab/attribution.tsv`, tablet 32% USB):
+
+| config | fps med/min | draw med/max | prim med/max | VRAM MB |
+|---|---|---|---|---|
+| base (rim on) | 60 / 59 | 187 / 188 | 159,706 / 164,300 | 212.7 |
+| `--norim` | 60 / 59 | 187 / 188 | 159,706 / 164,300 | 212.7 |
+
+Two things that table has to say honestly. The `base` row came back identical to the Phase 1 table recorded
+before this switch existed (187 draws, 159,706 primitives, 212.7 MB), which is this repo's proof that the
+new switch is inert without its flag. And the two rows being identical is *not* proof that the rim is free:
+the engine's `PERF` line counts items and vertices, not pixels, and a rim term is pixels. What the table
+does establish is that the rim moves no billed quantity and does not move the frame rate on this route, and
+the 15-minute session above is the pixel-bearing half of that answer.
+
+Look evidence (`docs/evidence/polish/p2row1/frame-metrics.txt`; before `docs/evidence/polish/p2before/`,
+after `docs/evidence/polish/p2rim/`, same spawn, same `--face` heading, hours 10.00 and 17.50): 101,467 px
+changed on the locked dock frame at 3% fuzz and 255,379 on the spawn frame, out of 5.42 M. A 200% crop read
+of the shoreline band describes it as "a faint, low-contrast highlight that follows the form, not a hard
+uniform white stroke", with the far shoreline more legible - the anti-goal boundary (no outlines, no cel
+bands) respected. Strength is one constant, `Art.RIM_SIZE`, if the owner wants more of it; the crop read is
+that it is currently at the gentle end of gentle.
+
+**The tonemap, measured and left where it was.** The noon frame's real defect, named by the frame review and
+then measured, is the sea plus near-horizon band: mean luminance 0.865, with 17.5% (dock) to 22.2% (spawn) of
+the band above 90% luminance and 4.2-6.4% clipped at 95%. `scripts/check_frame.sh day` never saw it because
+its sample box is sky only - the day gate read 1.0-1.7% clip and a legal ramp on those same frames, which is
+a gap in the instrument worth knowing about. Three curves from ONE build, separated only by the new
+`--tonemap` dev switch so battery and temperature are shared (`docs/evidence/polish/p2rimaces/`,
+`p2rimagx/`):
+
+| curve | band mean | band over 90% | band clipped | frame saturation | day gate |
+|---|---|---|---|---|---|
+| Filmic (kept) | 0.884 | 19.8% | 4.7% | 0.363 | clip 1.9%, ramp 1.15 |
+| ACES | 0.905 | 74.5% | 7.4% | 0.364 | clip 3.1%, ramp 1.14 |
+| AgX | 0.717 | 0.7% | 0.5% | 0.179 | clip 0.8%, ramp 1.17 |
+
+ACES moves the defect the wrong way: it lifts the band and triples the clipped share. AgX fixes the
+highlights completely and takes the palette with it - frame saturation 0.179 against 0.363, which is
+ART-DIRECTION's "no muddy grey" anti-goal bought with clean highlights. Filmic stays on numbers, and the
+brightness that survives in that band is now correctly attributed to the water shader's glint term and the
+horizon glow rather than to the tone curve. That is work order row 5's material, and row 5 inherits this
+table as its budget statement: the washout is a water problem, and this row spent its allowance proving it
+was not a tonemap problem.
+
+The grade (`adjustment_brightness 0.95 / contrast 1.06 / saturation 1.14`) and the warm-key/cool-fill split
+came from the harbour pass and were not re-guessed: both day frames pass the day gate on both counts, and
+`--noadjust` was already measured free in Phase 1.
+
+**Instruments this row added** (each verified inert without its flag, and `scripts/tools_selftest.py` still
+23/23): `--norim` (`Art.set_rim`, prints `AB norim rimmed=<cache size>`), `--tonemap <linear|reinhard|filmic|aces|agx>`
+(prints `was=/now=` so a mis-read enum cannot pass unnoticed; this engine has no Neutral), the `norim`
+config in `scripts/prim_ab.sh`, and `EXTRA=` on the frames stage of `scripts/harbor_pass.sh` so several look
+candidates are photographed from one build instead of one build per candidate.
+
+**Correction to the floor's own reference spread.** The amendment records same-build sessions as "8.0% to
+12.3% under 55 (final, replay2, replay3)". Read against the committed logs, the whole-session figures on that
+unchanged build are 12.3% (final, n=455), 8.3% (replay1, n=458) and **17.8% (replay3, n=456)**. The 8.0% is
+real but it is `session_stats.py replay3=...#600`, a ten-minute window of replay3, not the session; and the
+water A/B's other half, replay2, kept only 21 PERF samples on disk, so the pair cannot reproduce 11.3% from
+the evidence in the repo. Nothing here reopens the dips - the amendment closes that, and it stays closed. It
+does change how a floor result should be read: one 15-minute session at <= 12.3% is roughly a coin flip on a
+build nobody touched, so a row that lands between 8% and 18% is inside the noise of the instrument, and the
+companion numbers (fps median, primitives, VRAM) are what actually discriminate a change. Row 1 passes on
+both readings, so no confirm session was run.
 
 ## Phase 3: touch and gamepad
 
@@ -546,10 +653,12 @@ sub-targets are open with their causes named rather than smoothed over.
   event precedes 13 of the 17 runs. The survivor is fill/shading at the waterline, which draw calls and
   primitive counts do not measure. See "Parked attribution" above, and `docs/evidence/polish/shore/` for the
   parked-at-the-blocked-traversal A/B that tests it.
-- **Phases 2, 3 and 4 were not started.** The brief's own gate says do not start the look pass before
-  Phase 1 is green, so stopping here is the instructed behaviour, not a slip. The groundwork each phase
-  needs is written down above (look side-effects and the rock grounding gap; the corrected Phase 3
-  input map).
+- **Phase 2 has started and is one row deep; Phases 3 and 4 are not started.** Row 1 (tonemap, adjustments,
+  rim light) is kept on the floor with its frames, its attribution A/B and its 15-minute session recorded
+  above, and it settled by measurement that the noon washout belongs to the water shader and not to the tone
+  curve. The groundwork each remaining phase needs is written down above (look side-effects and the rock
+  grounding gap; the corrected Phase 3 input map; the HUD's hold on 62% of video memory for Phase 4 to open
+  with).
 - **Still true from the audit and unaddressed here:** the first-run cold start (~10.4 s against Play
   Families' < 10 s), and the probe never meeting a single resident in a full 15-minute session
   (`first NPC open: none`, `first NPC met: none`, 39 finds) - that is an onboarding question that

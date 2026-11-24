@@ -1,0 +1,54 @@
+Phase 2 row 1 frame metrics (tonemap candidates + rim), tablet TABLET_SERIAL, battery 32% USB, 2026-11-24 11:42-11:50 local
+
+Frames: scripts/harbor_pass.sh MODE=frames, lane polishp2b, pinned hours 10.00 (day) and 17.50 (dusk),
+same spawn and same --face heading every time. The three candidate sets come from ONE build, separated
+only by the engine switch in the EXTRA column, so the battery and the temperature are shared:
+
+  p2before  = the pre-change build (no rim, filmic)
+  p2rim     = rim light on, tonemap filmic (EXTRA unset)
+  p2rimaces = rim light on, EXTRA="--tonemap aces"   (log line: AB tonemap=aces was=2 now=3)
+  p2rimagx  = rim light on, EXTRA="--tonemap agx"    (log line: AB tonemap=agx  was=2 now=4)
+
+Band = the sea plus near-horizon strip, y 25%..45% of the 2944x1840 frame, full width. This band is
+deliberately BELOW the box scripts/check_frame.sh samples (that box is sky only), which is exactly why
+the noon washout the frame review named was invisible to the day gate: the gate has measured 1-2% clip
+and a passing ramp on every one of these frames.
+
+measured with:
+  magick FRAME -crop WxH+0+Y +repage -colorspace Gray -format "%[fx:mean]" info:            (mean)
+  ... -threshold 95% ...  (clip95)   ... -threshold 90% ...  (over90)
+  ... -colorspace HSL -channel G -separate +channel -format "%[fx:mean]" info:              (saturation)
+
+set/frame         band_mean  band_clip95  band_over90  band_sat  whole_sat  day gate (clip, ramp)
+p2before/first-day   0.866      0.0641       0.2216      0.386     0.377     clip 0.0168  ramp 1.00
+p2before/dock-day    0.865      0.0423       0.1750      0.321     0.357     clip 0.0103  ramp 1.12
+p2rim/first-day      0.882      0.0694       0.2387      0.405     0.384     clip 0.0250  ramp 1.02
+p2rim/dock-day       0.884      0.0472       0.1976      0.341     0.363     clip 0.0189  ramp 1.15
+p2rimaces/first-day  0.903      0.1037       0.6081      0.388     0.383     clip 0.0430  ramp 1.02
+p2rimaces/dock-day   0.905      0.0744       0.7451      0.326     0.364     clip 0.0306  ramp 1.14
+p2rimagx/first-day   0.714      0.0036       0.0058      0.180     0.187     clip 0.0072  ramp 1.03
+p2rimagx/dock-day    0.717      0.0046       0.0066      0.158     0.179     clip 0.0077  ramp 1.17
+
+What the numbers decide:
+
+- ACES is worse, not better. It pushes the band UP (mean 0.905, 74.5% of the band above 90% luminance
+  against filmic's 19.8%) and triples the clipped share. The noon washout is a highlight-shoulder
+  problem and ACES moves this scene the wrong way on it. Rejected.
+- AgX removes the washout completely (0.6% over 90%, clip 0.4%) and keeps the ramp legal, but it takes
+  the palette with it: frame saturation 0.179 against 0.363, i.e. the whole frame about half as
+  colourful. That is ART-DIRECTION's "no muddy grey" anti-goal, paid for with clean highlights. Rejected
+  on the palette, and the reason is recorded rather than guessed: AgX desaturates as it compresses.
+- Filmic stays, with the existing grade. It is the only candidate that keeps saturation, and it already
+  passes the day gate on both day frames (clip 1.9-2.5% against the 15% cap, ramp 1.02-1.15 against 1.00).
+  The noon band still sits bright (mean 0.88, ~20% over 90% luminance), so the washout is NOT a tonemap
+  problem - it is the water shader's glint term and the horizon glow, which is work order row 5's material.
+- The rim light is visible and gentle. magick compare -metric AE -fuzz 3% against p2before: 101,467 px
+  changed on dock-day, 255,379 on first-day, out of 5.42 M. A 200% crop read (docs/evidence/polish/p2rim
+  against p2before) records it as "a faint, low-contrast highlight that follows the form, not a hard
+  uniform white stroke", with the far shoreline reading more legibly. That clears the anti-goal (no
+  outlines, no hard cel bands, and the strength lever is the exponent RIM_SIZE in game/scripts/art.gd.
+
+  Committed set: the two day frames the table measures are committed for every set, plus all four frames
+  for p2before and p2rim (the chosen look). The rejected candidates' two dusk frames were deleted rather
+  than committed, to keep the evidence tree small; they are reproducible with the EXTRA line above on the
+  same build.

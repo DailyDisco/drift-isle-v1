@@ -5,6 +5,31 @@ extends RefCounted
 
 static var _mats := {}
 
+# Pillar 2's rim light (docs/ART-DIRECTION.md), as a material property instead of a shader. The
+# engine's rim term is a Fresnel edge coloured by the light that casts it, so the warm sun draws a
+# warm edge and the moon a cool one with nothing new tracked per hour. Every shaded surface here is
+# one of these cached StandardMaterial3Ds, so one call over the cache rims the whole island.
+# Two surfaces are deliberately outside it: emissive props (lamps, windows, the beacon) are already
+# their own light and an edge on them reads as a halo, and the terrain is never rimmed - it is
+# vertex-lit, and a Fresnel edge on a grazing plane sits exactly at the waterline angle that the
+# Phase 1 dip measurements keep landing on (docs/POLISH-REPORT.md).
+const RIM_SIZE := 1.8
+const RIM_TINT := 0.55
+static var rim_on := true
+
+
+static func set_rim(on: bool) -> void:
+	rim_on = on
+	for m in _mats.values():
+		_apply_rim(m)
+
+
+static func _apply_rim(m: StandardMaterial3D) -> void:
+	m.rim_enabled = rim_on and not m.emission_enabled
+	if m.rim_enabled:
+		m.rim = RIM_SIZE
+		m.rim_tint = RIM_TINT
+
 
 static func mat(col: Color, emis: float = 0.0, emis_col: Color = Color(1.0, 0.9, 0.6), alpha: float = 1.0) -> StandardMaterial3D:
 	var key := "%s|%.2f|%s|%.2f" % [col.to_html(true), emis, emis_col.to_html(true), alpha]
@@ -20,6 +45,7 @@ static func mat(col: Color, emis: float = 0.0, emis_col: Color = Color(1.0, 0.9,
 		m.emission_enabled = true
 		m.emission = emis_col
 		m.emission_energy_multiplier = emis
+	_apply_rim(m)
 	_mats[key] = m
 	return m
 

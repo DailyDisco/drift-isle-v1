@@ -1,0 +1,24 @@
+BATTERY_START=  level: 32
+phase session: lane=polishp2row1 save md5 8a2544c11f9ec4a3863ddc4eefe863cc
+-- session segment 1 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/p2row1/session/seg1.mp4 60130086 B / 120s
+  tapped TALK at 1656,1219
+-- session segment 2 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/p2row1/session/seg2.mp4 61658998 B / 120s
+  tapped TALK at 1656,1219
+-- session segment 3 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/p2row1/session/seg3.mp4 57901705 B / 120s
+  tapped TALK at 1656,1219
+-- session: 518s more play, no recording
+session start epoch 1795542907
+first FOUND   : 11-24 11:55:10.549 I/godot   (12224): FOUND dock total=1/125
+first NPC open: none
+first NPC met : none
+found total   : found=40
+wall minutes  : 15
+  11-24 11:54:48.730 I/godot   (12224): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-24 11:54:53.754 I/godot   (12224): UPOINT journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575 scale=2.300
+  player save md5 unchanged (8a2544c11f9ec4a3863ddc4eefe863cc)
+phase session done
+PROBE_EXIT=0
+BATTERY_END=  level: 31
