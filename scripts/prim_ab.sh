@@ -20,7 +20,7 @@ PKG=com.craftdigital.driftisle
 LANE=${LANE:-polish}
 OUT=${OUT:-docs/evidence/polish}
 ACTIVITY=$PKG/com.godot.game.GodotAppLauncher
-W=build/ab
+W=${W:-build/ab}   # overridable so a stubbed test run can never share scratch with a live one
 DUR=${DUR:-90}
 CONFIGS=${CONFIGS:-"base skioff wateroff grassoff shadowoff noadjust"}
 mkdir -p "$W" "$OUT/ab"
@@ -51,12 +51,15 @@ run() {
 	adb -s "$S" logcat -d -s godot:V > "$W/$label.log" 2>/dev/null
 	grep -q "SAVE lane=$LANE" "$W/$label.log" || die "$label: engine is not in lane '$LANE'"
 	grep -q "CLOCK pinned hour=12.00" "$W/$label.log" || die "$label: clock is not pinned to noon"
-	# Three DEMO_ markers, not one: a route that prints DEMO_START and then stands still (no
-	# gloves, no cloak, so the climb step is a no-op) would otherwise score a parked player and
-	# look like a cheap frame budget.
-	local nd; nd=$(grep -c "DEMO_" "$W/$label.log")
-	[ "$nd" -ge 3 ] || die "$label: only $nd DEMO_ markers, the scripted route never really ran"
-	grep "DEMO_" "$W/$label.log" > "$W/$label.demo.txt" 2>/dev/null
+	# The route prints "DEMO climb start", "DEMO climb y0=", "DEMO glide start", "DEMO DONE"
+	# (world.gd:2133-2152) and "DEMOFAIL no cliff found" when it cannot even begin - the marker has
+	# a space, not an underscore, which is why the first version of this guard scored zero markers
+	# on a route that was running fine. Two markers minimum: a route that starts and then stands
+	# still (no gloves, no cloak) would otherwise bill a parked player as a cheap frame budget.
+	grep -q "DEMOFAIL" "$W/$label.log" && die "$label: the scripted route gave up (DEMOFAIL no cliff found)"
+	local nd; nd=$(grep -c "DEMO " "$W/$label.log")
+	[ "$nd" -ge 2 ] || die "$label: only $nd DEMO markers, the scripted route never really ran"
+	grep "DEMO " "$W/$label.log" > "$W/$label.demo.txt" 2>/dev/null
 	local n; n=$(grep -c "PERF " "$W/$label.log")
 	[ "$n" -ge 15 ] || die "$label: only $n PERF samples, too few to take a median"
 	python3 - "$label" "$flags" "$W/$label.log" "$TSV" <<'PY'
