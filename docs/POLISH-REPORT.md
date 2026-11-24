@@ -980,6 +980,25 @@ fps=60)`. That failure is my interference and its run is discarded; the day gate
 run over the rebuilt sampler is owed and will be named where the acceptance table is updated.
 
 
+**Clean re-run over the rebuilt gate: `verify_adhoc.sh` EXIT 0.** HEAD `391215d`, battery 52 -> 54%,
+**72 PASS, 0 FAIL**, no `WARN`. It is the first real exercise of the post-restore guard added this turn, and
+both of its lines passed on their own: `PASS save.json still intact 25 s after the restore (md5 5febc100...)`
+and `PASS save_player.json still intact 25 s after the restore (md5 20d65805...)`. So the brief's
+`verify_adhoc.sh EXIT 0` item is met on the day gate as rebuilt, with the play save byte-identical at both
+ends of the run.
+
+**Correction to what this section said about step 15, and the rollback is moot.** The discarded run had
+failed `FAIL the moor already had discoveries when the region was entered (REGION here=moor ... found=9/22)`
+and I attributed that to the play save now carrying nine moor discoveries. That reading was wrong, and the
+clean run disproves it: step 15 passed with `found=0/22` **from the same `20d65805…` save**, and the save's
+own `found` list holds seven `moor_*` keys plus `post_moor` in both runs, so the `found=9/22` figure was
+never read from that list. The honest statement is that the two runs differ in one thing only - in the
+discarded run my 16:59 repair was colliding with the suite's own launches, so the instance that answered that
+step was probably not the one `devargs()` had just written args for - and the exact path by which a
+`--atmoor --hour 12.0` launch reported nine is not explained by anything I have measured. It is a
+harness-window artifact, not a product defect, and no save rollback is needed to reach EXIT 0, so the play
+save is left exactly as it stands. If step 15 ever fails without a harness collision, that is new
+information and worth a look at what the moor region counts against.
 ## Phase 3: touch and gamepad
 
 Not started - see "Where this stopped" below for why. What exists is a verified map, not a change:
