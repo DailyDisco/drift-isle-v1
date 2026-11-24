@@ -1,0 +1,1003 @@
+--------- beginning of main
+11-23 21:55:52.060 I/godot   ( 4901): Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-23 21:55:52.101 I/godot   ( 4901): Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-23 21:55:52.735 I/godot   ( 4901): 
+11-23 21:55:55.889 I/godot   ( 4901): MOOR landmarks=7 heather=281 tufts
+11-23 21:55:55.994 I/godot   ( 4901): HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-23 21:55:56.070 I/godot   ( 4901): LAKE landmarks=8 reeds=760 lily=120
+11-23 21:55:56.073 I/godot   ( 4901): PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-23 21:55:56.074 I/godot   ( 4901): REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-23 21:55:56.075 I/godot   ( 4901): HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-23 21:55:56.351 I/godot   ( 4901): TREES broad=64 fir=50 willow=5
+11-23 21:55:56.645 I/godot   ( 4901): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 21:55:56.651 I/godot   ( 4901): DEVARGS ["--fresh", "--lane", "audit", "--hour", "10"]
+11-23 21:55:56.651 I/godot   ( 4901): SAVE lane=audit
+11-23 21:55:56.651 I/godot   ( 4901): FRESH save ignored by --fresh: this run cannot read the player's progress
+11-23 21:56:00.390 I/godot   ( 4901): PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-23 21:56:00.390 E/godot   ( 4901): WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-23 21:56:00.390 E/godot   ( 4901):    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-23 21:56:00.391 E/godot   ( 4901):    GDScript backtrace (most recent call first):
+11-23 21:56:00.391 E/godot   ( 4901):        [0] _ready (res://scenes/world.gd:568)
+11-23 21:56:00.391 I/godot   ( 4901): SCALING fsr 0.78
+11-23 21:56:00.392 I/godot   ( 4901): MOTION reduced=false k=1.0
+11-23 21:56:00.400 I/godot   ( 4901): NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+11-23 21:56:00.400 I/godot   ( 4901): STORIES residents=10 with_story=10 pending=10 keepsakes=0
+11-23 21:56:00.400 I/godot   ( 4901): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-23 21:56:00.400 I/godot   ( 4901): TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-23 21:56:00.456 I/godot   ( 4901): CLOCK pinned hour=10.00
+11-23 21:56:00.456 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:00.457 I/godot   ( 4901): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 21:56:00.457 I/godot   ( 4901): REGION here=isle name=Drift Isle found=0/21
+11-23 21:56:05.298 I/godot   ( 4901): PERF fps=60 draw=88 prim=276878 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 21:56:05.798 I/godot   ( 4901): UPOINT journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575 scale=2.300
+11-23 21:56:06.064 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:07.314 I/godot   ( 4901): PERF fps=60 draw=85 prim=272214 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 21:56:08.563 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:09.331 I/godot   ( 4901): PERF fps=60 draw=85 prim=272226 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 21:56:11.063 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:11.349 I/godot   ( 4901): PERF fps=60 draw=85 prim=272226 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 21:56:13.364 I/godot   ( 4901): PERF fps=60 draw=85 prim=272226 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 21:56:13.563 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:15.381 I/godot   ( 4901): PERF fps=60 draw=104 prim=325182 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 21:56:16.063 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:17.397 I/godot   ( 4901): PERF fps=60 draw=104 prim=325182 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 21:56:18.564 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:19.413 I/godot   ( 4901): PERF fps=60 draw=104 prim=325182 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 21:56:21.065 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:21.432 I/godot   ( 4901): PERF fps=60 draw=109 prim=325676 vram=212.8 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-23 21:56:21.616 I/godot   ( 4901): FOUND dock total=1/125
+11-23 21:56:22.662 I/godot   ( 4901): NPC near res_maren dist=4.1
+11-23 21:56:22.664 I/godot   ( 4901): TALKPOINT 1656 1219 scale=2.300
+11-23 21:56:23.483 I/godot   ( 4901): PERF fps=51 draw=120 prim=326040 vram=212.8 found=1 pos=109,2,97 stam=87 climb=0 glide=0
+11-23 21:56:23.890 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:25.468 I/godot   ( 4901): PERF fps=49 draw=100 prim=284806 vram=212.8 found=1 pos=115,-0,108 stam=61 climb=0 glide=0
+11-23 21:56:26.100 I/godot   ( 4901): TRAVERSE deep-block at=(116.2152, -0.813541, 110.1696)
+11-23 21:56:26.982 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:27.494 I/godot   ( 4901): PERF fps=48 draw=189 prim=299876 vram=212.8 found=1 pos=116,-1,110 stam=81 climb=0 glide=0
+11-23 21:56:27.726 I/godot   ( 4901): TRAVERSE deep-block at=(116.238, -0.824381, 110.1879)
+11-23 21:56:29.489 I/godot   ( 4901): PERF fps=44 draw=188 prim=299874 vram=212.8 found=1 pos=116,-1,110 stam=100 climb=0 glide=0
+11-23 21:56:30.313 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:31.504 I/godot   ( 4901): PERF fps=45 draw=187 prim=299696 vram=212.8 found=1 pos=116,-1,110 stam=74 climb=0 glide=0
+11-23 21:56:33.514 I/godot   ( 4901): PERF fps=46 draw=184 prim=299440 vram=212.7 found=1 pos=116,-1,110 stam=56 climb=0 glide=0
+11-23 21:56:33.583 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:34.631 I/godot   ( 4901): TRAVERSE deep-block at=(116.2384, -0.824381, 110.187)
+11-23 21:56:35.536 I/godot   ( 4901): PERF fps=45 draw=229 prim=296802 vram=212.8 found=1 pos=116,-1,110 stam=100 climb=0 glide=0
+11-23 21:56:36.606 I/godot   ( 4901): TRAVERSE deep-block at=(116.2684, -0.824381, 110.1569)
+11-23 21:56:36.778 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:37.543 I/godot   ( 4901): PERF fps=48 draw=228 prim=296850 vram=212.8 found=1 pos=116,-1,110 stam=87 climb=0 glide=0
+11-23 21:56:39.524 I/godot   ( 4901): PERF fps=46 draw=229 prim=296862 vram=212.8 found=1 pos=116,-1,110 stam=61 climb=0 glide=0
+11-23 21:56:39.969 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:41.563 I/godot   ( 4901): PERF fps=48 draw=199 prim=297514 vram=212.8 found=1 pos=116,-1,110 stam=81 climb=0 glide=0
+11-23 21:56:41.610 I/godot   ( 4901): TRAVERSE deep-block at=(116.3145, -0.824058, 110.1108)
+11-23 21:56:43.121 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:43.556 I/godot   ( 4901): PERF fps=48 draw=198 prim=297404 vram=212.8 found=1 pos=117,-1,109 stam=100 climb=0 glide=0
+11-23 21:56:45.574 I/godot   ( 4901): PERF fps=49 draw=196 prim=297154 vram=212.8 found=1 pos=120,-0,103 stam=74 climb=0 glide=0
+11-23 21:56:46.156 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:47.594 I/godot   ( 4901): PERF fps=52 draw=198 prim=294226 vram=212.7 found=1 pos=124,-1,98 stam=57 climb=0 glide=0
+11-23 21:56:49.240 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:49.615 I/godot   ( 4901): PERF fps=48 draw=184 prim=316900 vram=212.8 found=1 pos=124,-1,98 stam=100 climb=0 glide=0
+11-23 21:56:51.625 I/godot   ( 4901): PERF fps=46 draw=192 prim=319852 vram=212.8 found=1 pos=123,-0,94 stam=88 climb=0 glide=0
+11-23 21:56:52.433 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:56:53.614 I/godot   ( 4901): PERF fps=47 draw=193 prim=321482 vram=212.8 found=1 pos=122,1,85 stam=62 climb=0 glide=0
+11-23 21:56:55.209 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 21:56:55.620 I/godot   ( 4901): PERF fps=58 draw=161 prim=316298 vram=212.8 found=1 pos=121,1,78 stam=78 climb=0 glide=0
+11-23 21:56:57.557 I/godot   ( 4901): NPC near res_nettle dist=4.2
+11-23 21:56:57.649 I/godot   ( 4901): PERF fps=53 draw=176 prim=317068 vram=212.8 found=1 pos=119,1,76 stam=100 climb=0 glide=0
+11-23 21:56:58.041 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 21:56:58.080 I/godot   ( 4901): TALKPOINT 1656 1219 scale=2.300
+11-23 21:56:59.634 I/godot   ( 4901): PERF fps=59 draw=188 prim=318572 vram=212.8 found=1 pos=109,2,67 stam=75 climb=0 glide=0
+11-23 21:57:00.537 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 21:57:01.637 I/godot   ( 4901): PERF fps=60 draw=211 prim=318936 vram=212.7 found=1 pos=98,3,57 stam=53 climb=0 glide=0
+11-23 21:57:03.037 I/godot   ( 4901): MARK near=3 of=109 r=46
+11-23 21:57:03.662 I/godot   ( 4901): PERF fps=60 draw=116 prim=315646 vram=212.8 found=1 pos=98,3,57 stam=98 climb=0 glide=0
+11-23 21:57:05.552 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 21:57:05.683 I/godot   ( 4901): PERF fps=61 draw=111 prim=314852 vram=212.8 found=1 pos=89,2,57 stam=88 climb=0 glide=0
+11-23 21:57:07.706 I/godot   ( 4901): PERF fps=58 draw=165 prim=317148 vram=212.8 found=1 pos=74,1,56 stam=62 climb=0 glide=0
+11-23 21:57:08.065 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 21:57:09.713 I/godot   ( 4901): PERF fps=61 draw=142 prim=316360 vram=212.8 found=1 pos=68,3,56 stam=79 climb=0 glide=0
+11-23 21:57:10.573 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 21:57:11.732 I/godot   ( 4901): PERF fps=59 draw=139 prim=316262 vram=212.8 found=1 pos=65,3,58 stam=99 climb=0 glide=0
+11-23 21:57:13.078 I/godot   ( 4901): MARK near=6 of=109 r=46
+11-23 21:57:13.746 I/godot   ( 4901): PERF fps=59 draw=139 prim=315672 vram=212.8 found=1 pos=54,5,66 stam=73 climb=0 glide=0
+11-23 21:57:15.579 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 21:57:15.766 I/godot   ( 4901): PERF fps=59 draw=132 prim=314544 vram=212.7 found=1 pos=44,3,74 stam=58 climb=0 glide=0
+11-23 21:57:17.782 I/godot   ( 4901): PERF fps=60 draw=139 prim=313740 vram=212.8 found=1 pos=44,3,75 stam=100 climb=0 glide=0
+11-23 21:57:18.081 I/godot   ( 4901): MARK near=11 of=109 r=46
+11-23 21:57:19.800 I/godot   ( 4901): PERF fps=60 draw=140 prim=313742 vram=212.8 found=1 pos=42,5,84 stam=85 climb=0 glide=0
+11-23 21:57:20.581 I/godot   ( 4901): MARK near=14 of=109 r=46
+11-23 21:57:20.708 I/godot   ( 4901): GATE need=climb missing=1 at=(40.3478, 7.217746, 90.01614)
+11-23 21:57:21.836 I/godot   ( 4901): PERF fps=60 draw=142 prim=313710 vram=212.8 found=1 pos=39,10,97 stam=59 climb=0 glide=0
+11-23 21:57:23.093 I/godot   ( 4901): MARK near=14 of=109 r=46
+11-23 21:57:23.823 I/godot   ( 4901): PERF fps=60 draw=197 prim=333090 vram=212.8 found=1 pos=38,10,102 stam=84 climb=0 glide=0
+11-23 21:57:25.594 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 21:57:25.847 I/godot   ( 4901): PERF fps=60 draw=196 prim=332396 vram=212.8 found=1 pos=40,9,106 stam=96 climb=0 glide=0
+11-23 21:57:27.884 I/godot   ( 4901): PERF fps=59 draw=173 prim=313344 vram=212.8 found=1 pos=47,4,120 stam=70 climb=0 glide=0
+11-23 21:57:28.121 I/godot   ( 4901): MARK near=6 of=109 r=46
+11-23 21:57:29.884 I/godot   ( 4901): PERF fps=54 draw=177 prim=312730 vram=212.7 found=1 pos=51,-0,128 stam=64 climb=0 glide=0
+11-23 21:57:31.060 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:57:31.883 I/godot   ( 4901): PERF fps=51 draw=224 prim=314736 vram=212.8 found=1 pos=51,-0,128 stam=100 climb=0 glide=0
+11-23 21:57:33.895 I/godot   ( 4901): PERF fps=48 draw=219 prim=310010 vram=212.8 found=1 pos=56,-1,130 stam=84 climb=0 glide=0
+11-23 21:57:34.032 I/godot   ( 4901): TRAVERSE deep-block at=(55.9978, -0.848443, 129.856)
+11-23 21:57:34.215 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 21:57:35.892 I/godot   ( 4901): PERF fps=48 draw=221 prim=310190 vram=212.8 found=1 pos=56,-1,130 stam=58 climb=0 glide=0
+11-23 21:57:37.356 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 21:57:37.912 I/godot   ( 4901): PERF fps=48 draw=220 prim=296838 vram=212.8 found=1 pos=56,-1,130 stam=86 climb=0 glide=0
+11-23 21:57:39.914 I/godot   ( 4901): PERF fps=49 draw=219 prim=294984 vram=212.8 found=1 pos=58,-1,129 stam=97 climb=0 glide=0
+11-23 21:57:40.506 I/godot   ( 4901): MARK near=3 of=109 r=46
+11-23 21:57:40.706 I/godot   ( 4901): TRAVERSE deep-block at=(60.15125, -0.845421, 128.5898)
+11-23 21:57:41.705 I/godot   ( 4901): TRAVERSE deep-block at=(60.93238, -0.844834, 128.0167)
+11-23 21:57:41.927 I/godot   ( 4901): PERF fps=48 draw=221 prim=295546 vram=212.8 found=1 pos=61,-1,128 stam=71 climb=0 glide=0
+11-23 21:57:42.730 I/godot   ( 4901): TRAVERSE deep-block at=(61.72864, -0.840407, 127.4279)
+11-23 21:57:43.600 I/godot   ( 4901): MARK near=3 of=109 r=46
+11-23 21:57:43.935 I/godot   ( 4901): PERF fps=47 draw=207 prim=299968 vram=212.7 found=1 pos=62,-1,127 stam=63 climb=0 glide=0
+11-23 21:57:45.961 I/godot   ( 4901): PERF fps=49 draw=216 prim=312128 vram=212.8 found=1 pos=63,-1,127 stam=100 climb=0 glide=0
+11-23 21:57:46.677 I/godot   ( 4901): MARK near=3 of=109 r=46
+11-23 21:57:47.967 I/godot   ( 4901): PERF fps=48 draw=217 prim=314242 vram=212.8 found=1 pos=65,-0,123 stam=84 climb=0 glide=0
+11-23 21:57:49.513 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 21:57:49.973 I/godot   ( 4901): PERF fps=59 draw=226 prim=316368 vram=212.8 found=1 pos=72,2,113 stam=58 climb=0 glide=0
+11-23 21:57:51.977 I/godot   ( 4901): PERF fps=60 draw=199 prim=312978 vram=212.8 found=1 pos=74,3,109 stam=86 climb=0 glide=0
+11-23 21:57:52.014 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 21:57:53.989 I/godot   ( 4901): PERF fps=60 draw=214 prim=309442 vram=212.8 found=1 pos=74,3,105 stam=97 climb=0 glide=0
+11-23 21:57:54.508 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 21:57:56.011 I/godot   ( 4901): PERF fps=60 draw=223 prim=316940 vram=212.8 found=1 pos=72,3,90 stam=70 climb=0 glide=0
+11-23 21:57:57.006 I/godot   ( 4901): MARK near=6 of=109 r=46
+11-23 21:57:58.007 I/godot   ( 4901): PERF fps=60 draw=221 prim=328138 vram=212.7 found=1 pos=71,2,78 stam=62 climb=0 glide=0
+11-23 21:57:59.507 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 21:58:00.028 I/godot   ( 4901): PERF fps=61 draw=152 prim=312886 vram=212.8 found=1 pos=70,2,78 stam=100 climb=0 glide=0
+11-23 21:58:02.020 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 21:58:02.054 I/godot   ( 4901): PERF fps=60 draw=181 prim=315024 vram=212.8 found=1 pos=62,4,70 stam=83 climb=0 glide=0
+11-23 21:58:04.069 I/godot   ( 4901): PERF fps=60 draw=205 prim=328516 vram=212.8 found=1 pos=52,6,60 stam=57 climb=0 glide=0
+11-23 21:58:04.519 I/godot   ( 4901): MARK near=6 of=109 r=46
+11-23 21:58:06.085 I/godot   ( 4901): PERF fps=60 draw=223 prim=336792 vram=212.8 found=1 pos=50,7,58 stam=89 climb=0 glide=0
+11-23 21:58:07.021 I/godot   ( 4901): MARK near=6 of=109 r=46
+11-23 21:58:08.100 I/godot   ( 4901): PERF fps=59 draw=225 prim=342034 vram=212.8 found=1 pos=45,7,57 stam=95 climb=0 glide=0
+11-23 21:58:09.391 I/godot   ( 4901): FOUND easel total=2/125
+11-23 21:58:09.530 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 21:58:10.117 I/godot   ( 4901): PERF fps=60 draw=241 prim=354364 vram=212.8 found=2 pos=30,5,56 stam=69 climb=0 glide=0
+11-23 21:58:12.031 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 21:58:12.134 I/godot   ( 4901): PERF fps=60 draw=228 prim=341160 vram=212.7 found=2 pos=19,7,55 stam=66 climb=0 glide=0
+11-23 21:58:14.153 I/godot   ( 4901): PERF fps=60 draw=218 prim=339702 vram=212.8 found=2 pos=19,7,56 stam=100 climb=0 glide=0
+11-23 21:58:14.532 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 21:58:16.184 I/godot   ( 4901): PERF fps=60 draw=252 prim=342984 vram=212.8 found=2 pos=9,10,63 stam=82 climb=0 glide=0
+11-23 21:58:16.411 I/godot   ( 4901): ATLAS footer="Lantern Lake  -  0 of 29 found.  Fresh water, reed channels, and everything on the island comes here to drink at dusk."
+11-23 21:58:16.411 I/godot   ( 4901): REGION here=lake name=Lantern Lake found=0/29
+11-23 21:58:16.851 I/godot   ( 4901): GATE need=climb missing=1 at=(5.553213, 10.62999, 65.33685)
+11-23 21:58:17.122 I/godot   ( 4901): MARK near=22 of=109 r=46
+11-23 21:58:18.177 I/godot   ( 4901): PERF fps=55 draw=252 prim=367886 vram=212.8 found=2 pos=-3,6,71 stam=55 climb=0 glide=0
+11-23 21:58:18.475 I/godot   ( 4901): FOUND lake_ferry total=3/125
+11-23 21:58:19.827 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:20.202 I/godot   ( 4901): PERF fps=54 draw=202 prim=338862 vram=212.7 found=3 pos=-5,4,73 stam=91 climb=0 glide=0
+11-23 21:58:22.241 I/godot   ( 4901): PERF fps=56 draw=199 prim=338784 vram=212.7 found=3 pos=-5,4,73 stam=100 climb=0 glide=0
+11-23 21:58:22.519 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:24.239 I/godot   ( 4901): PERF fps=59 draw=199 prim=338784 vram=212.7 found=3 pos=-5,4,73 stam=100 climb=0 glide=0
+11-23 21:58:25.095 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:26.264 I/godot   ( 4901): PERF fps=59 draw=190 prim=338562 vram=212.7 found=3 pos=-5,4,73 stam=100 climb=0 glide=0
+11-23 21:58:27.670 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:28.254 I/godot   ( 4901): PERF fps=57 draw=170 prim=337632 vram=212.8 found=3 pos=-5,4,74 stam=100 climb=0 glide=0
+11-23 21:58:28.583 I/godot   ( 4901): GATE need=night missing=1 at=(-5.451007, 3.33692, 74.18401)
+11-23 21:58:30.264 I/godot   ( 4901): PERF fps=53 draw=147 prim=338334 vram=212.8 found=3 pos=-7,-1,82 stam=84 climb=0 glide=0
+11-23 21:58:30.389 I/godot   ( 4901): TRAVERSE deep-block at=(-7.534042, -0.809956, 82.05254)
+11-23 21:58:30.440 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:32.289 I/godot   ( 4901): PERF fps=49 draw=140 prim=333402 vram=212.8 found=3 pos=-8,-1,82 stam=58 climb=0 glide=0
+11-23 21:58:33.390 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:34.088 I/godot   ( 4901): TRAVERSE deep-block at=(-7.548128, -0.815034, 82.06848)
+11-23 21:58:34.276 I/godot   ( 4901): PERF fps=50 draw=196 prim=342704 vram=212.8 found=3 pos=-8,-1,82 stam=85 climb=0 glide=0
+11-23 21:58:36.303 I/godot   ( 4901): PERF fps=49 draw=196 prim=342704 vram=212.8 found=3 pos=-8,-1,82 stam=96 climb=0 glide=0
+11-23 21:58:36.407 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:38.312 I/godot   ( 4901): PERF fps=48 draw=196 prim=342704 vram=212.8 found=3 pos=-8,-1,82 stam=70 climb=0 glide=0
+11-23 21:58:39.384 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:40.312 I/godot   ( 4901): PERF fps=51 draw=221 prim=357282 vram=212.7 found=3 pos=-8,-1,82 stam=63 climb=0 glide=0
+11-23 21:58:41.102 I/godot   ( 4901): TRAVERSE deep-block at=(-7.547844, -0.815034, 82.06818)
+11-23 21:58:42.300 I/godot   ( 4901): PERF fps=49 draw=323 prim=398046 vram=212.8 found=3 pos=-8,-1,82 stam=100 climb=0 glide=0
+11-23 21:58:42.408 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:44.309 I/godot   ( 4901): PERF fps=48 draw=324 prim=398048 vram=212.8 found=3 pos=-8,-1,82 stam=83 climb=0 glide=0
+11-23 21:58:45.535 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:46.313 I/godot   ( 4901): PERF fps=48 draw=327 prim=398240 vram=212.8 found=3 pos=-8,-1,82 stam=57 climb=0 glide=0
+11-23 21:58:48.173 I/godot   ( 4901): TRAVERSE deep-block at=(-7.546485, -0.815034, 82.06744)
+11-23 21:58:48.322 I/godot   ( 4901): PERF fps=49 draw=375 prim=436464 vram=212.8 found=3 pos=-8,-1,82 stam=87 climb=0 glide=0
+11-23 21:58:48.630 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:49.656 I/godot   ( 4901): TRAVERSE deep-block at=(-7.516592, -0.815034, 82.0584)
+11-23 21:58:50.335 I/godot   ( 4901): PERF fps=50 draw=375 prim=436464 vram=212.8 found=3 pos=-7,-1,82 stam=96 climb=0 glide=0
+11-23 21:58:50.771 I/godot   ( 4901): TRAVERSE deep-block at=(-5.667061, -0.794345, 81.49564)
+11-23 21:58:51.630 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:58:52.356 I/godot   ( 4901): PERF fps=50 draw=384 prim=424874 vram=212.8 found=3 pos=-1,-0,80 stam=70 climb=0 glide=0
+11-23 21:58:53.524 I/godot   ( 4901): GATE need=swim missing=1 at=(4.743665, 1.081556, 80.8125)
+11-23 21:58:54.369 I/godot   ( 4901): PERF fps=54 draw=361 prim=423532 vram=212.7 found=3 pos=7,2,81 stam=74 climb=0 glide=0
+11-23 21:58:54.568 I/godot   ( 4901): MARK near=29 of=109 r=46
+11-23 21:58:56.385 I/godot   ( 4901): PERF fps=49 draw=331 prim=372570 vram=212.8 found=3 pos=7,2,81 stam=100 climb=0 glide=0
+11-23 21:58:57.559 I/godot   ( 4901): MARK near=29 of=109 r=46
+11-23 21:58:58.380 I/godot   ( 4901): PERF fps=51 draw=330 prim=372304 vram=212.8 found=3 pos=7,2,81 stam=83 climb=0 glide=0
+11-23 21:59:00.389 I/godot   ( 4901): PERF fps=50 draw=330 prim=372304 vram=212.8 found=3 pos=7,2,81 stam=56 climb=0 glide=0
+11-23 21:59:00.491 I/godot   ( 4901): MARK near=29 of=109 r=46
+11-23 21:59:02.406 I/godot   ( 4901): PERF fps=51 draw=332 prim=372050 vram=212.8 found=3 pos=7,2,81 stam=89 climb=0 glide=0
+11-23 21:59:03.442 I/godot   ( 4901): MARK near=29 of=109 r=46
+11-23 21:59:04.412 I/godot   ( 4901): PERF fps=52 draw=332 prim=372062 vram=212.8 found=3 pos=6,1,81 stam=99 climb=0 glide=0
+11-23 21:59:06.392 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:59:06.416 I/godot   ( 4901): PERF fps=50 draw=330 prim=372300 vram=212.8 found=3 pos=4,0,81 stam=100 climb=0 glide=0
+11-23 21:59:08.415 I/godot   ( 4901): PERF fps=50 draw=271 prim=418632 vram=212.7 found=3 pos=3,1,80 stam=100 climb=0 glide=0
+11-23 21:59:09.325 I/godot   ( 4901): MARK near=30 of=109 r=46
+11-23 21:59:10.429 I/godot   ( 4901): PERF fps=51 draw=225 prim=415580 vram=212.8 found=3 pos=2,0,80 stam=100 climb=0 glide=0
+11-23 21:59:11.990 I/godot   ( 4901): GATE need=night missing=1 at=(-3.46094, 1.201819, 78.29907)
+11-23 21:59:12.273 I/godot   ( 4901): MARK near=30 of=109 r=46
+11-23 21:59:12.434 I/godot   ( 4901): PERF fps=53 draw=227 prim=429630 vram=212.8 found=3 pos=-6,2,78 stam=92 climb=0 glide=0
+11-23 21:59:13.855 I/godot   ( 4901): FOUND lake_spring_holes total=4/125
+11-23 21:59:14.453 I/godot   ( 4901): PERF fps=53 draw=277 prim=434220 vram=212.8 found=4 pos=-15,5,68 stam=66 climb=0 glide=0
+11-23 21:59:15.027 I/godot   ( 4901): MARK near=26 of=109 r=46
+11-23 21:59:16.426 I/godot   ( 4901): PERF fps=58 draw=226 prim=418832 vram=212.8 found=4 pos=-17,5,66 stam=100 climb=0 glide=0
+11-23 21:59:17.522 I/godot   ( 4901): ATLAS footer="Drift Isle  -  2 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 21:59:17.522 I/godot   ( 4901): REGION here=isle name=Drift Isle found=2/21
+11-23 21:59:17.591 I/godot   ( 4901): MARK near=26 of=109 r=46
+11-23 21:59:18.457 I/godot   ( 4901): PERF fps=60 draw=253 prim=433090 vram=212.8 found=4 pos=-23,7,65 stam=93 climb=0 glide=0
+11-23 21:59:18.838 I/godot   ( 4901): FOUND hollow_herbag total=5/125
+11-23 21:59:19.478 I/godot   ( 4901): ATLAS footer="Wren Hollow  -  1 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains."
+11-23 21:59:19.478 I/godot   ( 4901): REGION here=hollow name=Wren Hollow found=1/23
+11-23 21:59:20.124 I/godot   ( 4901): MARK near=27 of=109 r=46
+11-23 21:59:20.293 I/godot   ( 4901): FOUND hollow_cave total=6/125
+11-23 21:59:20.450 I/godot   ( 4901): PERF fps=60 draw=245 prim=434530 vram=212.8 found=6 pos=-37,4,64 stam=66 climb=0 glide=0
+11-23 21:59:20.612 I/godot   ( 4901): FOUND hollow_orchard total=7/125
+11-23 21:59:22.479 I/godot   ( 4901): PERF fps=60 draw=240 prim=410120 vram=212.7 found=7 pos=-46,3,62 stam=71 climb=0 glide=0
+11-23 21:59:22.654 I/godot   ( 4901): MARK near=30 of=109 r=46
+11-23 21:59:24.502 I/godot   ( 4901): PERF fps=60 draw=250 prim=410414 vram=212.8 found=7 pos=-48,3,63 stam=100 climb=0 glide=0
+11-23 21:59:25.173 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 21:59:26.495 I/godot   ( 4901): PERF fps=60 draw=236 prim=409874 vram=212.8 found=7 pos=-59,1,71 stam=78 climb=0 glide=0
+11-23 21:59:26.752 I/godot   ( 4901): FOUND hollow_pins total=8/125
+11-23 21:59:27.505 I/godot   ( 4901): FOUND hollow_forge total=9/125
+11-23 21:59:27.762 I/godot   ( 4901): MARK near=28 of=109 r=46
+11-23 21:59:28.523 I/godot   ( 4901): PERF fps=56 draw=249 prim=407932 vram=212.8 found=9 pos=-70,4,78 stam=52 climb=0 glide=0
+11-23 21:59:30.296 I/godot   ( 4901): MARK near=26 of=109 r=46
+11-23 21:59:30.519 I/godot   ( 4901): PERF fps=59 draw=290 prim=409224 vram=212.8 found=9 pos=-71,4,79 stam=95 climb=0 glide=0
+11-23 21:59:32.224 I/godot   ( 4901): FOUND hollow_kiln total=10/125
+11-23 21:59:32.501 I/godot   ( 4901): FOUND hollow_cross total=11/125
+11-23 21:59:32.526 I/godot   ( 4901): PERF fps=59 draw=285 prim=408324 vram=212.8 found=11 pos=-74,3,86 stam=90 climb=0 glide=0
+11-23 21:59:32.824 I/godot   ( 4901): MARK near=23 of=109 r=46
+11-23 21:59:32.830 I/godot   ( 4901): FOUND stamina_3 total=12/125
+11-23 21:59:32.830 I/godot   ( 4901): PLAYER flask=1 stamina_max=112
+11-23 21:59:32.831 I/godot   ( 4901): ABIL grant=stamina_3 total=1
+11-23 21:59:33.746 I/godot   ( 4901): ATLAS footer="Drift Isle  -  2 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 21:59:33.746 I/godot   ( 4901): REGION here=isle name=Drift Isle found=2/21
+11-23 21:59:34.545 I/godot   ( 4901): PERF fps=57 draw=258 prim=405034 vram=212.8 found=12 pos=-78,-0,99 stam=64 climb=0 glide=0
+11-23 21:59:35.612 I/godot   ( 4901): MARK near=17 of=109 r=46
+11-23 21:59:36.545 I/godot   ( 4901): PERF fps=49 draw=288 prim=404090 vram=212.7 found=12 pos=-79,-1,103 stam=74 climb=0 glide=0
+11-23 21:59:38.565 I/godot   ( 4901): PERF fps=51 draw=289 prim=404120 vram=212.8 found=12 pos=-78,-1,103 stam=112 climb=0 glide=0
+11-23 21:59:38.580 I/godot   ( 4901): MARK near=17 of=109 r=46
+11-23 21:59:40.564 I/godot   ( 4901): PERF fps=50 draw=287 prim=403906 vram=212.8 found=12 pos=-76,0,109 stam=88 climb=0 glide=0
+11-23 21:59:41.582 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 21:59:42.568 I/godot   ( 4901): PERF fps=51 draw=260 prim=402694 vram=212.8 found=12 pos=-71,1,121 stam=63 climb=0 glide=0
+11-23 21:59:44.476 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 21:59:44.602 I/godot   ( 4901): PERF fps=51 draw=275 prim=365028 vram=212.8 found=12 pos=-71,1,121 stam=108 climb=0 glide=0
+11-23 21:59:45.859 I/godot   ( 4901): FOUND cove total=13/125
+11-23 21:59:46.600 I/godot   ( 4901): PERF fps=53 draw=272 prim=363068 vram=212.8 found=13 pos=-63,1,126 stam=100 climb=0 glide=0
+11-23 21:59:47.295 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 21:59:48.602 I/godot   ( 4901): PERF fps=53 draw=258 prim=336510 vram=212.8 found=13 pos=-54,-0,130 stam=74 climb=0 glide=0
+11-23 21:59:50.180 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 21:59:50.617 I/godot   ( 4901): PERF fps=51 draw=250 prim=341962 vram=212.8 found=13 pos=-51,0,132 stam=90 climb=0 glide=0
+11-23 21:59:52.615 I/godot   ( 4901): PERF fps=52 draw=249 prim=342008 vram=212.8 found=13 pos=-50,0,131 stam=112 climb=0 glide=0
+11-23 21:59:53.107 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 21:59:54.640 I/godot   ( 4901): PERF fps=49 draw=246 prim=360152 vram=212.8 found=13 pos=-37,1,129 stam=87 climb=0 glide=0
+11-23 21:59:55.947 I/godot   ( 4901): MARK near=18 of=109 r=46
+11-23 21:59:56.306 I/godot   ( 4901): GATE need=swim missing=1 at=(-26.87562, -0.034, 126.5774)
+11-23 21:59:56.639 I/godot   ( 4901): PERF fps=51 draw=254 prim=353720 vram=212.7 found=13 pos=-26,-0,126 stam=67 climb=0 glide=0
+11-23 21:59:58.673 I/godot   ( 4901): PERF fps=47 draw=271 prim=362414 vram=212.8 found=13 pos=-26,-0,126 stam=112 climb=0 glide=0
+11-23 21:59:59.115 I/godot   ( 4901): MARK near=20 of=109 r=46
+11-23 22:00:00.379 I/godot   ( 4901): TRAVERSE deep-block at=(-24.14769, -0.817173, 123.7698)
+11-23 22:00:00.683 I/godot   ( 4901): PERF fps=47 draw=270 prim=362672 vram=212.8 found=13 pos=-24,-1,124 stam=99 climb=0 glide=0
+11-23 22:00:02.288 I/godot   ( 4901): MARK near=21 of=109 r=46
+11-23 22:00:02.699 I/godot   ( 4901): PERF fps=46 draw=271 prim=362674 vram=212.8 found=13 pos=-24,-1,124 stam=73 climb=0 glide=0
+11-23 22:00:04.705 I/godot   ( 4901): PERF fps=49 draw=154 prim=327196 vram=212.8 found=13 pos=-24,-1,124 stam=92 climb=0 glide=0
+11-23 22:00:05.414 I/godot   ( 4901): MARK near=21 of=109 r=46
+11-23 22:00:06.702 I/godot   ( 4901): PERF fps=47 draw=158 prim=344730 vram=212.8 found=13 pos=-24,-1,123 stam=112 climb=0 glide=0
+11-23 22:00:06.968 I/godot   ( 4901): ATLAS footer="Lantern Lake  -  2 of 29 found.  Fresh water, reed channels, and everything on the island comes here to drink at dusk."
+11-23 22:00:06.968 I/godot   ( 4901): REGION here=lake name=Lantern Lake found=2/29
+11-23 22:00:08.472 I/godot   ( 4901): MARK near=24 of=109 r=46
+11-23 22:00:08.716 I/godot   ( 4901): PERF fps=49 draw=219 prim=378734 vram=212.8 found=13 pos=-24,2,115 stam=86 climb=0 glide=0
+11-23 22:00:09.066 I/godot   ( 4901): FOUND lake_water_cushion total=14/125
+11-23 22:00:09.985 I/godot   ( 4901): FOUND lake_drinking_flats total=15/125
+11-23 22:00:10.711 I/godot   ( 4901): PERF fps=58 draw=249 prim=429900 vram=212.7 found=15 pos=-25,2,101 stam=68 climb=0 glide=0
+11-23 22:00:11.040 I/godot   ( 4901): MARK near=30 of=109 r=46
+11-23 22:00:12.716 I/godot   ( 4901): PERF fps=59 draw=135 prim=425026 vram=212.8 found=15 pos=-25,2,101 stam=112 climb=0 glide=0
+11-23 22:00:13.661 I/godot   ( 4901): MARK near=32 of=109 r=46
+11-23 22:00:14.143 I/godot   ( 4901): FOUND hollow_well total=16/125
+11-23 22:00:14.416 I/godot   ( 4901): FOUND lake_loaf total=17/125
+11-23 22:00:14.448 I/godot   ( 4901): FOUND stamina_5 total=18/125
+11-23 22:00:14.448 I/godot   ( 4901): PLAYER flask=2 stamina_max=124
+11-23 22:00:14.448 I/godot   ( 4901): ABIL grant=stamina_5 total=2
+11-23 22:00:14.724 I/godot   ( 4901): PERF fps=58 draw=157 prim=425880 vram=212.8 found=18 pos=-31,3,94 stam=98 climb=0 glide=0
+11-23 22:00:14.882 I/godot   ( 4901): FOUND post_hollow total=19/125
+11-23 22:00:15.151 I/godot   ( 4901): FOUND lake_blue_sweater total=20/125
+11-23 22:00:15.567 I/godot   ( 4901): ATLAS footer="Drift Isle  -  4 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:00:15.570 I/godot   ( 4901): REGION here=isle name=Drift Isle found=4/21
+11-23 22:00:16.007 I/godot   ( 4901): ATLAS footer="Wren Hollow  -  10 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains."
+11-23 22:00:16.008 I/godot   ( 4901): REGION here=hollow name=Wren Hollow found=10/23
+11-23 22:00:16.163 I/godot   ( 4901): MARK near=33 of=109 r=46
+11-23 22:00:16.741 I/godot   ( 4901): PERF fps=61 draw=169 prim=404804 vram=212.8 found=20 pos=-40,0,84 stam=72 climb=0 glide=0
+11-23 22:00:18.662 I/godot   ( 4901): MARK near=30 of=109 r=46
+11-23 22:00:18.760 I/godot   ( 4901): PERF fps=60 draw=153 prim=420696 vram=212.8 found=20 pos=-42,1,81 stam=94 climb=0 glide=0
+11-23 22:00:20.778 I/godot   ( 4901): PERF fps=60 draw=156 prim=418130 vram=212.8 found=20 pos=-45,1,81 stam=123 climb=0 glide=0
+11-23 22:00:20.998 I/godot   ( 4901): FOUND hollow_owl total=21/125
+11-23 22:00:21.165 I/godot   ( 4901): MARK near=29 of=109 r=46
+11-23 22:00:22.800 I/godot   ( 4901): PERF fps=61 draw=167 prim=421374 vram=212.8 found=21 pos=-59,4,79 stam=97 climb=0 glide=0
+11-23 22:00:23.670 I/godot   ( 4901): MARK near=28 of=109 r=46
+11-23 22:00:24.821 I/godot   ( 4901): PERF fps=60 draw=161 prim=402400 vram=212.7 found=21 pos=-72,4,77 stam=84 climb=0 glide=0
+11-23 22:00:26.162 I/godot   ( 4901): MARK near=27 of=109 r=46
+11-23 22:00:26.827 I/godot   ( 4901): PERF fps=61 draw=237 prim=407382 vram=212.7 found=21 pos=-72,4,77 stam=124 climb=0 glide=0
+11-23 22:00:28.693 I/godot   ( 4901): MARK near=27 of=109 r=46
+11-23 22:00:28.838 I/godot   ( 4901): PERF fps=60 draw=237 prim=407382 vram=212.7 found=21 pos=-72,4,77 stam=124 climb=0 glide=0
+11-23 22:00:30.859 I/godot   ( 4901): PERF fps=60 draw=237 prim=407382 vram=212.7 found=21 pos=-72,4,77 stam=124 climb=0 glide=0
+11-23 22:00:31.187 I/godot   ( 4901): MARK near=27 of=109 r=46
+11-23 22:00:32.875 I/godot   ( 4901): PERF fps=60 draw=205 prim=404418 vram=212.7 found=21 pos=-72,4,77 stam=124 climb=0 glide=0
+11-23 22:00:33.694 I/godot   ( 4901): MARK near=27 of=109 r=46
+11-23 22:00:34.890 I/godot   ( 4901): PERF fps=59 draw=210 prim=428166 vram=212.8 found=21 pos=-72,4,77 stam=124 climb=0 glide=0
+11-23 22:00:36.203 I/godot   ( 4901): MARK near=26 of=109 r=46
+11-23 22:00:36.915 I/godot   ( 4901): PERF fps=60 draw=217 prim=426350 vram=212.8 found=21 pos=-78,4,80 stam=117 climb=0 glide=0
+11-23 22:00:37.248 I/godot   ( 4901): FOUND hollow_shelter total=22/125
+11-23 22:00:38.427 I/godot   ( 4901): ATLAS footer="Drift Isle  -  4 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:00:38.430 I/godot   ( 4901): REGION here=isle name=Drift Isle found=4/21
+11-23 22:00:38.847 I/godot   ( 4901): MARK near=14 of=109 r=46
+11-23 22:00:38.942 I/godot   ( 4901): PERF fps=57 draw=216 prim=419396 vram=212.8 found=22 pos=-91,3,88 stam=90 climb=0 glide=0
+11-23 22:00:40.942 I/godot   ( 4901): PERF fps=48 draw=220 prim=426742 vram=212.7 found=22 pos=-97,-0,92 stam=95 climb=0 glide=0
+11-23 22:00:41.922 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:00:42.961 I/godot   ( 4901): PERF fps=49 draw=220 prim=401614 vram=212.8 found=22 pos=-97,-0,92 stam=124 climb=0 glide=0
+11-23 22:00:43.915 I/godot   ( 4901): TRAVERSE deep-block at=(-97.93198, -0.838036, 94.30772)
+11-23 22:00:44.960 I/godot   ( 4901): PERF fps=49 draw=215 prim=401388 vram=212.8 found=22 pos=-98,-1,94 stam=104 climb=0 glide=0
+11-23 22:00:45.069 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:00:46.966 I/godot   ( 4901): PERF fps=47 draw=216 prim=401390 vram=212.8 found=22 pos=-98,-1,94 stam=78 climb=0 glide=0
+11-23 22:00:48.261 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:00:48.565 I/godot   ( 4901): TRAVERSE deep-block at=(-97.93031, -0.838702, 94.31239)
+11-23 22:00:48.972 I/godot   ( 4901): PERF fps=47 draw=275 prim=385346 vram=212.8 found=22 pos=-98,-1,94 stam=116 climb=0 glide=0
+11-23 22:00:50.982 I/godot   ( 4901): PERF fps=47 draw=275 prim=385406 vram=212.8 found=22 pos=-98,-1,94 stam=116 climb=0 glide=0
+11-23 22:00:51.431 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:00:52.999 I/godot   ( 4901): PERF fps=47 draw=276 prim=385408 vram=212.8 found=22 pos=-98,-1,94 stam=90 climb=0 glide=0
+11-23 22:00:54.628 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:00:54.990 I/godot   ( 4901): PERF fps=47 draw=302 prim=397354 vram=212.7 found=22 pos=-98,-1,94 stam=96 climb=0 glide=0
+11-23 22:00:57.010 I/godot   ( 4901): PERF fps=49 draw=304 prim=397964 vram=212.8 found=22 pos=-97,-1,95 stam=124 climb=0 glide=0
+11-23 22:00:57.773 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 22:00:58.794 I/godot   ( 4901): TRAVERSE deep-block at=(-93.21401, -0.843285, 97.02986)
+11-23 22:00:59.033 I/godot   ( 4901): PERF fps=46 draw=306 prim=397988 vram=212.8 found=22 pos=-93,-1,97 stam=104 climb=0 glide=0
+11-23 22:01:00.975 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:01:01.072 I/godot   ( 4901): PERF fps=48 draw=307 prim=398146 vram=212.8 found=22 pos=-93,-1,97 stam=77 climb=0 glide=0
+11-23 22:01:03.067 I/godot   ( 4901): PERF fps=48 draw=269 prim=404402 vram=212.8 found=22 pos=-93,-1,97 stam=116 climb=0 glide=0
+11-23 22:01:04.116 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:01:05.074 I/godot   ( 4901): PERF fps=47 draw=270 prim=404956 vram=212.8 found=22 pos=-90,-0,97 stam=116 climb=0 glide=0
+11-23 22:01:07.085 I/godot   ( 4901): PERF fps=49 draw=293 prim=408044 vram=212.8 found=22 pos=-81,1,95 stam=90 climb=0 glide=0
+11-23 22:01:07.218 I/godot   ( 4901): MARK near=17 of=109 r=46
+11-23 22:01:07.656 I/godot   ( 4901): ATLAS footer="Wren Hollow  -  12 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains."
+11-23 22:01:07.657 I/godot   ( 4901): REGION here=hollow name=Wren Hollow found=12/23
+11-23 22:01:09.088 I/godot   ( 4901): PERF fps=59 draw=231 prim=406966 vram=212.7 found=22 pos=-72,3,94 stam=96 climb=0 glide=0
+11-23 22:01:09.768 I/godot   ( 4901): MARK near=24 of=109 r=46
+11-23 22:01:11.122 I/godot   ( 4901): PERF fps=57 draw=232 prim=406780 vram=212.8 found=22 pos=-71,3,93 stam=124 climb=0 glide=0
+11-23 22:01:12.365 I/godot   ( 4901): MARK near=25 of=109 r=46
+11-23 22:01:13.115 I/godot   ( 4901): PERF fps=59 draw=242 prim=409110 vram=212.8 found=22 pos=-63,4,83 stam=103 climb=0 glide=0
+11-23 22:01:14.869 I/godot   ( 4901): MARK near=30 of=109 r=46
+11-23 22:01:15.125 I/godot   ( 4901): PERF fps=60 draw=262 prim=412826 vram=212.8 found=22 pos=-53,3,72 stam=77 climb=0 glide=0
+11-23 22:01:17.156 I/godot   ( 4901): PERF fps=61 draw=220 prim=409530 vram=212.8 found=22 pos=-52,3,70 stam=117 climb=0 glide=0
+11-23 22:01:17.387 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 22:01:19.167 I/godot   ( 4901): FOUND hollow_staithe total=23/125
+11-23 22:01:19.175 I/godot   ( 4901): PERF fps=58 draw=226 prim=409496 vram=212.8 found=23 pos=-52,2,63 stam=115 climb=0 glide=0
+11-23 22:01:19.940 I/godot   ( 4901): MARK near=31 of=109 r=46
+11-23 22:01:21.175 I/godot   ( 4901): PERF fps=61 draw=218 prim=408110 vram=212.8 found=23 pos=-52,1,48 stam=89 climb=0 glide=0
+11-23 22:01:21.269 I/godot   ( 4901): FOUND hollow_hanger total=24/125
+11-23 22:01:22.484 I/godot   ( 4901): MARK near=17 of=109 r=46
+11-23 22:01:23.191 I/godot   ( 4901): PERF fps=58 draw=252 prim=407878 vram=212.7 found=24 pos=-52,3,40 stam=97 climb=0 glide=0
+11-23 22:01:25.009 I/godot   ( 4901): MARK near=17 of=109 r=46
+11-23 22:01:25.228 I/godot   ( 4901): PERF fps=60 draw=261 prim=408384 vram=212.8 found=24 pos=-53,3,38 stam=124 climb=0 glide=0
+11-23 22:01:26.060 I/godot   ( 4901): ATLAS footer="Drift Isle  -  4 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:01:26.061 I/godot   ( 4901): REGION here=isle name=Drift Isle found=4/21
+11-23 22:01:26.067 I/godot   ( 4901): FOUND hollow_sedge total=25/125
+11-23 22:01:26.364 I/godot   ( 4901): FOUND stones total=26/125
+11-23 22:01:27.248 I/godot   ( 4901): PERF fps=58 draw=258 prim=407258 vram=212.8 found=26 pos=-61,0,29 stam=101 climb=0 glide=0
+11-23 22:01:27.580 I/godot   ( 4901): MARK near=11 of=109 r=46
+11-23 22:01:29.257 I/godot   ( 4901): PERF fps=56 draw=258 prim=406804 vram=212.8 found=26 pos=-66,3,22 stam=75 climb=0 glide=0
+11-23 22:01:30.200 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:01:31.279 I/godot   ( 4901): PERF fps=58 draw=292 prim=394794 vram=212.8 found=26 pos=-66,3,22 stam=120 climb=0 glide=0
+11-23 22:01:32.834 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:01:33.282 I/godot   ( 4901): PERF fps=58 draw=293 prim=393570 vram=212.8 found=26 pos=-73,6,20 stam=115 climb=0 glide=0
+11-23 22:01:35.303 I/godot   ( 4901): PERF fps=60 draw=297 prim=380448 vram=212.8 found=26 pos=-85,11,18 stam=88 climb=0 glide=0
+11-23 22:01:35.331 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:01:37.303 I/godot   ( 4901): PERF fps=60 draw=229 prim=377588 vram=212.7 found=26 pos=-92,13,17 stam=98 climb=0 glide=0
+11-23 22:01:37.835 I/godot   ( 4901): MARK near=6 of=109 r=46
+11-23 22:01:39.311 I/godot   ( 4901): PERF fps=59 draw=224 prim=377388 vram=212.8 found=26 pos=-94,13,18 stam=124 climb=0 glide=0
+11-23 22:01:40.359 I/godot   ( 4901): MARK near=8 of=109 r=46
+11-23 22:01:41.319 I/godot   ( 4901): PERF fps=60 draw=219 prim=377034 vram=212.8 found=26 pos=-106,13,24 stam=101 climb=0 glide=0
+11-23 22:01:42.867 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 22:01:43.338 I/godot   ( 4901): PERF fps=59 draw=213 prim=364498 vram=212.8 found=26 pos=-119,4,31 stam=75 climb=0 glide=0
+11-23 22:01:45.352 I/godot   ( 4901): PERF fps=60 draw=186 prim=340352 vram=212.8 found=26 pos=-119,4,32 stam=120 climb=0 glide=0
+11-23 22:01:45.374 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 22:01:47.376 I/godot   ( 4901): PERF fps=60 draw=184 prim=338784 vram=212.8 found=26 pos=-123,4,40 stam=113 climb=0 glide=0
+11-23 22:01:47.874 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 22:01:49.401 I/godot   ( 4901): PERF fps=59 draw=182 prim=338450 vram=212.8 found=26 pos=-128,2,53 stam=87 climb=0 glide=0
+11-23 22:01:50.619 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 22:01:51.396 I/godot   ( 4901): PERF fps=50 draw=203 prim=358074 vram=212.8 found=26 pos=-131,0,60 stam=103 climb=0 glide=0
+11-23 22:01:53.414 I/godot   ( 4901): PERF fps=50 draw=202 prim=357922 vram=212.8 found=26 pos=-130,0,62 stam=124 climb=0 glide=0
+11-23 22:01:53.698 I/godot   ( 4901): MARK near=3 of=109 r=46
+11-23 22:01:55.422 I/godot   ( 4901): PERF fps=48 draw=196 prim=330544 vram=212.8 found=26 pos=-128,-0,69 stam=99 climb=0 glide=0
+11-23 22:01:56.288 I/godot   ( 4901): TRAVERSE deep-block at=(-127.0333, -0.821784, 71.90654)
+11-23 22:01:56.843 I/godot   ( 4901): MARK near=3 of=109 r=46
+11-23 22:01:57.443 I/godot   ( 4901): PERF fps=46 draw=200 prim=331142 vram=212.7 found=26 pos=-127,-1,72 stam=79 climb=0 glide=0
+11-23 22:01:58.494 I/godot   ( 4901): TRAVERSE deep-block at=(-126.834, -0.826445, 72.10621)
+11-23 22:01:59.435 I/godot   ( 4901): PERF fps=47 draw=235 prim=377414 vram=212.8 found=26 pos=-127,-1,72 stam=123 climb=0 glide=0
+11-23 22:02:00.077 I/godot   ( 4901): MARK near=3 of=109 r=46
+11-23 22:02:01.463 I/godot   ( 4901): PERF fps=47 draw=239 prim=389938 vram=212.8 found=26 pos=-123,-1,75 stam=111 climb=0 glide=0
+11-23 22:02:03.243 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:02:03.466 I/godot   ( 4901): PERF fps=48 draw=260 prim=391256 vram=212.8 found=26 pos=-118,-1,78 stam=85 climb=0 glide=0
+11-23 22:02:05.457 I/godot   ( 4901): PERF fps=48 draw=226 prim=353908 vram=212.8 found=26 pos=-115,-0,80 stam=104 climb=0 glide=0
+11-23 22:02:06.318 I/godot   ( 4901): MARK near=8 of=109 r=46
+11-23 22:02:07.497 I/godot   ( 4901): PERF fps=49 draw=228 prim=354116 vram=212.8 found=26 pos=-114,0,80 stam=124 climb=0 glide=0
+11-23 22:02:09.223 I/godot   ( 4901): MARK near=11 of=109 r=46
+11-23 22:02:09.500 I/godot   ( 4901): PERF fps=53 draw=273 prim=403802 vram=212.8 found=26 pos=-102,4,78 stam=98 climb=0 glide=0
+11-23 22:02:10.917 I/godot   ( 4901): ATLAS footer="Wren Hollow  -  15 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains."
+11-23 22:02:10.917 I/godot   ( 4901): REGION here=hollow name=Wren Hollow found=15/23
+11-23 22:02:11.475 I/godot   ( 4901): PERF fps=59 draw=289 prim=407614 vram=212.7 found=26 pos=-89,6,77 stam=82 climb=0 glide=0
+11-23 22:02:11.743 I/godot   ( 4901): MARK near=17 of=109 r=46
+11-23 22:02:13.511 I/godot   ( 4901): PERF fps=59 draw=213 prim=405356 vram=212.8 found=26 pos=-89,6,77 stam=124 climb=0 glide=0
+11-23 22:02:14.275 I/godot   ( 4901): MARK near=18 of=109 r=46
+11-23 22:02:15.367 I/godot   ( 4901): FOUND hollow_mill total=27/125
+11-23 22:02:15.401 I/godot   ( 4901): FOUND hollow_pool total=28/125
+11-23 22:02:15.524 I/godot   ( 4901): PERF fps=60 draw=227 prim=406910 vram=212.8 found=28 pos=-82,4,70 stam=110 climb=0 glide=0
+11-23 22:02:16.782 I/godot   ( 4901): MARK near=22 of=109 r=46
+11-23 22:02:17.541 I/godot   ( 4901): PERF fps=60 draw=241 prim=408390 vram=212.8 found=28 pos=-72,4,59 stam=84 climb=0 glide=0
+11-23 22:02:19.281 I/godot   ( 4901): MARK near=23 of=109 r=46
+11-23 22:02:19.551 I/godot   ( 4901): PERF fps=60 draw=207 prim=406078 vram=212.8 found=28 pos=-68,3,55 stam=106 climb=0 glide=0
+11-23 22:02:21.561 I/godot   ( 4901): PERF fps=61 draw=206 prim=405838 vram=212.8 found=28 pos=-68,3,52 stam=124 climb=0 glide=0
+11-23 22:02:21.781 I/godot   ( 4901): MARK near=21 of=109 r=46
+11-23 22:02:23.590 I/godot   ( 4901): PERF fps=59 draw=188 prim=405026 vram=212.8 found=28 pos=-67,4,37 stam=97 climb=0 glide=0
+11-23 22:02:24.016 I/godot   ( 4901): ATLAS footer="Drift Isle  -  5 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:02:24.017 I/godot   ( 4901): REGION here=isle name=Drift Isle found=5/21
+11-23 22:02:24.293 I/godot   ( 4901): MARK near=14 of=109 r=46
+11-23 22:02:25.578 I/godot   ( 4901): PERF fps=59 draw=188 prim=403454 vram=212.7 found=28 pos=-66,2,24 stam=82 climb=0 glide=0
+11-23 22:02:26.827 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:02:27.604 I/godot   ( 4901): PERF fps=59 draw=261 prim=406854 vram=212.8 found=28 pos=-66,2,24 stam=124 climb=0 glide=0
+11-23 22:02:29.377 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:02:29.626 I/godot   ( 4901): PERF fps=60 draw=265 prim=405934 vram=212.8 found=28 pos=-71,6,17 stam=110 climb=0 glide=0
+11-23 22:02:31.645 I/godot   ( 4901): PERF fps=60 draw=253 prim=391444 vram=212.8 found=28 pos=-78,10,7 stam=83 climb=0 glide=0
+11-23 22:02:31.868 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 22:02:33.650 I/godot   ( 4901): PERF fps=61 draw=278 prim=343338 vram=212.7 found=28 pos=-81,7,2 stam=107 climb=0 glide=0
+11-23 22:02:34.378 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 22:02:35.647 I/godot   ( 4901): PERF fps=60 draw=278 prim=343338 vram=212.7 found=28 pos=-81,7,2 stam=124 climb=0 glide=0
+11-23 22:02:36.879 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 22:02:37.662 I/godot   ( 4901): PERF fps=59 draw=278 prim=343338 vram=212.7 found=28 pos=-81,7,2 stam=124 climb=0 glide=0
+11-23 22:02:39.378 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 22:02:39.678 I/godot   ( 4901): PERF fps=60 draw=280 prim=366156 vram=212.7 found=28 pos=-81,7,2 stam=124 climb=0 glide=0
+11-23 22:02:41.706 I/godot   ( 4901): PERF fps=60 draw=273 prim=377980 vram=212.7 found=28 pos=-81,7,2 stam=124 climb=0 glide=0
+11-23 22:02:41.885 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 22:02:43.715 I/godot   ( 4901): PERF fps=60 draw=301 prim=403098 vram=212.8 found=28 pos=-81,7,2 stam=124 climb=0 glide=0
+11-23 22:02:44.378 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 22:02:45.736 I/godot   ( 4901): PERF fps=60 draw=357 prim=405042 vram=212.8 found=28 pos=-88,7,0 stam=115 climb=0 glide=0
+11-23 22:02:46.884 I/godot   ( 4901): MARK near=3 of=109 r=46
+11-23 22:02:47.754 I/godot   ( 4901): PERF fps=60 draw=314 prim=398618 vram=212.8 found=28 pos=-101,11,-3 stam=89 climb=0 glide=0
+11-23 22:02:49.382 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 22:02:49.769 I/godot   ( 4901): PERF fps=59 draw=254 prim=400676 vram=212.8 found=28 pos=-109,9,-5 stam=98 climb=0 glide=0
+11-23 22:02:51.784 I/godot   ( 4901): PERF fps=60 draw=230 prim=399686 vram=212.8 found=28 pos=-111,9,-4 stam=124 climb=0 glide=0
+11-23 22:02:51.890 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 22:02:53.801 I/godot   ( 4901): PERF fps=60 draw=187 prim=379792 vram=212.8 found=28 pos=-124,6,2 stam=100 climb=0 glide=0
+11-23 22:02:54.111 I/godot   ( 4901): FOUND bluff total=29/125
+11-23 22:02:54.414 I/godot   ( 4901): MARK near=1 of=109 r=46
+11-23 22:02:55.835 I/godot   ( 4901): PERF fps=58 draw=164 prim=373206 vram=212.7 found=29 pos=-137,0,7 stam=77 climb=0 glide=0
+11-23 22:02:57.030 I/godot   ( 4901): MARK near=1 of=109 r=46
+11-23 22:02:57.824 I/godot   ( 4901): PERF fps=57 draw=157 prim=331676 vram=212.8 found=29 pos=-137,0,8 stam=121 climb=0 glide=0
+11-23 22:02:59.538 I/godot   ( 4901): TRAVERSE deep-block at=(-138.4494, -0.833657, 10.28895)
+11-23 22:02:59.742 I/godot   ( 4901): MARK near=1 of=109 r=46
+11-23 22:02:59.846 I/godot   ( 4901): PERF fps=56 draw=157 prim=329244 vram=212.8 found=29 pos=-138,-1,10 stam=112 climb=0 glide=0
+11-23 22:03:01.846 I/godot   ( 4901): PERF fps=55 draw=158 prim=329342 vram=212.8 found=29 pos=-138,-1,10 stam=85 climb=0 glide=0
+11-23 22:03:02.611 I/godot   ( 4901): MARK near=1 of=109 r=46
+11-23 22:03:03.872 I/godot   ( 4901): PERF fps=52 draw=222 prim=358854 vram=212.8 found=29 pos=-138,-1,10 stam=103 climb=0 glide=0
+11-23 22:03:04.355 I/godot   ( 4901): TRAVERSE deep-block at=(-138.4255, -0.831924, 10.30955)
+11-23 22:03:05.513 I/godot   ( 4901): MARK near=1 of=109 r=46
+11-23 22:03:05.873 I/godot   ( 4901): PERF fps=50 draw=222 prim=358854 vram=212.8 found=29 pos=-138,-1,10 stam=124 climb=0 glide=0
+11-23 22:03:06.069 I/godot   ( 4901): TRAVERSE deep-block at=(-138.401, -0.830801, 10.33741)
+11-23 22:03:07.885 I/godot   ( 4901): PERF fps=53 draw=223 prim=358856 vram=212.8 found=29 pos=-138,-1,10 stam=98 climb=0 glide=0
+11-23 22:03:08.335 I/godot   ( 4901): MARK near=1 of=109 r=46
+11-23 22:03:09.886 I/godot   ( 4901): PERF fps=53 draw=223 prim=358636 vram=212.7 found=29 pos=-138,-1,10 stam=80 climb=0 glide=0
+11-23 22:03:11.235 I/godot   ( 4901): MARK near=1 of=109 r=46
+11-23 22:03:11.906 I/godot   ( 4901): PERF fps=51 draw=205 prim=339942 vram=212.8 found=29 pos=-138,-1,10 stam=124 climb=0 glide=0
+11-23 22:03:13.921 I/godot   ( 4901): PERF fps=51 draw=220 prim=340630 vram=212.8 found=29 pos=-135,-1,13 stam=110 climb=0 glide=0
+11-23 22:03:14.149 I/godot   ( 4901): MARK near=1 of=109 r=46
+11-23 22:03:15.923 I/godot   ( 4901): PERF fps=55 draw=224 prim=341594 vram=212.8 found=29 pos=-129,-0,17 stam=84 climb=0 glide=0
+11-23 22:03:16.726 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 22:03:17.916 I/godot   ( 4901): PERF fps=60 draw=142 prim=336322 vram=212.8 found=29 pos=-127,1,19 stam=106 climb=0 glide=0
+11-23 22:03:19.315 I/godot   ( 4901): MARK near=2 of=109 r=46
+11-23 22:03:19.962 I/godot   ( 4901): PERF fps=56 draw=144 prim=336358 vram=212.8 found=29 pos=-124,3,19 stam=122 climb=0 glide=0
+11-23 22:03:21.846 I/godot   ( 4901): MARK near=4 of=109 r=46
+11-23 22:03:21.950 I/godot   ( 4901): PERF fps=59 draw=153 prim=337318 vram=212.8 found=29 pos=-115,10,18 stam=96 climb=0 glide=0
+11-23 22:03:23.965 I/godot   ( 4901): PERF fps=60 draw=160 prim=337056 vram=212.7 found=29 pos=-104,12,18 stam=84 climb=0 glide=0
+11-23 22:03:24.346 I/godot   ( 4901): MARK near=6 of=109 r=46
+11-23 22:03:25.984 I/godot   ( 4901): PERF fps=60 draw=137 prim=336630 vram=212.8 found=29 pos=-103,12,17 stam=124 climb=0 glide=0
+11-23 22:03:26.842 I/godot   ( 4901): MARK near=6 of=109 r=46
+11-23 22:03:27.997 I/godot   ( 4901): PERF fps=60 draw=148 prim=336980 vram=212.8 found=29 pos=-95,11,10 stam=108 climb=0 glide=0
+11-23 22:03:29.351 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 22:03:30.030 I/godot   ( 4901): PERF fps=59 draw=183 prim=338594 vram=212.8 found=29 pos=-84,7,-0 stam=82 climb=0 glide=0
+11-23 22:03:31.852 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 22:03:32.033 I/godot   ( 4901): PERF fps=60 draw=170 prim=339134 vram=212.8 found=29 pos=-81,7,-3 stam=110 climb=0 glide=0
+11-23 22:03:34.052 I/godot   ( 4901): PERF fps=60 draw=173 prim=339140 vram=212.8 found=29 pos=-80,7,-7 stam=121 climb=0 glide=0
+11-23 22:03:34.351 I/godot   ( 4901): MARK near=3 of=109 r=46
+11-23 22:03:36.067 I/godot   ( 4901): PERF fps=60 draw=194 prim=339360 vram=212.8 found=29 pos=-78,6,-22 stam=94 climb=0 glide=0
+11-23 22:03:36.851 I/godot   ( 4901): MARK near=5 of=109 r=46
+11-23 22:03:38.084 I/godot   ( 4901): PERF fps=60 draw=226 prim=340944 vram=212.7 found=29 pos=-77,3,-33 stam=87 climb=0 glide=0
+11-23 22:03:39.353 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:03:40.110 I/godot   ( 4901): PERF fps=60 draw=220 prim=363538 vram=212.8 found=29 pos=-77,3,-34 stam=124 climb=0 glide=0
+11-23 22:03:41.851 I/godot   ( 4901): MARK near=14 of=109 r=46
+11-23 22:03:42.119 I/godot   ( 4901): PERF fps=60 draw=215 prim=340302 vram=212.8 found=29 pos=-83,6,-43 stam=107 climb=0 glide=0
+11-23 22:03:44.139 I/godot   ( 4901): PERF fps=60 draw=211 prim=327780 vram=212.8 found=29 pos=-89,9,-47 stam=88 climb=0 glide=0
+11-23 22:03:44.355 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 22:03:46.148 I/godot   ( 4901): PERF fps=60 draw=167 prim=326390 vram=212.8 found=29 pos=-90,10,-48 stam=123 climb=0 glide=0
+11-23 22:03:46.852 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 22:03:48.166 I/godot   ( 4901): PERF fps=60 draw=166 prim=326378 vram=212.8 found=29 pos=-95,11,-48 stam=119 climb=0 glide=0
+11-23 22:03:48.954 I/godot   ( 4901): ATLAS footer="Old Peak  -  0 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-23 22:03:48.954 I/godot   ( 4901): REGION here=peak name=Old Peak found=0/30
+11-23 22:03:49.354 I/godot   ( 4901): MARK near=11 of=109 r=46
+11-23 22:03:49.511 I/godot   ( 4901): GATE need=climb missing=1 at=(-104.626, 8.783846, -51.58757)
+11-23 22:03:50.071 I/godot   ( 4901): ATLAS footer="Drift Isle  -  6 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:03:50.071 I/godot   ( 4901): REGION here=isle name=Drift Isle found=6/21
+11-23 22:03:50.200 I/godot   ( 4901): PERF fps=60 draw=167 prim=326372 vram=212.8 found=29 pos=-109,6,-53 stam=93 climb=0 glide=0
+11-23 22:03:51.939 I/godot   ( 4901): MARK near=8 of=109 r=46
+11-23 22:03:52.210 I/godot   ( 4901): PERF fps=57 draw=105 prim=323264 vram=212.7 found=29 pos=-119,3,-56 stam=91 climb=0 glide=0
+11-23 22:03:54.234 I/godot   ( 4901): PERF fps=55 draw=106 prim=323354 vram=212.8 found=29 pos=-121,2,-56 stam=124 climb=0 glide=0
+11-23 22:03:54.533 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:03:56.253 I/godot   ( 4901): PERF fps=55 draw=102 prim=323198 vram=212.8 found=29 pos=-128,-1,-53 stam=104 climb=0 glide=0
+11-23 22:03:56.400 I/godot   ( 4901): TRAVERSE deep-block at=(-128.0625, -0.838514, -53.11498)
+11-23 22:03:57.444 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:03:58.275 I/godot   ( 4901): PERF fps=50 draw=105 prim=323368 vram=212.8 found=29 pos=-128,-1,-53 stam=78 climb=0 glide=0
+11-23 22:03:59.830 I/godot   ( 4901): TRAVERSE deep-block at=(-128.0794, -0.843592, -53.09693)
+11-23 22:04:00.290 I/godot   ( 4901): PERF fps=52 draw=179 prim=321756 vram=212.8 found=29 pos=-128,-1,-53 stam=117 climb=0 glide=0
+11-23 22:04:00.403 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:04:02.307 I/godot   ( 4901): PERF fps=52 draw=179 prim=321756 vram=212.8 found=29 pos=-128,-1,-53 stam=116 climb=0 glide=0
+11-23 22:04:03.346 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:04:04.318 I/godot   ( 4901): PERF fps=51 draw=180 prim=321758 vram=212.8 found=29 pos=-128,-1,-53 stam=90 climb=0 glide=0
+11-23 22:04:06.287 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:04:06.324 I/godot   ( 4901): PERF fps=50 draw=232 prim=328048 vram=212.7 found=29 pos=-128,-1,-53 stam=94 climb=0 glide=0
+11-23 22:04:06.727 I/godot   ( 4901): TRAVERSE deep-block at=(-128.0789, -0.843592, -53.09669)
+11-23 22:04:08.325 I/godot   ( 4901): PERF fps=47 draw=237 prim=329028 vram=212.8 found=29 pos=-128,-1,-53 stam=124 climb=0 glide=0
+11-23 22:04:09.354 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:04:10.328 I/godot   ( 4901): PERF fps=50 draw=237 prim=329028 vram=212.8 found=29 pos=-128,-1,-53 stam=102 climb=0 glide=0
+11-23 22:04:12.340 I/godot   ( 4901): PERF fps=48 draw=240 prim=329210 vram=212.8 found=29 pos=-128,-1,-53 stam=76 climb=0 glide=0
+11-23 22:04:12.409 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:04:14.333 I/godot   ( 4901): PERF fps=47 draw=169 prim=325884 vram=212.8 found=29 pos=-128,-1,-53 stam=119 climb=0 glide=0
+11-23 22:04:15.466 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:04:15.636 I/godot   ( 4901): TRAVERSE deep-block at=(-127.2251, -0.843097, -52.37212)
+11-23 22:04:16.359 I/godot   ( 4901): PERF fps=49 draw=169 prim=326024 vram=212.8 found=29 pos=-127,-1,-52 stam=115 climb=0 glide=0
+11-23 22:04:18.357 I/godot   ( 4901): PERF fps=49 draw=170 prim=326026 vram=212.8 found=29 pos=-127,-1,-52 stam=89 climb=0 glide=0
+11-23 22:04:18.498 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:04:20.388 I/godot   ( 4901): PERF fps=49 draw=163 prim=312306 vram=212.7 found=29 pos=-127,-1,-52 stam=96 climb=0 glide=0
+11-23 22:04:21.534 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:04:22.380 I/godot   ( 4901): PERF fps=48 draw=164 prim=310564 vram=212.8 found=29 pos=-126,-1,-52 stam=124 climb=0 glide=0
+11-23 22:04:24.380 I/godot   ( 4901): PERF fps=55 draw=165 prim=312748 vram=212.8 found=29 pos=-121,-0,-52 stam=102 climb=0 glide=0
+11-23 22:04:24.448 I/godot   ( 4901): MARK near=7 of=109 r=46
+11-23 22:04:24.589 I/godot   ( 4901): GATE need=climb missing=1 at=(-119.9239, 0.078114, -52.21323)
+11-23 22:04:26.383 I/godot   ( 4901): PERF fps=59 draw=175 prim=314138 vram=212.8 found=29 pos=-110,4,-52 stam=76 climb=0 glide=0
+11-23 22:04:26.980 I/godot   ( 4901): MARK near=8 of=109 r=46
+11-23 22:04:28.403 I/godot   ( 4901): PERF fps=58 draw=173 prim=325966 vram=212.8 found=29 pos=-110,5,-51 stam=120 climb=0 glide=0
+11-23 22:04:29.525 I/godot   ( 4901): MARK near=8 of=109 r=46
+11-23 22:04:30.396 I/godot   ( 4901): PERF fps=60 draw=173 prim=325966 vram=212.8 found=29 pos=-110,5,-52 stam=116 climb=0 glide=0
+11-23 22:04:32.047 I/godot   ( 4901): MARK near=8 of=109 r=46
+11-23 22:04:32.417 I/godot   ( 4901): PERF fps=60 draw=174 prim=325968 vram=212.8 found=29 pos=-110,5,-52 stam=90 climb=0 glide=0
+11-23 22:04:34.434 I/godot   ( 4901): PERF fps=60 draw=164 prim=324814 vram=212.7 found=29 pos=-110,5,-52 stam=95 climb=0 glide=0
+11-23 22:04:34.556 I/godot   ( 4901): MARK near=8 of=109 r=46
+11-23 22:04:36.469 I/godot   ( 4901): PERF fps=59 draw=182 prim=326000 vram=212.8 found=29 pos=-109,6,-53 stam=124 climb=0 glide=0
+11-23 22:04:36.695 I/godot   ( 4901): ATLAS footer="Old Peak  -  0 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-23 22:04:36.695 I/godot   ( 4901): REGION here=peak name=Old Peak found=0/30
+11-23 22:04:37.061 I/godot   ( 4901): MARK near=8 of=109 r=46
+11-23 22:04:38.471 I/godot   ( 4901): PERF fps=60 draw=198 prim=326498 vram=212.8 found=29 pos=-108,12,-61 stam=103 climb=0 glide=0
+11-23 22:04:39.298 I/godot   ( 4901): GATE need=climb missing=1 at=(-110.8442, 12.40511, -65.23077)
+11-23 22:04:39.570 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:04:40.491 I/godot   ( 4901): PERF fps=58 draw=145 prim=321352 vram=212.8 found=29 pos=-115,11,-67 stam=114 climb=0 glide=0
+11-23 22:04:42.192 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:04:42.503 I/godot   ( 4901): PERF fps=59 draw=164 prim=326234 vram=212.8 found=29 pos=-115,11,-67 stam=124 climb=0 glide=0
+11-23 22:04:44.525 I/godot   ( 4901): PERF fps=61 draw=157 prim=325934 vram=212.8 found=29 pos=-120,11,-71 stam=118 climb=0 glide=0
+11-23 22:04:44.735 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:04:46.524 I/godot   ( 4901): PERF fps=58 draw=106 prim=323634 vram=212.8 found=29 pos=-129,6,-84 stam=109 climb=0 glide=0
+11-23 22:04:47.316 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:04:47.390 I/godot   ( 4901): FOUND peak_wind_grass total=30/125
+11-23 22:04:48.529 I/godot   ( 4901): PERF fps=56 draw=94 prim=322910 vram=212.8 found=30 pos=-133,3,-91 stam=119 climb=0 glide=0
+11-23 22:04:49.967 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:04:50.558 I/godot   ( 4901): PERF fps=59 draw=93 prim=322886 vram=212.8 found=30 pos=-135,2,-92 stam=124 climb=0 glide=0
+11-23 22:04:50.813 I/godot   ( 4901): ATLAS footer="Drift Isle  -  6 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:04:50.814 I/godot   ( 4901): REGION here=isle name=Drift Isle found=6/21
+11-23 22:04:51.363 I/godot   ( 4901): TRAVERSE deep-block at=(-137.988, -0.735762, -92.79295)
+11-23 22:04:52.573 I/godot   ( 4901): PERF fps=54 draw=93 prim=322970 vram=212.8 found=30 pos=-138,-1,-93 stam=100 climb=0 glide=0
+11-23 22:04:52.758 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:04:54.568 I/godot   ( 4901): PERF fps=54 draw=91 prim=322716 vram=212.7 found=30 pos=-138,-1,-93 stam=77 climb=0 glide=0
+11-23 22:04:55.611 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:04:55.887 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0147, -0.754634, -92.80475)
+11-23 22:04:56.594 I/godot   ( 4901): PERF fps=54 draw=130 prim=304024 vram=212.8 found=30 pos=-138,-1,-93 stam=121 climb=0 glide=0
+11-23 22:04:58.404 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:04:58.605 I/godot   ( 4901): PERF fps=53 draw=130 prim=304024 vram=212.8 found=30 pos=-138,-1,-93 stam=112 climb=0 glide=0
+11-23 22:05:00.606 I/godot   ( 4901): PERF fps=56 draw=131 prim=304086 vram=212.8 found=30 pos=-138,-1,-93 stam=86 climb=0 glide=0
+11-23 22:05:01.136 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:02.609 I/godot   ( 4901): PERF fps=54 draw=160 prim=313864 vram=212.8 found=30 pos=-138,-1,-93 stam=102 climb=0 glide=0
+11-23 22:05:02.682 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0139, -0.754634, -92.80423)
+11-23 22:05:03.967 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:04.619 I/godot   ( 4901): PERF fps=53 draw=160 prim=313864 vram=212.8 found=30 pos=-138,-1,-93 stam=124 climb=0 glide=0
+11-23 22:05:06.629 I/godot   ( 4901): PERF fps=53 draw=163 prim=314046 vram=212.8 found=30 pos=-138,-1,-93 stam=98 climb=0 glide=0
+11-23 22:05:06.792 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:08.635 I/godot   ( 4901): PERF fps=54 draw=159 prim=313706 vram=212.7 found=30 pos=-138,-1,-93 stam=80 climb=0 glide=0
+11-23 22:05:09.556 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:10.651 I/godot   ( 4901): PERF fps=54 draw=177 prim=325176 vram=212.8 found=30 pos=-138,-1,-93 stam=124 climb=0 glide=0
+11-23 22:05:12.410 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:12.663 I/godot   ( 4901): PERF fps=52 draw=177 prim=325536 vram=212.8 found=30 pos=-138,-1,-88 stam=111 climb=0 glide=0
+11-23 22:05:14.666 I/godot   ( 4901): PERF fps=53 draw=183 prim=326108 vram=212.8 found=30 pos=-137,-1,-82 stam=85 climb=0 glide=0
+11-23 22:05:15.194 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:15.330 I/godot   ( 4901): TRAVERSE deep-block at=(-136.4972, -0.734345, -79.65267)
+11-23 22:05:16.683 I/godot   ( 4901): PERF fps=54 draw=175 prim=326976 vram=212.8 found=30 pos=-136,-1,-79 stam=104 climb=0 glide=0
+11-23 22:05:18.040 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:18.374 I/godot   ( 4901): GATE need=climb missing=1 at=(-135.9497, -0.442184, -78.90034)
+11-23 22:05:18.697 I/godot   ( 4901): PERF fps=53 draw=177 prim=327144 vram=212.8 found=30 pos=-136,-0,-79 stam=123 climb=0 glide=0
+11-23 22:05:19.973 I/godot   ( 4901): ATLAS footer="Old Peak  -  1 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-23 22:05:19.973 I/godot   ( 4901): REGION here=peak name=Old Peak found=1/30
+11-23 22:05:20.630 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:20.680 I/godot   ( 4901): PERF fps=58 draw=186 prim=328522 vram=212.8 found=30 pos=-128,4,-71 stam=97 climb=0 glide=0
+11-23 22:05:22.698 I/godot   ( 4901): PERF fps=60 draw=194 prim=328806 vram=212.7 found=30 pos=-118,6,-62 stam=82 climb=0 glide=0
+11-23 22:05:23.128 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:24.718 I/godot   ( 4901): PERF fps=59 draw=183 prim=314176 vram=212.8 found=30 pos=-118,6,-62 stam=124 climb=0 glide=0
+11-23 22:05:25.646 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:05:26.735 I/godot   ( 4901): PERF fps=59 draw=183 prim=315138 vram=212.8 found=30 pos=-110,11,-62 stam=110 climb=0 glide=0
+11-23 22:05:28.165 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:05:28.749 I/godot   ( 4901): PERF fps=60 draw=184 prim=315714 vram=212.8 found=30 pos=-107,12,-59 stam=115 climb=0 glide=0
+11-23 22:05:30.675 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:05:30.771 I/godot   ( 4901): PERF fps=60 draw=185 prim=314852 vram=212.8 found=30 pos=-107,11,-58 stam=124 climb=0 glide=0
+11-23 22:05:32.784 I/godot   ( 4901): PERF fps=60 draw=185 prim=314852 vram=212.8 found=30 pos=-107,11,-58 stam=122 climb=0 glide=0
+11-23 22:05:33.183 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:05:34.819 I/godot   ( 4901): PERF fps=58 draw=186 prim=314854 vram=212.8 found=30 pos=-107,11,-58 stam=96 climb=0 glide=0
+11-23 22:05:35.704 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:05:36.814 I/godot   ( 4901): PERF fps=60 draw=178 prim=314520 vram=212.7 found=30 pos=-107,11,-58 stam=84 climb=0 glide=0
+11-23 22:05:38.202 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:05:38.831 I/godot   ( 4901): PERF fps=60 draw=194 prim=326308 vram=212.8 found=30 pos=-107,11,-58 stam=124 climb=0 glide=0
+11-23 22:05:40.719 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 22:05:40.856 I/godot   ( 4901): PERF fps=59 draw=193 prim=326128 vram=212.8 found=30 pos=-107,12,-60 stam=108 climb=0 glide=0
+11-23 22:05:42.875 I/godot   ( 4901): PERF fps=60 draw=194 prim=326130 vram=212.8 found=30 pos=-107,12,-60 stam=81 climb=0 glide=0
+11-23 22:05:43.245 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 22:05:44.878 I/godot   ( 4901): PERF fps=60 draw=184 prim=327350 vram=212.8 found=30 pos=-107,12,-60 stam=111 climb=0 glide=0
+11-23 22:05:45.740 I/godot   ( 4901): GATE need=climb missing=1 at=(-108.2223, 11.36134, -59.86846)
+11-23 22:05:45.747 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:05:46.915 I/godot   ( 4901): PERF fps=59 draw=177 prim=326994 vram=212.8 found=30 pos=-110,12,-63 stam=120 climb=0 glide=0
+11-23 22:05:48.330 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:05:48.929 I/godot   ( 4901): PERF fps=58 draw=159 prim=326090 vram=212.8 found=30 pos=-119,11,-71 stam=120 climb=0 glide=0
+11-23 22:05:50.932 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:50.952 I/godot   ( 4901): PERF fps=55 draw=114 prim=323768 vram=212.7 found=30 pos=-127,8,-80 stam=124 climb=0 glide=0
+11-23 22:05:52.980 I/godot   ( 4901): PERF fps=57 draw=102 prim=323782 vram=212.8 found=30 pos=-128,7,-80 stam=124 climb=0 glide=0
+11-23 22:05:53.577 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:54.455 I/godot   ( 4901): ATLAS footer="Drift Isle  -  6 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:05:54.455 I/godot   ( 4901): REGION here=isle name=Drift Isle found=6/21
+11-23 22:05:54.979 I/godot   ( 4901): PERF fps=55 draw=97 prim=319000 vram=212.8 found=30 pos=-137,-0,-84 stam=107 climb=0 glide=0
+11-23 22:05:55.128 I/godot   ( 4901): TRAVERSE deep-block at=(-137.4385, -0.747717, -84.66934)
+11-23 22:05:56.344 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:05:56.977 I/godot   ( 4901): PERF fps=54 draw=97 prim=319078 vram=212.8 found=30 pos=-137,-1,-85 stam=81 climb=0 glide=0
+11-23 22:05:58.808 I/godot   ( 4901): TRAVERSE deep-block at=(-137.4311, -0.744201, -84.65155)
+11-23 22:05:58.994 I/godot   ( 4901): PERF fps=54 draw=120 prim=309688 vram=212.8 found=30 pos=-137,-1,-85 stam=113 climb=0 glide=0
+11-23 22:05:59.163 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:01.005 I/godot   ( 4901): PERF fps=56 draw=120 prim=309748 vram=212.8 found=30 pos=-137,-1,-85 stam=119 climb=0 glide=0
+11-23 22:06:01.872 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:03.006 I/godot   ( 4901): PERF fps=55 draw=121 prim=309750 vram=212.8 found=30 pos=-137,-1,-85 stam=93 climb=0 glide=0
+11-23 22:06:04.627 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:04.999 I/godot   ( 4901): PERF fps=54 draw=131 prim=315754 vram=212.7 found=30 pos=-137,-1,-85 stam=90 climb=0 glide=0
+11-23 22:06:05.691 I/godot   ( 4901): TRAVERSE deep-block at=(-137.4308, -0.743762, -84.6509)
+11-23 22:06:07.010 I/godot   ( 4901): PERF fps=53 draw=158 prim=314512 vram=212.8 found=30 pos=-137,-1,-85 stam=124 climb=0 glide=0
+11-23 22:06:07.401 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:09.037 I/godot   ( 4901): PERF fps=56 draw=158 prim=314512 vram=212.8 found=30 pos=-137,-1,-85 stam=106 climb=0 glide=0
+11-23 22:06:10.152 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:11.045 I/godot   ( 4901): PERF fps=53 draw=161 prim=314694 vram=212.8 found=30 pos=-137,-1,-85 stam=79 climb=0 glide=0
+11-23 22:06:12.663 I/godot   ( 4901): TRAVERSE deep-block at=(-137.4307, -0.743212, -84.65105)
+11-23 22:06:12.952 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:13.059 I/godot   ( 4901): PERF fps=53 draw=179 prim=326082 vram=212.8 found=30 pos=-137,-1,-85 stam=114 climb=0 glide=0
+11-23 22:06:14.495 I/godot   ( 4901): TRAVERSE deep-block at=(-137.4253, -0.743762, -84.61485)
+11-23 22:06:15.064 I/godot   ( 4901): PERF fps=52 draw=181 prim=326094 vram=212.8 found=30 pos=-137,-1,-84 stam=118 climb=0 glide=0
+11-23 22:06:15.530 I/godot   ( 4901): TRAVERSE deep-block at=(-137.2402, -0.741842, -83.45126)
+11-23 22:06:15.795 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:16.525 I/godot   ( 4901): TRAVERSE deep-block at=(-137.0466, -0.73994, -82.3487)
+11-23 22:06:17.075 I/godot   ( 4901): PERF fps=54 draw=183 prim=326108 vram=212.8 found=30 pos=-137,-1,-82 stam=92 climb=0 glide=0
+11-23 22:06:17.531 I/godot   ( 4901): TRAVERSE deep-block at=(-136.8578, -0.734668, -81.38329)
+11-23 22:06:18.617 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:19.085 I/godot   ( 4901): PERF fps=53 draw=181 prim=326878 vram=212.7 found=30 pos=-137,-1,-81 stam=91 climb=0 glide=0
+11-23 22:06:21.091 I/godot   ( 4901): PERF fps=52 draw=175 prim=326988 vram=212.8 found=30 pos=-136,-1,-80 stam=124 climb=0 glide=0
+11-23 22:06:21.406 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:21.816 I/godot   ( 4901): GATE need=climb missing=1 at=(-135.5497, -0.060695, -79.29612)
+11-23 22:06:22.903 I/godot   ( 4901): ATLAS footer="Old Peak  -  1 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-23 22:06:22.903 I/godot   ( 4901): REGION here=peak name=Old Peak found=1/30
+11-23 22:06:23.111 I/godot   ( 4901): PERF fps=57 draw=177 prim=327320 vram=212.8 found=30 pos=-131,3,-74 stam=104 climb=0 glide=0
+11-23 22:06:23.996 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:25.103 I/godot   ( 4901): PERF fps=60 draw=203 prim=328340 vram=212.8 found=30 pos=-121,6,-64 stam=78 climb=0 glide=0
+11-23 22:06:26.496 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:27.131 I/godot   ( 4901): PERF fps=60 draw=183 prim=313942 vram=212.8 found=30 pos=-119,6,-63 stam=116 climb=0 glide=0
+11-23 22:06:28.999 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:06:29.139 I/godot   ( 4901): PERF fps=60 draw=183 prim=315042 vram=212.8 found=30 pos=-114,9,-62 stam=116 climb=0 glide=0
+11-23 22:06:31.145 I/godot   ( 4901): PERF fps=60 draw=184 prim=315878 vram=212.8 found=30 pos=-107,12,-60 stam=107 climb=0 glide=0
+11-23 22:06:31.510 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:06:33.157 I/godot   ( 4901): PERF fps=59 draw=184 prim=314800 vram=212.7 found=30 pos=-107,10,-57 stam=124 climb=0 glide=0
+11-23 22:06:34.037 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:06:35.184 I/godot   ( 4901): PERF fps=60 draw=184 prim=314660 vram=212.8 found=30 pos=-107,10,-57 stam=124 climb=0 glide=0
+11-23 22:06:36.526 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:06:37.218 I/godot   ( 4901): PERF fps=61 draw=184 prim=314660 vram=212.8 found=30 pos=-107,10,-57 stam=102 climb=0 glide=0
+11-23 22:06:39.044 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:06:39.219 I/godot   ( 4901): PERF fps=60 draw=185 prim=314662 vram=212.8 found=30 pos=-107,10,-57 stam=76 climb=0 glide=0
+11-23 22:06:41.236 I/godot   ( 4901): PERF fps=59 draw=198 prim=325986 vram=212.8 found=30 pos=-107,10,-57 stam=118 climb=0 glide=0
+11-23 22:06:41.548 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:06:43.241 I/godot   ( 4901): PERF fps=57 draw=183 prim=325578 vram=212.8 found=30 pos=-108,12,-62 stam=120 climb=0 glide=0
+11-23 22:06:44.073 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 22:06:44.301 I/godot   ( 4901): GATE need=climb missing=1 at=(-110.8622, 12.39357, -65.23349)
+11-23 22:06:45.276 I/godot   ( 4901): PERF fps=60 draw=170 prim=325526 vram=212.8 found=30 pos=-113,12,-66 stam=117 climb=0 glide=0
+11-23 22:06:46.631 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:06:47.292 I/godot   ( 4901): PERF fps=58 draw=168 prim=326492 vram=212.8 found=30 pos=-113,12,-66 stam=124 climb=0 glide=0
+11-23 22:06:49.163 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:06:49.315 I/godot   ( 4901): PERF fps=60 draw=165 prim=326312 vram=212.8 found=30 pos=-115,11,-67 stam=124 climb=0 glide=0
+11-23 22:06:51.330 I/godot   ( 4901): PERF fps=56 draw=145 prim=325548 vram=212.8 found=30 pos=-123,10,-76 stam=124 climb=0 glide=0
+11-23 22:06:53.314 I/godot   ( 4901): PERF fps=58 draw=102 prim=322686 vram=212.7 found=30 pos=-129,6,-89 stam=112 climb=0 glide=0
+11-23 22:06:54.456 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:55.319 I/godot   ( 4901): PERF fps=57 draw=98 prim=318566 vram=212.8 found=30 pos=-130,6,-89 stam=124 climb=0 glide=0
+11-23 22:06:57.040 I/godot   ( 4901): ATLAS footer="Drift Isle  -  6 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:06:57.041 I/godot   ( 4901): REGION here=isle name=Drift Isle found=6/21
+11-23 22:06:57.064 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:06:57.329 I/godot   ( 4901): PERF fps=57 draw=91 prim=312178 vram=212.8 found=30 pos=-137,-0,-93 stam=112 climb=0 glide=0
+11-23 22:06:57.639 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0104, -0.751966, -93.13075)
+11-23 22:06:59.347 I/godot   ( 4901): PERF fps=55 draw=89 prim=312160 vram=212.8 found=30 pos=-138,-1,-93 stam=86 climb=0 glide=0
+11-23 22:06:59.878 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:01.337 I/godot   ( 4901): PERF fps=54 draw=124 prim=303880 vram=212.8 found=30 pos=-138,-1,-93 stam=102 climb=0 glide=0
+11-23 22:07:01.639 I/godot   ( 4901): TRAVERSE deep-block at=(-138.016, -0.756342, -93.12958)
+11-23 22:07:02.682 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:03.352 I/godot   ( 4901): PERF fps=54 draw=124 prim=303808 vram=212.8 found=30 pos=-138,-1,-93 stam=124 climb=0 glide=0
+11-23 22:07:05.361 I/godot   ( 4901): PERF fps=52 draw=124 prim=303868 vram=212.8 found=30 pos=-138,-1,-93 stam=100 climb=0 glide=0
+11-23 22:07:05.515 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:07.376 I/godot   ( 4901): PERF fps=55 draw=120 prim=303374 vram=212.7 found=30 pos=-138,-1,-93 stam=77 climb=0 glide=0
+11-23 22:07:08.253 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:08.533 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0156, -0.755335, -93.12879)
+11-23 22:07:09.388 I/godot   ( 4901): PERF fps=54 draw=155 prim=314092 vram=212.8 found=30 pos=-138,-1,-93 stam=122 climb=0 glide=0
+11-23 22:07:11.075 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:11.399 I/godot   ( 4901): PERF fps=52 draw=155 prim=314080 vram=212.8 found=30 pos=-138,-1,-93 stam=112 climb=0 glide=0
+11-23 22:07:13.386 I/godot   ( 4901): PERF fps=54 draw=158 prim=314274 vram=212.8 found=30 pos=-138,-1,-93 stam=86 climb=0 glide=0
+11-23 22:07:13.848 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:15.414 I/godot   ( 4901): PERF fps=55 draw=177 prim=325176 vram=212.8 found=30 pos=-138,-1,-93 stam=103 climb=0 glide=0
+11-23 22:07:15.698 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0154, -0.754729, -93.11861)
+11-23 22:07:16.630 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:17.412 I/godot   ( 4901): PERF fps=53 draw=177 prim=325176 vram=212.8 found=30 pos=-138,-1,-92 stam=124 climb=0 glide=0
+11-23 22:07:17.922 I/godot   ( 4901): TRAVERSE deep-block at=(-137.9577, -0.750785, -90.46648)
+11-23 22:07:18.980 I/godot   ( 4901): TRAVERSE deep-block at=(-137.9062, -0.750303, -89.41209)
+11-23 22:07:19.426 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:19.428 I/godot   ( 4901): PERF fps=52 draw=178 prim=325526 vram=212.8 found=30 pos=-138,-1,-89 stam=98 climb=0 glide=0
+11-23 22:07:21.425 I/godot   ( 4901): PERF fps=54 draw=175 prim=325270 vram=212.7 found=30 pos=-138,-1,-89 stam=80 climb=0 glide=0
+11-23 22:07:22.283 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:22.419 I/godot   ( 4901): TRAVERSE deep-block at=(-137.8926, -0.748256, -89.16732)
+11-23 22:07:23.446 I/godot   ( 4901): PERF fps=51 draw=180 prim=325080 vram=212.8 found=30 pos=-138,-1,-89 stam=123 climb=0 glide=0
+11-23 22:07:25.152 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:25.250 I/godot   ( 4901): ATLAS footer="Old Peak  -  1 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-23 22:07:25.250 I/godot   ( 4901): REGION here=peak name=Old Peak found=1/30
+11-23 22:07:25.453 I/godot   ( 4901): PERF fps=51 draw=186 prim=328328 vram=212.8 found=30 pos=-134,2,-85 stam=110 climb=0 glide=0
+11-23 22:07:26.366 I/godot   ( 4901): GATE need=climb missing=1 at=(-130.5094, 4.377617, -80.3296)
+11-23 22:07:27.455 I/godot   ( 4901): PERF fps=60 draw=187 prim=328268 vram=212.8 found=30 pos=-126,7,-75 stam=84 climb=0 glide=0
+11-23 22:07:27.640 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:29.473 I/godot   ( 4901): PERF fps=60 draw=189 prim=314516 vram=212.8 found=30 pos=-123,8,-71 stam=106 climb=0 glide=0
+11-23 22:07:30.142 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:31.501 I/godot   ( 4901): PERF fps=59 draw=188 prim=314282 vram=212.8 found=30 pos=-120,10,-70 stam=122 climb=0 glide=0
+11-23 22:07:32.644 I/godot   ( 4901): MARK near=11 of=109 r=46
+11-23 22:07:33.518 I/godot   ( 4901): PERF fps=60 draw=187 prim=315858 vram=212.8 found=30 pos=-110,12,-64 stam=118 climb=0 glide=0
+11-23 22:07:35.145 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:07:35.528 I/godot   ( 4901): PERF fps=60 draw=184 prim=315578 vram=212.7 found=30 pos=-108,11,-60 stam=124 climb=0 glide=0
+11-23 22:07:37.548 I/godot   ( 4901): PERF fps=61 draw=192 prim=315954 vram=212.8 found=30 pos=-108,11,-60 stam=124 climb=0 glide=0
+11-23 22:07:37.645 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:07:39.529 I/godot   ( 4901): PERF fps=61 draw=192 prim=315954 vram=212.8 found=30 pos=-108,11,-60 stam=109 climb=0 glide=0
+11-23 22:07:40.144 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:07:41.547 I/godot   ( 4901): PERF fps=61 draw=193 prim=315956 vram=212.8 found=30 pos=-108,11,-60 stam=83 climb=0 glide=0
+11-23 22:07:42.654 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:07:43.571 I/godot   ( 4901): PERF fps=60 draw=180 prim=325748 vram=212.8 found=30 pos=-108,11,-60 stam=108 climb=0 glide=0
+11-23 22:07:45.180 I/godot   ( 4901): MARK near=14 of=109 r=46
+11-23 22:07:45.601 I/godot   ( 4901): PERF fps=61 draw=181 prim=325610 vram=212.8 found=30 pos=-108,12,-62 stam=122 climb=0 glide=0
+11-23 22:07:47.618 I/godot   ( 4901): PERF fps=59 draw=182 prim=325612 vram=212.8 found=30 pos=-108,12,-62 stam=96 climb=0 glide=0
+11-23 22:07:47.686 I/godot   ( 4901): MARK near=14 of=109 r=46
+11-23 22:07:49.615 I/godot   ( 4901): PERF fps=58 draw=157 prim=324596 vram=212.7 found=30 pos=-108,12,-62 stam=83 climb=0 glide=0
+11-23 22:07:50.185 I/godot   ( 4901): MARK near=14 of=109 r=46
+11-23 22:07:51.577 I/godot   ( 4901): GATE need=climb missing=1 at=(-109.1667, 11.67656, -61.95532)
+11-23 22:07:51.636 I/godot   ( 4901): PERF fps=60 draw=183 prim=327264 vram=212.8 found=30 pos=-109,12,-62 stam=124 climb=0 glide=0
+11-23 22:07:52.700 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:07:53.667 I/godot   ( 4901): PERF fps=60 draw=168 prim=326486 vram=212.8 found=30 pos=-115,11,-67 stam=122 climb=0 glide=0
+11-23 22:07:55.297 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:55.678 I/godot   ( 4901): PERF fps=56 draw=145 prim=325560 vram=212.8 found=30 pos=-125,9,-76 stam=124 climb=0 glide=0
+11-23 22:07:57.693 I/godot   ( 4901): PERF fps=58 draw=121 prim=313618 vram=212.8 found=30 pos=-127,8,-80 stam=124 climb=0 glide=0
+11-23 22:07:57.914 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:07:59.685 I/godot   ( 4901): PERF fps=58 draw=110 prim=313024 vram=212.8 found=30 pos=-130,5,-82 stam=122 climb=0 glide=0
+11-23 22:08:00.488 I/godot   ( 4901): ATLAS footer="Drift Isle  -  6 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:08:00.489 I/godot   ( 4901): REGION here=isle name=Drift Isle found=6/21
+11-23 22:08:00.512 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:01.185 I/godot   ( 4901): TRAVERSE deep-block at=(-137.6976, -0.729857, -86.9705)
+11-23 22:08:01.705 I/godot   ( 4901): PERF fps=55 draw=103 prim=303948 vram=212.8 found=30 pos=-138,-1,-87 stam=96 climb=0 glide=0
+11-23 22:08:03.325 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:03.720 I/godot   ( 4901): PERF fps=55 draw=92 prim=323028 vram=212.7 found=30 pos=-138,-1,-87 stam=84 climb=0 glide=0
+11-23 22:08:04.687 I/godot   ( 4901): TRAVERSE deep-block at=(-137.7175, -0.74348, -86.98521)
+11-23 22:08:05.736 I/godot   ( 4901): PERF fps=54 draw=121 prim=309736 vram=212.8 found=30 pos=-138,-1,-87 stam=124 climb=0 glide=0
+11-23 22:08:06.080 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:07.743 I/godot   ( 4901): PERF fps=53 draw=121 prim=309736 vram=212.8 found=30 pos=-138,-1,-87 stam=109 climb=0 glide=0
+11-23 22:08:08.894 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:09.758 I/godot   ( 4901): PERF fps=52 draw=122 prim=309798 vram=212.8 found=30 pos=-138,-1,-87 stam=82 climb=0 glide=0
+11-23 22:08:11.644 I/godot   ( 4901): TRAVERSE deep-block at=(-137.7177, -0.74348, -86.98392)
+11-23 22:08:11.652 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:11.768 I/godot   ( 4901): PERF fps=56 draw=150 prim=316354 vram=212.8 found=30 pos=-138,-1,-87 stam=109 climb=0 glide=0
+11-23 22:08:13.770 I/godot   ( 4901): PERF fps=55 draw=150 prim=316354 vram=212.8 found=30 pos=-138,-1,-87 stam=121 climb=0 glide=0
+11-23 22:08:14.409 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:15.793 I/godot   ( 4901): PERF fps=55 draw=153 prim=316536 vram=212.8 found=30 pos=-138,-1,-87 stam=95 climb=0 glide=0
+11-23 22:08:17.218 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:17.806 I/godot   ( 4901): PERF fps=54 draw=176 prim=314720 vram=212.7 found=30 pos=-138,-1,-87 stam=86 climb=0 glide=0
+11-23 22:08:18.592 I/godot   ( 4901): TRAVERSE deep-block at=(-137.7173, -0.74348, -86.9835)
+11-23 22:08:19.807 I/godot   ( 4901): PERF fps=51 draw=172 prim=314926 vram=212.8 found=30 pos=-138,-1,-87 stam=124 climb=0 glide=0
+11-23 22:08:20.138 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:21.826 I/godot   ( 4901): PERF fps=52 draw=172 prim=314926 vram=212.8 found=30 pos=-138,-1,-87 stam=107 climb=0 glide=0
+11-23 22:08:22.964 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:23.834 I/godot   ( 4901): PERF fps=55 draw=173 prim=314928 vram=212.8 found=30 pos=-138,-1,-87 stam=81 climb=0 glide=0
+11-23 22:08:25.764 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:25.845 I/godot   ( 4901): PERF fps=53 draw=176 prim=326928 vram=212.8 found=30 pos=-138,-1,-87 stam=112 climb=0 glide=0
+11-23 22:08:27.851 I/godot   ( 4901): PERF fps=55 draw=176 prim=326958 vram=212.8 found=30 pos=-137,0,-85 stam=119 climb=0 glide=0
+11-23 22:08:28.516 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:28.636 I/godot   ( 4901): ATLAS footer="Old Peak  -  1 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-23 22:08:28.636 I/godot   ( 4901): REGION here=peak name=Old Peak found=1/30
+11-23 22:08:28.927 I/godot   ( 4901): GATE need=climb missing=1 at=(-133.0072, 2.257404, -80.616)
+11-23 22:08:29.854 I/godot   ( 4901): PERF fps=56 draw=183 prim=327418 vram=212.8 found=30 pos=-129,4,-76 stam=93 climb=0 glide=0
+11-23 22:08:31.040 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:31.839 I/godot   ( 4901): PERF fps=59 draw=187 prim=328370 vram=212.7 found=30 pos=-123,6,-67 stam=88 climb=0 glide=0
+11-23 22:08:33.538 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:08:33.864 I/godot   ( 4901): PERF fps=60 draw=176 prim=313862 vram=212.8 found=30 pos=-122,7,-67 stam=124 climb=0 glide=0
+11-23 22:08:35.877 I/godot   ( 4901): PERF fps=60 draw=180 prim=315738 vram=212.8 found=30 pos=-112,11,-64 stam=106 climb=0 glide=0
+11-23 22:08:36.061 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:08:37.897 I/godot   ( 4901): PERF fps=60 draw=184 prim=315842 vram=212.8 found=30 pos=-107,12,-59 stam=107 climb=0 glide=0
+11-23 22:08:38.559 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:08:39.914 I/godot   ( 4901): PERF fps=60 draw=191 prim=315714 vram=212.8 found=30 pos=-107,11,-58 stam=124 climb=0 glide=0
+11-23 22:08:41.061 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:08:41.938 I/godot   ( 4901): PERF fps=59 draw=191 prim=315714 vram=212.8 found=30 pos=-107,11,-58 stam=119 climb=0 glide=0
+11-23 22:08:43.568 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:08:43.936 I/godot   ( 4901): PERF fps=60 draw=192 prim=315716 vram=212.8 found=30 pos=-107,11,-58 stam=93 climb=0 glide=0
+11-23 22:08:45.952 I/godot   ( 4901): PERF fps=60 draw=179 prim=326940 vram=212.7 found=30 pos=-107,11,-58 stam=90 climb=0 glide=0
+11-23 22:08:46.067 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:08:47.990 I/godot   ( 4901): PERF fps=59 draw=178 prim=325592 vram=212.8 found=30 pos=-107,11,-58 stam=124 climb=0 glide=0
+11-23 22:08:48.585 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:08:50.001 I/godot   ( 4901): PERF fps=59 draw=179 prim=325826 vram=212.8 found=30 pos=-110,12,-65 stam=122 climb=0 glide=0
+11-23 22:08:50.148 I/godot   ( 4901): GATE need=climb missing=1 at=(-110.8176, 12.38221, -65.17286)
+11-23 22:08:51.110 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:08:52.020 I/godot   ( 4901): PERF fps=58 draw=177 prim=325714 vram=212.8 found=30 pos=-113,11,-66 stam=107 climb=0 glide=0
+11-23 22:08:53.678 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:08:54.024 I/godot   ( 4901): PERF fps=60 draw=174 prim=326692 vram=212.8 found=30 pos=-113,11,-66 stam=124 climb=0 glide=0
+11-23 22:08:56.052 I/godot   ( 4901): PERF fps=60 draw=172 prim=326638 vram=212.8 found=30 pos=-116,10,-67 stam=123 climb=0 glide=0
+11-23 22:08:56.214 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:08:58.078 I/godot   ( 4901): PERF fps=59 draw=141 prim=325566 vram=212.8 found=30 pos=-124,10,-78 stam=124 climb=0 glide=0
+11-23 22:08:58.833 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:00.082 I/godot   ( 4901): PERF fps=56 draw=92 prim=320862 vram=212.7 found=30 pos=-128,8,-87 stam=124 climb=0 glide=0
+11-23 22:09:01.411 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:02.092 I/godot   ( 4901): PERF fps=59 draw=108 prim=312982 vram=212.8 found=30 pos=-129,7,-88 stam=124 climb=0 glide=0
+11-23 22:09:03.514 I/godot   ( 4901): ATLAS footer="Drift Isle  -  6 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:09:03.514 I/godot   ( 4901): REGION here=isle name=Drift Isle found=6/21
+11-23 22:09:04.056 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:04.098 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0178, -0.75917, -93.5258)
+11-23 22:09:04.102 I/godot   ( 4901): PERF fps=55 draw=100 prim=307116 vram=212.8 found=30 pos=-138,-1,-94 stam=103 climb=0 glide=0
+11-23 22:09:06.112 I/godot   ( 4901): PERF fps=49 draw=101 prim=307206 vram=212.8 found=30 pos=-138,-1,-94 stam=77 climb=0 glide=0
+11-23 22:09:06.905 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:07.794 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0169, -0.758389, -93.50879)
+11-23 22:09:08.117 I/godot   ( 4901): PERF fps=53 draw=119 prim=303808 vram=212.8 found=30 pos=-138,-1,-94 stam=116 climb=0 glide=0
+11-23 22:09:09.687 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:10.130 I/godot   ( 4901): PERF fps=55 draw=119 prim=303808 vram=212.8 found=30 pos=-138,-1,-94 stam=116 climb=0 glide=0
+11-23 22:09:12.146 I/godot   ( 4901): PERF fps=53 draw=120 prim=303810 vram=212.8 found=30 pos=-138,-1,-94 stam=90 climb=0 glide=0
+11-23 22:09:12.436 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:14.163 I/godot   ( 4901): PERF fps=55 draw=141 prim=316004 vram=212.7 found=30 pos=-138,-1,-94 stam=96 climb=0 glide=0
+11-23 22:09:14.583 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0156, -0.757119, -93.50847)
+11-23 22:09:15.240 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:16.170 I/godot   ( 4901): PERF fps=52 draw=149 prim=316408 vram=212.8 found=30 pos=-138,-1,-93 stam=124 climb=0 glide=0
+11-23 22:09:18.085 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:18.173 I/godot   ( 4901): PERF fps=53 draw=151 prim=316588 vram=212.8 found=30 pos=-138,-1,-93 stam=102 climb=0 glide=0
+11-23 22:09:20.196 I/godot   ( 4901): PERF fps=53 draw=152 prim=316590 vram=212.8 found=30 pos=-138,-1,-93 stam=76 climb=0 glide=0
+11-23 22:09:20.925 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:21.565 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0156, -0.756537, -93.50862)
+11-23 22:09:22.198 I/godot   ( 4901): PERF fps=52 draw=170 prim=314272 vram=212.8 found=30 pos=-138,-1,-94 stam=118 climb=0 glide=0
+11-23 22:09:23.768 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:24.216 I/godot   ( 4901): PERF fps=52 draw=170 prim=314272 vram=212.8 found=30 pos=-138,-1,-93 stam=115 climb=0 glide=0
+11-23 22:09:26.233 I/godot   ( 4901): PERF fps=53 draw=171 prim=314274 vram=212.8 found=30 pos=-138,-1,-93 stam=89 climb=0 glide=0
+11-23 22:09:26.586 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:28.229 I/godot   ( 4901): PERF fps=55 draw=176 prim=324334 vram=212.7 found=30 pos=-138,-1,-94 stam=97 climb=0 glide=0
+11-23 22:09:28.622 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0153, -0.756484, -93.50864)
+11-23 22:09:29.422 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:30.226 I/godot   ( 4901): PERF fps=52 draw=180 prim=324744 vram=212.8 found=30 pos=-138,-1,-93 stam=124 climb=0 glide=0
+11-23 22:09:31.397 I/godot   ( 4901): ATLAS footer="Old Peak  -  1 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-23 22:09:31.397 I/godot   ( 4901): REGION here=peak name=Old Peak found=1/30
+11-23 22:09:32.094 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:32.231 I/godot   ( 4901): PERF fps=57 draw=181 prim=327828 vram=212.8 found=30 pos=-133,3,-86 stam=102 climb=0 glide=0
+11-23 22:09:34.247 I/godot   ( 4901): PERF fps=61 draw=195 prim=327934 vram=212.8 found=30 pos=-125,8,-75 stam=76 climb=0 glide=0
+11-23 22:09:34.595 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:36.058 I/godot   ( 4901): GATE need=climb missing=1 at=(-124.585, 7.942701, -73.60843)
+11-23 22:09:36.262 I/godot   ( 4901): PERF fps=59 draw=179 prim=313956 vram=212.8 found=30 pos=-125,8,-74 stam=118 climb=0 glide=0
+11-23 22:09:37.129 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:09:38.288 I/godot   ( 4901): PERF fps=59 draw=188 prim=315292 vram=212.8 found=30 pos=-121,11,-72 stam=115 climb=0 glide=0
+11-23 22:09:39.624 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:09:40.289 I/godot   ( 4901): PERF fps=60 draw=182 prim=315822 vram=212.8 found=30 pos=-110,12,-64 stam=113 climb=0 glide=0
+11-23 22:09:42.121 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:09:42.317 I/godot   ( 4901): PERF fps=60 draw=195 prim=315990 vram=212.8 found=30 pos=-108,12,-61 stam=124 climb=0 glide=0
+11-23 22:09:44.337 I/godot   ( 4901): PERF fps=59 draw=195 prim=315990 vram=212.8 found=30 pos=-108,12,-61 stam=124 climb=0 glide=0
+11-23 22:09:44.631 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:09:46.358 I/godot   ( 4901): PERF fps=61 draw=195 prim=315990 vram=212.8 found=30 pos=-108,12,-61 stam=100 climb=0 glide=0
+11-23 22:09:47.127 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:09:48.367 I/godot   ( 4901): PERF fps=60 draw=193 prim=315736 vram=212.7 found=30 pos=-108,12,-61 stam=77 climb=0 glide=0
+11-23 22:09:49.636 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:09:50.382 I/godot   ( 4901): PERF fps=60 draw=177 prim=325688 vram=212.8 found=30 pos=-108,12,-61 stam=122 climb=0 glide=0
+11-23 22:09:52.131 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 22:09:52.387 I/godot   ( 4901): PERF fps=60 draw=179 prim=325850 vram=212.8 found=30 pos=-111,12,-65 stam=123 climb=0 glide=0
+11-23 22:09:52.391 I/godot   ( 4901): GATE need=climb missing=1 at=(-110.8025, 12.41247, -65.19823)
+11-23 22:09:54.413 I/godot   ( 4901): PERF fps=58 draw=179 prim=325854 vram=212.8 found=30 pos=-114,11,-66 stam=109 climb=0 glide=0
+11-23 22:09:54.680 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:09:56.435 I/godot   ( 4901): PERF fps=58 draw=177 prim=326790 vram=212.8 found=30 pos=-114,11,-66 stam=124 climb=0 glide=0
+11-23 22:09:57.210 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:09:58.440 I/godot   ( 4901): PERF fps=60 draw=175 prim=326746 vram=212.8 found=30 pos=-115,11,-67 stam=124 climb=0 glide=0
+11-23 22:09:59.804 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:00.463 I/godot   ( 4901): PERF fps=57 draw=153 prim=325788 vram=212.8 found=30 pos=-121,12,-74 stam=123 climb=0 glide=0
+11-23 22:10:02.428 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:02.486 I/godot   ( 4901): PERF fps=58 draw=106 prim=324038 vram=212.7 found=30 pos=-128,8,-86 stam=117 climb=0 glide=0
+11-23 22:10:04.494 I/godot   ( 4901): PERF fps=57 draw=109 prim=312952 vram=212.8 found=30 pos=-128,8,-86 stam=124 climb=0 glide=0
+11-23 22:10:05.037 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:06.511 I/godot   ( 4901): PERF fps=55 draw=100 prim=311996 vram=212.8 found=30 pos=-136,1,-92 stam=111 climb=0 glide=0
+11-23 22:10:06.587 I/godot   ( 4901): ATLAS footer="Drift Isle  -  6 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:10:06.588 I/godot   ( 4901): REGION here=isle name=Drift Isle found=6/21
+11-23 22:10:07.220 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0225, -0.762734, -93.82582)
+11-23 22:10:07.801 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:08.505 I/godot   ( 4901): PERF fps=52 draw=91 prim=309550 vram=212.8 found=30 pos=-138,-1,-94 stam=85 climb=0 glide=0
+11-23 22:10:10.527 I/godot   ( 4901): PERF fps=54 draw=124 prim=306136 vram=212.8 found=30 pos=-138,-1,-94 stam=103 climb=0 glide=0
+11-23 22:10:10.628 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:10.817 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0148, -0.757653, -93.80994)
+11-23 22:10:12.530 I/godot   ( 4901): PERF fps=54 draw=122 prim=305956 vram=212.8 found=30 pos=-138,-1,-94 stam=124 climb=0 glide=0
+11-23 22:10:13.430 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:14.528 I/godot   ( 4901): PERF fps=54 draw=122 prim=305956 vram=212.8 found=30 pos=-138,-1,-94 stam=99 climb=0 glide=0
+11-23 22:10:16.222 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:16.532 I/godot   ( 4901): PERF fps=56 draw=118 prim=303314 vram=212.7 found=30 pos=-138,-1,-94 stam=77 climb=0 glide=0
+11-23 22:10:17.801 I/godot   ( 4901): TRAVERSE deep-block at=(-138.014, -0.756574, -93.80952)
+11-23 22:10:18.550 I/godot   ( 4901): PERF fps=51 draw=146 prim=316354 vram=212.8 found=30 pos=-138,-1,-94 stam=122 climb=0 glide=0
+11-23 22:10:19.014 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:20.555 I/godot   ( 4901): PERF fps=54 draw=146 prim=316354 vram=212.8 found=30 pos=-138,-1,-94 stam=114 climb=0 glide=0
+11-23 22:10:21.778 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:22.557 I/godot   ( 4901): PERF fps=54 draw=149 prim=316536 vram=212.8 found=30 pos=-138,-1,-94 stam=88 climb=0 glide=0
+11-23 22:10:24.548 I/godot   ( 4901): PERF fps=54 draw=171 prim=303768 vram=212.7 found=30 pos=-138,-1,-94 stam=100 climb=0 glide=0
+11-23 22:10:24.580 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:24.831 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0139, -0.756018, -93.80961)
+11-23 22:10:26.577 I/godot   ( 4901): PERF fps=51 draw=171 prim=310072 vram=212.8 found=30 pos=-138,-1,-94 stam=124 climb=0 glide=0
+11-23 22:10:27.392 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:28.585 I/godot   ( 4901): PERF fps=54 draw=171 prim=310072 vram=212.8 found=30 pos=-138,-1,-94 stam=101 climb=0 glide=0
+11-23 22:10:30.150 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:30.611 I/godot   ( 4901): PERF fps=54 draw=166 prim=309698 vram=212.8 found=30 pos=-138,-1,-94 stam=76 climb=0 glide=0
+11-23 22:10:31.830 I/godot   ( 4901): TRAVERSE deep-block at=(-138.0137, -0.755958, -93.80968)
+11-23 22:10:32.612 I/godot   ( 4901): PERF fps=51 draw=178 prim=324588 vram=212.8 found=30 pos=-138,-1,-94 stam=121 climb=0 glide=0
+11-23 22:10:33.041 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:34.628 I/godot   ( 4901): PERF fps=55 draw=179 prim=326700 vram=212.8 found=30 pos=-136,1,-90 stam=113 climb=0 glide=0
+11-23 22:10:34.693 I/godot   ( 4901): ATLAS footer="Old Peak  -  1 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-23 22:10:34.694 I/godot   ( 4901): REGION here=peak name=Old Peak found=1/30
+11-23 22:10:35.726 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:36.593 I/godot   ( 4901): GATE need=climb missing=1 at=(-128.9106, 5.541219, -79.21074)
+11-23 22:10:36.616 I/godot   ( 4901): PERF fps=57 draw=190 prim=327652 vram=212.8 found=30 pos=-129,6,-79 stam=87 climb=0 glide=0
+11-23 22:10:38.217 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:38.623 I/godot   ( 4901): PERF fps=60 draw=181 prim=314352 vram=212.8 found=30 pos=-125,7,-73 stam=100 climb=0 glide=0
+11-23 22:10:40.637 I/godot   ( 4901): PERF fps=59 draw=185 prim=314364 vram=212.8 found=30 pos=-124,9,-72 stam=124 climb=0 glide=0
+11-23 22:10:40.747 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:10:42.653 I/godot   ( 4901): PERF fps=61 draw=182 prim=315904 vram=212.8 found=30 pos=-114,11,-66 stam=118 climb=0 glide=0
+11-23 22:10:43.231 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:10:44.667 I/godot   ( 4901): PERF fps=60 draw=179 prim=315550 vram=212.7 found=30 pos=-108,11,-60 stam=124 climb=0 glide=0
+11-23 22:10:45.735 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:10:46.690 I/godot   ( 4901): PERF fps=60 draw=195 prim=315990 vram=212.8 found=30 pos=-108,11,-60 stam=124 climb=0 glide=0
+11-23 22:10:48.231 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:10:48.718 I/godot   ( 4901): PERF fps=60 draw=195 prim=315990 vram=212.8 found=30 pos=-108,11,-60 stam=111 climb=0 glide=0
+11-23 22:10:50.718 I/godot   ( 4901): PERF fps=60 draw=196 prim=315992 vram=212.8 found=30 pos=-108,11,-60 stam=84 climb=0 glide=0
+11-23 22:10:50.733 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:10:52.720 I/godot   ( 4901): PERF fps=60 draw=176 prim=325828 vram=212.8 found=30 pos=-108,11,-60 stam=104 climb=0 glide=0
+11-23 22:10:53.266 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:10:54.747 I/godot   ( 4901): PERF fps=58 draw=178 prim=325780 vram=212.8 found=30 pos=-108,12,-61 stam=123 climb=0 glide=0
+11-23 22:10:55.826 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 22:10:56.752 I/godot   ( 4901): PERF fps=58 draw=179 prim=325808 vram=212.8 found=30 pos=-109,13,-64 stam=102 climb=0 glide=0
+11-23 22:10:58.359 I/godot   ( 4901): MARK near=13 of=109 r=46
+11-23 22:10:58.777 I/godot   ( 4901): PERF fps=60 draw=173 prim=325198 vram=212.7 found=30 pos=-109,13,-64 stam=88 climb=0 glide=0
+11-23 22:11:00.801 I/godot   ( 4901): PERF fps=60 draw=182 prim=327008 vram=212.8 found=30 pos=-110,12,-64 stam=124 climb=0 glide=0
+11-23 22:11:00.854 I/godot   ( 4901): MARK near=12 of=109 r=46
+11-23 22:11:01.531 I/godot   ( 4901): GATE need=climb missing=1 at=(-110.736, 12.31487, -64.99928)
+11-23 22:11:02.816 I/godot   ( 4901): PERF fps=60 draw=177 prim=326926 vram=212.8 found=30 pos=-115,11,-67 stam=124 climb=0 glide=0
+11-23 22:11:03.388 I/godot   ( 4901): MARK near=10 of=109 r=46
+11-23 22:11:04.827 I/godot   ( 4901): PERF fps=57 draw=156 prim=326034 vram=212.8 found=30 pos=-122,12,-75 stam=124 climb=0 glide=0
+11-23 22:11:06.020 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:11:06.845 I/godot   ( 4901): PERF fps=56 draw=135 prim=322510 vram=212.8 found=30 pos=-125,8,-78 stam=124 climb=0 glide=0
+11-23 22:11:08.583 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:11:08.858 I/godot   ( 4901): PERF fps=58 draw=115 prim=313456 vram=212.8 found=30 pos=-129,6,-81 stam=121 climb=0 glide=0
+11-23 22:11:09.979 I/godot   ( 4901): ATLAS footer="Drift Isle  -  6 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-23 22:11:09.980 I/godot   ( 4901): REGION here=isle name=Drift Isle found=6/21
+11-23 22:11:10.756 I/godot   ( 4901): TRAVERSE deep-block at=(-137.8281, -0.742356, -88.33585)
+11-23 22:11:10.855 I/godot   ( 4901): PERF fps=58 draw=94 prim=312258 vram=212.8 found=30 pos=-138,-1,-88 stam=95 climb=0 glide=0
+11-23 22:11:11.267 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:11:12.866 I/godot   ( 4901): PERF fps=52 draw=89 prim=312324 vram=212.7 found=30 pos=-138,-1,-88 stam=86 climb=0 glide=0
+11-23 22:11:13.828 I/godot   ( 4901): TRAVERSE deep-block at=(-137.8363, -0.747727, -88.33578)
+11-23 22:11:14.134 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:11:14.890 I/godot   ( 4901): PERF fps=52 draw=121 prim=309668 vram=212.8 found=30 pos=-138,-1,-88 stam=124 climb=0 glide=0
+11-23 22:11:16.839 I/godot   ( 4901): MARK near=9 of=109 r=46
+11-23 22:11:16.901 I/godot   ( 4901): PERF fps=53 draw=121 prim=309668 vram=212.8 found=30 pos=-138,-1,-88 stam=108 climb=0 glide=0
+11-23 22:11:18.903 I/godot   ( 4901): PERF fps=54 draw=122 prim=309670 vram=212.8 found=30 pos=-138,-1,-88 stam=81 climb=0 glide=0
+11-23 22:11:19.548 I/godot   ( 4901): MARK near=9 of=109 r=46
