@@ -179,6 +179,14 @@ structural change to how the island is drawn, not a polish cut, and it is the ho
 missed instead of a number I can tune. The earlier "many separate kit nodes" sentence in this report was
 wrong and is superseded by this table.
 
+The scene switch also printed what it hid: `AB noscene hidden=421 of children=430`. So the world node
+carries 430 direct children, not the few dozen implied by a census of `_multi_mesh()` alone - the 28
+instanced layers are the biggest ones, but the island is assembled by 43 `add_child()` sites running
+inside loops. Two honest notes on that number: it counts children of every class (markers and timers
+included, not only drawn items), and the drawn subset is therefore unknown; the 94-draw figure above is
+the measured visual cost and is the number to argue from. Either way it corrects the mental model in the
+paragraph above: the merge that closes the target has hundreds of small nodes to fold up, not a handful.
+
 ### 🚩 Finding Phase 4 has to open with: the HUD holds 62% of video memory
 
 Hiding the HUD takes reported video memory from **212.7 MB to 79.9 MB**. The map textures are not the

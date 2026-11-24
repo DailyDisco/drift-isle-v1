@@ -1,0 +1,4 @@
+# proof the two new switches actually ran, from the same runs as attribution.tsv
+engine: 11-23 23:42:10.998 32620 32676 I godot   : AB nohud hud_hidden=1
+engine: 11-23 23:43:45.067   818   979 I godot   : AB noscene hidden=421 of children=430
+save md5 pre/post a4c22fadab8e0b081908f0e26e55242a (see build/draw1-ab.log)
