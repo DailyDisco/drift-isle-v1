@@ -250,7 +250,8 @@ Ranked by consequence, not by age.
 | 6 | Checkerboard tiling artifact in the lake shallows | Medium, art | Open, needs pixel confirmation |
 | 7 | Gate check [12] renders from the player's own save lane | Medium, process | Open |
 | 8 | `WORLD READY` reports the wrong hour under `--hour` | Low, diagnostics | Open |
-| 9 | No release keystore: the game cannot be shipped | Blocker, pre-existing | Unchanged |
+| 9 | No release keystore; the existing AAB is debug-signed | Blocker, pre-existing | Unchanged |
+| 13 | First-run boot 10.4 s misses the Play Families under-10 s requirement | High, open | Open |
 | 10 | Content gating map: 36 of 125 finds behind abilities | Info, appears deliberate | Recorded |
 | 11 | The audit harness silently skipped four of five phases and exited 0 | Medium, tooling | Fixed in this session |
 | 12 | Harness cold-start phase timed a resume, not a boot, and erased its own evidence | Medium, tooling | Fixed in this session |
@@ -351,10 +352,23 @@ hour 3 (208 stars in view, frame mean 0.72) against pinned hour 12 (0 stars, mea
 
 ## 9. Shipping blocker, unchanged
 
-`keystore/release=""` in `game/export_presets.cfg`: there is no release keystore, so no publishable
-artifact exists. The audit did not create or handle signing material. APK facts measured: 80 MB
-download against a 200 MB budget, `zipalign -P 16` PASS, `targetSdkVersion 36`, versionCode 2, and no
-`uses-permission` entries in the manifest.
+`keystore/release=""` in `game/export_presets.cfg`: there is no release keystore, so nothing produced
+is publishable. A `build/game-release.aab` does exist (27 MB) but is debug-signed, which Play rejects,
+so the honest statement is "an upload-shaped artifact exists, it is not an uploadable one". The audit
+did not create, read or handle signing material.
+
+Measured packaging facts: debug APK 80,648,338 B (80 MB) against a 200 MB download budget, release AAB
+27 MB, `zipalign -P 16` PASS, `targetSdkVersion 36`, `minSdk 24`, versionCode 2, versionName 0.2, and
+no `uses-permission` entries in the manifest.
+
+Cold start on this device, launch to `WORLD READY`, inside the audit lane: **10,448 ms into an empty
+lane, 8,990 ms into a restored lane**. `docs/PLAY-LISTING.md` states the requirement directly:
+"Google Play's Families tailoring requires the app to start in under 10 seconds and run at 30 fps on a
+$100-class Android tablet." The empty-lane boot measures 10.4 s, so **the first run a new player gets
+misses the Families start-time requirement**, while a returning player at 9.0 s only passes by a
+hair. Measured by repeated launch, not inferred: the gap is the world building itself, and a new
+player is exactly the case the requirement is written for. Nothing in the gate measures boot time
+against 10 s.
 
 ## 10. Content gating map
 
