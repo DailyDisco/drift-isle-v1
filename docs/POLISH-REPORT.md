@@ -417,10 +417,26 @@ candidates, and that is a hypothesis, not a measurement. Phase 4 should print th
 
 ## Phase 2: the look pass
 
-Not started. Blocked behind Phase 1 by the brief's own gate: "Do not start the look pass before
-Phase 1 is green." Checklist of tablet-verifiable rules is already written:
-`docs/evidence/polish/art-checklist.md` (30 rows, one ART-DIRECTION rule each, one closed by
-measured supersession: WorldEnvironment glow costs 27 fps on this GPU).
+Starting. The brief's gate - do not begin the look before Phase 1 is green - is now met: the Phase 1 floor is
+recorded and every later change is judged against it, not against a fresh number. Checklist of
+tablet-verifiable rules is already written: `docs/evidence/polish/art-checklist.md` (30 rows, one
+ART-DIRECTION rule each, one closed by measured supersession: WorldEnvironment glow costs 27 fps on this GPU).
+
+Order of work, cheapest and most reversible first, because the floor is what everything else is measured
+against and each change costs a measured run to keep:
+
+| # | change (brief's Phase 2 list) | floor risk | how it gets measured |
+|---|---|---|---|
+| 1 | tonemap and adjustments on Mobile, warm sun with cool sky fill, gentle rim light | low: one Environment, no geometry | before/after session, matched window, floor table |
+| 2 | camera: slightly lower FOV, gentle vignette, depth haze | low, and lower FOV usually narrows the view | attribution A/B (dry state, 60 s) plus frames |
+| 3 | sky: three distinct values at noon, deeper zenith, dusk glow, moon and 100+ stars | low-medium: sky and stars are geometry | attribution A/B plus `--skioff` as its own floor row |
+| 4 | storybook material: wrap lighting, vertex-colour gradients, subtle noise on terrain, props, foliage | **highest**: it re-shades the largest surfaces in the frame | attribution A/B per material family, session if it survives |
+| 5 | water: depth gradient, shoreline foam, wet sand, glints, no near/far seam, lake shallows | unknown, deliberately last: the frame hotspot found above sits at the cove mouth at the waterline | the water A/B below must land first, and its answer decides what is allowed to get more expensive here |
+
+Two rules carried into every row, from the amendment and from Phase 1's costs: a look change is kept only if
+the session still holds under-55 at or below 12.3%, fps minimum at or above 48, median at or above 58,
+primitives at or below 230k and VRAM below 250 MB, with no draw step over 2x median; and if a change breaks the
+floor and two corrections do not recover it, it is reverted and recorded with its numbers rather than nursed.
 
 ### Look side-effects of the Phase 1 cuts, checked on frames
 
