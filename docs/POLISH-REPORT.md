@@ -9,6 +9,12 @@ Target hardware: Lenovo Idea Tab Pro TB373FU (`TABLET_SERIAL`), Android 16 / API
 Player save under test: `files/save_player.json`, md5 `a4c22fadab8e0b081908f0e26e55242a`
 (17 finds, day 74), vaulted at `build/save-vault/polish-pre.json`.
 
+**Status at the end of this pass: Phase 1 partially green, Phases 2-4 not started.** Verifier suite
+`AD-HOC VERIFICATION PASSED` / `GATE_EXIT=0` (71 PASS / 0 FAIL), final 15-minute session fps median
+60 (from 57), primitives median 213,822 (from 325,968, budget 230k), samples under 55 fps down from
+39.1% to 12.3%, draw calls 149 against a 100 budget, player save md5 unchanged at every boundary.
+The two missed sub-targets and the two unstarted phases are itemised in "Where this stopped".
+
 ## Safety work before any phase
 
 | Change | Why | Verified |
@@ -149,16 +155,108 @@ Phase 1 is green." Checklist of tablet-verifiable rules is already written:
 `docs/evidence/polish/art-checklist.md` (30 rows, one ART-DIRECTION rule each, one closed by
 measured supersession: WorldEnvironment glow costs 27 fps on this GPU).
 
+### Look side-effects of the Phase 1 cuts, checked on frames
+
+Cuts that touch shadows are look changes, so frames were pulled from the recorded sessions before and
+after (`ffmpeg -ss` out of the session segments) and read back. What the frames say:
+
+- **Trees still cast, and the direction is consistent.** After the cuts a broadleaf throws a faceted
+  canopy shadow from its trunk base to the lower-left, agreeing with the character's shadow in the
+  same frame. Cut 1 and cut 2 did not remove shadow-as-form, they removed shadow-as-duplicate.
+- **The straight lighting seams are pre-existing, not caused by this work.** The "before" frame shows
+  the same ruler-straight straight-edged patches across the ground as the "after" frames: it is the
+  low-poly terrain's own flat/per-vertex shading, since a 110 x 110 facet grid lit per vertex bands by
+  facet. Not a cascade edge, and not something the cuts introduced. Recorded so nobody chases it as a
+  regression from Phase 1.
+- **Rocks and small props do not read as grounded** - the boulder has no contact shadow at all, before
+  *and* after, because `_multi_mesh(Art.sph(0.6, 5, 3), ..., false)` has never let rocks cast
+  (`world.gd:1586`). This is a real ART-DIRECTION gap (pillar 2 wants contact), and it is now
+  affordable: cut 2 freed enough budget that ~90 rock instances are a rounding error. Carried into
+  Phase 2 as the first look item, with the choice stated as real cast shadows for rocks versus cheap
+  radial contact decals under them.
+
 ## Phase 3: touch and gamepad
 
-Not started.
+Not started - see "Where this stopped" below for why. What exists is a verified map, not a change:
+the input path, every touch target's real on-panel size, and the absence of any gamepad code were
+read out of `ui_layer.gd` / `player.gd` / `camera_rig.gd` / `project.godot`, and one number in the
+first draft of that map was corrected against the device.
+
+- **The dp arithmetic was wrong at first and the device fixed it.** UI is built in a 1280x720 base
+  space stretched to the panel; the game's own report in the baseline log says `scale=2.300`
+  (`UPOINT ... scale=2.300`), so 1 base px = 2.300 / 2.125 = 1.08 dp. Dividing base-space px by 2.125
+  (the panel's dpi factor) understates every target by ~8% and wrongly failed five controls: settings
+  rows are 48 px -> 51.9 dp, panel CLOSE 64 px -> 69 dp, row gaps 10 px -> 10.8 dp, travel gaps 8 px
+  -> 8.7 dp. All pass 48 dp / 8 dp. Measured positions corroborate the spacing: `UPOINT
+  journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575`.
+- Real gaps that survive the correction: **zero gamepad support** - `project.godot` has an `[input]`
+  section and it is empty, and `InputEventJoypad` / `JOY_BUTTON` appear nowhere in `game/`; the only
+  "Joy" hits in the codebase are the touch-stick size setting row (`ui_layer.gd:1018`). Also: a single
+  `right_hand` boolean instead of the three layouts the brief asks for, no deadzone on the touch stick,
+  run threshold 0.92 (`player.gd:195`), and two STOP-filter touch sinks (the top-right preview panel
+  and the 9 px stamina band) that swallow passes over them. `set_setting` rejects unknown keys, so a
+  layout key must be registered in both `settings` and `reset_settings` (`save_service.gd`).
+- `settings.gd` does not exist; settings are split between `ui_layer.gd` (rows) and `save_service.gd`
+  (persistence). The gate already proves the touch path works end to end: `PASS right-thumb mode
+  moves the player from the right side (pos=110,2,93 -> pos=108,1,110)`.
 
 ## Phase 4: HUD and UI
 
 Not started.
 
-## Final gate
+## Final gate and final session
 
-Not run yet. Required for this goal to be done: `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` EXIT 0
-once, the 15-minute session inside the Phase 1 targets, and the player save md5 identical to
-`a4c22fadab8e0b081908f0e26e55242a`.
+Both ran on the post-cut build, on `TABLET_SERIAL`, chained so nothing else touched the device between
+them (`build/final-session.log`, `build/final-gate.log`):
+
+- `DEVICE=TABLET_SERIAL OUT=docs/evidence/polish/final ./scripts/audit_probe.sh session` ->
+  **`SESSION_EXIT=0`**, 455 `PERF` samples over 15 wall minutes, `CLOCK pinned` once, zero
+  `SCRIPT ERROR` / `ERROR:` lines, 39 discoveries found.
+- `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` -> **`AD-HOC VERIFICATION PASSED`, `GATE_EXIT=0`,
+  71 PASS / 0 FAIL**.
+- Player save `files/save_player.json` md5 **`a4c22fadab8e0b081908f0e26e55242a`** before and after
+  both runs - unchanged, as it was at every earlier boundary in this pass.
+- Battery 33% on USB-only power at both ends of the run. No thermal drift: median fps is 60 in both
+  halves of the session and the under-55 rate is 13.7% in the first half against 11.0% in the second,
+  so the slow frames are not the device heating up as it goes.
+
+| sub-target (brief's words) | baseline | final session | target | met |
+|---|---|---|---|---|
+| fps median | 57 | **60** | >= 58 | yes |
+| fps 5th pct / min | 47 / 44 | **52 / 48** | >= 50 / >= 48 | yes / exactly at floor |
+| samples under 55 fps | 39.1% | **12.3%** | <= 5% | **no** |
+| draw calls median | 183 | **149** | <= 100 | **no** |
+| worst step over 2x median | max 384 (2.1x) | max 250 = 1.68x median | none over 2x | yes |
+| primitives median | 325,968 | **213,822** | <= 230k | yes |
+| VRAM median | 212.0 MB | 212.8 MB | < 250 MB | yes |
+| verifier suite | 71 PASS | **71 PASS / 0 FAIL** | EXIT 0 | yes |
+| player save md5 | unchanged | **unchanged** | unchanged | yes |
+
+## Where this stopped, and what is left
+
+Phase 1 is **partially green**, not green: the two player-invisible-to-the-eye numbers moved the most
+(primitives -34%, samples under 55 fps from 39.1% to 12.3%, fps median 57 -> 60), and both remaining
+sub-targets are open with their causes named rather than smoothed over.
+
+- **Draw calls 149 vs <= 100.** Measured cause: the main pass alone is 158 on the same build, so this
+  is not shadow work. Not yet attributed to a system; the instrument that would settle it is
+  `--nohud` / `--nokit` toggles in the existing A/B block (`world.gd:563-596`).
+- **12.3% of samples under 55 fps vs <= 5%.** These are place-bound, not time-bound: the frame counter
+  holds 60 fps outright at most stops, but the stretch where the marker sits near discoverable #12
+  spends 38% of its 45 samples under 55, and near #11 spends 24% of 37. There the 148-instance carr
+  canopy and the broadleaf/fir trunks + primary crowns still draw twice. The next lever is a
+  visibility-range (`visibility_range_max`) on the far canopy layers, which the brief lists as an
+  allowed lever and which has not been tried.
+- **Phases 2, 3 and 4 were not started.** The brief's own gate says do not start the look pass before
+  Phase 1 is green, so stopping here is the instructed behaviour, not a slip. The groundwork each phase
+  needs is written down above (look side-effects and the rock grounding gap; the corrected Phase 3
+  input map).
+- **Still true from the audit and unaddressed here:** the first-run cold start (~10.4 s against Play
+  Families' < 10 s), and the probe never meeting a single resident in a full 15-minute session
+  (`first NPC open: none`, `first NPC met: none`, 39 finds) - that is an onboarding question that
+  needs a human hand, not a script.
+
+One caveat about this report's own scope: every number above is a median over a measured run on
+`TABLET_SERIAL`, and each claim names the file it came from. Where a first reading was wrong - the dp
+arithmetic, the "many kit nodes" guess at draw calls, `tris=0` from a removed engine API - the
+correction is recorded in place rather than quietly rewritten.
