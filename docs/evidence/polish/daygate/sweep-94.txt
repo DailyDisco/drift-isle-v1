@@ -1,0 +1,104 @@
+# check_frame.sh day, rebuilt to sample by SKY GEOMETRY (owner decision 2026-11-24, decision 2).
+# Generated 2026-11-24 22:47:42Z at HEAD 17142a9. Command per frame: ./scripts/check_frame.sh day <path> (ImageMagick only).
+# Columns: verdict <TAB> frame <TAB> measured fields of that run.
+#   dome_ramp = sky_low/sky_high (floor 1.00)   clip = share of the SKY REGION at or above 95% luminance (cap 0.15)
+#   stars = bright blobs in the sky region (cap 60)   horizon_pct = detected profile fall-off row, % from top
+#   fallback=1 = no horizon row found in the profile -> automatic FAIL (no visible horizon line is the defect).
+# Sweep = all 94 stills tracked under docs/evidence plus docs/tablet-*.jpg. PASS old=37 new=75.
+# BASELINE verdicts came from the pre-change fixed-box script at this same HEAD (build/frame-baseline.txt provenance
+# is recorded in the report section). The condition pair itself: regression-pair.txt.
+VERDICT	FRAME	METRICS
+FAIL	docs/evidence/after/harbour/dock-day.jpg	dome_ramp=1.13 surf_over_sky=0.96 clip=0.422877 horizon_pct=22.5 fallback=0
+PASS	docs/evidence/after/harbour/dock-dusk.jpg	dome_ramp=1.04 surf_over_sky=0.81 clip=0 horizon_pct=13.8 fallback=0
+FAIL	docs/evidence/after/harbour/first-day.jpg	dome_ramp=1.04 surf_over_sky=0.95 clip=0.839543 horizon_pct=18.3 fallback=0
+PASS	docs/evidence/after/harbour/first-dusk.jpg	dome_ramp=1.00 surf_over_sky=0.80 clip=0 horizon_pct=4.6 fallback=0
+PASS	docs/evidence/audit/controls/dialogue-open.jpg	dome_ramp=1.05 surf_over_sky=1.07 clip=0.000297456 horizon_pct=9.6 fallback=0
+FAIL	docs/evidence/audit/preflight/day-frame-fail.jpg	dome_ramp=1.04 surf_over_sky=0.94 clip=0.837916 horizon_pct=18.3 fallback=0
+PASS	docs/evidence/audit/preflight/desktop-day-hour12.jpg	dome_ramp=1.01 surf_over_sky=0.98 clip=0.0730153 horizon_pct=14.6 fallback=0
+FAIL	docs/evidence/audit/preflight/night-frame.jpg	dome_ramp=1.09 surf_over_sky=0.92 clip=0.00752171 horizon_pct=35.8 fallback=0
+PASS	docs/evidence/audit/regions/hollow/frame.jpg	dome_ramp=1.11 surf_over_sky=0.96 clip=0.0315179 horizon_pct=32.9 fallback=0
+PASS	docs/evidence/audit/regions/isle/frame.jpg	dome_ramp=1.11 surf_over_sky=0.96 clip=0.032456 horizon_pct=33.3 fallback=0
+PASS	docs/evidence/audit/regions/lake/frame.jpg	dome_ramp=1.11 surf_over_sky=0.97 clip=0.0313253 horizon_pct=32.9 fallback=0
+PASS	docs/evidence/audit/regions/moor/frame.jpg	dome_ramp=1.11 surf_over_sky=0.96 clip=0.0318338 horizon_pct=32.9 fallback=0
+PASS	docs/evidence/audit/regions/peak/frame.jpg	dome_ramp=1.11 surf_over_sky=0.96 clip=0.0320961 horizon_pct=33.3 fallback=0
+PASS	docs/evidence/audit/store/first-frame.jpg	dome_ramp=1.16 surf_over_sky=0.86 clip=0.00566724 horizon_pct=54.2 fallback=0
+PASS	docs/evidence/audit/ui/atlas.jpg	dome_ramp=1.08 surf_over_sky=0.98 clip=0 horizon_pct=18.8 fallback=0
+FAIL	docs/evidence/audit/ui/dialogue.jpg	dome_ramp=0.94 surf_over_sky=0.80 clip=0.028648 horizon_pct=75.8 fallback=0
+PASS	docs/evidence/audit/ui/discovery-toast.jpg	dome_ramp=1.09 surf_over_sky=0.98 clip=0 horizon_pct=18.8 fallback=0
+PASS	docs/evidence/audit/ui/hud-day.jpg	dome_ramp=1.11 surf_over_sky=0.96 clip=0.031061 horizon_pct=33.3 fallback=0
+PASS	docs/evidence/audit/ui/hud-night.jpg	dome_ramp=1.00 surf_over_sky=0.30 clip=0 horizon_pct=5.0 fallback=0
+PASS	docs/evidence/audit/ui/journal.jpg	dome_ramp=1.07 surf_over_sky=0.99 clip=2.84647 horizon_pct=22.9 fallback=0
+PASS	docs/evidence/audit/ui/phone-2400x1080.jpg	dome_ramp=1.06 surf_over_sky=0.98 clip=0.00176086 horizon_pct=25.8 fallback=0
+FAIL	docs/evidence/audit/ui/settings.jpg	dome_ramp=0.49 surf_over_sky=2.59 clip=4.05585 horizon_pct=75.4 fallback=0
+FAIL	docs/evidence/before/harbour/dock-day.jpg	dome_ramp=1.09 surf_over_sky=0.97 clip=0.480387 horizon_pct=26.2 fallback=0
+PASS	docs/evidence/before/harbour/dock-dusk.jpg	dome_ramp=1.03 surf_over_sky=0.79 clip=0 horizon_pct=13.8 fallback=0
+PASS	docs/evidence/before/harbour/first-day.jpg	dome_ramp=1.05 surf_over_sky=0.98 clip=0.109344 horizon_pct=28.3 fallback=0
+PASS	docs/evidence/before/harbour/first-dusk.jpg	dome_ramp=1.00 surf_over_sky=0.89 clip=0.000513699 horizon_pct=4.6 fallback=0
+PASS	docs/evidence/ending-aurora-mac.png	dome_ramp=1.41 surf_over_sky=0.64 clip=2.77983 horizon_pct=71.2 fallback=0
+FAIL	docs/evidence/ending-aurora-tablet.png	dome_ramp=1.07 surf_over_sky=0.64 clip=1.4276 horizon_pct=72.9 fallback=0
+PASS	docs/evidence/ending-resume-mac.png	dome_ramp=1.00 surf_over_sky=0.91 clip=0 horizon_pct=6.2 fallback=0
+PASS	docs/evidence/polish/p2before/dock-day.jpg	dome_ramp=1.16 surf_over_sky=0.98 clip=0.00252007 horizon_pct=26.7 fallback=0
+PASS	docs/evidence/polish/p2before/dock-dusk.jpg	dome_ramp=1.06 surf_over_sky=0.78 clip=0 horizon_pct=13.8 fallback=0
+PASS	docs/evidence/polish/p2before/first-day.jpg	dome_ramp=1.10 surf_over_sky=0.98 clip=0 horizon_pct=19.2 fallback=0
+PASS	docs/evidence/polish/p2before/first-dusk.jpg	dome_ramp=1.00 surf_over_sky=0.77 clip=0 horizon_pct=5.0 fallback=0
+PASS	docs/evidence/polish/p2fov62/dock-day.jpg	dome_ramp=1.35 surf_over_sky=0.99 clip=0.00491184 horizon_pct=33.8 fallback=0
+PASS	docs/evidence/polish/p2fov62/dock-dusk.jpg	dome_ramp=1.08 surf_over_sky=0.85 clip=0 horizon_pct=13.8 fallback=0
+PASS	docs/evidence/polish/p2fov62/first-day.jpg	dome_ramp=1.12 surf_over_sky=1.01 clip=0.0117001 horizon_pct=36.7 fallback=0
+PASS	docs/evidence/polish/p2fov62/first-dusk.jpg	dome_ramp=1.01 surf_over_sky=0.80 clip=0 horizon_pct=5.0 fallback=0
+PASS	docs/evidence/polish/p2nofog/dock-day.jpg	dome_ramp=1.15 surf_over_sky=0.97 clip=0.00638219 horizon_pct=31.2 fallback=0
+PASS	docs/evidence/polish/p2nofog/dock-dusk.jpg	dome_ramp=1.04 surf_over_sky=0.78 clip=0 horizon_pct=9.2 fallback=0
+PASS	docs/evidence/polish/p2nofog/first-day.jpg	dome_ramp=1.06 surf_over_sky=0.99 clip=0.0242669 horizon_pct=34.2 fallback=0
+PASS	docs/evidence/polish/p2nofog/first-dusk.jpg	dome_ramp=1.12 surf_over_sky=0.91 clip=0.00704501 horizon_pct=27.1 fallback=0
+PASS	docs/evidence/polish/p2rim/dock-day.jpg	dome_ramp=1.24 surf_over_sky=0.97 clip=0.00694096 horizon_pct=33.3 fallback=0
+PASS	docs/evidence/polish/p2rim/dock-dusk.jpg	dome_ramp=1.06 surf_over_sky=0.79 clip=0 horizon_pct=13.8 fallback=0
+PASS	docs/evidence/polish/p2rim/first-day.jpg	dome_ramp=1.04 surf_over_sky=0.99 clip=0.0265643 horizon_pct=35.8 fallback=0
+PASS	docs/evidence/polish/p2rim/first-dusk.jpg	dome_ramp=1.00 surf_over_sky=0.76 clip=0 horizon_pct=4.6 fallback=0
+PASS	docs/evidence/polish/p2rimaces/dock-day.jpg	dome_ramp=1.22 surf_over_sky=0.97 clip=0.020303 horizon_pct=33.8 fallback=0
+PASS	docs/evidence/polish/p2rimaces/first-day.jpg	dome_ramp=1.07 surf_over_sky=0.97 clip=0.0301259 horizon_pct=28.8 fallback=0
+PASS	docs/evidence/polish/p2rimagx/dock-day.jpg	dome_ramp=1.28 surf_over_sky=0.96 clip=0.00312243 horizon_pct=33.3 fallback=0
+PASS	docs/evidence/polish/p2rimagx/first-day.jpg	dome_ramp=1.10 surf_over_sky=0.96 clip=0.00379836 horizon_pct=29.2 fallback=0
+PASS	docs/evidence/polish/p2row2/dock-day.jpg	dome_ramp=1.18 surf_over_sky=0.99 clip=0.00615142 horizon_pct=31.2 fallback=0
+PASS	docs/evidence/polish/p2row2/dock-dusk.jpg	dome_ramp=1.03 surf_over_sky=0.83 clip=0 horizon_pct=8.8 fallback=0
+PASS	docs/evidence/polish/p2row2/first-day.jpg	dome_ramp=1.10 surf_over_sky=1.01 clip=0.0123242 horizon_pct=34.6 fallback=0
+PASS	docs/evidence/polish/p2row2/first-dusk.jpg	dome_ramp=1.09 surf_over_sky=0.92 clip=0.00397435 horizon_pct=27.5 fallback=0
+PASS	docs/evidence/polish/p2row2b/dock-day.jpg	dome_ramp=1.16 surf_over_sky=0.98 clip=0.00658754 horizon_pct=31.2 fallback=0
+PASS	docs/evidence/polish/p2row2b/dock-dusk.jpg	dome_ramp=1.03 surf_over_sky=0.82 clip=0 horizon_pct=8.8 fallback=0
+PASS	docs/evidence/polish/p2row2b/first-day.jpg	dome_ramp=1.09 surf_over_sky=1.00 clip=0.0203415 horizon_pct=34.2 fallback=0
+FAIL	docs/evidence/polish/p2row2b/first-dusk.jpg	dome_ramp=1.08 surf_over_sky=0.91 clip=0.00717666 horizon_pct=27.1 fallback=0
+PASS	docs/evidence/polish/p2row2keep/dock-day.jpg	dome_ramp=1.24 surf_over_sky=0.97 clip=0.00671304 horizon_pct=33.3 fallback=0
+PASS	docs/evidence/polish/p2row2keep/dock-dusk.jpg	dome_ramp=1.06 surf_over_sky=0.79 clip=0 horizon_pct=13.8 fallback=0
+PASS	docs/evidence/polish/p2row2keep/first-day.jpg	dome_ramp=1.04 surf_over_sky=0.99 clip=0.0265019 horizon_pct=35.8 fallback=0
+PASS	docs/evidence/polish/p2row2keep/first-dusk.jpg	dome_ramp=1.00 surf_over_sky=0.76 clip=0 horizon_pct=4.6 fallback=0
+PASS	docs/evidence/polish/p2row2novig/dock-day.jpg	dome_ramp=1.11 surf_over_sky=0.97 clip=0.00960175 horizon_pct=31.2 fallback=0
+PASS	docs/evidence/polish/p2row2novig/dock-dusk.jpg	dome_ramp=1.02 surf_over_sky=0.77 clip=0 horizon_pct=8.8 fallback=0
+PASS	docs/evidence/polish/p2row2novig/first-day.jpg	dome_ramp=1.04 surf_over_sky=0.97 clip=0.0101401 horizon_pct=25.8 fallback=0
+FAIL	docs/evidence/polish/p2row2novig/first-dusk.jpg	dome_ramp=1.04 surf_over_sky=0.90 clip=0.00989547 horizon_pct=25.8 fallback=0
+PASS	docs/evidence/polish/p2row2zenith/dock-day.jpg	dome_ramp=1.11 surf_over_sky=0.96 clip=0.00936082 horizon_pct=31.2 fallback=0
+PASS	docs/evidence/polish/p2row2zenith/dock-dusk.jpg	dome_ramp=1.03 surf_over_sky=0.77 clip=0 horizon_pct=8.8 fallback=0
+PASS	docs/evidence/polish/p2row2zenith/first-day.jpg	dome_ramp=1.04 surf_over_sky=0.97 clip=0.00982807 horizon_pct=25.8 fallback=0
+FAIL	docs/evidence/polish/p2row2zenith/first-dusk.jpg	dome_ramp=1.02 surf_over_sky=0.95 clip=0.00571407 horizon_pct=21.2 fallback=0
+PASS	docs/evidence/polish/p3both/dock-day.jpg	dome_ramp=1.31 surf_over_sky=0.97 clip=0.00489922 horizon_pct=33.3 fallback=0
+PASS	docs/evidence/polish/p3both/dock-dusk.jpg	dome_ramp=1.07 surf_over_sky=0.81 clip=0 horizon_pct=13.8 fallback=0
+PASS	docs/evidence/polish/p3both/first-day.jpg	dome_ramp=1.08 surf_over_sky=0.97 clip=0.00477108 horizon_pct=28.3 fallback=0
+PASS	docs/evidence/polish/p3both/first-dusk.jpg	dome_ramp=1.00 surf_over_sky=0.77 clip=0 horizon_pct=4.6 fallback=0
+PASS	docs/evidence/polish/p3ramp32/dock-day.jpg	dome_ramp=1.28 surf_over_sky=0.97 clip=0.00662662 horizon_pct=33.3 fallback=0
+PASS	docs/evidence/polish/p3ramp32/dock-dusk.jpg	dome_ramp=1.07 surf_over_sky=0.81 clip=0 horizon_pct=13.8 fallback=0
+PASS	docs/evidence/polish/p3ramp32/first-day.jpg	dome_ramp=1.08 surf_over_sky=0.97 clip=0.00692219 horizon_pct=28.3 fallback=0
+PASS	docs/evidence/polish/p3ramp32/first-dusk.jpg	dome_ramp=1.00 surf_over_sky=0.77 clip=0 horizon_pct=4.6 fallback=0
+PASS	docs/evidence/polish/p3zen6/dock-day.jpg	dome_ramp=1.25 surf_over_sky=0.97 clip=0.00543102 horizon_pct=33.3 fallback=0
+PASS	docs/evidence/polish/p3zen6/dock-dusk.jpg	dome_ramp=1.06 surf_over_sky=0.79 clip=0 horizon_pct=13.8 fallback=0
+PASS	docs/evidence/polish/p3zen6/first-day.jpg	dome_ramp=1.07 surf_over_sky=0.97 clip=0.00754453 horizon_pct=28.8 fallback=0
+PASS	docs/evidence/polish/p3zen6/first-dusk.jpg	dome_ramp=1.00 surf_over_sky=0.76 clip=0 horizon_pct=4.6 fallback=0
+FAIL	docs/night-sky-before-after.jpg	dome_ramp=1.03 surf_over_sky=0.99 clip=0.0150867 horizon_pct=7.5 fallback=0
+PASS	docs/tablet-glow-on-night.jpg	dome_ramp=1.02 surf_over_sky=1.04 clip=0.000222603 horizon_pct=14.2 fallback=0
+FAIL	docs/tablet-hollow-journal.jpg	dome_ramp=1.01 surf_over_sky=0.98 clip=0.00200272 horizon_pct=39.2 fallback=0
+PASS	docs/tablet-hollow-mill.jpg	dome_ramp=1.00 surf_over_sky=0.93 clip=0.023811 horizon_pct=11.7 fallback=0
+FAIL	docs/tablet-hollow.jpg	dome_ramp=1.17 surf_over_sky=0.93 clip=0.0408924 horizon_pct=40.0 fallback=0
+PASS	docs/tablet-moor-journal.jpg	dome_ramp=1.02 surf_over_sky=0.97 clip=0 horizon_pct=16.2 fallback=0
+PASS	docs/tablet-moor.jpg	dome_ramp=1.01 surf_over_sky=1.00 clip=7.75194 horizon_pct=30.0 fallback=0
+FAIL	docs/tablet-night-after-starfix.jpg	dome_ramp=1.12 surf_over_sky=0.91 clip=0.00724782 horizon_pct=36.7 fallback=0
+FAIL	docs/tablet-night-noglow-control.jpg	dome_ramp=1.08 surf_over_sky=0.92 clip=0.00766771 horizon_pct=35.8 fallback=0
+FAIL	docs/tablet-npc-dialogue.jpg	dome_ramp=0.65 surf_over_sky=1.70 clip=0.0152076 horizon_pct=40.8 fallback=0
+PASS	docs/tablet-npc-journal.jpg	dome_ramp=1.04 surf_over_sky=0.99 clip=0.00581818 horizon_pct=22.9 fallback=0
+FAIL	docs/tablet-settings-changed.jpg	dome_ramp=0.49 surf_over_sky=2.67 clip=0.0248394 horizon_pct=75.0 fallback=0
+FAIL	docs/tablet-settings.jpg	dome_ramp=0.49 surf_over_sky=2.60 clip=8.1117 horizon_pct=75.4 fallback=0

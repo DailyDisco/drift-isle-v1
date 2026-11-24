@@ -1,0 +1,21 @@
+HEAD=17142a9
+EXTRA=--fov 56
+BATTERY_START=  level: 52
+phase session: lane=polishp4b save md5 20d6580533e3ac9e6a62ed5a01e0e379
+-- session segment 1 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/daygate-fov/session/seg1.mp4 59412139 B / 120s
+  tapped TALK at 1656,1219
+-- session: 113s more play, no recording
+./scripts/audit_probe.sh: line 239: 89412 Terminated: 15          ( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2> /dev/null )
+session start epoch 1795560449
+first FOUND   : 11-24 16:47:32.317 I/godot   (22796): FOUND dock total=1/125
+first NPC open: none
+first NPC met : none
+found total   : found=21
+wall minutes  : 4
+  11-24 16:47:12.141 I/godot   (22796): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-24 16:47:17.489 I/godot   (22796): UPOINT journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575 scale=2.300
+  player save md5 unchanged (20d6580533e3ac9e6a62ed5a01e0e379)
+phase session done
+PROBE_EXIT=0
+BATTERY_END=  level: 52

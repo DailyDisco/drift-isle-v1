@@ -1,0 +1,63 @@
+# The two conditions the owner put on rebuilding the day gate (decision 2, 2026-11-24), with numbers.
+# Generated 2026-11-24 22:47:42Z at HEAD 17142a9. All lines are real `check_frame.sh day` output, not transcribed.
+
+## (a) It must still FAIL the near-white day frames recorded before 756cc41 ("fix: day sky authored as
+##     pastels, not near-white linear", 2026-11-23). docs/QUALITY-AUDIT.md names `day-frame-fail.jpg` and
+##     records its sky-box clip at 94.9%, and records that the OLD gate passed the after dock frame at
+##     glow_k 1.01 with 47% of its pixels clipped.
+
+## docs/evidence/audit/preflight/day-frame-fail.jpg
+   FRAMECHECK day stars=0 sky_high=0.952557 sky_low=0.990136 surface=0.933667 dome_ramp=1.04 surf_over_sky=0.94 clip=0.837916 horizon_px=337 horizon_pct=18.3 fallback=0 FAIL
+
+## docs/evidence/after/harbour/first-day.jpg
+   FRAMECHECK day stars=1 sky_high=0.955192 sky_low=0.9966 surface=0.94501 dome_ramp=1.04 surf_over_sky=0.95 clip=0.839543 horizon_px=337 horizon_pct=18.3 fallback=0 FAIL
+
+## docs/evidence/after/harbour/dock-day.jpg
+   FRAMECHECK day stars=1 sky_high=0.877225 sky_low=0.989791 surface=0.950563 dome_ramp=1.13 surf_over_sky=0.96 clip=0.422877 horizon_px=414 horizon_pct=22.5 fallback=0 FAIL
+
+## docs/evidence/before/harbour/dock-day.jpg
+   FRAMECHECK day stars=1 sky_high=0.88442 sky_low=0.96622 surface=0.932814 dome_ramp=1.09 surf_over_sky=0.97 clip=0.480387 horizon_px=483 horizon_pct=26.2 fallback=0 FAIL
+
+## Result: 4 of 4 FAIL. Verdicts come from `clip`, the sky-region share, not from the ramp: every one
+##     of them still reads dome_ramp 1.04-1.13, which is exactly why the old gate could pass a blown frame.
+
+## (b) It must still PASS every frame the old gate passed at FOV 62. Swept 94 stills:
+##     old PASS = 37, new PASS = 75, PASS->FAIL = 0 (none), FAIL->PASS = 38.
+##     The 38 loosened frames are 25 dusk frames, 9 night/UI/journal/atlas frames judged in
+##     day mode (the harness never does that: verify_adhoc gates night and moon separately), and 4 day
+##     frames, named below with why each one flipped.
+
+## The day frames among the loosened set, one line each:
+   FRAMECHECK day stars=8 sky_high=0.889222 sky_low=0.896897 surface=0.878741 dome_ramp=1.01 surf_over_sky=0.98 clip=0.0730153 horizon_px=105 horizon_pct=14.6 fallback=0 OK
+      # a desktop hour-12 frame; sky_high 0.889 / sky_low 0.897 is bright but not clipped, sky-region clip 0.073 under a 0.15 cap, so it is not a white sheet by the >=95% definition the audit used
+
+   FRAMECHECK day stars=22 sky_high=0.566335 sky_low=0.725503 surface=0.69775 dome_ramp=1.28 surf_over_sky=0.96 clip=0.00312243 horizon_px=613 horizon_pct=33.3 fallback=0 OK
+      # old FAIL was the STAR count (glow 1.17, box clip 0.0077): foam and specular specks BELOW the water line were counted as stars; the sky region now stops at the horizon
+
+   FRAMECHECK day stars=0 sky_high=0.858886 sky_low=0.895125 surface=0.870008 dome_ramp=1.04 surf_over_sky=0.97 clip=0.0101401 horizon_px=475 horizon_pct=25.8 fallback=0 OK
+      # the FOV artifact row 2 measured: old box glow_k 0.99 with no palette change
+
+   FRAMECHECK day stars=0 sky_high=0.854361 sky_low=0.892753 surface=0.866134 dome_ramp=1.04 surf_over_sky=0.97 clip=0.00982807 horizon_px=475 horizon_pct=25.8 fallback=0 OK
+      # same pose at FOV 56 with the reverted zenith, old box 0.99 for the same reason
+
+## The shipped look at FOV 62, both day shots (this is what the day gate sees in the harness):
+   FRAMECHECK day stars=2 sky_high=0.837577 sky_low=0.871168 surface=0.860732 dome_ramp=1.04 surf_over_sky=0.99 clip=0.0265019 horizon_px=659 horizon_pct=35.8 fallback=0 OK
+   FRAMECHECK day stars=0 sky_high=0.719801 sky_low=0.891386 surface=0.866703 dome_ramp=1.24 surf_over_sky=0.97 clip=0.00671304 horizon_px=613 horizon_pct=33.3 fallback=0 OK
+
+## FOV 56 on the same installed APK (`--fov 56`), the frames the old box scored 0.99 and failed:
+   FRAMECHECK day stars=0 sky_high=0.859353 sky_low=0.895168 surface=0.871044 dome_ramp=1.04 surf_over_sky=0.97 clip=0.0098592 horizon_px=467 horizon_pct=25.4 fallback=0 OK
+   FRAMECHECK day stars=0 sky_high=0.804189 sky_low=0.892441 surface=0.862251 dome_ramp=1.11 surf_over_sky=0.97 clip=0.00956312 horizon_px=575 horizon_pct=31.2 fallback=0 OK
+
+## Two old-gate clip readings that were not shares at all (a share cannot exceed 1.0):
+##   docs/tablet-glow-on-night.jpg old clip=4.75792   docs/tablet-moor-journal.jpg old clip=4.18279
+##   Those frames failed the 0.15 cap on a number that was never a fraction. Same frames, sky region:
+   FRAMECHECK day stars=51 sky_high=0.46687 sky_low=0.475782 surface=0.493236 dome_ramp=1.02 surf_over_sky=1.04 clip=0.000222603 horizon_px=260 horizon_pct=14.2 fallback=0 OK
+   FRAMECHECK day stars=0 sky_high=0.868169 sky_low=0.88619 surface=0.863121 dome_ramp=1.02 surf_over_sky=0.97 clip=0 horizon_px=299 horizon_pct=16.2 fallback=0 OK
+
+## Eye check on docs/evidence/polish/p2fov56/first-day.jpg (vision_analyze on the same file the numbers
+##     come from): "the sky ... visibly brightens as it approaches the waterline" and "no part of the sky
+##     is clipped to near-white", matching dome_ramp 1.04 and clip 0.0099. The same read put the sea horizon
+##     at 10-15% of frame height while the profile put its fall-off at 25.4%, because on this small round
+##     planet the sea and the sky merge (row 3's finding). So `horizon_px` is the profile's fall-off row,
+##     a few percent below the true water line - enough to keep sky and surface separate, not a survey line.
+

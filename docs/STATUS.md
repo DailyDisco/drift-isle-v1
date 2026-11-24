@@ -136,6 +136,21 @@ the run it describes and the numbers come from the newest log.
     horizon **and** the star field to be provably off (cap 60 blobs). Day fps=57, the day frame
     differs from the pinned-night frame by ~0.9M px, and the panel is proven live first (a 400 px
     camera drag must move the frame, or the run stops rather than judge stale pixels).
+    **Rebuilt 2026-11-24 (owner decision 2): the day mode now samples by sky geometry.** The old
+    version cropped fixed frame bands (y 5%..62%) and called the top band `zenith`, the bottom band
+    `horizon` and their ratio `glow_k`. On these downward-pitched capture poses the top band landed
+    on near-horizon sky and the "horizon" band landed on **sea and land below the water line**, so
+    the labels were misnomers, `glow_k` was really sea-over-sky, and the verdict moved with FOV
+    (the same reverted palette read 1.02 at FOV 62 and 0.99 at FOV 56 with no palette change).
+    It now locates the horizon row from the smoothed luminance profile and measures `sky_high`
+    (0.30H..0.22H above it), `sky_low` (0.085H..0.030H above it) and `surface` (below it), reporting
+    `dome_ramp` = sky_low/sky_high (the quantity the gate always meant, floor still 1.00),
+    `surf_over_sky` (reported, never gated), `clip` over the **sky region only** (cap still 0.15)
+    and `stars` in that same region (cap still 60). A day frame whose horizon the profile cannot
+    find **fails outright** with `fallback=1`: "horizon line invisible" is the defect the gate exists
+    to catch, so it is not scored against a box that would only guess where the sky ended. Current
+    day frame: `FRAMECHECK day stars=0 sky_high=0.719801 sky_low=0.891386 surface=0.866703
+    dome_ramp=1.24 surf_over_sky=0.97 clip=0.00671304 horizon_px=613 horizon_pct=33.3 fallback=0 OK`.
 13. Harbor residents: five placed, one detected in earshot, the engine reports where the TALK
     button really is (`TALKPOINT x y`), a tap opens the dialogue, the panel provably draws over the
     world, four more taps finish the conversation (`FRAMECHECK day stars=22 moon_area=30467 zenith=0.841713 horizon=0.897429 glow_k=1.07 OK (ramp + stars off)`), the JOURNAL button opens the journal
@@ -232,6 +247,15 @@ writes and then deletes that file, so a normal launch is never affected.
   sleeps, adb, logcat and fps all keep answering while `screencap` returns the *last composited
   frame*, so screenshot gates can pass on stale pixels. `verify_adhoc.sh` now wakes the panel and
   refuses to judge any frame unless a drag provably moves it (`display_live`).
+- **Save trap (found 2026-11-24, cost a player 24 finds for two minutes):** a run's end-of-run
+  `force-stop` + restore + md5 check is true for about one second. Android brings the game back to the
+  foreground afterwards, `dev_args.txt` comes back empty, and whichever instance is then alive autosaves
+  its in-memory state into `files/save_player.json` - which can be a `--fresh` state written over the save
+  that was just restored, or a lane session's progress written into the play slot. `verify_adhoc.sh` now
+  waits 25 s, force-stops, re-reads `md5sum` inside the profile, and repairs plus `WARN`s if anything
+  moved. The rescue copies taken at run start (`./scripts/tablet-save-backup-*.json`,
+  `build/save-vault/pre-<TAG>-save_player.json`) are what make it recoverable, which is why they are never
+  deleted. Do not run the harness while the tablet is being played by hand.
 
 ## Settings and accessibility (verified on tablet `TABLET_SERIAL`)
 

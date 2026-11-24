@@ -130,12 +130,13 @@ for c in $CONFIGS; do
 		noadjust)  run noadjust "--noadjust" ;;
 		norim)     run norim "--norim" ;;
 		novig)     run novig "--novig" ;;
+		fov)       run fov "--fov 56" ;;   # owner decision 2: the shipped look at review FOV 56
 		nofog)     run nofog "--nofog" ;;
 		ramp)      run ramp "--ramp 0.32" ;;
 		zenith)    run zenith "--zenith 0.6" ;;
 		nohud)     run nohud "--nohud" ;;
 		noscene)   run noscene "--noscene" ;;
-		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig nofog ramp zenith nohud noscene)" ;;
+		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene)" ;;
 	esac
 done
 

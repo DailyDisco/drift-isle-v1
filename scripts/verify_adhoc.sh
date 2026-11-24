@@ -444,4 +444,31 @@ for SV in save.json save_player.json; do
 	adb -s "$S" shell rm /data/local/tmp/sv.json >/dev/null 2>&1
 done
 
+# The md5 above is true for about one second, and that is not long enough to mean "the player's game
+# is safe". This tablet gets played by hand, and Android brings the game back to the foreground after
+# the script ends - a launch was logged at 16:58:40 with the engine recreating an empty dev_args file -
+# and whichever instance is then alive autosaves whatever it holds in memory over the file this script
+# just put back. On 2026-11-24 that is exactly how a 24-find, day-81 save came back as a 2.7 KB fresh
+# game two minutes after this loop printed "PASS save_player.json restored": the md5 check had been
+# true, and the rescue copy taken at the start of the run was the only thing that could undo it.
+# So settle, look again, and repair in place - and say out loud that the second write happened,
+# because it is the event the first check is structurally blind to.
+sleep 25
+adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1
+for SV in save.json save_player.json; do
+	SB="$D/tablet-save-backup-${SV%.json}.json"
+	[ -f "$SB" ] || continue
+	WANT=$(md5 -q "$SB")
+	LIVE=$(adb -s "$S" shell "run-as $PKG md5sum files/$SV" 2>/dev/null | awk '{print $1}' | tr -d '\r')
+	if [ "$LIVE" = "$WANT" ]; then
+		note "PASS $SV still intact 25 s after the restore (md5 ${WANT:0:8}...)"
+	else
+		adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1; sleep 1
+		adb -s "$S" push "$SB" /data/local/tmp/sv.json >/dev/null 2>&1
+		adb -s "$S" shell "run-as $PKG sh -c 'cp /data/local/tmp/sv.json files/$SV'" >/dev/null 2>&1
+		adb -s "$S" shell rm /data/local/tmp/sv.json >/dev/null 2>&1
+		note "WARN $SV was rewritten AFTER the restore (live ${LIVE:0:8}... != ${WANT:0:8}...): something launched the game and its autosave landed on top of the restore. Force-stopped and restored again from $SB. If the tablet is being played by hand, do not run this script while it is in use."
+	fi
+done
+
 echo; [ $fail -eq 0 ] && echo "AD-HOC VERIFICATION PASSED" || echo "AD-HOC VERIFICATION FAILED"; exit $fail

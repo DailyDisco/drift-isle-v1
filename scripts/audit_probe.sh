@@ -18,6 +18,8 @@ S=${DEVICE:-TABLET_SERIAL}
 PKG=com.craftdigital.driftisle
 LANE=${LANE:-audit}
 OUT=${OUT:-docs/evidence/audit}   # overridable: the polish goal runs it with OUT=docs/evidence/polish
+SEGS=${SEGS:-3}                   # session: how many 2-minute recorded segments (shorter for an A/B pair)
+SESSION_MIN=${SESSION_MIN:-15}    # session: total minutes of scripted play before the run ends
 W=build/audit
 SAVE_MD5_PRE=""
 mkdir -p "$W"
@@ -248,7 +250,7 @@ phase_session() {
 	LOGPID=$!
 	sleep 3
 	local t0; t0=$(date +%s)
-	for seg in 1 2 3; do
+	for seg in $(seq 1 "$SEGS"); do
 		echo "-- session segment $seg (2 min, 720p/4 Mbps)"
 		rec session "session/seg$seg" 120 &
 		RECPID=$!
@@ -258,7 +260,7 @@ phase_session() {
 		if adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -q "NPC near res_"; then tap_talk; sleep 3; fi
 	done
 	# keep walking to reach the brief's 15 minutes of play after spawn
-	local left=$(( 15*60 - ($(date +%s) - t0) ))
+	local left=$(( SESSION_MIN*60 - ($(date +%s) - t0) ))
 	[ $left -gt 0 ] && { echo "-- session: ${left}s more play, no recording"; creep $left; }
 	kill $LOGPID 2>/dev/null
 	sleep 1
