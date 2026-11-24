@@ -310,6 +310,18 @@ water's edge, `TRAVERSE deep-block` and `GATE need=swim missing=1` at the same c
 is fill/shading cost at the waterline at a grazing view angle, which neither draw calls nor primitive counts
 measure: they count vertices, not pixels.
 
+That hypothesis failed too, in its static form. Parked on the very coordinate where the session spent its
+worst minute (`--at -40,137`, facing `-26,128`, the direction the drive script kept trying to swim through,
+hour 10, 75 s per config, tablet 59% at both ends): **60/59 fps, 269 draws, 168,420 primitives, zero under-55
+samples in 31**. Hiding the water there takes one draw and 8,450 primitives and moves nothing; the scene-off
+floor is 102 draws, 39,090 primitives. Two axes have never been held constant across a dipping and a clean
+run: the player being **driven against a blocker** rather than standing, and the **device's own state** - the
+floor session ran at 34% battery, every clean run in this report at 48-60%, all of them plugged in, and a
+low cell is a perfectly ordinary place for a vendor to clamp GPU clocks. The arbiter is a straight replay of
+the same touch-driven session at the current charge: if the bad minute comes back at the same coordinates it
+is the game, if it does not, Phase 1's floor was measured on a clamped tablet and the numbers above need a
+second pass at a matched charge.
+
 Two corrections to earlier claims in this report, both mine. First, `DUR` was not truncating the attribution
 runs: the `--demo` "route" is a **10-second** scripted climb (`DEMO DONE` 10 s after the first sample), and
 140 of the 146 samples in a 300 s run are taken standing still after it finishes. Every `--demo` row in this

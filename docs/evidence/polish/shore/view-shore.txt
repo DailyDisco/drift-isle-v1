@@ -1,0 +1,29 @@
+# Parked at the session's worst coordinate, facing the water it could not pass.
+
+`--at -40,137 --face -26,128`, hour pinned to 10, 75 s per config, tablet at 59% at both ends, commit
+b94e413-dirty. Those are the coordinates the floor session spent its worst minute at (63.3% of samples under
+55 fps) while the drive script pushed against `TRAVERSE deep-block` / `GATE need=swim missing=1` in exactly
+this direction. The engine's own proof that the teleport landed and the player stayed is in park-proof.txt,
+and the base row below is from ab/attribution.tsv.
+
+| config | fps med/min | draw med/min | prim med/min | VRAM |
+|---|---|---|---|---|
+| base | 60/59 | 269/271 | 168,420/168,624 | 212.7 |
+| water off | 60/59 | 268/270 | 159,970/160,174 | 212.7 |
+| scene off | 60/60 | 102/104 | 39,090/39,294 | 202.7 |
+
+`scripts/dip_shape.py ab/base.log`: n=34, fps 59/60, **low 0 in 0 run(s), longest 0**.
+
+So the fill/shading hypothesis fails in its static form: this view, at this hour, on this battery, is not
+expensive and does not dip. Hiding the water removes one draw and 8,450 primitives and changes nothing, which
+also says the water surface here is not carrying the coast's cost on its own.
+
+What this spot still does provide is the only place where the session's bad behaviour is reproducible in
+principle, because the session reproduces it here repeatedly. The two things this run cannot supply are the
+things the session had: continuous input driving the character into the blocker, and a 34% battery instead
+of 59%. Both are being separated by replay1 (same touch-driven session, current charge).
+
+Reproduce:
+
+    DEVICE=TABLET_SERIAL ROUTE=at HOUR=10 AT=-40,137 ATFACE=-26,128 DUR=75 \
+      OUT=docs/evidence/polish/shore W=build/ab12 CONFIGS="base wateroff noscene" ./scripts/prim_ab.sh

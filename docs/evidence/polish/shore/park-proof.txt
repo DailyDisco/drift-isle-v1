@@ -1,0 +1,1 @@
+11-24 02:47:33.191  5479  5557 I godot   : PERF fps=60 draw=269 prim=168420 vram=212.7 found=0 pos=-44,3,126 stam=100 climb=0 glide=0
