@@ -136,3 +136,15 @@ Neither of these blocks the work; both are recorded so the next session does not
    captured frame contains no near waterline at all. Anything that needs a shallows crop must pass `--face`
    toward open water as well. Recorded because the switch's own comment ("the frame has to show the water")
    reads as a guarantee the frame does not keep.
+
+## Row 5 open, non-blocking (2026-11-25 fix pass)
+
+1. `--wetband` prints `AB wetband wet_k(h=0.2,flat)=0.99`, which is the arithmetic of the band, not
+   proof the mesh used it. Before/after sand pixels moved by 0.01-0.05 grey levels where a 0.62 lerp
+   to (0.44,0.40,0.33) would move ~25, so either the flag is read after `_build_terrain` bakes the
+   colours or this framing never shows the band. Next: count tinted vertices and print the count.
+2. The lattice claim rests on the eye, not a number: my axis-energy metric measures one-pixel steps
+   and the cells are 12-60 px, so 0.08 -> 0.11 neither proves nor disproves `--foamcell`. A periodic
+   metric (block-mean bimodality or an autocorrelation at 12-60 px lag) is owed before the checkerboard
+   item can be called closed - and the lake shallows, which the brief names, have still never been
+   cropped, because `--athollow` faces the mill.

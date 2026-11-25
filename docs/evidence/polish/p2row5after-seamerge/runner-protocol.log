@@ -1,0 +1,13 @@
+row 5 crop run  device=TABLET_SERIAL  commit=e5304a5
+lane=p5after  hour pinned=12.0  ready_timeout=120s
+SAVE_PRE=20d6580533e3ac9e6a62ed5a01e0e379
+BATTERY_START=  level: 51
+hollow: skipped (ONLY=seashore)
+seashore proof: 11-24 22:11:05.639  6319  6371 I godot   : DEVAT player=(-60.0, 2.170058, 120.0)
+seashore png=1472313 bytes
+aerial: skipped (ONLY=seashore)
+aerial_nofog: skipped (ONLY=seashore)
+dev_args cleared; app force-stopped
+BATTERY_END=  level: 51
+SAVE_POST=20d6580533e3ac9e6a62ed5a01e0e379
+player save md5 unchanged: yes

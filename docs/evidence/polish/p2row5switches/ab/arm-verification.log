@@ -1,0 +1,40 @@
+row 5 switch arms: the lines that let each arm's own claim be checked, without citing a
+gitignored work dir. commit=e5304a5 device=HA2MRSJ
+The per-arm logcat captures live in the prim_ab work dir (gitignored by design); this file
+copies out of them the only lines the argument rests on.
+
+--- arm base
+  CLOCK pinned hour=12.00
+  SAVE lane=p5sw
+  compile/shader/GL errors: 0
+  last PERF: 11-24 22:02:50.341  3877  3941 I godot   : PERF fps=60 draw=43 prim=84476 vram=219.2 found=1 pos=-60,2,120 stam=100 climb=0 glide=0  (n=26 samples)
+
+--- arm seamerge
+  CLOCK pinned hour=12.00
+  SAVE lane=p5sw
+  AB seamerge seam_k=1.0 (depth eases over ~90 m past the 340 m box instead of snapping -8 m)
+  compile/shader/GL errors: 0
+  last PERF: 11-24 22:03:56.206  4214  4267 I godot   : PERF fps=60 draw=43 prim=84476 vram=219.2 found=1 pos=-60,2,120 stam=100 climb=0 glide=0  (n=27 samples)
+
+--- arm foamcell
+  CLOCK pinned hour=12.00
+  SAVE lane=p5sw
+  AB foamcell foam_k=1.0 (foam phase and depth dither move off the world grid)
+  compile/shader/GL errors: 0
+  last PERF: 11-24 22:04:58.775  4518  4571 I godot   : PERF fps=60 draw=43 prim=84476 vram=219.2 found=1 pos=-60,2,120 stam=100 climb=0 glide=0  (n=26 samples)
+
+--- arm wetband
+  CLOCK pinned hour=12.00
+  SAVE lane=p5sw
+  AB wetband wet_k(h=0.2,flat)=0.99
+  compile/shader/GL errors: 0
+  last PERF: 11-24 22:06:02.260  4820  4871 I godot   : PERF fps=59 draw=43 prim=84476 vram=219.2 found=1 pos=-60,2,120 stam=100 climb=0 glide=0  (n=26 samples)
+
+--- arm row5look
+  CLOCK pinned hour=12.00
+  SAVE lane=p5sw
+  AB foamcell foam_k=1.0 (foam phase and depth dither move off the world grid)
+  AB seamerge seam_k=1.0 (depth eases over ~90 m past the 340 m box instead of snapping -8 m)
+  AB wetband wet_k(h=0.2,flat)=0.99
+  compile/shader/GL errors: 0
+  last PERF: 11-24 22:07:06.875  5110  5174 I godot   : PERF fps=60 draw=43 prim=84476 vram=219.2 found=1 pos=-60,2,120 stam=100 climb=0 glide=0  (n=26 samples)

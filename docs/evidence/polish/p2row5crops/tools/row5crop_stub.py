@@ -54,7 +54,7 @@ case "$ARGS" in
   *"logcat -d"*)
       [ "$STUB" = never_ready ] && exit 0
       printf 'godot : PERF fps=60 draw=43 prim=84476 vram=219.2 found=37 pos=-60,1,120 stam=0 climb=0 glide=0\\n'
-      printf 'godot : SAVE lane=p5crop\\n'
+      printf "godot : SAVE lane=${{LANE:-p5crop}}\\n"
       [ "$STUB" = wrong_lane ] && printf 'godot : CLOCK pinned hour=14.0\\n' && exit 0
       printf 'godot : CLOCK pinned hour=12.0\\n'
       printf 'godot : DEVAT hollow_pool=(-12.0, 1.0, 30.0)\\n'

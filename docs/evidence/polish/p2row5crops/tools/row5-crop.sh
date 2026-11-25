@@ -36,6 +36,14 @@ PRE=$(save_md5)
 
 capture() {
 	local name="$1" routeflags="$2" extra="$3"
+	# ONLY=<framing> runs one framing (an after-pass that only needs the comparison frame), and
+	# EXTRA=<flags> appends switches to every framing, so the same wrapper that took the "before"
+	# frame takes the "after" frame and the two differ only by the flags it records here.
+	if [ -n "${ONLY:-}" ] && [ "$ONLY" != "$name" ]; then
+		echo "$name: skipped (ONLY=$ONLY)" >> "$OUT/runner-protocol.log"
+		return 0
+	fi
+	if [ -n "${EXTRA:-}" ]; then extra="$extra $EXTRA"; fi
 	local log="$DIR/$name.logcat.txt" png="$DIR/$name.png"
 	adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1
 	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour $HOURF $routeflags $extra\" > files/dev_args.txt'" \

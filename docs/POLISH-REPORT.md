@@ -1466,3 +1466,63 @@ One caveat about this report's own scope: every number above is a median over a 
 `TABLET_SERIAL`, and each claim names the file it came from. Where a first reading was wrong - the dp
 arithmetic, the "many kit nodes" guess at draw calls, `tris=0` from a removed engine API - the
 correction is recorded in place rather than quietly rewritten.
+### Row 5, the fix pass: one of the three defects is proven repaired, one is proven not to have moved
+
+Same park, same lane discipline, same crop wrapper (`ONLY=`/`EXTRA=` added to it, stub-proved:
+three framings skipped, the switch flags reach `dev_args`, the default four-framing pass still
+finishes `CROP DONE`). Three launches: five-arm pricing, `--seamerge` alone, all three together.
+
+**Cost first, because the row asked for it before the look.** `p2row5switches/ab/attribution.tsv`,
+60 s per arm at `--at -60,120 --face -60,170`, one APK, flags only:
+
+```
+base         -                     60 59 43 43 84476 84476 219.2 22
+seamerge     --seamerge            60 59 43 43 84476 84476 219.2 22
+foamcell     --foamcell            60 59 43 43 84476 84476 219.2 22
+wetband      --wetband             60 59 43 43 84476 84476 219.2 22
+row5look     --seamerge --foamcell --wetband  60 59 43 43 84476 84476 219.2 22
+```
+
+Every counter identical to the shipped build, n=22-24 samples/arm. What that does **not** say:
+these are the vertex/counter terms the engine reports, and all three switches are fragment-side,
+so this table cannot price their GPU cost either. What it does say: no geometry, no draw call, no
+integer-frame-rate movement, and no shader compile error on the Mali driver in any arm
+(`grep -c 'COMPILE ERROR|shader error|GL_INVALID'` = 0 in all five per-arm logs).
+
+**The sea-line is gone, and it was the box clamp.** Row-profile numbers on half-scale greys, same
+window (cols 300-1170), median row step ~0.30 everywhere:
+
+| frame | strongest step in the water band | ratio to median |
+| --- | --- | --- |
+| shipped | y=234 (source 468) step 2.46 | 8.4x |
+| `--seamerge` | y=300 (source 600) step 1.18 | 3.8x |
+| all three | y=300 step 1.21 | 3.9x |
+
+The 8.4x line at source y≈468 disappears with `seam_k=1`, and the surviving 3.8-3.9x spike at
+y=300 is in the shipped frame too (1.2) - that one is the coast, which should be an edge.
+The eye agrees: reading the same 250% band that produced the original complaint, the model found
+"no crisp, perfectly straight horizontal boundary anywhere... a smooth fade-in of the ripple
+dashes", the transition band roughly 60-100 px where it was 2-4 px. So the diagnosis in the
+findings section - the -8 m declaration snapping against the -5 m rim floor, driving colour and
+alpha together - is confirmed by the lever that removes exactly that term, not by the picture alone.
+
+**The lattice reads as gone to the eye, and my lattice number did not move.** The foam zoom shows
+"organic, rounded cellular/marbled foam texture - irregular white blobs and rings on teal, with no
+row-and-column alignment" where the shipped frame showed squares following the coastline. But the
+number I wrote to back that up - mean |dx| of adjacent pixels over the near band - is 0.08 shipped
+against 0.11 with `foam_k=1`, i.e. it did not fall, so it does not support the claim and I am not
+using it. The metric was wrong: a one-pixel step measure cannot see a lattice whose cells are
+12-60 px. Unmeasured, not disproved. The same read also flags a look cost: the foam is now
+"broken, not continuous" along the shore, which is a different defect from the one it replaced.
+
+**The wet sand did not appear, and I have not yet found out why.** `--wetband` prints its
+self-check line (`AB wetband wet_k(h=0.2,flat)=0.99`) but the term is arithmetic, not proof that
+the mesh consumed it, and the before/after pixels say nothing reached the sand: over the sand rows
+the six-row mean luminance differences are -0.01, -0.01, -0.00, -0.05 grey levels next to the
+waterline - invisible, against the ~25-level drop a 0.62 lerp to (0.44,0.40,0.33) would make.
+A 0.62 lerp that shows up as zero is either a switch that never reached `_build_terrain` (the
+colours bake once, so a flag read too late is invisible by construction) or a band the framing
+never shows. The switch must print how many vertices it tinted before this line means anything.
+
+Save invariant across all three launches: `SAVE_PRE=SAVE_POST=20d6580533e3ac9e6a62ed5a01e0e379`,
+`dev_args cleared; app force-stopped`, battery 40 to 51% (charging).
