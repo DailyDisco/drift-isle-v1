@@ -44,7 +44,9 @@ Recorded verbatim in substance; these supersede the open questions the earlier s
 5. **Turns do not end by asking for a go-ahead.** The goal loop continues by itself; a turn ends by naming
    the next row. The owner is asked only when a brief stop rule fires or a decision is genuinely theirs.
 
-**Status at the end of this pass: Phase 1 partially green, Phases 2-4 not started.** Verifier suite
+**Status at the end of this pass: Phase 1 partially green, Phases 2-4 not started.** *(Superseded:
+Phase 2 ran on to its row-5 close on 24 Nov and Phase 3 opened 25 Nov - see "Owner decisions, round 3".)*
+Verifier suite
 `AD-HOC VERIFICATION PASSED` / `GATE_EXIT=0` (71 PASS / 0 FAIL), final 15-minute session fps median
 60 (from 57), primitives median 213,822 (from 325,968, budget 230k), samples under 55 fps down from
 39.1% to 12.3%, draw calls 149 against a 100 budget, player save md5 unchanged at every boundary
@@ -458,7 +460,10 @@ candidates, and that is a hypothesis, not a measurement. Phase 4 should print th
 
 ## Phase 2: the look pass
 
-Under way: row 1 is kept on the floor, rows 2 to 5 are not started. The brief's gate - do not begin the look before Phase 1 is green - is now met: the Phase 1 floor is
+Closed as of the row-5 close (24 Nov, evening): row 1 kept, row 2 measured and reverted, row 3 measured
+and partly skipped, row 4 closed on its look decision with its floor status recorded as *not established*,
+row 5 shipped the sea-line merge with the foam lattice and wet band recorded open. *(This sentence
+originally read "rows 2 to 5 are not started"; corrected 25 Nov.)* The brief's gate - do not begin the look before Phase 1 is green - is now met: the Phase 1 floor is
 recorded and every later change is judged against it, not against a fresh number. Checklist of
 tablet-verifiable rules is already written: `docs/evidence/polish/art-checklist.md` (30 rows, one
 ART-DIRECTION rule each, one closed by measured supersession: WorldEnvironment glow costs 27 fps on this GPU).
@@ -486,10 +491,16 @@ floor and neither kept: see the row 2 section; its FOV question is now closed to
 rebuilt to sample sky geometry, FOV 56 then passed the gate cleanly but not the floor, so 62 stands:
 see the decision 2 section), **3 measured and partly skipped** (two noon levers priced and not kept,
 night/moon/stars verified passing on the device, the noon glow band-width lever skipped on instruction,
-the noon merge handed to row 5: see the row 3 section), 4 and 5 not started. The look item Phase 1 carried in as its own first
-look item - rocks and small props have never cast, so they read as floating - is still owed, and it is owed
-as a decision, not a default: real cast shadows for the ~90 rock instances, or radial contact decals under
-them. It is not silently folded into row 1, because it is geometry, not an Environment change.
+the noon merge handed to row 5: see the row 3 section), 4 closed on its look decision (ground terms
+rejected, canopy terms kept, floor status recorded as *not established*: see the row 4 sections), and 5
+closed at its evening close (the sea-line merge shipped; the foam lattice and wet band recorded open,
+neither silently closed nor shipped). The look item Phase 1 carried in as its own first
+look item - rocks and small props have never cast, so they read as floating - is **deferred to milestone 2**
+by owner decision round 3 (25 Nov): row 4's floor attribution is unresolved (two shipped-look sessions over
+the bar against an instrument spread that cannot separate the arms), and ~90 new shadow casters would land
+inside exactly that unresolved measurement and muddy it. The choice itself - real cast shadows for the ~90
+rock instances versus radial contact decals under them. It is not silently folded into row 1, because it
+is geometry, not an Environment change.
 
 ### Look side-effects of the Phase 1 cuts, checked on frames
 
@@ -509,7 +520,8 @@ after (`ffmpeg -ss` out of the session segments) and read back. What the frames 
   (`world.gd:1586`). This is a real ART-DIRECTION gap (pillar 2 wants contact), and it is now
   affordable: cut 2 freed enough budget that ~90 rock instances are a rounding error. Carried into
   Phase 2 as the first look item, with the choice stated as real cast shadows for rocks versus cheap
-  radial contact decals under them.
+  radial contact decals under them. *Superseded 25 Nov by owner decision round 3: deferred to
+  milestone 2 - see the row-status paragraph above for the reason.*
 
 ### Row 1: tonemap and adjustments, warm sun with cool fill, gentle rim light
 
@@ -1451,7 +1463,11 @@ sub-targets are open with their causes named rather than smoothed over.
   event precedes 13 of the 17 runs. The survivor is fill/shading at the waterline, which draw calls and
   primitive counts do not measure. See "Parked attribution" above, and `docs/evidence/polish/shore/` for the
   parked-at-the-blocked-traversal A/B that tests it.
-- **Phase 2 has started and is one row deep; Phases 3 and 4 are not started.** Row 1 (tonemap, adjustments,
+- **Phase 2 row status, corrected 25 Nov after this section was first written: rows 1-5 are all closed**
+  (row 1 kept; rows 2-3 measured with nothing shipped; row 4 closed on its look decision, floor status not
+  established; row 5 shipped the sea-line merge, foam lattice and wet band open). **Phase 3 (touch and
+  gamepad) is under way from 25 Nov** under the round-3 owner decision; **Phase 4 is not started.**
+  Row 1 (tonemap, adjustments,
   rim light) is kept on the floor with its frames, its attribution A/B and its 15-minute session recorded
   above, and it settled by measurement that the noon washout belongs to the water shader and not to the tone
   curve. The groundwork each remaining phase needs is written down above (look side-effects and the rock
@@ -1628,3 +1644,32 @@ My read on (5), for the record: (a) and (b) are the ones that change how the gam
 both are measurable with the harness I already have; (c) is the largest surface and needs focus navigation
 in every menu, which is where I expect hidden work; (d), (e) and (f) are real but cosmetic next to (a). At
 turn 15 I will say plainly which of (d)-(f) I would drop rather than leave half done.
+
+## Owner decisions, round 3 (25 Nov 2026): Phase 3 executes as this goal
+
+Recorded verbatim in substance; this governs Phase 3 and supersedes nothing in round 2 except by ordering it.
+
+1. **Execute Phase 3 in the round-2 order (a)-(d), one item per turn:** (a) camera-while-walking plus
+   two-finger Talk/jump/action taps, measured with `--touchlog` on today's HUD, then `--hudpass`, then
+   priced; (b) coyote time, stick deadzone, run threshold or run toggle; (c) gamepad move, camera,
+   jump/glide, talk, run, journal, atlas, settings and back through `InputMap`, with focus navigation in
+   every menu; (d) controller glyph switching. **Phase 4 is not started in this goal.** At the Phase 3 exit
+   run `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` and record `EXIT 0` or the number of the step that fails.
+2. **Save discipline for this goal:** before the first device run, read the player save md5 off the tablet
+   and record it live as this goal's reference. Never hardcode an md5 as the reference, because the owner
+   plays on this tablet between sessions. A later change is treated as gameplay unless a harness run wrote
+   it; in the ambiguous case, ask the owner rather than restore anything.
+3. **Turn discipline:** one item per turn; commit it; update this report; name the next item; end every
+   turn with the tree clean and the tablet idle with no `dev_args` set. Never start a device run that
+   cannot be finished inside the turn.
+4. **The rocks contact-shadow item is deferred to milestone 2** (recorded at both places in the Phase 2
+   sections): row 4's floor attribution is unresolved, and ~90 new shadow casters would muddy it.
+5. **Done when:** every Phase 3 item is marked pass or fail with measured evidence; the gamepad mapping is
+   documented in `docs/STATUS.md`; `verify_adhoc.sh` exits 0; and the player save md5 either matches this
+   goal's reference or the difference is gameplay. Approved without asking: `./scripts/validate.sh`, the
+   build and device scripts, local commits. Not allowed: spending, accounts, publishing, git history
+   rewrites.
+6. **Report corrections landed with this decision:** the four places that still said rows 4/5 (or Phases
+   2-4) were not started - the pass-status line, the Phase 2 opener, the five-row status paragraph, and
+   the "Where this stopped" bullet - now state the closed row statuses recorded in the row 4 and row 5
+   sections above.
