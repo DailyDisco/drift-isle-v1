@@ -131,12 +131,17 @@ for c in $CONFIGS; do
 		norim)     run norim "--norim" ;;
 		novig)     run novig "--novig" ;;
 		fov)       run fov "--fov 56" ;;   # owner decision 2: the shipped look at review FOV 56
+		terwrap)   run terwrap "--terwrap" ;;   # phase 2 row 4: wrap diffuse on the terrain family
+		propwrap)  run propwrap "--propwrap" ;; # phase 2 row 4: wrap diffuse on the cached prop materials
+		folgrad)   run folgrad "--folgrad" ;;   # phase 2 row 4: canopy vertical gradient
+		foljit)    run foljit "--foljit" ;;     # phase 2 row 4: canopy per-instance value break
+		tergrad)   run tergrad "--tergrad" ;;   # phase 2 row 4: terrain vertex-colour gradient (CPU side)
 		nofog)     run nofog "--nofog" ;;
 		ramp)      run ramp "--ramp 0.32" ;;
 		zenith)    run zenith "--zenith 0.6" ;;
 		nohud)     run nohud "--nohud" ;;
 		noscene)   run noscene "--noscene" ;;
-		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene)" ;;
+		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad)" ;;
 	esac
 done
 

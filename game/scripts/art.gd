@@ -31,6 +31,44 @@ static func _apply_rim(m: StandardMaterial3D) -> void:
 		m.rim_tint = RIM_TINT
 
 
+# Pillar 3 / Phase 2 row 4 (docs/POLISH-BRIEF.md "a storybook material: wrap lighting"). The engine
+# ships wrap lighting as a diffuse model, not a shader: `diffuse_mode = DIFFUSE_LAMBERT_WRAP` slides the
+# terminator around the form instead of cutting it at 90 degrees, which is what makes a flat-shaded blob
+# read as round. It costs no draws and no extra pass, so it is worth pricing per family, and it is
+# switched per family rather than globally because the three families are three different materials and
+# the brief asks for attribution per family:
+#   - `_vc` (`Art.vc_mat()`): the terrain mesh plus the instanced layers that use it. The largest
+#     surface in frame, so the most expensive place to re-light.
+#   - `_mats` (the cached `Art.mat()` set): every hand-placed prop, and the instanced trunks and rocks.
+#   - the canopy family is a ShaderMaterial and is NOT in either list; see FOLIAGE_SHADER in world.gd.
+# Emissive props stay outside it, the same exclusion as the rim: their shaded side is already supposed
+# to be dark, and wrapping it lifts the glow's own base without helping the read.
+# Probed off the engine (`ClassDB.class_get_integer_constant_list("StandardMaterial3D")`), because the
+# GDScript name is not the enum hint's wording: DIFFUSE_BURLEY / DIFFUSE_LAMBERT / DIFFUSE_LAMBERT_WRAP /
+# DIFFUSE_TOON. `BaseMaterial3D.DIFFUSE_*` would be the qualified spelling used by the other enums above.
+const WRAP_DIFFUSE := 2      # BaseMaterial3D.DIFFUSE_LAMBERT_WRAP
+const BASE_DIFFUSE := 0      # BaseMaterial3D.DIFFUSE_BURLEY, the shipped default
+static var wrap_terrain := false
+static var wrap_props := false
+
+
+static func set_wrap_terrain(on: bool) -> void:
+	wrap_terrain = on
+	if _vc != null:
+		_apply_wrap(_vc, true)
+
+
+static func set_wrap_props(on: bool) -> void:
+	wrap_props = on
+	for m in _mats.values():
+		_apply_wrap(m, false)
+
+
+static func _apply_wrap(m: StandardMaterial3D, is_terrain: bool) -> void:
+	var want := (wrap_terrain if is_terrain else (wrap_props and not m.emission_enabled))
+	m.diffuse_mode = WRAP_DIFFUSE if want else BASE_DIFFUSE
+
+
 static func mat(col: Color, emis: float = 0.0, emis_col: Color = Color(1.0, 0.9, 0.6), alpha: float = 1.0) -> StandardMaterial3D:
 	var key := "%s|%.2f|%s|%.2f" % [col.to_html(true), emis, emis_col.to_html(true), alpha]
 	if _mats.has(key):
@@ -46,7 +84,8 @@ static func mat(col: Color, emis: float = 0.0, emis_col: Color = Color(1.0, 0.9,
 		m.emission = emis_col
 		m.emission_energy_multiplier = emis
 	_apply_rim(m)
-	_mats[key] = m
+	_apply_wrap(m, false)   # the switch is parsed before the island is built, so most materials
+	_mats[key] = m          # reach here with the flag already set and the cache loop already run
 	return m
 
 
@@ -62,6 +101,7 @@ static func init_vc() -> void:
 	_vc.vertex_color_use_as_albedo = true
 	_vc.cull_mode = BaseMaterial3D.CULL_DISABLED
 	_vc.roughness = 1.0
+	_apply_wrap(_vc, true)
 
 
 static func box(sx: float, sy: float, sz: float) -> BoxMesh:

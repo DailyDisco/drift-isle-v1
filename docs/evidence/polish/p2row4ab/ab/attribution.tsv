@@ -1,0 +1,10 @@
+# Frame-budget attribution (TABLET_SERIAL, commit d2d8507-dirty, hour pinned 12.00, route demo, 90s per run, medians of the engine PERF line, one system hidden per run)
+config	flags	fps_med	fps_min	draw_med	draw_max	prim_med	prim_max	vram_med	samples
+base	-	60	58	211	225	160064	164546	212.7	38
+terwrap	--terwrap	60	59	187	188	159706	164300	212.7	37
+propwrap	--propwrap	60	59	187	188	159706	164300	212.7	38
+folgrad	--folgrad	60	59	187	188	159706	164300	212.7	39
+foljit	--foljit	60	59	187	188	159706	164300	212.7	38
+tergrad	--tergrad	60	58	187	188	159706	164300	212.7	38
+base	-	60	59	187	188	159706	164300	212.7	40
+terwrap	--terwrap	60	59	187	188	159706	164300	212.7	38

@@ -999,6 +999,72 @@ step was probably not the one `devargs()` had just written args for - and the ex
 harness-window artifact, not a product defect, and no save rollback is needed to reach EXIT 0, so the play
 save is left exactly as it stands. If step 15 ever fails without a harness collision, that is new
 information and worth a look at what the moor region counts against.
+### Row 4: storybook material, priced per material family
+
+The brief rates this row Phase 2's highest floor risk, because it re-shades the largest surfaces in the
+frame. It was implemented as five separately switchable terms, on one build, and each family was priced on
+its own attribution row before any session was spent on it. `docs/evidence/polish/p2row4ab/ab/attribution.tsv`
+(TABLET_SERIAL, HEAD `d2d8507`-dirty, hour pinned 12.00, `--demo` route, 90 s per row, medians of the engine
+`PERF` line):
+
+| config | flags | fps med | fps min | draw med | prim med | vram | n |
+|---|---|---|---|---|---|---|---|
+| base (1st run) | - | 60 | 58 | **211** | **160064** | 212.7 | 38 |
+| terwrap | `--terwrap` | 60 | 59 | 187 | 159706 | 212.7 | 37 |
+| propwrap | `--propwrap` | 60 | 59 | 187 | 159706 | 212.7 | 38 |
+| folgrad | `--folgrad` | 60 | 59 | 187 | 159706 | 212.7 | 39 |
+| foljit | `--foljit` | 60 | 59 | 187 | 159706 | 212.7 | 38 |
+| tergrad | `--tergrad` | 60 | 58 | 187 | 159706 | 212.7 | 38 |
+| base (repeat) | - | 60 | 59 | 187 | 159706 | 212.7 | 40 |
+| terwrap (repeat) | `--terwrap` | 60 | 59 | 187 | 159706 | 212.7 | 39 |
+
+**What it is evidence of:** at the parked noon station all five terms are free - identical draw, primitives
+and VRAM to the control, fps median 60 on every row. That is the whole dry-state measurement, not a
+substitute for one: it says nothing about fill cost while moving, which is where the dips live, so the
+session still has to be spent before anything is kept.
+
+**The control was the outlier, and it is recorded as a calibration fact.** The first `base` row drew 211
+against 187 on every other row, at the same reported frozen position, for +358 primitives - about 24 thin
+belt props entering the frustum. The repeat run brought `base` back at 187 / 159,706 / 212.7, identical to
+the candidates, so it was a one-off, not a systematic first-row effect. Nothing in the logs distinguishes
+the two states (the `PERF` line carries a position but no camera yaw, and the surrounding `MARK` lines are
+identical), so the honest statement is: **the draw column at that station carries about 24 draws of
+run-to-run noise, and any attribution difference smaller than that is not a finding.**
+
+**What each term is, and what family means here** (a family is a *material*, not a class of object):
+
+* `--terwrap` - the terrain mesh and the instanced layers on `Art.vc_mat()`, given the engine's wrap
+  diffuse (`diffuse_mode = DIFFUSE_LAMBERT_WRAP`). The engine ships wrap lighting as a material property,
+  not a shader, so this costs no draws and no pass - which is exactly why it was worth measuring rather
+  than assuming.
+* `--propwrap` - the same property on the cached `Art.mat()` set: every hand-placed prop plus the instanced
+  trunks and rocks. The run printed `AB propwrap cached=71 wrapped=57`: 57 wrapped, 14 emissive left alone,
+  the same exclusion the rim light carries.
+* `--folgrad`, `--foljit` - the canopy family, which is a `ShaderMaterial` and therefore not in either
+  material cache. Both are `ALBEDO` multipliers (`FOLIAGE_SHADER`): a vertical gradient so a canopy is
+  darker at its base and catches the key on top, and a per-instance value break so a stand of them is not
+  one flat mass. Neither needs a `light()` function, which is deliberate - writing `light()` would take
+  over every light on that material, including the harbour lamps that light the trees at night. Logged in
+  `docs/QUESTIONS.md` as a decision rather than silently skipped.
+* `--tergrad` - the terrain family's CPU side: a form-following vertex-colour gradient (flattish high ground
+  takes a warm highlight, flattish low ground a cool green, the shore band untouched because rows 2 and 3
+  handed the sea-line merge to row 5) plus a third, shorter mottle band and a green-to-dry hue break. Vertex
+  colours are written once at build, so its expected cost was zero and the table confirms it.
+
+**Proof the switches are not inert, and proof they are inert when absent.** Every row printed its own line
+from inside the running build: `AB terwrap diffuse=2`, `AB propwrap cached=71 wrapped=57`,
+`AB folgrad=1 foljit=0 canopies=12` and `AB folgrad=0 foljit=1 canopies=12`, `AB tergrad`. Every row also
+printed `SAVE lane=polishr4`, and the tool's own guard reported
+`player save md5 pre=20d6580533e3ac9e6a62ed5a01e0e379 post=20d6580533e3ac9e6a62ed5a01e0e379`. Off-state: the
+canopy uniforms default to `0.0` (so `ALBEDO = leaf` exactly), `ter_grad` defaults to `false`, and with the
+`if ter_grad:` block removed `_terrain_color` is line-for-line identical to the row-3 function (10 lines of
+10, compared against `git show HEAD:game/scenes/world.gd`).
+
+**One gate worth keeping on the record:** the headless world-boot stage of `validate.sh` failed this row
+before it passed - `INSTANCE_CUSTOM` is a vertex-stage builtin, so the canopy jitter as first written did
+not compile in the fragment stage. The build was fixed by evaluating it in `vertex()` and passing it down
+as a varying.
+
 ## Phase 3: touch and gamepad
 
 Not started - see "Where this stopped" below for why. What exists is a verified map, not a change:

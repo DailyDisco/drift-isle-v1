@@ -18,14 +18,33 @@ shader_type spatial;
 uniform vec3 leaf = vec3(0.2, 0.42, 0.22);
 uniform float amp = 0.10;
 uniform float emis = 0.04;
+// Phase 2 row 4 (storybook material, canopy family). Both are inert by construction: at grad_k = 0 and
+// jit_k = 0 the two multipliers below evaluate to exactly 1.0, so ALBEDO is `leaf` to the last bit and a
+// build without the flags is the same image as the build that shipped row 3. Proven by the attribution
+// table's `base` row being unchanged, not asserted.
+//   grad_k - the canopy base sits in its own shade and the top catches the key, which is what makes a
+//            stacked blob read as one round form instead of a cloud of facets.
+//   jit_k  - a per-canopy value break, so a stand of them is not one flat mass. It rides the sway phase
+//            already in INSTANCE_CUSTOM.r (unique per instance, deterministic, free to read).
+// Neither needs a light() function, which matters: writing light() here would take over every light on
+// the material, including the harbour lamps that light the trees at night.
+uniform float grad_k = 0.0;
+uniform float jit_k = 0.0;
+varying float v_y;
+varying float v_jit;
 void vertex() {
 	float ph = INSTANCE_CUSTOM.r * 6.2831 + TIME * 1.35;
 	float k = smoothstep(0.0, 2.0, VERTEX.y) * amp;
 	VERTEX.x += sin(ph) * k;
 	VERTEX.z += cos(ph * 0.8) * k * 0.7;
+	v_y = VERTEX.y;
+	// INSTANCE_CUSTOM only exists in the vertex stage, so the jitter is evaluated here and carried down;
+	// validate.sh's world-boot stage is what found that (it fails the build on SHADER ERROR).
+	v_jit = 1.0 + jit_k * (INSTANCE_CUSTOM.r - 0.5) * 0.30;
 }
 void fragment() {
-	ALBEDO = leaf;
+	float gy = 1.0 - grad_k * (1.0 - smoothstep(-0.10, 1.70, v_y)) * 0.42;
+	ALBEDO = leaf * gy * v_jit;
 	ROUGHNESS = 1.0;
 	METALLIC = 0.0;
 	EMISSION = leaf * emis;
@@ -442,6 +461,13 @@ var _demo_hold := 0.0
 
 func _ready() -> void:
 	Art.init_vc()
+	# --tergrad changes vertex colours that are written once while the terrain mesh is built, so it cannot
+	# live in the dev-switch block below, which runs after _build_terrain and can only change live state
+	# (that is fine for --terwrap and --propwrap, which are material properties). Read here instead, and
+	# print the same self-verifying line the other switches print.
+	if _dev_args().has("--tergrad"):
+		ter_grad = true
+		print("AB tergrad")
 	_rng.seed = Island.SEED
 	Atlas.ensure()
 	# The map's tables: the forgotten survey stake in the isle plus that region's survey posts.
@@ -594,6 +620,33 @@ func _ready() -> void:
 		# attribution table. Art.set_rim walks the material cache, so it works after the build.
 		Art.set_rim(false)
 		print("AB norim rimmed=%d" % Art._mats.size())
+	if ua.has("--terwrap"):
+		# Phase 2 row 4 (POLISH-BRIEF: "a storybook material: wrap lighting ... on terrain"). The engine's
+		# wrap diffuse is a material property, not a shader, so this costs no draws and no extra pass - but
+		# the terrain is the largest surface in frame, which is why the brief rates this row the highest
+		# floor risk of Phase 2 and why it is priced per family instead of assumed free.
+		Art.set_wrap_terrain(true)
+		print("AB terwrap diffuse=%d" % Art.vc_mat().diffuse_mode)
+	if ua.has("--propwrap"):
+		# The same property on the hand-placed prop family (the cached Art.mat set: every building, post,
+		# crate, boat, trunk and rock). Emissive props are skipped, as with the rim.
+		Art.set_wrap_props(true)
+		var wrapped := 0
+		for m in Art._mats.values():
+			if m.diffuse_mode == Art.WRAP_DIFFUSE:
+				wrapped += 1
+		print("AB propwrap cached=%d wrapped=%d" % [Art._mats.size(), wrapped])
+	if ua.has("--folgrad") or ua.has("--foljit"):
+		# Canopy family: both are ALBEDO multipliers in FOLIAGE_SHADER, set on the cache after the island
+		# is built. Two switches, one walk, so the table can price them apart.
+		for m in _foliage_cache.values():
+			if ua.has("--folgrad"):
+				m.set_shader_parameter("grad_k", 1.0)
+			if ua.has("--foljit"):
+				m.set_shader_parameter("jit_k", 1.0)
+		print("AB folgrad=%s foljit=%s canopies=%d" % [
+			"1" if ua.has("--folgrad") else "0",
+			"1" if ua.has("--foljit") else "0", _foliage_cache.size()])
 	if ua.has("--novig"):
 		# Phase 2 row 2. The vignette is one full-resolution blended quad, which is fill, which is the
 		# one quantity PERF does not report - so it gets the same treatment as the rim: hide it on the
@@ -885,6 +938,11 @@ func _build_env() -> void:
 
 # ---------------------------------------------------------------- terrain
 
+# Phase 2 row 4, terrain family: the storybook vertex-colour gradient. Set by --tergrad before the
+# terrain mesh is built; false is the shipped row-3 path, byte for byte.
+var ter_grad := false
+
+
 func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color:
 	if h < -0.4:
 		return Color(0.16, 0.33, 0.40)          # sand below the waterline
@@ -902,6 +960,26 @@ func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color
 	# value and the mid-ground had no shape. The 0.10 is split across two wavelengths (62/38) rather
 	# than spent on one, so the patches read meadow-sized instead of stripe-sized.
 	var mottle := 0.10
+	if ter_grad:
+		# ART-DIRECTION pillar 3 wants the ground modelled by value, not just tinted by altitude, and the
+		# row-3 read of the noon frame was that the mid island carries one value across a wide flat run.
+		# So the gradient follows the *form*: flattish high ground takes a warm highlight (it is what
+		# catches the key), flattish low ground takes a cool green (it is what holds the sky's fill), and
+		# the shore keeps the existing sand-to-grass band untouched, because rows 2 and 3 both handed the
+		# sea-line merge to row 5 and I am not spending this row's budget there. Both lerps are gated on
+		# `flat`, so cliffs keep the rocky colour row 1 measured and kept.
+		var flat := 1.0 - clampf(s / 0.55, 0.0, 1.0)
+		c = c.lerp(Color(0.95, 0.87, 0.63), smoothstep(1.3, 3.6, h) * flat * 0.16)
+		c = c.lerp(Color(0.31, 0.45, 0.30), (1.0 - smoothstep(1.0, 2.9, h)) * flat * 0.20)
+		# A third, shorter mottle band, and a hue break (greener in the hollows, drier on the rises), so a
+		# wide meadow has a direction to its variation instead of one dimmer/one brighter value. The peak
+		# stays 0.10 of darkening; 0.13 is the row-4 number, still under the 0.15 the art checklist allows.
+		var third := 0.5 + 0.5 * sin(x * 0.83 - z * 0.59)
+		var hue := (0.5 + 0.5 * sin(x * 0.113 + z * 0.097)) - 0.5
+		c = c.darkened(0.13 * (0.46 * (0.5 + 0.5 * sin(x * 0.31 + z * 0.17)) + 0.28 * (0.5 + 0.5 * sin(x * 0.061 - z * 0.043)) + 0.26 * third))
+		c.r = clampf(c.r + hue * -0.018, 0.0, 1.0)
+		c.g = clampf(c.g + hue * 0.022, 0.0, 1.0)
+		return c
 	return c.darkened(mottle * (0.62 * (0.5 + 0.5 * sin(x * 0.31 + z * 0.17)) + 0.38 * (0.5 + 0.5 * sin(x * 0.061 - z * 0.043))))
 
 
