@@ -1641,7 +1641,13 @@ of scope - but noted so the next session does not treat the file as foreign.*
 
 ## Phase 4: HUD and UI
 
-Not started.
+Under way from 25 Nov. **Item 1 (the video-memory breakdown the finding demanded) is closed**
+- measured with `--vramreport`, six tablet runs agreeing: the HUD holds 0.0 MB hidden / 0.6 MB
+freed, the old 132.8 MB claim does not reproduce on this build, and the engine exposes only
+video|texture|buffer (no static/dynamic/vertex split exists; probed). Numbers and the honest
+limits are in the "Phase 4 item 1 close" section under the superseded finding. Next: item 2 -
+smaller round icon buttons with the stamina bar integrated, >= 4.5:1 text contrast sampled day
+and night, >= 48 dp touch targets, and the three-aspect layout check.
 
 ## Final gate and final session
 
