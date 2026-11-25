@@ -1526,3 +1526,14 @@ never shows. The switch must print how many vertices it tinted before this line 
 
 Save invariant across all three launches: `SAVE_PRE=SAVE_POST=20d6580533e3ac9e6a62ed5a01e0e379`,
 `dev_args cleared; app force-stopped`, battery 40 to 51% (charging).
+
+Answered the same day, headless, no tablet needed because the colour bake is CPU-side: the band
+**does** fire. `--wetband` on lane `r5wb` now reads out
+`AB wetband tinted=984 of 42384 shore colour calls (h<1.15: 4380, s<0.30: 17520)`. So the flag reaches
+`_build_terrain` (it is read at `world.gd:505`, the build is called at `world.gd:525`) and 984 vertices
+come out tinted - and yet the `seashore` crop, taken with the same flag one launch earlier, shows no
+band. The count is global and position-blind, so the honest remaining question is not "does the switch
+work" but "where are those 984 vertices, and why is the cove the camera stands in not among them":
+`h < 1.15` covers 4380 of 42384 calls, which may simply be the wrong window for this island's shore.
+Do not widen the window until the position is known - that is how the last threshold got guessed.
+`./scripts/validate.sh` after the counters: exit 0, `VALIDATE OK`.

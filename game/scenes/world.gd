@@ -523,6 +523,9 @@ func _ready() -> void:
 	_build_env()
 	_build_content()
 	_build_terrain()
+	if wet_band:
+		var wb := "AB wetband tinted=%d of %d shore colour calls (h<1.15: %d, s<0.30: %d)" % [wet_tinted, wet_calls, wet_low, wet_flat]
+		print(wb + " - 0 tinted means the band's window misses the heights the shore actually has")
 	_build_water()
 	_build_structures()
 	_build_foliage()
@@ -1019,6 +1022,14 @@ var ter_grad := false
 # path, and the shipped path has no wet band at all: both row-5 crop framings show cream dry sand
 # running straight into the water, which is what the code does when nothing darkens the shore.
 var wet_band := false
+# The switch has to prove the mesh consumed it. The arithmetic of the band means nothing: an
+# earlier version of this switch printed wet_k=0.99 while the rendered sand did not move by so much
+# as a grey level, because the band's height window had never been checked against the heights the
+# shore actually has. These two counters are read out at the end of the terrain build.
+var wet_calls := 0
+var wet_tinted := 0
+var wet_low := 0
+var wet_flat := 0
 
 
 func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color:
@@ -1040,7 +1051,14 @@ func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color
 	# cliffs, whose faces do not go wet in a ring. The colour is the dry sand read through a film of
 	# standing water - darker, and the blue that dry sand has been holding back - not a black smudge.
 	if wet_band:
+		wet_calls += 1
+		if h < 1.15:
+			wet_low += 1
+		if s < 0.30:
+			wet_flat += 1
 		var wet := (1.0 - smoothstep(0.15, 1.15, h)) * (1.0 - clampf(s / 0.30, 0.0, 1.0))
+		if wet > 0.05:
+			wet_tinted += 1
 		c = c.lerp(Color(0.44, 0.40, 0.33), wet * 0.62)
 	# Mottling, at the specified 0.10 of peak darkening. The intent was already written here; the
 	# original 0.055 was too small to survive the filmic curve, so a wide meadow rendered as one flat

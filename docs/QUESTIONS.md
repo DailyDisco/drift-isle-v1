@@ -139,10 +139,16 @@ Neither of these blocks the work; both are recorded so the next session does not
 
 ## Row 5 open, non-blocking (2026-11-25 fix pass)
 
-1. `--wetband` prints `AB wetband wet_k(h=0.2,flat)=0.99`, which is the arithmetic of the band, not
-   proof the mesh used it. Before/after sand pixels moved by 0.01-0.05 grey levels where a 0.62 lerp
-   to (0.44,0.40,0.33) would move ~25, so either the flag is read after `_build_terrain` bakes the
-   colours or this framing never shows the band. Next: count tinted vertices and print the count.
+1. `--wetband` printed `AB wetband wet_k(h=0.2,flat)=0.99`, which was the arithmetic of the band, not
+   proof the mesh used it. Before/after sand pixels moved 0.01-0.05 grey levels where a 0.62 lerp to
+   (0.44,0.40,0.33) moves ~25. The counters now say which half was wrong: the flag **does** reach the
+   bake (`AB wetband tinted=984 of 42384 shore colour calls, h<1.15: 4380, s<0.30: 17520`), so the
+   band fires on 984 vertices and none of them were in the `seashore` crop. Open question: where are
+   those 984 vertices, and why is the cove the crop stands in not one of them - the crop is at
+   `--at -60,120`, and `wet_tinted` is a global count that says nothing about position. Next worker:
+   print the tinted vertices' bounding box (or count them within 40 m of the player) before touching
+   the thresholds, because h<1.15 covers only 4380 of 42384 calls and may simply be the wrong window
+   for this island's shore heights.
 2. The lattice claim rests on the eye, not a number: my axis-energy metric measures one-pixel steps
    and the cells are 12-60 px, so 0.08 -> 0.11 neither proves nor disproves `--foamcell`. A periodic
    metric (block-mean bimodality or an autocorrelation at 12-60 px lag) is owed before the checkerboard
