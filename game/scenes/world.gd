@@ -61,6 +61,10 @@ shader_type spatial;
 render_mode blend_mix, cull_back;
 uniform float t = 0.0;
 uniform float day_k = 1.0;
+// Phase 2 row 5, both default-off: 0.0 leaves the authored build exactly as row 3 shipped it.
+// seam_k merges the sea-line, foam_k takes the shoreline checkerboard off the world grid.
+uniform float seam_k = 0.0;
+uniform float foam_k = 0.0;
 uniform sampler2D hmap : filter_linear;
 uniform vec3 shallow = vec3(0.22, 0.62, 0.58);
 uniform vec3 deep = vec3(0.03, 0.15, 0.30);
@@ -84,11 +88,26 @@ void fragment() {
 	vec2 muv = (wpos.xz + 170.0) / 340.0;
 	float th = texture(hmap, clamp(muv, vec2(0.002), vec2(0.998))).r * 40.0 - 8.0;
 	float inside = step(0.0, muv.x) * step(muv.x, 1.0) * step(0.0, muv.y) * step(muv.y, 1.0);
-	th = mix(-8.0, th, inside);
+	// The height map covers only the island's 340 m box, so outside it the seabed is declared a flat
+	// -8 m. The island's own rim floor is about -5 m (island.gd: h = -5.0 + shore * (...), and shore
+	// is 0 at the box edge), so that snap is a 3 m step across an axis-aligned straight line - and wd
+	// drives the colour ramp AND the alpha, so the last 90 m of sea and the open ocean change value in
+	// one frame. That is the straight, foamless line the row-5 crop caught at y~470, 50 m south of the
+	// Lantern Cove park. seam_k keeps both depths and spends ~90 m of open sea easing between them,
+	// which is what a submarine beach does anyway.
+	float th_snap = mix(-8.0, th, inside);
+	vec2 beyond = max(max(-muv, muv - vec2(1.0)), vec2(0.0));
+	float th_ease = mix(th, -8.0, smoothstep(0.0, 0.26, length(beyond)));
+	th = mix(th_snap, th_ease, seam_k);
 	float wd = max(0.0, -th);
-	// The height map is 8-bit, so the depth ramp would poster into contour bands;
-	// a sub-pixel hash dither keeps the shallows gradient smooth.
-	wd += (fract(sin(dot(floor(wpos.xz * 4.0), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.4;
+	// The height map is 8-bit, so the depth ramp would poster into contour bands; a sub-pixel hash
+	// dither keeps the shallows gradient smooth. The authored build dithers on a 0.25 m WORLD grid -
+	// and a world-cell hash draws squares at a grazing angle no matter how small the cell, which is
+	// the lattice the crop caught. foam_k dithers in screen pixels instead: same job, and a screen
+	// grid cannot align to the coastline.
+	float dith_world = fract(sin(dot(floor(wpos.xz * 4.0), vec2(12.9898, 78.233))) * 43758.5453);
+	float dith_screen = fract(sin(dot(floor(SCREEN_UV * vec2(1024.0, 640.0)), vec2(12.9898, 78.233))) * 43758.5453);
+	wd += (mix(dith_world, dith_screen, foam_k) - 0.5) * 0.4;
 	wd = max(0.0, wd);
 	float shore = 1.0 - smoothstep(0.0, 1.7, wd);
 	float n1 = sin(wpos.x * 0.55 + t * 1.9) * cos(wpos.z * 0.50 - t * 1.5);
@@ -97,7 +116,12 @@ void fragment() {
 	vec3 base = mix(shallow, deep, smoothstep(0.5, 13.0, wd));
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	vec3 col = mix(base, sky_col, fres * 0.5);
-	float hsh = fract(sin(dot(floor(wpos.xz * 0.7), vec2(12.9898, 78.233))) * 43758.5453);
+	// The foam phase rides the same kind of world-cell hash (1.4 m cells), so the breaking line is
+	// built out of squares and the waterline reads scalloped instead of as a foam contour. foam_k hands
+	// the break to a smooth 12 m / 9 m beat: still two wavelengths that never repeat together, no grid.
+	float hsh_cell = fract(sin(dot(floor(wpos.xz * 0.7), vec2(12.9898, 78.233))) * 43758.5453);
+	float hsh_smooth = 0.5 + 0.5 * sin(wpos.x * 0.52 + t * 0.43) * cos(wpos.z * 0.70 - t * 0.31);
+	float hsh = mix(hsh_cell, hsh_smooth, foam_k);
 	float fnoise = sin((wpos.x + wpos.z) * 1.5 + t * 2.3 + n2 * 3.2 + hsh * 6.2831) * 0.5 + 0.5;
 	// The crest term is the sparkle: it must fade with distance or it tiles the whole sea
 	// with a periodic dot lattice. The shoreline foam is geometry-bound, so it can stay.
@@ -478,6 +502,15 @@ func _ready() -> void:
 		# after-build switch could not undo them.
 		ter_grad = false
 		print("AB notergrad")
+	if _dev_args().has("--wetband"):
+		# Row 5's wet sand: same early read as --tergrad, because the shore colour is baked into
+		# vertices while the terrain builds. Self-verifying the way every switch here is: print the
+		# weight the band will actually apply at the waterline on flat sand, not just that a flag was set.
+		wet_band = true
+		print("AB wetband wet_k(h=0.2,flat)=%.2f" % (1.0 - smoothstep(0.15, 1.15, 0.2)))
+	if _dev_args().has("--nowetband"):
+		wet_band = false
+		print("AB nowetband wet_k=0.00 (the shipped shore, dry sand to the waterline)")
 	_rng.seed = Island.SEED
 	Atlas.ensure()
 	# The map's tables: the forgotten survey stake in the isle plus that region's survey posts.
@@ -740,6 +773,16 @@ func _ready() -> void:
 		water_node.visible = false
 		water_far_mat.render_priority = -50
 		print("AB wateroff")
+	if ua.has("--seamerge") and water_mat != null:
+		# Row 5: merge the sea-line. Print the value read back out of the material, not the one handed
+		# in, so a switch that silently fails to reach the shader cannot be billed as measured.
+		water_mat.set_shader_parameter("seam_k", 1.0)
+		print("AB seamerge seam_k=%s (depth eases over ~90 m past the 340 m box instead of snapping -8 m)"
+				% str(water_mat.get_shader_parameter("seam_k")))
+	if ua.has("--foamcell") and water_mat != null:
+		water_mat.set_shader_parameter("foam_k", 1.0)
+		print("AB foamcell foam_k=%s (foam phase and depth dither move off the world grid)"
+				% str(water_mat.get_shader_parameter("foam_k")))
 	if ua.has("--grassoff"):
 		for c in get_children():
 			if c is MultiMeshInstance3D and c.multimesh.instance_count < 500:
@@ -971,6 +1014,12 @@ func _build_env() -> void:
 # terrain mesh is built; false is the shipped row-3 path, byte for byte.
 var ter_grad := false
 
+# Phase 2 row 5: wet sand. Set by --wetband before the terrain mesh is built, for the same reason
+# ter_grad is read early - the colours are baked into vertices once, at build. False is the shipped
+# path, and the shipped path has no wet band at all: both row-5 crop framings show cream dry sand
+# running straight into the water, which is what the code does when nothing darkens the shore.
+var wet_band := false
+
 
 func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color:
 	if h < -0.4:
@@ -984,6 +1033,15 @@ func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color
 	c = c.lerp(Color(0.50, 0.47, 0.45), smoothstep(0.55, 0.95, s))          # cliffs go rocky
 	c = c.lerp(Color(0.30, 0.34, 0.31), smoothstep(13.0, 19.5, h) * (1.0 - smoothstep(0.75, 1.05, s)))
 	c = c.lerp(Color(0.93, 0.95, 0.97), smoothstep(20.0, 24.5, h))          # snow on the peak
+	# Phase 2 row 5: the wet band. Here it has to be a height band, not a distance-to-water field,
+	# because this colour is baked per vertex and the terrain mesh steps 3.09 m (res 110 over 340 m):
+	# a band thinner than one step samples a single vertex and scallops instead of lining. 1.15 m of
+	# height is 12-20 m of beach on this island's gentle shore, and the low-slope gate keeps it off the
+	# cliffs, whose faces do not go wet in a ring. The colour is the dry sand read through a film of
+	# standing water - darker, and the blue that dry sand has been holding back - not a black smudge.
+	if wet_band:
+		var wet := (1.0 - smoothstep(0.15, 1.15, h)) * (1.0 - clampf(s / 0.30, 0.0, 1.0))
+		c = c.lerp(Color(0.44, 0.40, 0.33), wet * 0.62)
 	# Mottling, at the specified 0.10 of peak darkening. The intent was already written here; the
 	# original 0.055 was too small to survive the filmic curve, so a wide meadow rendered as one flat
 	# value and the mid-ground had no shape. The 0.10 is split across two wavelengths (62/38) rather

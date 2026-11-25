@@ -137,12 +137,16 @@ for c in $CONFIGS; do
 		foljit)    run foljit "--foljit" ;;     # phase 2 row 4: canopy per-instance value break
 		tergrad)   run tergrad "--tergrad" ;;   # phase 2 row 4: terrain vertex-colour gradient (CPU side)
 		row3look)  run row3look "--nowrap --nofolgrad --nofoljit --notergrad" ;;  # row 4 kept -> this is the pre-row-4 look, same build
+		seamerge)  run seamerge "--seamerge" ;;   # phase 2 row 5: ease the sea-line instead of snapping it
+		foamcell)  run foamcell "--foamcell" ;;    # phase 2 row 5: foam phase + depth dither off the world grid
+		wetband)   run wetband "--wetband" ;;      # phase 2 row 5: wet sand band, baked into terrain vertices
+		row5look)  run row5look "--seamerge --foamcell --wetband" ;;  # all three row-5 changes together, same build
 		nofog)     run nofog "--nofog" ;;
 		ramp)      run ramp "--ramp 0.32" ;;
 		zenith)    run zenith "--zenith 0.6" ;;
 		nohud)     run nohud "--nohud" ;;
 		noscene)   run noscene "--noscene" ;;
-		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look)" ;;
+		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look seamerge foamcell wetband row5look)" ;;
 	esac
 done
 
