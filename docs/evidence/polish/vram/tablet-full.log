@@ -1,0 +1,67 @@
+11-25 13:21:06.210  5234  5273 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:21:06.210  5234  5273 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:21:06.210  5234  5273 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:21:06.210  5234  5273 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:21:06.210  5234  5273 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:21:06.210  5234  5273 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:21:08.431  5234  5273 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:21:08.431  5234  5273 I godot   : AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-25 13:21:08.431  5234  5273 I godot   : AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-25 13:21:08.431  5234  5273 I godot   : AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-25 13:21:08.431  5234  5273 I godot   : AB vramreport=1 split=this build exposes video|texture|buffer only (probed; no static/dynamic/vertex monitors exist in 4.7.2)
+11-25 13:21:08.432  5234  5273 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:21:08.442  5234  5273 I godot   : AB hudpass=1 controls=9
+11-25 13:21:08.445  5234  5273 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:21:08.446  5234  5273 I godot   : SAVE lane=vr
+11-25 13:21:11.397  5234  5273 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-25 13:21:15.868  5234  5273 I godot   : PERF fps=61 draw=95 prim=129474 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:16.867  5234  5273 I godot   : VRAM full video=139.4MB texture=70.5MB buffer=9.5MB
+11-25 13:21:16.870  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'PanelContainer'.
+11-25 13:21:16.874  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.874  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.874  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.876  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.876  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.876  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.877  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.877  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.877  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.878  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.878  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.878  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.884  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.884  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.884  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.885  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'PanelContainer'.
+11-25 13:21:16.887  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.887  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.887  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.888  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'PanelContainer'.
+11-25 13:21:16.895  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.895  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.895  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.896  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'PanelContainer'.
+11-25 13:21:16.898  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.898  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.898  5234  5273 E godot   : SCRIPT ERROR: Invalid call. Nonexistent function 'get_theme_stylebox_override' in base 'Button'.
+11-25 13:21:16.899  5234  5273 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@998/@Control@999/@PanelContainer@1001/@Control@1002/@TextureRect@1052.texture 384x384 est=0.56MB
+11-25 13:21:16.899  5234  5273 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@998/@Control@999/@PanelContainer@1001/@Control@1002/@TextureRect@1003.texture 384x384 est=0.56MB
+11-25 13:21:16.899  5234  5273 I godot   : VRAM census n=2 est_total=0.0MB (estimate = w*h*4; imported textures may be VRAM-compressed smaller)
+11-25 13:21:17.857  5234  5273 I godot   : PERF fps=60 draw=94 prim=124854 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:19.875  5234  5273 I godot   : PERF fps=60 draw=74 prim=123746 vram=139.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:20.371  5234  5273 I godot   : VRAM nohud video=139.3MB texture=70.5MB buffer=9.5MB
+11-25 13:21:20.371  5234  5273 I godot   : VRAM hud_holds=0.0MB (video 139.4 -> 139.3)
+11-25 13:21:21.890  5234  5273 I godot   : PERF fps=60 draw=94 prim=124842 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:22.888  5234  5273 I godot   : VRAM reshown video=139.4MB texture=70.5MB buffer=9.5MB
+11-25 13:21:22.888  5234  5273 I godot   : VRAM done
+11-25 13:21:23.906  5234  5273 I godot   : PERF fps=60 draw=94 prim=124842 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:25.922  5234  5273 I godot   : PERF fps=60 draw=94 prim=124842 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:27.939  5234  5273 I godot   : PERF fps=60 draw=94 prim=124842 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:29.955  5234  5273 I godot   : PERF fps=60 draw=94 prim=124770 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:31.972  5234  5273 I godot   : PERF fps=60 draw=92 prim=124566 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:33.989  5234  5273 I godot   : PERF fps=60 draw=92 prim=124554 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:36.008  5234  5273 I godot   : PERF fps=60 draw=92 prim=124542 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:38.018  5234  5273 I godot   : PERF fps=60 draw=92 prim=124518 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:40.030  5234  5273 I godot   : PERF fps=60 draw=92 prim=124518 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:42.066  5234  5273 I godot   : PERF fps=60 draw=92 prim=124518 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:21:44.087  5234  5273 I godot   : PERF fps=60 draw=92 prim=124494 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0

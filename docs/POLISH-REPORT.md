@@ -449,6 +449,11 @@ this, empty by default) and one unchanged as the control, so the comparison is m
 
 ### 🚩 Finding Phase 4 has to open with: the HUD holds 62% of video memory
 
+*(Superseded 25 Nov by Phase 4 item 1 below: on the current build the HUD holds essentially
+nothing - 0.0 MB hidden, 0.6 MB freed, reproduced three runs. The original experiment below
+was made on an earlier build, after row 5's sea-line merge and the shadow work, and no build
+since has reproduced its numbers. What survives is the instruction, and it is now answered.)*
+
 Hiding the HUD takes reported video memory from **212.7 MB to 79.9 MB**. The map textures are not the
 reason - `Island.MAP_SIZE` is 384 (`island.gd:8`), so the base map and fog mask are 384² and 0.6 MB each
 (`atlas.gd:30`), which I checked before writing this. What the CanvasLayer makes the renderer keep is
@@ -456,7 +461,47 @@ still unidentified: a full-resolution 2944x1840 canvas buffer and per-Control te
 candidates, and that is a hypothesis, not a measurement. Phase 4 should print the breakdown
 (`Performance.RENDER_TEXTURE_MEM_USED`, `RENDER_TEXTURE_STATIC_MEM_USED`,
 `RENDER_TEXTURE_DYNAMIC_MEM_USED`, `RENDER_VERTEX_MEM_USED`) before restyling anything, because the
-<250 MB target is currently met with only 37 MB of margin and all of that margin sits in the HUD.
+<250 MB target was believed met with only 37 MB of margin - all of it supposedly in the HUD.
+
+### Phase 4 item 1 close: the video-memory breakdown the finding demanded (25 Nov)
+
+Measured with `--vramreport` (`world._vramreport_step`, arm `vramrep`; runner
+`scripts/vramreport_run.sh`; three tablet runs in `docs/evidence/polish/vram/`, agreeing to
+0.1 MB, plus a desktop headless pass that confirms the harness runs but shows 0.0 counters
+because headless has no GPU).
+
+- **The requested split is not exposed by this engine.** The report asked for
+  texture-total / static / dynamic / vertex. Probed list (not assumed): `Performance` in
+  4.7.2 exposes only `RENDER_VIDEO_MEM_USED`, `RENDER_TEXTURE_MEM_USED`,
+  `RENDER_BUFFER_MEM_USED`; the `Rendering` singleton is not visible to GDScript at all
+  (parse error, twice). So "texture total" and "buffer (vertex+uniform)" are measured;
+  static/dynamic/vertex are not obtainable and nothing in this section pretends otherwise.
+  The real standing-at-spawn margin against the 250 MB target is 110.6 MB on this build.
+- **Numbers, standing at spawn:** video **139.4 MB** = texture **70.5** + buffer **9.5** +
+  **59.4** unattributed-to-API (frame buffers/swapchain at 2944x1840 and the shadow atlas -
+  no counter exists to split them). Opening journal + atlas (first-use font rasterisation and
+  panel uploads): video 142.0, texture 73.0, buffer unchanged - the whole heavy-UI cost is
+  **2.6 MB**, stable at t+30.
+- **What the CanvasLayer holds: 0.0 MB hidden, 0.6 MB freed.** Hiding the HUD moves video
+  139.4 -> 139.3 at spawn and 142.0 -> 141.9 at t+30; freeing it outright (irreversible, run
+  last) lands 0.6 MB below the panels baseline - identical in every clean run. The texture
+  walk found nothing reachable on the clean harness; the atlas preview read directly from its
+  member is 384², 0.56 MB, matching `island.gd`'s `MAP_SIZE = 384`. (The walk's first
+  version listed two 384² previews, but it also threw ~50 errors per census on a getter that
+  does not exist in this build - `get_theme_stylebox_override` - so its reach is not trusted;
+  the direct member read is. Two harness bugs were found this way and fixed: that getter,
+  and `ui.set_clock`/`ui.set_talk` running after the deliberate free.)
+- **The old 132.8 MB number does not reproduce on the current build.** It was a session-depth
+  measurement (session medians run ~212 MB while walking); the same hide experiment at spawn
+  and at t+30 here moves 0.1 MB. The walking-to-standing difference (~70 MB) is world-side
+  streaming by attribution history, not the HUD - stated as the unmeasured hypothesis it is.
+  What Phase 4 actually starts with: the HUD is VRAM-free, the <250 MB target has real margin,
+  and a restyle can cost itself up to the panel-upload order of magnitude without touching
+  the floor.
+- Save invariant held across all six tablet harness runs (lane `vr`, md5 unchanged at
+  `c942334e...`); battery 43 -> 46% (owner charging). The goal's live save reference moved
+  from `9fd23cfa...` (read 13:12) to `c942334e...` (first harness pre-read 13:21) with no
+  harness in between - treated as gameplay per the working rules, not restored.
 
 ## Phase 2: the look pass
 

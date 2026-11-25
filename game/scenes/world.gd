@@ -2243,6 +2243,9 @@ func _build_player() -> void:
 		player.ui_modal = false
 		_padtest_on = true
 		print("AB padtest=1")
+	if _ua.has("--vramreport"):
+		_vrep_on = true
+		print("AB vramreport=1 split=this build exposes video|texture|buffer only (probed; no static/dynamic/vertex monitors exist in 4.7.2)")
 	if _ua.has("--feeltest"):
 		_ft_on = true
 		print("AB feeltest=1")
@@ -2345,6 +2348,7 @@ func _update_aurora(delta: float) -> void:
 
 func _process(delta: float) -> void:
 	_feeltest_step(delta)
+	_vramreport_step(delta)
 	if _dev_hour > 0.0:
 		# Pin, do not just seed. The clock reaches the frame through more than one path, so
 		# a one-shot override in _ready was gone by the time the device rendered anything -
@@ -2816,7 +2820,8 @@ func _update_daylight() -> void:
 		if camp_flame != null:
 			var fs := lerpf(1.0, 0.25, day_k) * flicker
 			camp_flame.scale = Vector3(fs, fs * 1.15, fs)
-	ui.set_clock(day, hour)
+	if ui != null:  # null only inside the --vramreport free phase; real runs always have a HUD
+		ui.set_clock(day, hour)
 
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -2920,7 +2925,8 @@ func _update_residents(delta: float) -> void:
 			print("NPC near %s dist=%.1f" % [id, best_d])
 		else:
 			talk_res = null
-	ui.set_talk(best != null, "" if best == null else String(best.res.name))
+	if ui != null:  # see set_clock note: harness-free phase only
+		ui.set_talk(best != null, "" if best == null else String(best.res.name))
 
 
 ## One handler for the TALK/NEXT button, the panel tap and the panel's own button, so there
@@ -3794,6 +3800,161 @@ var pad_enabled := true
 var _glyph_on := true          # --noglyph pins prompts to touch wording (row 4 back-arm)
 var _padtest_on := false
 var _pt_phase := 0
+
+# --- phase 4 item 1: who owns the video memory (measured, not hypothesised) --------------
+# The finding Phase 3 left behind: hiding the HUD drops reported video memory 212.7 -> 79.9
+# MB, and nobody had said WHAT inside the CanvasLayer holds it. This harness samples the three
+# counters this engine actually exposes (the full/static/dynamic/vertex split the report asked
+# for does not exist in 4.7.2 - probed, recorded), takes a texture census of the HUD subtree,
+# then hides the HUD and re-samples, so "what the CanvasLayer holds" is a delta, and the
+# census says which textures inside it are big enough to matter.
+var _vrep_on := false
+var _vrep_t := 0.0
+var _vrep_phase := 0
+var _vrep_video0 := 0.0
+var _vrep_deep0 := 0.0
+var _vrep_freed_at := 0
+
+func _vram_sample(tag: String) -> float:
+	# The `Rendering` singleton is not exposed to GDScript in this engine build (parse error;
+	# AGENTS rule: probe, never assume). The Performance monitors carry the same three counters.
+	var vid: float = Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED)
+	var tex: float = Performance.get_monitor(Performance.RENDER_TEXTURE_MEM_USED)
+	var buf: float = Performance.get_monitor(Performance.RENDER_BUFFER_MEM_USED)
+	print("VRAM %s video=%.1fMB texture=%.1fMB buffer=%.1fMB" % [
+		tag, vid / 1048576.0, tex / 1048576.0, buf / 1048576.0])
+	return vid
+
+func _vramreport_step(delta: float) -> void:
+	if not _vrep_on:
+		return
+	_vrep_t += delta
+	match _vrep_phase:
+		0:
+			if _vrep_t > 3.0:
+				_vrep_t = 0.0
+				_vrep_phase = 1
+				_vrep_video0 = _vram_sample("full")
+				var rows := []
+				_vram_walk(ui, {}, rows)
+				rows.sort_custom(func(a, b) -> bool: return int(a[0]) > int(b[0]))
+				for i in mini(rows.size(), 12):
+					print("VRAM tex %s" % rows[i][1])
+				var tot := 0
+				for r in rows:
+					tot += int(r[0])
+				print("VRAM census n=%d est_total=%.1fMB (estimate = w*h*4; imported textures may be VRAM-compressed smaller)" % [
+					rows.size(), tot / 1024.0 / 1024.0])
+		1:
+			if _vrep_t > 1.0:
+				ui.hide()
+				_vrep_t = 0.0
+				_vrep_phase = 2
+		2:
+			if _vrep_t > 2.5:
+				var v := _vram_sample("nohud")
+				print("VRAM hud_holds=%.1fMB (video %.1f -> %.1f)" % [
+					(_vrep_video0 - v) / 1048576.0, _vrep_video0 / 1048576.0, v / 1048576.0])
+				ui.show()
+				_vrep_t = 0.0
+				_vrep_phase = 3
+		3:
+			if _vrep_t > 2.5:
+				_vram_sample("reshown")
+				# The old 133 MB finding was made deep in a session, not at spawn. Fonts get
+				# rasterised into atlases and panels upload styleboxes on first use, so a 3 s
+				# sample cannot see them: open everything heavy, then wait out a session.
+				ui._toggle_journal()
+				ui._toggle_fullmap()
+				_vrep_t = 0.0
+				_vrep_phase = 4
+		4:
+			if _vrep_t > 2.0:
+				var v4 := _vram_sample("panels_open")
+				var rows4 := []
+				_vram_walk(ui, {}, rows4)
+				rows4.sort_custom(func(a, b) -> bool: return int(a[0]) > int(b[0]))
+				for i in mini(rows4.size(), 12):
+					print("VRAM tex4 %s" % rows4[i][1])
+				var bt: Texture2D = ui.base_tex
+				if bt != null:
+					print("VRAM atlas_base %dx%d est=%.2fMB (read from ui.base_tex, not the walk: the walk's reach depends on what has materialised when it runs)" % [
+						bt.get_width(), bt.get_height(), bt.get_width() * bt.get_height() * 4.0 / 1048576.0])
+				ui._toggle_journal()
+				ui._toggle_fullmap()
+				_vrep_t = 0.0
+				_vrep_phase = 5
+				_vrep_deep0 = v4
+		5:
+			if _vrep_t > 25.0:
+				_vram_sample("t30")
+				ui.hide()
+				_vrep_t = 0.0
+				_vrep_phase = 6
+		6:
+			if _vrep_t > 2.5:
+				var v6 := _vram_sample("nohud_t30")
+				print("VRAM hud_holds_t30=%.1fMB (video %.1f -> %.1f)" % [
+					(v6 - _vrep_deep0) * -1.0 / 1048576.0, _vrep_deep0 / 1048576.0, v6 / 1048576.0])
+				ui.show()
+				# The old 133 MB finding may have measured FREEING (which drops theme/font
+				# references), not hiding. Measure that difference too, last, since it is
+				# irreversible: after this there is no HUD to put back.
+				_vrep_freed_at = Time.get_ticks_msec()
+				ui.queue_free()
+				ui = null
+				_vrep_t = 0.0
+				_vrep_phase = 7
+		7:
+			if _vrep_t > 3.0:
+				var v7 := _vram_sample("ui_freed")
+				print("VRAM ui_freed_delta=%.1fMB vs panels_open baseline" % [
+					(_vrep_deep0 - v7) / 1048576.0])
+				print("VRAM done")
+				_vrep_on = false
+
+func _vram_walk(n: Node, seen: Dictionary, rows: Array) -> void:
+	# Every texture the HUD subtree can reach: node properties typed Texture2D (image, icon,
+	# fog, base ...), StyleBox textures on theme overrides, and SubViewport render targets.
+	if n is SubViewport:
+		var vt: Texture2D = (n as SubViewport).get_texture()
+		if vt != null:
+			var vkb := vt.get_width() * vt.get_height() * 4 / 1024.0
+			rows.append([int(vkb), "VIEWPORT %s %dx%d est=%.1fMB" % [
+				n.get_path(), vt.get_width(), vt.get_height(), vkb / 1024.0]])
+	if n is CanvasItem:
+		for p in n.get_property_list():
+			if p.type != TYPE_OBJECT or p.usage == PROPERTY_USAGE_NONE or int(p.usage) & 0x80000000:
+				continue
+			var v = n.get(p.name)
+			if v is Texture2D and not seen.has(v.get_instance_id()):
+				seen[v.get_instance_id()] = true
+				var kb: int = v.get_width() * v.get_height() * 4 / 1024
+				rows.append([kb, "%s@%s.%s %dx%d est=%.2fMB" % [
+					v.get_class(), n.get_path(), p.name, v.get_width(), v.get_height(), kb / 1024.0]])
+		for ov in ["normal", "hover", "pressed", "panel", "disabled", "focus"]:
+			var sb := _theme_override_sb(n, ov)
+			if sb != null:
+				for sp in sb.get_property_list():
+					if sp.type == TYPE_OBJECT and not String(sp["class"]).is_empty():
+						var st = sb.get(sp.name)
+						if st is Texture2D and not seen.has(st.get_instance_id()):
+							seen[st.get_instance_id()] = true
+							var kb2: int = st.get_width() * st.get_height() * 4 / 1024
+							rows.append([kb2, "%s@%s[sb:%s].%s %dx%d est=%.2fMB" % [
+								st.get_class(), n.get_path(), ov, sp.name, st.get_width(), st.get_height(), kb2 / 1024.0]])
+	for c in n.get_children():
+		_vram_walk(c, seen, rows)
+
+func _theme_override_sb(n: Node, which: String) -> StyleBox:
+	if not (n is Control):
+		return null
+	var c := n as Control
+	if c.has_theme_stylebox_override(which):
+		# NB: get_theme_stylebox_override does not exist in this build (measured); the
+		# effective getter is get_theme_stylebox, reached only when an override exists.
+		return c.get_theme_stylebox(which) as StyleBox
+	return null
 
 func _pt_axis(axis: int, val: float) -> void:
 	var e := InputEventJoypadMotion.new()

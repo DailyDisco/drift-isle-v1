@@ -1,0 +1,84 @@
+11-25 13:37:26.793  9280  9320 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:37:26.793  9280  9320 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:37:26.793  9280  9320 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:37:26.793  9280  9320 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:37:26.793  9280  9320 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:37:26.794  9280  9320 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:37:29.032  9280  9320 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:37:29.032  9280  9320 I godot   : AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-25 13:37:29.032  9280  9320 I godot   : AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-25 13:37:29.032  9280  9320 I godot   : AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-25 13:37:29.032  9280  9320 I godot   : AB vramreport=1 split=this build exposes video|texture|buffer only (probed; no static/dynamic/vertex monitors exist in 4.7.2)
+11-25 13:37:29.033  9280  9320 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:37:29.046  9280  9320 I godot   : AB hudpass=1 controls=9
+11-25 13:37:29.049  9280  9320 I godot   : DEVARGS ["--fresh", "--lane", "vr", "--vramreport"]
+11-25 13:37:29.049  9280  9320 I godot   : SAVE lane=vr
+11-25 13:37:31.966  9280  9320 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-25 13:37:36.410  9280  9320 I godot   : PERF fps=61 draw=95 prim=129474 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:37.408  9280  9320 I godot   : VRAM full video=139.4MB texture=70.5MB buffer=9.5MB
+11-25 13:37:37.411  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:37.413  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:37.415  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:37.416  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:37.418  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:37.425  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:37.426  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:37.427  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:37.428  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:37.428  9280  9320 I godot   : VRAM census n=0 est_total=0.0MB (estimate = w*h*4; imported textures may be VRAM-compressed smaller)
+11-25 13:37:38.425  9280  9320 I godot   : PERF fps=60 draw=94 prim=124854 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:40.443  9280  9320 I godot   : PERF fps=60 draw=74 prim=123746 vram=139.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:40.942  9280  9320 I godot   : VRAM nohud video=139.3MB texture=70.5MB buffer=9.5MB
+11-25 13:37:40.942  9280  9320 I godot   : VRAM hud_holds=0.0MB (video 139.4 -> 139.3)
+11-25 13:37:42.459  9280  9320 I godot   : PERF fps=60 draw=94 prim=124842 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:43.457  9280  9320 I godot   : VRAM reshown video=139.4MB texture=70.5MB buffer=9.5MB
+11-25 13:37:44.447  9280  9320 I godot   : PERF fps=57 draw=101 prim=125258 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:45.448  9280  9320 I godot   : VRAM panels_open video=142.0MB texture=73.0MB buffer=9.5MB
+11-25 13:37:45.451  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:45.453  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:45.454  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:45.456  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:45.457  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:45.464  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:45.465  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:45.466  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:45.467  9280  9320 E godot   : SCRIPT ERROR: Invalid access to property or key 'class' on a base object of type 'Dictionary'.
+11-25 13:37:45.467  9280  9320 I godot   : VRAM atlas_base 384x384 est=0.56MB (read from ui.base_tex, not the walk: the walk's reach depends on what has materialised when it runs)
+11-25 13:37:46.445  9280  9320 I godot   : PERF fps=56 draw=101 prim=125258 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:48.461  9280  9320 I godot   : PERF fps=60 draw=101 prim=125258 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:50.477  9280  9320 I godot   : PERF fps=60 draw=101 prim=125186 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:52.494  9280  9320 I godot   : PERF fps=60 draw=99 prim=124982 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:54.512  9280  9320 I godot   : PERF fps=60 draw=99 prim=124970 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:56.534  9280  9320 I godot   : PERF fps=60 draw=99 prim=124958 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:37:58.550  9280  9320 I godot   : PERF fps=60 draw=99 prim=124934 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:00.572  9280  9320 I godot   : PERF fps=60 draw=99 prim=124934 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:02.590  9280  9320 I godot   : PERF fps=60 draw=99 prim=124934 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:04.606  9280  9320 I godot   : PERF fps=60 draw=99 prim=124910 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:06.629  9280  9320 I godot   : PERF fps=60 draw=99 prim=124898 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:08.632  9280  9320 I godot   : PERF fps=60 draw=99 prim=124898 vram=142.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:10.468  9280  9320 I godot   : VRAM t30 video=142.0MB texture=73.0MB buffer=9.5MB
+11-25 13:38:10.660  9280  9320 I godot   : PERF fps=61 draw=74 prim=123578 vram=141.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:12.668  9280  9320 I godot   : PERF fps=60 draw=75 prim=123590 vram=141.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:12.985  9280  9320 I godot   : VRAM nohud_t30 video=141.9MB texture=73.0MB buffer=9.5MB
+11-25 13:38:12.985  9280  9320 I godot   : VRAM hud_holds_t30=0.0MB (video 142.0 -> 141.9)
+11-25 13:38:14.692  9280  9320 I godot   : PERF fps=59 draw=80 prim=123860 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:16.007  9280  9320 I godot   : VRAM ui_freed video=141.3MB texture=72.5MB buffer=9.4MB
+11-25 13:38:16.007  9280  9320 I godot   : VRAM ui_freed_delta=0.6MB vs panels_open baseline
+11-25 13:38:16.007  9280  9320 I godot   : VRAM done
+11-25 13:38:16.707  9280  9320 I godot   : PERF fps=60 draw=82 prim=124080 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:18.719  9280  9320 I godot   : PERF fps=61 draw=83 prim=124122 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:20.737  9280  9320 I godot   : PERF fps=60 draw=83 prim=124122 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:22.761  9280  9320 I godot   : PERF fps=60 draw=83 prim=124122 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:24.785  9280  9320 I godot   : PERF fps=60 draw=83 prim=124122 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:26.765  9280  9320 I godot   : PERF fps=61 draw=83 prim=124122 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:28.793  9280  9320 I godot   : PERF fps=60 draw=83 prim=124122 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:30.813  9280  9320 I godot   : PERF fps=60 draw=83 prim=124122 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:32.829  9280  9320 I godot   : PERF fps=60 draw=83 prim=124122 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:34.831  9280  9320 I godot   : PERF fps=60 draw=85 prim=124230 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:36.864  9280  9320 I godot   : PERF fps=59 draw=88 prim=126850 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:38.877  9280  9320 I godot   : PERF fps=59 draw=88 prim=126850 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:40.887  9280  9320 I godot   : PERF fps=60 draw=88 prim=126850 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:42.911  9280  9320 I godot   : PERF fps=60 draw=88 prim=126850 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:44.927  9280  9320 I godot   : PERF fps=60 draw=90 prim=126982 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:46.944  9280  9320 I godot   : PERF fps=60 draw=96 prim=127382 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 13:38:48.957  9280  9320 I godot   : PERF fps=60 draw=97 prim=129182 vram=141.3 found=0 pos=104,2,88 stam=100 climb=0 glide=0
