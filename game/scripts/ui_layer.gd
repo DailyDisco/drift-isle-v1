@@ -42,7 +42,9 @@ var toast: Label
 var clock: Label
 var counter: Label
 var hint: Label
-var stam: ColorRect
+var stam: Control
+var classic_hud := false   # --hudclassic: old text pills + detached band
+var _stam_k := 1.0
 var completion: Label
 var _toast_tw: Tween
 var _hint_timer := 18.0
@@ -222,59 +224,70 @@ func _build_hud() -> void:
 	preview_fog = TextureRect.new()
 	_preview_tex(prev, preview_fog, true)
 
-	# Thumb cluster, bottom right: journal, atlas, jump.
+	# Thumb cluster, bottom right: journal, atlas, settings, jump. Classic text pills stay
+	# reachable behind --hudclassic for scripts/prim_ab.sh; the shipped look is small soft
+	# circles with drawn icons (the bundled font has no dingbats, so icons are Image draws,
+	# supersampled 3x for soft edges - probed, not guessed). 104 base px stays above 48 dp
+	# on the tablet, a 1280x720 window, and a 2400x1080 phone at any stretch.
 	cluster = HBoxContainer.new()
 	cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	cluster.position = Vector2(-620, -190)
+	cluster.position = Vector2(-620 if classic_hud else -500, -190)
 	cluster.add_theme_constant_override("separation", 18)
 	root.add_child(cluster)
-	var book_btn := _round_btn("JOURNAL")
+	var book_btn := _hud_btn("JOURNAL", "book")
 	book_btn.pressed.connect(_toggle_journal)
 	cluster.add_child(book_btn)
 	hud_journal = book_btn
-	var atlas_btn := _round_btn("ATLAS")
+	var atlas_btn := _hud_btn("ATLAS", "map")
 	atlas_btn.pressed.connect(_toggle_fullmap)
 	cluster.add_child(atlas_btn)
 	hud_atlas = atlas_btn
 
-	# Jump button, in the thumb cluster.
-	var gb := _round_btn("SET")
+	var gb := _hud_btn("SET", "gear")
 	gb.pressed.connect(toggle_settings)
 	cluster.add_child(gb)
 	hud_settings = gb
 
-	var jb := Button.new()
-	jb.text = "JUMP"
-	jb.focus_mode = Control.FOCUS_NONE
-	jb.custom_minimum_size = Vector2(150, 150)
-	var jsb := StyleBoxFlat.new()
-	jsb.bg_color = Color(0.10, 0.14, 0.16, 0.55)
-	jsb.set_corner_radius_all(75)
-	jb.add_theme_stylebox_override("normal", jsb)
-	jb.add_theme_stylebox_override("hover", jsb)
-	jb.add_theme_stylebox_override("pressed", jsb)
-	jb.add_theme_font_size_override("font_size", 30)
+	var jb := _hud_btn("JUMP", "jump")
 	jb.button_down.connect(_ui_jump_down)
 	jb.button_up.connect(func(): world.player.ui_jump = false)
 	cluster.add_child(jb)
 	hud_jump = jb
 	cluster_anchor_left = cluster.position
 
-	# Stamina: a thin band over the thumb cluster. Hidden while full so the HUD stays calm,
-	# warm amber as it drains, which is the only cue that climbing and gliding cost something.
-	stam = ColorRect.new()
-	stam.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	stam.position = Vector2(-620, -214)
-	stam.size = Vector2(426, 9)
-	stam.color = Color(0.96, 0.86, 0.58, 0.8)
-	stam.visible = false
-	root.add_child(stam)
+	# Stamina, integrated: a ring hugging the jump button - hidden while full so the HUD
+	# stays calm, warm amber as it drains (the only cue that climbing and gliding cost
+	# something). --hudclassic keeps the old detached thin band over the cluster.
+	if classic_hud:
+		stam = ColorRect.new()
+		stam.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		stam.position = Vector2(-620, -214)
+		stam.size = Vector2(426, 9)
+		stam.color = Color(0.96, 0.86, 0.58, 0.8)
+		stam.visible = false
+		root.add_child(stam)
+	else:
+		stam = Control.new()
+		stam.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		stam.position = Vector2(-14, -14)
+		stam.size = Vector2(132, 132)
+		stam.draw.connect(_draw_stam_ring.bind(stam))
+		stam.visible = false
+		jb.add_child(stam)
 
-	# Top-left: clock + counter.
+	# Top-left: clock + counter on a dark pill. White-on-world measured below 4.5:1 against
+	# the midday sky, so the persistent text now sits on the same dark family as the minimap.
+	var info_panel := PanelContainer.new()
+	info_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
+	info_panel.position = Vector2(16, 12)
+	var isb := StyleBoxFlat.new()
+	isb.bg_color = Color(0.05, 0.08, 0.10, 0.72)
+	isb.set_corner_radius_all(14)
+	isb.set_content_margin_all(10)
+	info_panel.add_theme_stylebox_override("panel", isb)
+	root.add_child(info_panel)
 	var info := VBoxContainer.new()
-	info.set_anchors_preset(Control.PRESET_TOP_LEFT)
-	info.position = Vector2(16, 12)
-	root.add_child(info)
+	info_panel.add_child(info)
 	clock = Label.new()
 	clock.text = "Day 1   06:00"
 	_label_shadow(clock)
@@ -296,13 +309,21 @@ func _build_hud() -> void:
 	root.add_child(toast)
 
 	hint = Label.new()
-	hint.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	hint.position = Vector2(16, -64)
+	hint.position = Vector2(10, -7)
 	hint.text = move_hint()
 	hint.add_theme_font_size_override("font_size", 24)
-	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.85))
+	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.92))
 	_label_shadow(hint)
-	root.add_child(hint)
+	var hint_panel := PanelContainer.new()
+	hint_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	hint_panel.position = Vector2(16, -76)
+	var hsb := StyleBoxFlat.new()
+	hsb.bg_color = Color(0.05, 0.08, 0.10, 0.72)
+	hsb.set_corner_radius_all(14)
+	hsb.set_content_margin_all(10)
+	hint_panel.add_theme_stylebox_override("panel", hsb)
+	hint_panel.add_child(hint)
+	root.add_child(hint_panel)
 
 	completion = Label.new()
 	completion.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
@@ -321,7 +342,7 @@ func _build_hud() -> void:
 	# Anchored in pixels above the thumb cluster rather than by viewport fraction: the HUD
 	# cluster itself is offset in pixels, so a fractional anchor lands on top of JOURNAL on a
 	# small window. The device gate taps it, so its centre is (W-560, H-270) by construction.
-	talk_btn = _round_btn("TALK")
+	talk_btn = _hud_btn("TALK", "talk")
 	talk_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	talk_btn.position = Vector2(-620, -330)
 	talk_btn.visible = false
@@ -454,8 +475,12 @@ var _talk_pt_t := 0.0
 func _process(delta: float) -> void:
 	if stam != null and world != null and world.player != null:
 		var k := clampf(world.player.stamina / 100.0, 0.0, 1.0)
-		stam.size = Vector2(426.0 * k, 9.0)
-		stam.color = Color(0.96, 0.86, 0.58, 0.8).lerp(Color(0.93, 0.44, 0.28, 0.92), 1.0 - k)
+		if stam is ColorRect:
+			stam.size = Vector2(426.0 * k, 9.0)
+			stam.color = Color(0.96, 0.86, 0.58, 0.8).lerp(Color(0.93, 0.44, 0.28, 0.92), 1.0 - k)
+		else:
+			_stam_k = k
+			stam.queue_redraw()
 		stam.visible = k < 0.995 or world.player.climbing or world.player.gliding
 	pad.queue_redraw()
 	preview_fog.queue_redraw()   # fog ImageTexture updates in place; force a repaint
@@ -609,6 +634,100 @@ func _btn(text: String) -> Button:
 	sbp.set_content_margin_all(12)
 	b.add_theme_stylebox_override("pressed", sbp)
 	return b
+
+
+## Small soft round icon button: 104 base px circle, drawn icon, no label. Chosen size:
+## at the tablet's stretch (~2.3x, density 340) that is ~112 dp, at a 1280x720 window 49 dp,
+## at 2400x1080 ~92 dp - above the 48 dp floor in all three, and smaller than the 120/150
+## pills it replaces. --hudclassic returns the old text pill untouched.
+func _hud_btn(text: String, kind: String) -> Button:
+	if classic_hud:
+		return _round_btn(text)
+	var b := Button.new()
+	b.focus_mode = Control.FOCUS_NONE
+	b.custom_minimum_size = Vector2(104, 104)
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.06, 0.10, 0.12, 0.80)
+	sb.set_corner_radius_all(52)
+	b.add_theme_stylebox_override("normal", sb)
+	b.add_theme_stylebox_override("hover", sb)
+	b.add_theme_stylebox_override("pressed", sb)
+	b.icon = _icon_tex(kind)
+	b.expand_icon = false
+	b.set_meta("hud_label", text)
+	return b
+
+
+## Icons are Image draws (the bundled font carries no dingbats - probed with get_string_size
+## against a private-use codepoint). Drawn at 3x and box-downsampled for soft edges.
+func _icon_tex(kind: String) -> ImageTexture:
+	const N := 192
+	var img := Image.create(N, N, false, Image.FORMAT_RGBA8)
+	img.fill(Color(0, 0, 0, 0))
+	var w := Color(1, 1, 1, 0.92)
+	var e := Color(0, 0, 0, 0)
+	match kind:
+		"book":
+			# page with text lines (two bars on a base read as a bar chart)
+			img.fill_rect(Rect2i(44, 36, 104, 120), w)
+			img.fill_rect(Rect2i(60, 62, 72, 10), e)
+			img.fill_rect(Rect2i(60, 90, 72, 10), e)
+			img.fill_rect(Rect2i(60, 118, 52, 10), e)
+		"map":
+			# treasure map: a page with a bold X (ring+slash reads as a prohibition sign, cross as a crosshair)
+			img.fill_rect(Rect2i(40, 44, 112, 104), w)
+			_line(img, Vector2(66, 70), Vector2(126, 124), 14.0, e)
+			_line(img, Vector2(126, 70), Vector2(66, 124), 14.0, e)
+			_disc(img, Vector2(118, 62), 10.0, w)
+		"gear":
+			# tabs overlap the ring (centre distance ~52 = the ring radius) - detached teeth read as a glitch
+			for t in [Rect2i(84, 24, 24, 30), Rect2i(84, 138, 24, 30), Rect2i(24, 84, 30, 24), Rect2i(138, 84, 30, 24), Rect2i(47, 47, 24, 24), Rect2i(121, 47, 24, 24), Rect2i(47, 121, 24, 24), Rect2i(121, 121, 24, 24)]:
+				img.fill_rect(t, w)
+			_disc(img, Vector2(96, 96), 52.0, w)
+			_disc(img, Vector2(96, 96), 24.0, e)
+		"jump":
+			# double chevron: a lone caret read as "collapse/scroll-up" on review
+			_line(img, Vector2(56, 92), Vector2(96, 52), 14.0, w)
+			_line(img, Vector2(96, 52), Vector2(136, 92), 14.0, w)
+			_line(img, Vector2(56, 138), Vector2(96, 98), 14.0, w)
+			_line(img, Vector2(96, 98), Vector2(136, 138), 14.0, w)
+		"talk":
+			_disc(img, Vector2(96, 82), 50.0, w)
+			_disc(img, Vector2(96, 82), 36.0, e)
+			img.fill_rect(Rect2i(76, 112, 26, 8), w)
+			img.fill_rect(Rect2i(76, 120, 18, 8), w)
+			img.fill_rect(Rect2i(76, 128, 10, 8), w)
+	img.resize(64, 64, Image.INTERPOLATE_LANCZOS)
+	return ImageTexture.create_from_image(img)
+
+
+func _disc(img: Image, c: Vector2, r: float, col: Color) -> void:
+	for y in range(int(c.y - r) - 1, int(c.y + r) + 2):
+		for x in range(int(c.x - r) - 1, int(c.x + r) + 2):
+			if Vector2(x + 0.5, y + 0.5).distance_to(c) <= r:
+				img.set_pixel(x, y, col)
+
+
+func _line(img: Image, a: Vector2, b: Vector2, w: float, col: Color) -> void:
+	var n := int(a.distance_to(b) * 2.0)
+	for i in n + 1:
+		_disc(img, a.lerp(b, float(i) / max(n, 1)), w / 2.0, col)
+
+
+## The stamina ring around the jump button - same calm-while-full, amber-to-hot semantics as
+## the old band, just attached to the thing that spends it.
+func _draw_stam_ring(ring: Control) -> void:
+	# Measured reality over authored intent: the button renders 120 px wide (icon + button
+	# internals), so the ring centre and radius come from the parent's actual size - a
+	# hard-coded 104 px centre left the arc visibly detached from the rim.
+	var btn := ring.get_parent() as Control
+	var half := btn.size.x / 2.0
+	var c := -ring.position + Vector2(half, half)
+	var r := half + 1.0
+	ring.draw_arc(c, r, 0.0, TAU, 64, Color(1, 1, 1, 0.10), 7.0, true)
+	if _stam_k > 0.001:
+		var col := Color(0.96, 0.86, 0.58, 0.85).lerp(Color(0.93, 0.44, 0.28, 0.95), 1.0 - _stam_k)
+		ring.draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * _stam_k, 64, col, 7.0, true)
 
 
 func _round_btn(text: String) -> Button:

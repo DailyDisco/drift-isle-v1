@@ -1647,9 +1647,12 @@ Under way from 25 Nov. **Item 1 (the video-memory breakdown the finding demanded
 - measured with `--vramreport`, seven tablet runs agreeing: the HUD holds 0.0 MB hidden / 0.6 MB
 freed, the old 132.8 MB claim does not reproduce on this build, and the engine exposes only
 video|texture|buffer (no static/dynamic/vertex split exists; probed). Numbers and the honest
-limits are in the "Phase 4 item 1 close" section under the superseded finding. Next: item 2 -
-smaller round icon buttons with the stamina bar integrated, >= 4.5:1 text contrast sampled day
-and night, >= 48 dp touch targets, and the three-aspect layout check.
+limits are in the "Phase 4 item 1 close" section under the superseded finding. **Item 2 (HUD
+restyle) is closed** - four 120 px measured circles with drawn icons, stamina ring on the jump
+button, clock/hint on dark pills: 6.0-11.1:1 contrast sampled from live day and night frames,
+56-130 dp touch targets across the three-aspect check (`wm size` restored), and priced free by
+`prim_ab` against `--hudclassic`. Full numbers and the icon-legibility traps it caught are in
+`docs/evidence/polish/hud/notes.md`. Next: item 3 - parchment atlas and journal on paper.
 
 ## Final gate and final session
 

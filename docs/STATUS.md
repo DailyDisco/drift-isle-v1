@@ -48,7 +48,8 @@ the player save at `20d6580533e3ac9e6a62ed5a01e0e379`. Full tables and the sampl
 needs: `POLISH-REPORT.md`, section "Row 4 confirmation sessions".
 
 Also open, filed mid-pass by the owner and belongs to phase 3: **"I can't look around while walking at the same
-time."** The thumb cluster covers 1332x345 px of the camera half on the panel, and every control over the touch
+time."** The thumb cluster covered 1332x345 px of the camera half on the panel (the HUD redesign
+shrank the bounding box to about 1228x276 px), and every control over the touch
 pad stops input there; `--touchlog` / `--hudpass` and `scripts/touch2_probe.py` exist to settle it on the tablet,
 not on an argument. Phase 3 (touch, gamepad) and phase 4 (UI, opening with the HUD video-memory breakdown) have
 not otherwise started.
@@ -90,7 +91,8 @@ summaries near the top describe the pass they were written in.
 - Gliding: hold while falling, fall rate clamped to ~2.3 m/s with 8.4 m/s of forward drift.
 - Both are **findable gear** (`can_climb`, `can_glide`), not starting abilities, so the moves are
   discoveries rather than a tutorial.
-- HUD: a thin band over the thumb cluster, hidden while full, warm amber as it drains.
+- HUD: stamina ring hugging the jump button, hidden while full, warm amber as it drains to
+  hot orange (phase 4 item 2; `--hudclassic` restores the old detached band + text pills).
 - `--demo --abilities` drives the whole ladder unattended and prints `DEMO`/`TRAVERSE` lines.
 
 **Art / water pass:**
@@ -108,7 +110,10 @@ summaries near the top describe the pass they were written in.
 - Mobile 3D scaling: FSR at 0.78 on the 2944x1840 tablet (`--fullres` opts out).
 
 **Core loop on the tablet (Lenovo Idea Tab Pro, serial TABLET_SERIAL), all still green:**
-- Floating touch joystick (left half) + camera drag (right half) + JUMP + JOURNAL + ATLAS + SET.
+- Floating touch joystick (left half) + camera drag (right half) + four round icon buttons:
+  journal (page), atlas (map with X), settings (gear), jump (double chevron) - drawn icons, no
+  labels (the bundled font has no dingbats; measured 120 base px = 130 dp on the tablet, floor
+  48 dp; phase 4 item 2, `docs/evidence/polish/hud/notes.md`).
 - Walk/run/jump, camera-relative movement, camera with wall pullback and calm auto-leveling.
 - **Gamepad mapping (Phase 3 row 3, shipped default; `--nopad` arms the key/touch-only build
   back).** Registered at runtime by `world._register_pad_maps()`; every row below is exercised

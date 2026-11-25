@@ -12,7 +12,9 @@ if [ "${SNAPSHOT:-0}" = "1" ]; then
   # without this line three agents snapshotting at once would share one save.
   export DRIFT_SAVE="${DRIFT_SAVE:-dev}"
   shotsrc="$userdir/Drift Isle/shot.png"
-  rm -f "$shotsrc" "$userdir/shot.png"
+  # The SHOTSAVED path (app_userdata) is where the game actually writes; it must be purged
+  # too or a failed run silently re-ships the previous run's pixels.
+  rm -f "$shotsrc" "$userdir/shot.png" "$HOME/Library/Application Support/Godot/app_userdata/Drift Isle/shot.png"
   "$G" --path game --font-support=disabled --user-dir "$userdir" -- ${EXTRA:---shot} >build/run.log 2>&1 &
   pid=$!
   sleep "${WAIT:-12}"

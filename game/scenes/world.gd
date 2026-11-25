@@ -2236,6 +2236,10 @@ func _build_player() -> void:
 	pad_enabled = not _ua.has("--nopad")
 	print("AB pad=%d LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus" % (1 if pad_enabled else 0))
 	_glyph_on = not _ua.has("--noglyph")
+	_hud_classic = _ua.has("--hudclassic")
+	if _ua.has("--stam"):
+		_stam_pin = clampf(float(String(_ua[_ua.find("--stam") + 1])), 0.0, 100.0)
+		print("DEBUG stam_pin=", _stam_pin)
 	print("AB glyph=%d prompts follow last device; family from pad name (sony->PS, else Xbox)" % (1 if _glyph_on else 0))
 	if pad_enabled:
 		_register_pad_maps()
@@ -2263,6 +2267,8 @@ func _build_player() -> void:
 func _build_ui() -> void:
 	ui = preload("res://scripts/ui_layer.gd").new()
 	ui.glyphs = _glyph_on
+	ui.classic_hud = _hud_classic
+	print("AB hudclassic=%d 0=round icon buttons + stamina ring, 1=classic text pills + band" % (1 if _hud_classic else 0))
 	add_child(ui)
 	ui.setup(self)
 	EventBus.toast.connect(ui.show_toast)
@@ -2347,6 +2353,8 @@ func _update_aurora(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	if _stam_pin >= 0.0:
+		player.stamina = _stam_pin
 	_feeltest_step(delta)
 	_vramreport_step(delta)
 	if _dev_hour > 0.0:
@@ -3797,6 +3805,8 @@ func _feeltest_step(delta: float) -> void:
 # engine build, not assumed from Xbox layout: A/B/X/Y = 0/1/2/3, BACK=4, GUIDE=5, START=6,
 # LEFT_SHOULDER(L1)=9, RIGHT_SHOULDER(R1)=10, dpad 11-14.
 var pad_enabled := true
+var _hud_classic := false
+var _stam_pin := -1.0
 var _glyph_on := true          # --noglyph pins prompts to touch wording (row 4 back-arm)
 var _padtest_on := false
 var _pt_phase := 0
