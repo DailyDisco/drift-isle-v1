@@ -2233,6 +2233,14 @@ func _build_player() -> void:
 	var _ua := _dev_args()
 	player.feel = not _ua.has("--nofeel")
 	print("AB feel=%d coyote=0.10 deadzone=0.12 run_thr=0.75" % (0 if _ua.has("--nofeel") else 1))
+	pad_enabled = not _ua.has("--nopad")
+	print("AB pad=%d LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus" % (1 if pad_enabled else 0))
+	if pad_enabled:
+		_register_pad_maps()
+	if _ua.has("--padtest") and pad_enabled:
+		player.ui_modal = false
+		_padtest_on = true
+		print("AB padtest=1")
 	if _ua.has("--feeltest"):
 		_ft_on = true
 		print("AB feeltest=1")
@@ -3702,6 +3710,8 @@ var _ft_jumped := false
 
 func _physics_process(_delta: float) -> void:
 	_feeltest_physics_step(_delta)
+	if _padtest_on and ui != null:
+		ui._padtest_step(_delta)
 
 func _feeltest_physics_step(delta: float) -> void:
 	if _ft_phase < 4:
@@ -3769,3 +3779,73 @@ func _feeltest_step(delta: float) -> void:
 				player.global_position += Vector3(0.0, 1.3, 0.0)
 				_ft_phase = 4
 				_ft_t = 0.0
+
+
+# ---------------------------------------------------------------- phase 3 row 3: gamepad
+# InputMap registration happens at RUNTIME (not in project.godot) for one reason: --nopad can
+# then arm the exact key/touch-only build back for attribution - an InputMap baked into the
+# project file could not be A/B-ed away. Godot 4 unified pad indices were PROBED against this
+# engine build, not assumed from Xbox layout: A/B/X/Y = 0/1/2/3, BACK=4, GUIDE=5, START=6,
+# LEFT_SHOULDER(L1)=9, RIGHT_SHOULDER(R1)=10, dpad 11-14.
+var pad_enabled := true
+var _padtest_on := false
+var _pt_phase := 0
+
+func _pt_axis(axis: int, val: float) -> void:
+	var e := InputEventJoypadMotion.new()
+	e.device = -1
+	e.axis = axis
+	e.axis_value = val
+	Input.parse_input_event(e)
+
+func _pt_jb(idx: int, down: bool) -> void:
+	var e := InputEventJoypadButton.new()
+	e.device = -1
+	e.button_index = idx
+	e.pressed = down
+	Input.parse_input_event(e)
+
+func _register_pad_maps() -> void:
+	var jm := func(axis: int, val: float) -> InputEventJoypadMotion:
+		var e := InputEventJoypadMotion.new()
+		e.device = -1
+		e.axis = axis
+		e.axis_value = val
+		return e
+	var jb := func(idx: int) -> InputEventJoypadButton:
+		var e := InputEventJoypadButton.new()
+		e.device = -1
+		e.button_index = idx
+		return e
+	var jk := func(code: int) -> InputEventKey:
+		var e := InputEventKey.new()
+		e.keycode = code
+		return e
+	var add := func(action: String, evs: Array) -> void:
+		if not InputMap.has_action(action):
+			InputMap.add_action(action)
+		for e in evs:
+			InputMap.action_add_event(action, e)
+	# Left stick joins the existing keyboard movement actions, so player.gd needs no pad branch.
+	add.call("move_forward", [jm.call(1, -1.0)])
+	add.call("move_back", [jm.call(1, 1.0)])
+	add.call("move_left", [jm.call(0, -1.0)])
+	add.call("move_right", [jm.call(0, 1.0)])
+	add.call("jump", [jb.call(JOY_BUTTON_A)])      # hold off-ground = glide, same as touch
+	add.call("run", [jb.call(JOY_BUTTON_X)])
+	add.call("talk", [jk.call(KEY_E), jb.call(JOY_BUTTON_Y)])
+	add.call("journal", [jk.call(KEY_J), jb.call(JOY_BUTTON_LEFT_SHOULDER)])
+	add.call("atlas", [jk.call(KEY_TAB), jb.call(JOY_BUTTON_RIGHT_SHOULDER)])
+	add.call("pad_settings", [jb.call(JOY_BUTTON_START)])
+	# Right stick look; consumed by ui_layer's pad poll (rad/s conversion lives there).
+	add.call("look_left", [jm.call(2, -1.0)])
+	add.call("look_right", [jm.call(2, 1.0)])
+	add.call("look_up", [jm.call(3, -1.0)])
+	add.call("look_down", [jm.call(3, 1.0)])
+	# Menu navigation: dpad + A/B join the built-in ui_* actions the manual focus model reads.
+	add.call("ui_accept", [jb.call(JOY_BUTTON_A)])
+	add.call("ui_cancel", [jb.call(JOY_BUTTON_B)])
+	add.call("ui_up", [jb.call(JOY_BUTTON_DPAD_UP)])
+	add.call("ui_down", [jb.call(JOY_BUTTON_DPAD_DOWN)])
+	add.call("ui_left", [jb.call(JOY_BUTTON_DPAD_LEFT)])
+	add.call("ui_right", [jb.call(JOY_BUTTON_DPAD_RIGHT)])

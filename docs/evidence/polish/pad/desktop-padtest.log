@@ -1,0 +1,20 @@
+AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+AB padtest=1
+AB hudpass=1 controls=9
+SAVE lane=pt
+WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+PADTEST move=1 speed=7.40
+PADTEST run=1 speed=7.40
+PADTEST look=1 dyaw=1.38
+PADTEST jump=1 vy_peak=7.0
+PADTEST talk_mapped=1
+PADTEST journal_open=1 rows=1
+PADTEST journal_focus=1 hi=CLOSE
+PADTEST back=1 closed_journal=1
+PADTEST atlas_open=1 rows=1 focus=1
+PADTEST accept=1 closed_atlas=1 nojump_while_modal=1
+PADTEST settings_open=1 rows=6
+PADTEST nav_settings=1 applied=1.18
+PADTEST settings_close=1
+PADTEST done

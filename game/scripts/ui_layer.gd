@@ -498,6 +498,8 @@ func _process(delta: float) -> void:
 		if _travel_t <= 0.0:
 			_travel_t = 0.25
 			refresh_travel(false)
+	_pad_update_modal()
+	_pad_poll(delta)
 
 
 # ---------------------------------------------------------------- input
@@ -704,6 +706,7 @@ func _build_fullmap() -> void:
 	var close := _btn("CLOSE")
 	close.pressed.connect(_toggle_fullmap)
 	box.add_child(close)
+	_atlas_close = close
 	set_region_legend("isle")
 
 
@@ -981,9 +984,11 @@ func _build_journal() -> void:
 	journal_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	journal_box.add_theme_constant_override("separation", 10)
 	scroll.add_child(journal_box)
+	_journal_scroll = scroll
 	var close := _btn("CLOSE")
 	close.pressed.connect(_toggle_journal)
 	box.add_child(close)
+	_journal_close = close
 
 
 func _rebuild_journal() -> void:
@@ -1145,6 +1150,7 @@ func _build_settings() -> void:
 	close.custom_minimum_size = Vector2(0, 50)
 	close.pressed.connect(toggle_settings)
 	box.add_child(close)
+	_settings_close = close
 	# The panel covers the thumb cluster, so CLOSE is the only way out by touch: report it the
 	# same way as the rows, because a control the harness cannot locate is a control nobody can
 	# prove works.
@@ -1293,3 +1299,361 @@ func region_found(region: String) -> int:
 		if String(e.get("region", "isle")) == region and SaveService.is_found(String(e.id)):
 			n += 1
 	return n
+
+
+# ---------------------------------------------------------------- gamepad (phase 3 row 3)
+# Mapping lives in world._register_pad_maps() and docs/STATUS.md; this is the consumption side:
+# right-stick look, panel shortcuts, Y-talk, B-back, and a MANUAL focus model. Manual because
+# every HUD button is FOCUS_NONE on purpose (click-focus rings must never appear for touch), and
+# FOCUS_NONE refuses even programmatic focus - so the highlight is a stylebox we move ourselves.
+# --nopad leaves none of this running: every poll starts at world.pad_enabled.
+var PAD_LOOK_RATE := 2.3   # rad/s at full right-stick deflection
+var _journal_scroll: ScrollContainer
+var _journal_close: Button
+var _atlas_close: Button
+var _settings_close: Button
+var _pad_fi := -1            # flattened focus index into _pad_nav_rows()
+var _pad_last_fi := -1
+var _pad_hi: Button
+var _pt_t := 0.0
+var _pt_vy := 0.0
+var _pt_yaw0 := 0.0
+
+func _pad_update_modal() -> void:
+	if world != null and world.player != null:
+		world.player.ui_modal = _dlg_open or journal.visible or fullmap.visible or _settings_open
+
+func _pad_poll(delta: float) -> void:
+	if world == null or not world.pad_enabled:
+		return
+	var lv := Input.get_vector("look_left", "look_right", "look_up", "look_down")
+	if lv.length() > 0.01:
+		world.rig.drag(lv.x * PAD_LOOK_RATE * delta / 0.0032, lv.y * PAD_LOOK_RATE * delta / 0.0034)
+	if Input.is_action_just_pressed("journal"):
+		_toggle_journal()
+	if Input.is_action_just_pressed("atlas"):
+		_toggle_fullmap()
+	if Input.is_action_just_pressed("pad_settings"):
+		toggle_settings()
+	if talk_btn != null and talk_btn.visible and Input.is_action_just_pressed("talk"):
+		world.on_talk_pressed()  # the exact thing the TALK button's pressed signal calls
+	if Input.is_action_just_pressed("ui_cancel"):
+		_pad_close_top()
+	_pad_nav()
+
+func _pad_close_top() -> void:
+	# B closes the topmost thing, innermost first - the same order touch CLOSE buttons sit in.
+	if _settings_open:
+		toggle_settings()
+	elif fullmap.visible:
+		_toggle_fullmap()
+	elif journal.visible:
+		_toggle_journal()
+	# A dialogue is advanced by Y/TALK and ended by NEXT; B never talks you out of a line mid-way.
+
+func _pad_nav_rows() -> Array:
+	# Rows of focusable buttons for the panel on screen. Settings rows ARE the choices (the
+	# segmented pickers apply on press, like under a finger); atlas lists travel rows + CLOSE;
+	# the journal is a scroll of prose, so its only button is CLOSE.
+	var rows := []
+	if _settings_open:
+		for key in _row_buttons.keys():
+			var btns: Array = _row_buttons[key]
+			if not btns.is_empty():
+				rows.append([btns[0]])   # choices expand the row itself via left/right below
+		rows.append([(_panel_close(settings_panel))])
+	elif fullmap.visible:
+		for c in travel_box.get_children():
+			if c is Button:
+				rows.append([c])
+		rows.append([(_panel_close(fullmap))])
+	elif journal.visible:
+		rows.append([(_panel_close(journal))])
+	elif _dlg_open:
+		rows.append([dlg_next])
+	return rows
+
+func _panel_close(p: Control) -> Button:
+	# Registered explicitly when each panel was built; no tree search, so no find_children
+	# semantics (exact_match/visible_only defaults) can silently change the answer.
+	if p == journal:
+		return _journal_close
+	if p == fullmap:
+		return _atlas_close
+	if p == settings_panel:
+		return _settings_close
+	return null
+
+func _pad_hi_set(idx: int, rows: Array) -> void:
+	idx = clampi(idx, 0, rows.size() - 1)
+	var b := (rows[idx] as Array)[0] as Button
+	if _settings_open and _pad_fi < _row_buttons.size():
+		# A settings row IS a segmented picker: anchor the caret on the current value, not
+		# on the first choice - that is where a thumb already is after touching the panel.
+		var key: Variant = _row_buttons.keys()[idx] if idx < _row_buttons.size() else null
+		if key != null and key in _row_buttons:
+			var btns: Array = _row_buttons[key]
+			var vals: Array = _row_values[key]
+			var curv = SaveService.setting(String(key))
+			for i in vals.size():
+				if vals[i] == curv:
+					b = btns[i]
+	if b == _pad_hi:
+		_pad_fi = idx
+		return
+	if _pad_hi != null and is_instance_valid(_pad_hi):
+		var back = _pad_hi.get_meta("pad_sb0")
+		if back is StyleBox:
+			_pad_hi.add_theme_stylebox_override("normal", back)
+	if not b.has_meta("pad_sb0"):
+		b.set_meta("pad_sb0", b.get_theme_stylebox("normal"))
+	var hl := (b.get_theme_stylebox("normal") as StyleBoxFlat).duplicate() as StyleBoxFlat
+	hl.bg_color = Color(0.24, 0.36, 0.30, 0.95)
+	hl.border_width_left = 3
+	hl.border_width_right = 3
+	hl.border_width_top = 3
+	hl.border_width_bottom = 3
+	hl.border_color = Color(0.96, 0.82, 0.36, 0.95)
+	b.add_theme_stylebox_override("normal", hl)
+	_pad_hi = b
+	_pad_fi = idx
+
+func _pad_nav() -> void:
+	# Manual caret: a fresh panel starts at row 0; up/down move rows; on the settings panel
+	# left/right move between that row's choices (they apply on press, exactly like a finger).
+	var fresh := Input.is_action_just_pressed("pad_settings") \
+		or Input.is_action_just_pressed("journal") or Input.is_action_just_pressed("atlas")
+	var rows := _pad_nav_rows()
+	if rows.is_empty():
+		_pad_unhi()
+		_pad_fi = -1
+		return
+	if fresh or _pad_fi < 0:
+		_pad_fi = 0
+	if Input.is_action_just_pressed("ui_down"):
+		_pad_fi += 1
+	if Input.is_action_just_pressed("ui_up"):
+		_pad_fi -= 1
+	_pad_fi = clampi(_pad_fi, 0, rows.size() - 1)
+	var choice_moved := false
+	if _settings_open and (Input.is_action_just_pressed("ui_left") \
+			or Input.is_action_just_pressed("ui_right")):
+		var keys := _row_buttons.keys()
+		if _pad_fi < keys.size():
+			var btns: Array = _row_buttons[keys[_pad_fi]]
+			var cur := btns.find(_pad_hi)
+			if cur < 0:
+				cur = 0
+			cur = clampi(cur + (-1 if Input.is_action_just_pressed("ui_left") else 1), 0, btns.size() - 1)
+			if btns[cur] != _pad_hi:
+				_pad_hi_set_row_col(btns, cur)
+				choice_moved = true
+	if not choice_moved:
+		# On the settings panel re-anchoring every frame would undo in-row (left/right) moves
+		# back to the saved value; re-anchor only when the caret actually changed rows. The
+		# other panels have one control per row, so re-anchoring is idempotent there.
+		if not _settings_open or _pad_fi != _pad_last_fi or _pad_hi == null:
+			_pad_hi_set(_pad_fi, rows)
+	_pad_last_fi = _pad_fi
+	if Input.is_action_just_pressed("ui_accept"):
+		if _pad_hi != null and is_instance_valid(_pad_hi):
+			_pad_hi.pressed.emit()
+	if journal.visible:
+		if Input.is_action_just_pressed("ui_down") and _journal_scroll != null:
+			_journal_scroll.scroll_vertical += 160
+		if Input.is_action_just_pressed("ui_up") and _journal_scroll != null:
+			_journal_scroll.scroll_vertical -= 160
+
+func _pad_unhi() -> void:
+	if _pad_hi != null and is_instance_valid(_pad_hi):
+		var back = _pad_hi.get_meta("pad_sb0")
+		if back is StyleBox:
+			_pad_hi.add_theme_stylebox_override("normal", back)
+	_pad_hi = null
+
+func _pad_hi_set_row_col(btns: Array, idx: int) -> void:
+	# Highlight one choice inside the current settings row without changing _pad_fi.
+	var b := btns[clampi(idx, 0, btns.size() - 1)] as Button
+	if b == _pad_hi:
+		return
+	if _pad_hi != null and is_instance_valid(_pad_hi):
+		var back = _pad_hi.get_meta("pad_sb0")
+		if back is StyleBox:
+			_pad_hi.add_theme_stylebox_override("normal", back)
+	if not b.has_meta("pad_sb0"):
+		b.set_meta("pad_sb0", b.get_theme_stylebox("normal"))
+	var hl := (b.get_theme_stylebox("normal") as StyleBoxFlat).duplicate() as StyleBoxFlat
+	hl.bg_color = Color(0.24, 0.36, 0.30, 0.95)
+	hl.set_border_width_all(3)
+	hl.border_color = Color(0.96, 0.82, 0.36, 0.95)
+	b.add_theme_stylebox_override("normal", hl)
+	_pad_hi = b
+
+func _padtest_step(delta: float) -> void:
+	if world == null or not world._padtest_on:
+		return
+	_pt_t += delta
+	var p = world.player
+	match world._pt_phase:
+		0:
+			world._pt_axis(1, 1.0)   # LS up, full deflection
+			world._pt_phase = 1
+			_pt_t = 0.0
+		1:
+			if _pt_t > 0.7:
+				var sp := Vector2(p.velocity.x, p.velocity.z).length()
+				print("PADTEST move=%d speed=%.2f" % [1 if sp > 1.0 else 0, sp])
+				world._pt_jb(JOY_BUTTON_X, true)   # X for run, stick stays up
+				world._pt_phase = 2
+				_pt_t = 0.0
+		2:
+			if _pt_t > 0.7:
+				print("PADTEST run=%d speed=%.2f" % [1 if p.running else 0,
+					Vector2(p.velocity.x, p.velocity.z).length()])
+				world._pt_axis(1, 0.0)
+				world._pt_jb(JOY_BUTTON_X, false)
+				world._pt_phase = 3
+				_pt_t = 0.0
+		3:
+			_pt_yaw0 = world.rig.get_yaw()
+			world._pt_axis(2, 1.0)      # RS right (axis 2)
+			world._pt_phase = 4
+			_pt_t = 0.0
+		4:
+			if _pt_t > 0.7:
+				var dyaw := absf(wrapf(world.rig.get_yaw() - _pt_yaw0, -PI, PI))
+				print("PADTEST look=%d dyaw=%.2f" % [1 if dyaw > 0.15 else 0, dyaw])
+				world._pt_axis(2, 0.0)
+				world._pt_phase = 5
+				_pt_t = 0.0
+		5:
+			world._pt_jb(JOY_BUTTON_A, true)
+			world._pt_phase = 6
+			_pt_t = 0.0
+		6:
+			world._pt_jb(JOY_BUTTON_A, false)
+			world._pt_phase = 7
+			_pt_t = 0.0
+		7:
+			if _pt_t > 0.05:
+				_pt_vy = maxf(_pt_vy, p.velocity.y)
+				if _pt_t > 0.35:
+					print("PADTEST jump=%d vy_peak=%.1f" % [1 if _pt_vy > 1.0 else 0, _pt_vy])
+					world._pt_phase = 8
+					_pt_t = 0.0
+		8:
+			var y_mapped := false
+			for e in InputMap.action_get_events("talk"):
+				if e is InputEventJoypadButton and (e as InputEventJoypadButton).button_index == JOY_BUTTON_Y:
+					y_mapped = true
+			print("PADTEST talk_mapped=%d" % (1 if y_mapped else 0))
+			world._pt_jb(JOY_BUTTON_LEFT_SHOULDER, true)   # journal
+			world._pt_phase = 9
+			_pt_t = 0.0
+		9:
+			world._pt_jb(JOY_BUTTON_LEFT_SHOULDER, false)
+			world._pt_phase = 10
+			_pt_t = 0.0
+		10:
+			if _pt_t > 0.3:
+				print("PADTEST journal_open=%d rows=%d" % [1 if journal.visible else 0,
+					_pad_nav_rows().size()])
+				world._pt_jb(JOY_BUTTON_DPAD_DOWN, true)
+				world._pt_phase = 11
+				_pt_t = 0.0
+		11:
+			world._pt_jb(JOY_BUTTON_DPAD_DOWN, false)
+			world._pt_phase = 12
+			_pt_t = 0.0
+		12:
+			if _pt_t > 0.3:
+				print("PADTEST journal_focus=%d hi=%s" % [1 if _pad_hi != null else 0,
+					"null" if _pad_hi == null else _pad_hi.text])
+				world._pt_jb(JOY_BUTTON_B, true)   # back
+				world._pt_phase = 13
+				_pt_t = 0.0
+		13:
+			world._pt_jb(JOY_BUTTON_B, false)
+			world._pt_phase = 14
+			_pt_t = 0.0
+		14:
+			if _pt_t > 0.3:
+				print("PADTEST back=%d closed_journal=%d" % [
+					1 if not journal.visible else 0, 1 if not journal.visible else 0])
+				world._pt_jb(JOY_BUTTON_RIGHT_SHOULDER, true)  # atlas
+				world._pt_phase = 15
+				_pt_t = 0.0
+		15:
+			world._pt_jb(JOY_BUTTON_RIGHT_SHOULDER, false)
+			world._pt_phase = 16
+			_pt_t = 0.0
+		16:
+			if _pt_t > 0.3:
+				var n := _pad_nav_rows().size()
+				print("PADTEST atlas_open=%d rows=%d focus=%d" % [
+					1 if fullmap.visible else 0, n, 1 if _pad_hi != null else 0])
+				world._pt_jb(JOY_BUTTON_A, true)   # accept the highlighted (CLOSE) row
+				world._pt_phase = 17
+				_pt_t = 0.0
+		17:
+			world._pt_jb(JOY_BUTTON_A, false)
+			world._pt_phase = 18
+			_pt_t = 0.0
+		18:
+			if _pt_t > 0.35:
+				print("PADTEST accept=%d closed_atlas=%d nojump_while_modal=%d" % [
+					1 if not fullmap.visible else 0, 1 if not fullmap.visible else 0,
+					1 if p.velocity.y < 1.0 else 0])
+				world._pt_jb(JOY_BUTTON_START, true)  # settings
+				world._pt_phase = 19
+				_pt_t = 0.0
+		19:
+			world._pt_jb(JOY_BUTTON_START, false)
+			world._pt_phase = 20
+			_pt_t = 0.0
+		20:
+			if _pt_t > 0.3:
+				print("PADTEST settings_open=%d rows=%d" % [
+					1 if _settings_open else 0, _pad_nav_rows().size()])
+				world._pt_jb(JOY_BUTTON_DPAD_RIGHT, true)
+				world._pt_phase = 21
+				_pt_t = 0.0
+		21:
+			world._pt_jb(JOY_BUTTON_DPAD_RIGHT, false)
+			world._pt_phase = 22
+			_pt_t = 0.0
+		22:
+			world._pt_jb(JOY_BUTTON_DPAD_RIGHT, true)
+			world._pt_phase = 23
+			_pt_t = 0.0
+		23:
+			world._pt_jb(JOY_BUTTON_DPAD_RIGHT, false)
+			world._pt_phase = 24
+			_pt_t = 0.0
+		24:
+			if _pt_t > 0.2:
+				world._pt_jb(JOY_BUTTON_A, true)    # accept LARGE on the Text-size row
+				world._pt_phase = 25
+				_pt_t = 0.0
+		25:
+			world._pt_jb(JOY_BUTTON_A, false)
+			world._pt_phase = 26
+			_pt_t = 0.0
+		26:
+			if _pt_t > 0.3:
+				var v = SaveService.setting("text")
+				print("PADTEST nav_settings=%d applied=%.2f" % [
+					1 if (v is float and absf(v - 1.18) < 0.001) else 0,
+					v if v is float else -1.0])
+				world._pt_jb(JOY_BUTTON_B, true)    # back out of settings
+				world._pt_phase = 27
+				_pt_t = 0.0
+		27:
+			world._pt_jb(JOY_BUTTON_B, false)
+			world._pt_phase = 28
+			_pt_t = 0.0
+		28:
+			if _pt_t > 0.3:
+				print("PADTEST settings_close=%d" % (1 if not _settings_open else 0))
+				print("PADTEST done")
+				world._padtest_on = false

@@ -1383,8 +1383,9 @@ framing, and no claim about the floor rests on it.
 Under way from 25 Nov under the round-3 owner decision. **Row 1 (two-finger camera-while-walking and
 button taps) is PASS and shipped default**, and **row 2 (coyote 0.10 s, stick deadzone 0.12 with
 rescale, run threshold 0.75) is PASS and shipped default** - both measured, priced free, post-flip
-regression green. Next: row 3 (c) the gamepad through InputMap - move, camera, jump/glide, talk, run,
-journal, atlas, settings, back - with focus navigation in every menu. What also exists is a verified
+regression green. **Row 3 (gamepad through InputMap + focus nav in every menu) is PASS and
+shipped default** - 13/13 `--padtest` assertions on the tablet, priced free, mapping table in
+`docs/STATUS.md`. Next: row 4 (d) controller glyph switching. What also exists is a verified
 input map, from before the work started:
 the input path, every touch target's real on-panel size, and the absence of any gamepad code were
 read out of `ui_layer.gd` / `player.gd` / `camera_rig.gd` / `project.godot`, and one number in the
@@ -1503,6 +1504,41 @@ because the armed arm still printed `jumped=0`, which it must not.
   vector-gate); output rescales `(l-0.12)/0.88` so a full-edge push is still exactly full speed.
 - Battery 42% -> 40%; save invariant held through 4 feeltest runs and the 2-run attribution
   (md5 unchanged from the goal reference).
+
+**Row 3 close: PASS, shipped default on 25 Nov** (gamepad move/camera/jump-glide/talk/run/journal/
+atlas/settings/back through InputMap, with focus navigation in every menu).
+- **Mapping** is registered at RUNTIME (`world._register_pad_maps()`), not baked into
+  `project.godot`, precisely so `--nopad` can arm the key/touch-only build back for attribution.
+  LS=move (joins the existing `move_*` actions), RS=look (new `look_*` actions, 2.3 rad/s),
+  A=jump (hold=glide, the same `jump_held` path as touch), X=run, Y=talk (also `E`),
+  LB=journal (also `J`), RB=atlas (also `Tab`), Start=settings, B=back (joins `ui_cancel`),
+  dpad+AB join `ui_up/down/left/right/accept`. Indices were PROBED, not assumed: the first two
+  drafts used `JOY_BUTTON_L1` (does not exist) and L1=7 (wrong; it is 9/10, LEFT/RIGHT_SHOULDER)
+  and both died at `validate.sh` - the AGENTS rule caught it twice in one session.
+- **Focus navigation** is a manual caret (`ui_layer._pad_nav`): every HUD button is `FOCUS_NONE`
+  by design (click-focus rings must never appear for touch) and that mode refuses programmatic
+  focus too, so the caret moves a stylebox itself. Settings rows are segmented pickers: the caret
+  anchors on the CURRENT value, dpad left/right moves between choices, A applies exactly the way
+  a finger press did (`pressed.emit()` into the untouched handlers); up/down move rows; journal
+  prose scrolls; B closes innermost-first; `player.ui_modal` makes A never jump while a panel or
+  dialogue is open. Two real bugs were caught by the harness before ship: a per-frame re-anchor
+  that fought in-row moves (settings showed `applied=0.88/1.00` instead of the moved-to value),
+  and a `find_children` search that silently found nothing because Godot 4 defaults
+  `exact_match=true` - the close buttons are now registered as explicit members.
+- **Measured** with `--padtest` (in-engine `Input.parse_input_event` of real `InputEventJoypad*`
+  events through InputMap, physics-clock scenario, one line per assertion): 13/13 on desktop
+  headless AND 13/13 on the tablet (`docs/evidence/polish/pad/`), including
+  `nojump_while_modal=1` (A in a panel does not jump) and `nav_settings=1 applied=1.18`
+  (dpad-navigation actually changed Text size to LARGE in the lane save).
+  Back-arm self-verifies (`nopad-back.log`: `AB pad=0`, harness gated off, no pad maps).
+  Honest limit: `Input.parse_input_event` bypasses OS pad pairing, so this proves InputMap +
+  handlers + UI, not physical pad discovery on Android (no pad on hand); glyph switching and a
+  real pairing walk remain row 4 / owner spot-check.
+- **Priced free** (`docs/evidence/polish/padab/ab/attribution.tsv`): base vs `--nopad` rows
+  byte-identical (fps 60/59, draw 187/188, prim 159706/164300, vram 212.7, n=38) - polling an
+  unmoved stick is nothing. `prim_ab.sh`: new `pad` (dies, shipped) and `nopad` arms.
+- Battery: 43% -> 56% (owner charged the tablet mid-session); save invariant held through both
+  padtest runs and the 2-run attribution (md5 unchanged from the goal reference).
 
 *Observation, 25 Nov 00:45 (mid-turn, unexplained by this session): commit `32e21e2` landed the root
 `AGENTS.md` that round-2 item 6 had deliberately left untracked. Same repo identity as every other

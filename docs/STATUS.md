@@ -106,6 +106,30 @@ summaries near the top describe the pass they were written in.
 **Core loop on the tablet (Lenovo Idea Tab Pro, serial TABLET_SERIAL), all still green:**
 - Floating touch joystick (left half) + camera drag (right half) + JUMP + JOURNAL + ATLAS + SET.
 - Walk/run/jump, camera-relative movement, camera with wall pullback and calm auto-leveling.
+- **Gamepad mapping (Phase 3 row 3, shipped default; `--nopad` arms the key/touch-only build
+  back).** Registered at runtime by `world._register_pad_maps()`; every row below is exercised
+  on-device by `--padtest` (`scripts/padtest_run.sh`), indices are the Godot 4 unified mapping
+  probed against this engine build (A/B/X/Y=0/1/2/3, BACK=4, START=6, L1=9, R1=10, dpad 11-14).
+
+  | Action | Touch | Keyboard | Gamepad |
+  | --- | --- | --- | --- |
+  | Move | left-half stick | WASD | left stick |
+  | Look | right-half drag | mouse drag | right stick (2.3 rad/s full) |
+  | Jump / glide | JUMP | Space | A (hold off-ground = glide) |
+  | Run | stick past 0.75 | Shift, or stick past 0.75 | hold X, or stick past 0.75 |
+  | Talk / dialogue next | TALK / NEXT buttons | E | Y |
+  | Journal | JOURNAL | J | LB (L1) |
+  | Atlas | ATLAS | Tab | RB (R1) |
+  | Settings | SET | - | Start |
+  | Close / back | CLOSE buttons | Esc | B |
+  | Menu focus | direct tap | arrow keys | dpad (row up/down; on settings rows left/right picks the value) |
+  | Accept | direct tap | Enter | A |
+
+  Focus is a manual caret (`ui_layer._pad_nav`), because every HUD button is `FOCUS_NONE` by
+  design (no click-focus rings for touch) and that mode refuses even programmatic focus; the
+  highlight is a stylebox moved by the caret. While any panel or dialogue is open, A is accept
+  and never a jump (`player.ui_modal`). B closes innermost-first (settings > atlas > journal);
+  a dialogue is advanced by Y and cannot be backed out mid-line.
 - 61 hand-named discoveries across Places / Views / Curios / Creatures in three regions; crystals
   and light shafts mark them, rabbits wander and are discovered by proximity. The journal and the
   atlas are organised region first, and each region names itself and its own progress.

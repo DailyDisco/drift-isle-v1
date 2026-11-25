@@ -27,6 +27,7 @@ const WADE_DEPTH := 0.85       # water deeper than this over your head stops a w
 
 var ui_move := Vector2.ZERO      # from the touch joystick, camera space
 var ui_jump := false
+var ui_modal := false  # a panel/dialog is open: pad A is accept there, never a jump
 # Phase 3 row 2 (POLISH-BRIEF: "coyote ~0.10 s; radial deadzone ~0.12 with rescale; run reachable
 # without a full-edge push"). Armed with --feel; every number below is what --feeltest measures.
 var feel := false
@@ -165,8 +166,9 @@ func _physics_process(delta: float) -> void:
 	elif velocity.y < 0.0 and not climbing:
 		velocity.y = -0.6
 
-	var jump_held := Input.is_action_pressed("jump") or ui_jump
-	var jump_press := Input.is_action_just_pressed("jump") or (ui_jump and not _jump_prev)
+	var jump_held := (Input.is_action_pressed("jump") and not ui_modal) or ui_jump
+	var jump_press := (Input.is_action_just_pressed("jump") and not ui_modal) \
+		or (ui_jump and not _jump_prev)
 	_jump_prev = ui_jump
 	if jump_press:
 		_jump_buffer = 0.15

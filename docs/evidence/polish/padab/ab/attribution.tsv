@@ -1,0 +1,4 @@
+# Frame-budget attribution (TABLET_SERIAL, commit 7ee4639-dirty, hour pinned 12.00, route demo, 90s per run, medians of the engine PERF line, one system hidden per run)
+config	flags	fps_med	fps_min	draw_med	draw_max	prim_med	prim_max	vram_med	samples
+base	-	60	59	187	188	159706	164300	212.7	38
+nopad	--nopad	60	59	187	188	159706	164300	212.7	38

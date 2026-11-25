@@ -1,0 +1,24 @@
+11-25 03:07:10.045 30992 31031 I godot   : DEVARGS ["--fresh", "--lane", "pt", "--padtest", "--nopad"]
+11-25 03:07:10.045 30992 31031 I godot   : DEVARGS ["--fresh", "--lane", "pt", "--padtest", "--nopad"]
+11-25 03:07:10.045 30992 31031 I godot   : DEVARGS ["--fresh", "--lane", "pt", "--padtest", "--nopad"]
+11-25 03:07:10.045 30992 31031 I godot   : DEVARGS ["--fresh", "--lane", "pt", "--padtest", "--nopad"]
+11-25 03:07:10.045 30992 31031 I godot   : DEVARGS ["--fresh", "--lane", "pt", "--padtest", "--nopad"]
+11-25 03:07:10.045 30992 31031 I godot   : DEVARGS ["--fresh", "--lane", "pt", "--padtest", "--nopad"]
+11-25 03:07:12.282 30992 31031 I godot   : DEVARGS ["--fresh", "--lane", "pt", "--padtest", "--nopad"]
+11-25 03:07:12.282 30992 31031 I godot   : AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-25 03:07:12.282 30992 31031 I godot   : AB pad=0 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-25 03:07:12.282 30992 31031 I godot   : DEVARGS ["--fresh", "--lane", "pt", "--padtest", "--nopad"]
+11-25 03:07:12.293 30992 31031 I godot   : AB hudpass=1 controls=9
+11-25 03:07:12.296 30992 31031 I godot   : DEVARGS ["--fresh", "--lane", "pt", "--padtest", "--nopad"]
+11-25 03:07:12.296 30992 31031 I godot   : SAVE lane=pt
+11-25 03:07:15.260 30992 31031 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-25 03:07:19.656 30992 31031 I godot   : PERF fps=61 draw=95 prim=129474 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 03:07:21.673 30992 31031 I godot   : PERF fps=60 draw=94 prim=124854 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 03:07:23.693 30992 31031 I godot   : PERF fps=60 draw=94 prim=124854 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 03:07:25.706 30992 31031 I godot   : PERF fps=60 draw=94 prim=124842 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 03:07:27.723 30992 31031 I godot   : PERF fps=60 draw=94 prim=124842 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 03:07:29.739 30992 31031 I godot   : PERF fps=60 draw=94 prim=124842 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 03:07:31.758 30992 31031 I godot   : PERF fps=60 draw=94 prim=124842 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 03:07:33.773 30992 31031 I godot   : PERF fps=60 draw=94 prim=124770 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 03:07:35.791 30992 31031 I godot   : PERF fps=60 draw=92 prim=124566 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-25 03:07:37.807 30992 31031 I godot   : PERF fps=60 draw=92 prim=124554 vram=139.4 found=0 pos=104,2,88 stam=100 climb=0 glide=0
