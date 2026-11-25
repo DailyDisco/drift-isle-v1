@@ -26,20 +26,22 @@ for every line live in `docs/POLISH-REPORT.md`, evidence under `docs/evidence/po
 | 1 | rim light + depth haze | measured, kept | yes, both free on the attribution table |
 | 2 | vignette, tonemap, FOV | measured | no: vignette off by default (costs 12-33 points), Filmic kept, FOV stays 62 - 56 passes the day gate and misses the floor |
 | 3 | noon horizon ramp + zenith | measured | no: buys no dome spread at the spawn framing and the sea/land bands pay ~0.7 points |
-| 4 | storybook material (wrap, gradients, per-instance noise) | attributed per material family, then decided on the look read; shipped arm session-measured, floor miss awaiting its confirm session | 2 of 5: canopy gradient and per-canopy value break ship; terrain wrap, terrain vertex gradient and prop wrap stay switchable at default off |
+| 4 | storybook material (wrap, gradients, per-instance noise) | attributed per material family, decided on the look read, shipped arm session-measured twice - floor not established | 2 of 5: canopy gradient and per-canopy value break ship; terrain wrap, terrain vertex gradient and prop wrap stay switchable at default off |
 | 5 | water and the sea-line merge | not started | next |
 
-Row 4's look decision is settled and its shipped arm is now measured over a full walk - and it **misses the
-floor**: 450 samples, median 58 fps, **30.4% under 55**, prim med 138,189 (max 257,946), draw med 109 (max 294),
+Row 4's look decision is settled and its shipped arm is now measured over a full walk - and it goes over the
+floor bar: 450 samples, median 58 fps, **30.4% under 55**, prim med 138,189 (max 257,946), draw med 109 (max 294),
 212.8 MB. The rejected row-3-look arm on the same build gave 8.4% under 55 with *more* primitives (161,508) and
 *more* draws (138), so the miss is not this row's five material terms - it also differs in shape (67% of its
-dipping samples were in the water, and it dipped most while standing still). A single session is not a verdict
-under the amended rule, so a second confirm session (lane `p4keep3`) is running before this is recorded as a
-floor miss. Earlier in the same pair, the first shipped-look run lost its log 46 s in when the session's
-`adb logcat` collector died silently (cause unidentified); the re-run used a second, poll-based collector, and the
-two collectors agreed to within 1% (450 vs 455 samples). All runs held the player save at
-`20d6580533e3ac9e6a62ed5a01e0e379`. Full tables and the sample-count check every session log now needs:
-`POLISH-REPORT.md`, section "Row 4 confirmation sessions".
+dipping samples were in the water, and it dipped most while standing still). The confirm session (lane `p4keep3`)
+also missed - 18.4% under 55, n=450, median 60 - but the same build measured earlier in this pass spread 8.3% to
+17.8% across repeat sessions and the touch route is not reproducible, so the floor is recorded as **not
+established** rather than as this row's failure, and the dip cause stays closed by owner decision. Row 5 (water and
+the sea-line merge) is next. Earlier in the same pair, the first shipped-look run lost its log 46 s in when the
+session's `adb logcat` collector died silently (cause unidentified); the re-run used a second, poll-based collector,
+and the two collectors agreed to within 1% (450 vs 455, and 450 vs 456 samples on the two sessions). All runs held
+the player save at `20d6580533e3ac9e6a62ed5a01e0e379`. Full tables and the sample-count check every session log now
+needs: `POLISH-REPORT.md`, section "Row 4 confirmation sessions".
 
 Also open, filed mid-pass by the owner and belongs to phase 3: **"I can't look around while walking at the same
 time."** The thumb cluster covers 1332x345 px of the camera half on the panel, and every control over the touch

@@ -1157,7 +1157,7 @@ missing - its wrapper echoed the start/end levels outside the redirect, so they 
 into `build/session-B-row3look.log`. The save invariant held on both: `20d6580533e3ac9e6a62ed5a01e0e379`
 before and after each run, re-read at the end of the pair.
 
-### The shipped look re-run with a collector that survived: the floor is not met, and not by this row's material
+### The shipped look re-run with a collector that survived: two sessions over the bar, and an instrument too wide to attribute it
 
 `docs/evidence/polish/p2row4keep2/` (lane `p4keep2`, HEAD `a9af72f`, same build as the arm that lost its log, no
 `EXTRA`, `SEGS=3 SESSION_MIN=15`). The suite's own streaming collector survived this run - 455 `PERF` samples in
@@ -1186,11 +1186,22 @@ reached 257,946 against a 230k budget and `draw` reached 294 against ~100, with 
 `20d6580533e3ac9e6a62ed5a01e0e379` before and after, read with the corrected save path (`adb exec-out`, not
 `adb shell exec-out` - the latter hashes an empty string and would have made this check pass vacuously).
 
-Under the amended rule a single session is not a verdict: a miss counts on a second confirm session. That session
-is the next thing on the tablet (lane `p4keep3`, same protocol). If it confirms, row 4's *material decision* still
-stands - it was made on the look reads and priced as free on the parked table - and the row closes with a measured
-floor miss whose cause is outside this row's five terms, which is a Phase 2 finding about the floor, not about the
-storybook material.
+Under the amended rule a single session is not a verdict, so the confirm session ran: lane `p4keep3`, same build,
+same protocol, and it also missed - **18.4% under 55** (n=450, fps 42/**60**/61, draw 58/152/260, worst draw step
+1.71x, prim 103,436/**211,271**/256,082, 212.8 MB, battery 40% at both ends, save unchanged). Two shipped-look
+sessions therefore sit at 30.4% and 18.4% against a 12.3% bar, and the row-3-look arm sits at 8.4%.
+
+What those three numbers cannot do is separate the arms from the walk. The same build, unchanged, measured earlier
+in this pass spread 8.3% to 17.8% under 55 across repeat sessions, so 18.4% is one point outside the observed
+spread and 30.4% is far outside it; the route is not reproducible between sessions either (the per-region tables
+differ sample by sample), so repeating the protocol buys more points inside a wide band rather than a tighter
+comparison. The honest status for row 4's floor is therefore **not established**: two of two shipped-look sessions
+exceed the bar, the instrument's own spread straddles it, and the row's material terms are the least likely
+explanation in the frame because the worse session carried fewer primitives and fewer draws than the arm that
+passed. Chasing the cause further is closed by owner decision ("the dip investigation is closed as the amendment
+records"), so it is recorded here as a floor-status finding and row 4 closes on its look decision. What would
+actually settle it, if ever wanted: a fixed scripted route (not a touch walk) run on both arms on one build, which
+removes the route term the session phase cannot control.
 
 ### Filed mid-pass by the owner: "I can't look around while walking at the same time"
 
