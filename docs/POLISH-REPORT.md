@@ -1489,8 +1489,11 @@ so this table cannot price their GPU cost either. What it does say: no geometry,
 integer-frame-rate movement, and no shader compile error on the Mali driver in any arm
 (`grep -c 'COMPILE ERROR|shader error|GL_INVALID'` = 0 in all five per-arm logs).
 
-**The sea-line is gone, and it was the box clamp.** Row-profile numbers on half-scale greys, same
-window (cols 300-1170), median row step ~0.30 everywhere:
+**The sea-line is gone, and it was the box clamp.** Two after-passes, one framing, one switch set
+each: `p2row5after-seamerge/` (`--seamerge` alone, so the line can be attributed to one term) and
+`p2row5after/` (all three, `zoom/seam_zoom.png` and `zoom/foam_zoom.png` cut at the same geometry as
+the shipped crops). Row-profile numbers on half-scale greys, same window (cols 300-1170), median row
+step ~0.30 everywhere:
 
 | frame | strongest step in the water band | ratio to median |
 | --- | --- | --- |
@@ -1537,3 +1540,54 @@ work" but "where are those 984 vertices, and why is the cove the camera stands i
 `h < 1.15` covers 4380 of 42384 calls, which may simply be the wrong window for this island's shore.
 Do not widen the window until the position is known - that is how the last threshold got guessed.
 `./scripts/validate.sh` after the counters: exit 0, `VALIDATE OK`.
+
+### Row 5 close: the sea-line ships, and the wet sand has nowhere to go (24 Nov, evening)
+
+**Shipped.** `seam_k` is now 1.0 in the water shader's defaults, so the unflagged build carries the
+merged sea-line. `--noseamerge` is the A/B arm back to the authored snap and prints the value read out
+of the material; `scripts/prim_ab.sh` knows it. Verified from the device on the **unflagged** build
+(`p2row5shipped/`, zero row-5 AB lines in its logcat, `player save md5 unchanged: yes`):
+
+```
+image      strongest row step in the water band        near-water axis energy |dx| |dy|
+before    y=234 step=2.46 (median 0.29, ratio 8.4x)   |dx|=0.08 |dy|=0.39   next spikes y=235:2.1 300:1.2
+seamerge  y=300 step=1.18 (median 0.31, ratio 3.8x)   |dx|=0.08 |dy|=0.39   next spikes y=231:0.9 256:0.8
+all3      y=300 step=1.21 (median 0.31, ratio 3.9x)   |dx|=0.11 |dy|=0.39   next spikes y=231:0.9 256:0.8
+ship      y=300 step=1.18 (median 0.31, ratio 3.8x)   |dx|=0.08 |dy|=0.39   next spikes y=231:0.9 256:0.8
+```
+
+`ship` equals `seamerge` to two decimals: the shipped path is the measured path, not a claim about it.
+The residual y=300 3.8x edge exists in the authored frame too (`before` next spike y=300:1.2), so it is
+not this change's residue. `p2row5bold-wetflat/` is the probe below, on a different camera; its row-step
+numbers are not comparable to this table.
+
+**The wet sand cannot be authored where I put it.** Three numbers, in order:
+
+1. The retuned band (tints `h < 1.9`, gate `s < 0.30`, measured against the shore's own 0.08 m step)
+   paints 2,310 of 42,384 terrain vertices, and a camera parked on the beach has a tinted vertex 0 m
+   away at `(-59, 1.4, 124)`, colour `(0.77, 0.73, 0.51)` against dry sand `(0.90, 0.82, 0.60)`.
+2. That matched pair moved the ground under the camera by **0.19 grey levels** on average, with
+   **0 of 12,985** 6x6 blocks over 2, while the animated sea in the same pair differed by up to 61.
+   Invisible.
+3. So I forced it. `--wetbold` sets the band to full weight, dropping albedo 0.90 to 0.44 - a 52% cut.
+   The ground under the camera then moved **1.11** levels on average (2,195/12,985 blocks over 2, max 9)
+   and the mid shore band **2.58** (max 18). The band's mean colour over 1840x460 px went `#D9DDB2` to
+   `#D8DCB1`: **one grey level for a 52% albedo cut.**
+
+So the mechanism is alive and has essentially no headroom: at this exposure the terrain's vertex colours
+are about two grey levels from blowing out, which is why a plausible wet tint was invisible and why
+turning it up to a scream still is not a band. The water sheet moves the same pixels by up to 61, so the
+wet sand belongs in the water shader (a thin dark ring whose alpha follows depth), not in the terrain
+bake. `--wetband` stays default-off and is now known to be *real but invisible*, not broken. That is the
+answer row 5 needed, and it changes where the next attempt goes.
+
+**Still open in row 5, neither of them silently closed:** the foam lattice is measured but not shipped
+(`foam_k` 0.0) because the screen-space dither removed the lattice and left the foam broken rather than
+continuous - one artefact traded for another, which is the owner's eye's call, and the alternative
+(a foam line that is both organic and continuous) is its own row. And the wet sand, per the three
+numbers above, needs the water-shader ring. `verify_adhoc.sh` has still not been re-run since the row-4
+material and `ui_layer.gd` edits.
+
+Gates for this pass: `./scripts/validate.sh` exit 0 `VALIDATE OK`, `scripts/tools_selftest.py` 23/23,
+`./scripts/build_android.sh` exit 0 `BUILD OK`, four device runs plus one headless batch, save md5
+`20d6580533e3ac9e6a62ed5a01e0e379` unchanged on every run, no mp4 staged.

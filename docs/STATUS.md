@@ -640,3 +640,29 @@ table above is from the same worktree plus boot-time argument scaffolding, docum
 `files/save.json` while the player lane writes `files/save_player.json`, so its `pm clear` step is a
 hazard to a real profile and needs fixing first. Also untouched by request: night sun and moon
 behaviour.
+
+
+## 2026-11-24 evening - phase 2 row 5: one look fix shipped, one mechanism measured dead
+
+- **Shipped:** the sea-line merge. `seam_k` defaults to 1.0 in the water shader, so the unflagged build
+  carries it; `--noseamerge` (arm in `scripts/prim_ab.sh`) A/Bs back to the authored snap. Proved on the
+  tablet from a run with **no** row-5 flags: the y=234 row step falls from 2.46 (8.4x the frame median)
+  to the frame's ordinary 1.18 (3.8x), matching the `--seamerge` capture to two decimals. Evidence
+  `docs/evidence/polish/p2row5shipped/`.
+- **Measured dead:** wet sand in the terrain's vertex colours. The band paints 2,310 of 42,384 vertices
+  with one tinted vertex 0 m from a camera parked on the beach, and the ground under that camera moves
+  0.19 grey levels. Forced to full weight (`--wetbold`, albedo 0.90 -> 0.44) it moves 1.11 near and 2.58
+  mid-frame, and the near band's mean colour changes by one grey level. The vertex-colour path has about
+  two grey levels of headroom at this exposure, so no authored band there can read; the next attempt
+  belongs in the water shader, where the same pixels already move by up to 61. Evidence
+  `p2row5wet-wetflat/`, `p2row5ctl-wetflat/`, `p2row5bold-wetflat/`, `p2row5wetband2/`.
+- **Measured, not shipped, owner's eye:** `foam_k` (the shoreline lattice). It removes the lattice and
+  leaves the foam line broken instead of continuous. Default stays 0.0.
+- **Gates:** `./scripts/validate.sh` exit 0 `VALIDATE OK`; `scripts/tools_selftest.py` 23/23;
+  `./scripts/build_android.sh` exit 0 `BUILD OK`; five device runs this pass, save md5
+  `20d6580533e3ac9e6a62ed5a01e0e379` unchanged on each, `dev_args` cleared, no mp4 staged.
+- **Blocked prerequisite, not a skipped chore:** the amended acceptance asks for `verify_adhoc.sh` EXIT 0,
+  but this file already records (above) that its rescue backs up `files/save.json` while the player lane
+  writes `files/save_player.json`, so its `pm clear` step is a live hazard to a real profile and "needs
+  fixing first". Fixing the harness is a row of its own; running it as-is to satisfy a checkbox is not
+  something I will do to the owner's save.

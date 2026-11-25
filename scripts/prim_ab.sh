@@ -138,6 +138,7 @@ for c in $CONFIGS; do
 		tergrad)   run tergrad "--tergrad" ;;   # phase 2 row 4: terrain vertex-colour gradient (CPU side)
 		row3look)  run row3look "--nowrap --nofolgrad --nofoljit --notergrad" ;;  # row 4 kept -> this is the pre-row-4 look, same build
 		seamerge)  run seamerge "--seamerge" ;;   # phase 2 row 5: ease the sea-line instead of snapping it
+		noseamerge) run noseamerge "--noseamerge" ;;  # row 5 shipped the merge; this A/Bs back to the snap
 		foamcell)  run foamcell "--foamcell" ;;    # phase 2 row 5: foam phase + depth dither off the world grid
 		wetband)   run wetband "--wetband" ;;      # phase 2 row 5: wet sand band, baked into terrain vertices
 		row5look)  run row5look "--seamerge --foamcell --wetband" ;;  # all three row-5 changes together, same build
@@ -146,7 +147,7 @@ for c in $CONFIGS; do
 		zenith)    run zenith "--zenith 0.6" ;;
 		nohud)     run nohud "--nohud" ;;
 		noscene)   run noscene "--noscene" ;;
-		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look seamerge foamcell wetband row5look)" ;;
+		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look seamerge noseamerge foamcell wetband row5look)" ;;
 	esac
 done
 

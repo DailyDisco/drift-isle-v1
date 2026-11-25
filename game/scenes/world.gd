@@ -61,9 +61,11 @@ shader_type spatial;
 render_mode blend_mix, cull_back;
 uniform float t = 0.0;
 uniform float day_k = 1.0;
-// Phase 2 row 5, both default-off: 0.0 leaves the authored build exactly as row 3 shipped it.
-// seam_k merges the sea-line, foam_k takes the shoreline checkerboard off the world grid.
-uniform float seam_k = 0.0;
+// Phase 2 row 5: seam_k and foam_k. foam_k is 0.0, which leaves the authored build exactly as row 3
+// seam_k merges the sea-line and SHIPS ON since row 5 (the authored snap drew a straight line across
+// the horizon at the Lantern Cove park); foam_k takes the shoreline checkerboard off the world grid and
+// is still experimental, defaulting off. --noseamerge / --foamcell are the A/B arms.
+uniform float seam_k = 1.0;
 uniform float foam_k = 0.0;
 uniform sampler2D hmap : filter_linear;
 uniform vec3 shallow = vec3(0.22, 0.62, 0.58);
@@ -502,7 +504,7 @@ func _ready() -> void:
 		# after-build switch could not undo them.
 		ter_grad = false
 		print("AB notergrad")
-	if _dev_args().has("--wetband"):
+	if _dev_args().has("--wetband") or _dev_args().has("--wetbold"):
 		# Row 5's wet sand: same early read as --tergrad, because the shore colour is baked into
 		# vertices while the terrain builds. The arithmetic weight printed 0.99 while the sand stayed
 		# dry, so it is not proof: this run also reports the height and slope the park it was cropped
@@ -523,6 +525,19 @@ func _ready() -> void:
 	if _dev_args().has("--nowetband"):
 		wet_band = false
 		print("AB nowetband wet_k=0.00 (the shipped shore, dry sand to the waterline)")
+	if _dev_args().has("--wetbold"):
+		# A probe, not a look. Two matched captures at the same park - camera standing on the tinted
+		# vertex itself - moved the ground under the camera by 0.19 grey levels on average, with zero
+		# 6x6 blocks over 2, while the animated sea in the same pair differed by up to 61. So either
+		# the tint is too timid to survive the exposure (the sand renders at 86-93% pixel value, well
+		# up the tone-map shoulder, and the authored target only takes albedo 0.90 to 0.77), or the
+		# vertex colour is not reaching the screen at all. This arm forces the band to full weight on
+		# full weight on the authored target - albedo 0.90 straight down to 0.44, roughly half dry sand.
+		# If the pixels still do not move, the mechanism is dead and the wet sand has to be drawn by
+		# something other than the terrain's vertex colours, and that answer is worth one launch.
+		wet_bold = true
+		wet_band = true
+		print("AB wetbold band forced to wet=1.0, albedo 0.90 -> 0.44 (mechanism probe, not a look)")
 	_rng.seed = Island.SEED
 	Atlas.ensure()
 	# The map's tables: the forgotten survey stake in the isle plus that region's survey posts.
@@ -796,9 +811,18 @@ func _ready() -> void:
 		water_node.visible = false
 		water_far_mat.render_priority = -50
 		print("AB wateroff")
+	if ua.has("--noseamerge") and water_mat != null:
+		# The sea-line merge is the shipped path now (row 5): --seamerge was measured on the Lantern
+		# Cove crop, where the authored snap left a 2.46 grey-level step across one row, 8.4x the
+		# frame's typical row step, and the eye agreed the frame had a crisp straight boundary there
+		# that the merged build does not. Cost moved nothing: five arms, one APK, 60 s each, every
+		# counter identical (60 59 43 43 84476 84476 219.2). This arm exists so the next session can
+		# A/B the shipped look back to the old one, and prints the value read out of the material.
+		water_mat.set_shader_parameter("seam_k", 0.0)
+		print("AB noseamerge seam_k=%s (the pre-row-5 authored snap restored)"
+				% str(water_mat.get_shader_parameter("seam_k")))
 	if ua.has("--seamerge") and water_mat != null:
-		# Row 5: merge the sea-line. Print the value read back out of the material, not the one handed
-		# in, so a switch that silently fails to reach the shader cannot be billed as measured.
+		# Kept so the old attribution arms still mean what they say; it is now the default.
 		water_mat.set_shader_parameter("seam_k", 1.0)
 		print("AB seamerge seam_k=%s (depth eases over ~90 m past the 340 m box instead of snapping -8 m)"
 				% str(water_mat.get_shader_parameter("seam_k")))
@@ -1058,6 +1082,7 @@ var wet_col := Color(1, 1, 1)          # the colour that vertex was given, after
 var wet_mesh := 0            # shore colour calls made by the terrain mesh build
 var wet_mesh_tinted := 0     # ... of those, the ones actually tinted: this is the visible number
 var wet_in_build := false    # set only around _build_terrain(), to separate mesh from map pixels
+var wet_bold := false        # --wetbold: forces the band to full weight, to test if it reaches the screen
 
 
 func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color:
@@ -1105,6 +1130,8 @@ func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color
 						wet_nearest = d
 						wet_at = Vector3(x, h, z)
 						wet_col = c.lerp(Color(0.44, 0.40, 0.33), wet * 0.62)
+		if wet_bold and wet > 0.05:
+			wet = 1.0
 		c = c.lerp(Color(0.44, 0.40, 0.33), wet * 0.62)
 	# Mottling, at the specified 0.10 of peak darkening. The intent was already written here; the
 	# original 0.055 was too small to survive the filmic curve, so a wide meadow rendered as one flat
