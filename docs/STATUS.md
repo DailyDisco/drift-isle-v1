@@ -27,7 +27,7 @@ for every line live in `docs/POLISH-REPORT.md`, evidence under `docs/evidence/po
 | 2 | vignette, tonemap, FOV | measured | no: vignette off by default (costs 12-33 points), Filmic kept, FOV stays 62 - 56 passes the day gate and misses the floor |
 | 3 | noon horizon ramp + zenith | measured | no: buys no dome spread at the spawn framing and the sea/land bands pay ~0.7 points |
 | 4 | storybook material (wrap, gradients, per-instance noise) | attributed per material family, decided on the look read, shipped arm session-measured twice - floor not established | 2 of 5: canopy gradient and per-canopy value break ship; terrain wrap, terrain vertex gradient and prop wrap stay switchable at default off |
-| 5 | water and the sea-line merge | not started | next |
+| 5 | water and the sea-line merge | inventory done from the code (wet sand missing entirely; seam untested; checkerboard mitigations present but unproven); parked cost measured: water is 8,450 prim and 1 draw, 0 fps at rest | crops, then wet sand + merge as default-off switches |
 
 Row 4's look decision is settled and its shipped arm is now measured over a full walk - and it goes over the
 floor bar: 450 samples, median 58 fps, **30.4% under 55**, prim med 138,189 (max 257,946), draw med 109 (max 294),

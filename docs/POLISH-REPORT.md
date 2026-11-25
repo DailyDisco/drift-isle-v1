@@ -1259,6 +1259,62 @@ lifted, the launch is fresh on a disposable lane with the log cleared first, and
 even when the input looks healthy. What it has **not** yet done is run on the tablet, so the defect's cause is
 still an argument and the candidate fix is still unproven.
 
+## Phase 2 row 5: water and the sea-line merge - inventory before any pricing
+
+`docs/POLISH-BRIEF.md:89` sets the acceptance for finding 6: "depth gradient, shoreline foam, wet sand, glints,
+no near/far seam, and the lake-shallows checkerboard gone, proven with a zoomed crop before and after." The work
+order's rule for a new row is attribution before session pricing, so the row opens with what the water actually
+is today, read off the code, and one parked run that bills it.
+
+**What ships, and where.** Two sheets, not one. The near sheet is `WATER_SHADER` (`world.gd:59-117`) on a
+2400x2400 `PlaneMesh` at 64x64 subdivision - about 37 m per quad, built at `world.gd:1104-1120` - transparent
+(`ALPHA = mix(0.52, 0.92, ...)`, `world.gd:114`), casting no shadow, and reading depth from an 8-bit height map
+built once at boot (`_make_height_texture()`, `world.gd:1076-1085`, 256^2 over the island). The far sheet is
+`WATER_FAR_SHADER` (`world.gd:140-161`) on a 9000x9000 plane at 4x4 subdivision sitting at `y = -5.5`
+(`world.gd:1090-1102`), **unshaded on purpose** and clamped with `col = min(col, vec3(0.72))` so the noon sun
+cannot turn a 9 km diffuse board into a white sheet - that clamp is itself a recorded measurement in the comment
+at `world.gd:150-154`.
+
+| acceptance item | in the code today | where |
+| --- | --- | --- |
+| depth gradient | yes: `base = mix(shallow, deep, smoothstep(0.5, 13.0, wd))` driven by the height map | `world.gd:97`, `1076-1085` |
+| shoreline foam | yes: geometry-bound `foam = shore * smoothstep(0.30, 0.85, fnoise)` plus a distance-faded crest term | `world.gd:104-107` |
+| glints | yes, and deliberately coarse: ripple normals faded out over 25-110 m, `ROUGHNESS = mix(0.20, 0.46, ...)`, `SPECULAR = 0.18` | `world.gd:96`, `111-112` |
+| no near/far seam | **untested** - the two sheets differ in three ways at the join (below) | `world.gd:1090-1120` |
+| lake-shallows checkerboard | mitigations present (sub-pixel dither on the depth ramp, coarse sparkle, long swells only, `detail` fade); no zoomed crop proof | `world.gd:71-73`, `83`, `91`, `100-105` |
+| wet sand | **not implemented anywhere.** The nearest thing is a terrain colour branch for sand *below* the waterline, which is a different thing from a damp band above it | `world.gd:977` |
+
+The three differences that make the seam worth measuring, before any claim about whether it shows: a **5.5 m
+height step** at the near plane's edge (1200 m from the centre, `y = 0` vs `y = -5.5`), a **different shading
+model** (lit + fresnel + foam + alpha vs unshaded and clamped), and **motion** (the near sheet's vertex sums move
++-0.42 m, `world.gd:73-74`; the far sheet is perfectly flat).
+
+The existing instrument for the cost question is the engine's own `--wateroff` (`world.gd:739-742`, which also
+pushes the far sheet's render priority back), and `prim_ab.sh ROUTE=at` parks on one spot with the engine's own
+`DEVAT` proof. The row's first measurement is therefore `CONFIGS="base wateroff"` parked at Lantern Cove facing
+out to sea (`AT=-60,120 ATFACE=-60,170`, the measured dip spot), 60 s per arm, `lane=p5water`, in
+`docs/evidence/polish/p2row5water/`. Measured, 60 s per arm, n=22 samples each, one build (`ca79e4d`, the shipped
+look, hour pinned), parked at `AT=-60,120` facing `-60,170`:
+
+| arm | fps med/min | draw | prim | VRAM |
+| --- | --- | --- | --- | --- |
+| `base` | 60/59 | 43 | 84,476 | 219.2 MB |
+| `--wateroff` (both sheets gone) | 60/59 | 42 | 76,026 | 219.2 MB |
+
+**Water is 8,450 primitives and one draw call, and no frames at all** at a framing chosen to be full of it - the
+cheapest possible answer to the cost question, and the same shape as row 4's material terms. Read the fps column
+for what it is: `--at` parks the player standing still on dry ground, so this says water is free *at rest at the
+shore*, and it cannot say anything about the walking dips. Two consequences:
+this row cannot be justified or rejected on perf, and it must not be *excused* on perf either - any term added
+below (wet sand, the merge) still gets priced, because the near sheet is transparent and a term that adds
+overdraw or a second pass would not show up in this baseline.
+
+**What the row will do with that, in order:** (1) the parked cost, (2) zoomed crops of the harbour shore and the
+lake shallows on the current build, which is the only thing that can settle the checkerboard and the seam
+question, (3) implement the missing *wet sand* band and a *merge* term for the join, each behind a switch that
+defaults off and prints its own `AB <name>` line, (4) price both on the same parked framing, (5) decide on the
+crop read, not on the numbers.
+
 ## Phase 3: touch and gamepad
 
 Not started - see "Where this stopped" below for why. What exists is a verified map, not a change:
