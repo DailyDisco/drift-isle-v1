@@ -27,4 +27,6 @@ md5post=$(adb -s "$S" exec-out run-as "$PKG" cat files/save_player.json | md5)
 BAT=$(adb -s "$S" shell "dumpsys battery | grep -m1 level" | tr -d '\r')
 echo "== $LABEL args='$ARGS' $BAT"
 grep -E "VRAM |AB vram|SAVE lane" "$OUT/$LABEL.log" || echo "NO VRAM LINES"
-if [ "$md5pre" = "$md5post" ]; then echo "SAVE INVARIANT ($md5pre)"; else echo "SAVE CHANGED pre=$md5pre post=$md5post"; fi
+if [ "$md5pre" = "$md5post" ]; then LINE="SAVE INVARIANT ($md5pre)"; else LINE="SAVE CHANGED pre=$md5pre post=$md5post"; fi
+echo "$LINE" >> "$OUT/$LABEL.log"   # keep the evidence file self-contained
+echo "$LINE"

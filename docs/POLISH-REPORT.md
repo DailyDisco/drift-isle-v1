@@ -466,8 +466,8 @@ candidates, and that is a hypothesis, not a measurement. Phase 4 should print th
 ### Phase 4 item 1 close: the video-memory breakdown the finding demanded (25 Nov)
 
 Measured with `--vramreport` (`world._vramreport_step`, arm `vramrep`; runner
-`scripts/vramreport_run.sh`; seven tablet runs in `docs/evidence/polish/vram/`, agreeing to
-0.1 MB, plus a desktop headless pass that confirms the harness runs but shows 0.0 counters
+`scripts/vramreport_run.sh`; eight tablet runs (seven kept logs, `tablet-free` was re-run
+in place) in `docs/evidence/polish/vram/`, agreeing to 0.1 MB, plus a desktop headless pass that confirms the harness runs but shows 0.0 counters
 because headless has no GPU).
 
 - **The requested split is not exposed by this engine.** The report asked for
@@ -500,7 +500,7 @@ because headless has no GPU).
   What Phase 4 actually starts with: the HUD is VRAM-free, the <250 MB target has real margin,
   and a restyle can cost itself up to the panel-upload order of magnitude without touching
   the floor.
-- Save invariant held across all seven tablet harness runs (lane `vr`, md5 unchanged at
+- Save invariant held across all eight tablet harness runs (lane `vr`, md5 unchanged at
   `c942334e...`); battery 43 -> 46% (owner charging). The goal's live save reference moved
   from `9fd23cfa...` (read 13:12) to `c942334e...` (first harness pre-read 13:21) with no
   harness in between - treated as gameplay per the working rules, not restored.
