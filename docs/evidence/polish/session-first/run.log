@@ -1,0 +1,21 @@
+phase session: lane=audit save md5 6ea909bd5d0b9a6298ad30ba81b1e4c2
+-- session segment 1 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/session/seg1.mp4 57262638 B / 120s
+-- session segment 2 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/session/seg2.mp4 55942375 B / 120s
+  tapped TALK at 1668,1200
+-- session segment 3 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/session/seg3.mp4 57918184 B / 120s
+  tapped TALK at 1668,1200
+-- session: 521s more play, no recording
+./scripts/audit_probe.sh: line 239: 18298 Terminated: 15          ( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2> /dev/null )
+session start epoch 1795644294
+first FOUND   : 11-25 16:04:58.210 I/godot   ( 6334): FOUND dock total=1/125
+first NPC open: none
+first NPC met : none
+found total   : found=36
+wall minutes  : 15
+  11-25 16:04:36.470 I/godot   ( 6334): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-25 16:04:40.997 I/godot   ( 6334): UPOINT journal=1913,1522 atlas=2194,1522 jump=2755,1522 settings=2474,1522 scale=2.300
+  player save md5 unchanged (6ea909bd5d0b9a6298ad30ba81b1e4c2)
+phase session done
