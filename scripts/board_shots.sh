@@ -14,7 +14,8 @@ mkdir -p "$DEST"
 prev_ref=""
 if [ "$SIDE" = "before" ]; then
 	[ -n "$BEFORE" ] || { echo "before side needs BEFORE=<commit>"; exit 2; }
-	# Tracked-clean only: this helper file itself is untracked while checking out the baseline.	[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "tracked tree must be clean to check out $BEFORE"; exit 2; }
+	# Tracked-clean only: this helper file itself is untracked while checking out the baseline.
+	[ -z "$(git status --porcelain --untracked-files=no)" ] || { echo "tracked tree must be clean to check out $BEFORE"; exit 2; }
 	prev_ref=$(git symbolic-ref --quiet --short HEAD || git rev-parse HEAD)
 	git checkout -q --detach "$BEFORE" || { git checkout -q "$prev_ref"; echo "checkout failed"; exit 2; }
 fi
