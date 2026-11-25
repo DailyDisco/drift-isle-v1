@@ -603,6 +603,25 @@ func _ready() -> void:
 			ui.show_toast("Welcome back to Drift Isle.")
 	ui.set_base_map(_make_base_map())
 	ui.set_fog(Atlas.texture)
+	# Test-only view hooks for the item 3 evidence shots (atlas ink, player dot, journal page).
+	if ua.has("--revealall"):
+		# radius in METRES: cover the island diagonal, not a 5 m puddle around (0,0,0)
+		Atlas.reveal_world(0.0, 0.0, Island.SIZE * 1.5)
+		Atlas.register_landmark("revealall", 14.0, 10.0, "Survey Cairn", "shell")
+		Atlas.stamp_landmark(14.0, 10.0, Color(0.72, 0.24, 0.18))
+		var fimg := Atlas.texture.get_image()
+		var vis := 0
+		for py in Island.MAP_SIZE:
+			for px in Island.MAP_SIZE:
+				if fimg.get_pixel(px, py).a < 0.1:
+					vis += 1
+		print("DEBUG revealall=1 fog_clear=%d" % vis)
+	if ua.has("--journal"):
+		ui._toggle_journal()
+		print("DEBUG journal=1")
+	if ua.has("--mapopen"):
+		ui.open_atlas()
+		print("DEBUG mapopen=1")
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
 	# The shelf is furnished before the first frame, from the save, not from what happens next.
 	_restore_keepsakes()
@@ -2237,6 +2256,7 @@ func _build_player() -> void:
 	print("AB pad=%d LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus" % (1 if pad_enabled else 0))
 	_glyph_on = not _ua.has("--noglyph")
 	_hud_classic = _ua.has("--hudclassic")
+	_map_classic = _ua.has("--mapclassic")
 	if _ua.has("--stam"):
 		_stam_pin = clampf(float(String(_ua[_ua.find("--stam") + 1])), 0.0, 100.0)
 		print("DEBUG stam_pin=", _stam_pin)
@@ -2298,18 +2318,47 @@ func _build_audio() -> void:
 # ---------------------------------------------------------------- base map
 
 func _make_base_map() -> Image:
+	# Phase 4 item 3: the atlas is a chart drawn on paper, so the wash is deeper than the old
+	# 0.22 (that read as a small relief painting), and terrain carries 3 m ink contours plus a
+	# heavier coastline stroke. --mapclassic restores the old bake exactly (AB line below, arm
+	# in scripts/prim_ab.sh). Heights are sampled once into a grid and reused by the ink pass:
+	# a second Island.height() sweep per pixel would have lengthened boot, which is on the
+	# cold-start clock (docs/STATUS.md).
+	var classic := _map_classic
 	var img := Image.create(Island.MAP_SIZE, Island.MAP_SIZE, false, Image.FORMAT_RGB8)
 	var paper := Color(0.93, 0.87, 0.72)
-	for py in Island.MAP_SIZE:
-		for px in Island.MAP_SIZE:
-			var x := -Island.HALF + (float(px) + 0.5) / float(Island.MAP_SIZE) * Island.SIZE
-			var z := -Island.HALF + (float(py) + 0.5) / float(Island.MAP_SIZE) * Island.SIZE
-			var h := Island.height(x, z)
+	var n := Island.MAP_SIZE
+	var hh := PackedFloat32Array()
+	hh.resize(n * n)
+	for py in n:
+		var z := -Island.HALF + (float(py) + 0.5) / float(n) * Island.SIZE
+		for px in n:
+			var x := -Island.HALF + (float(px) + 0.5) / float(n) * Island.SIZE
+			hh[py * n + px] = Island.height(x, z)
+			var h := hh[py * n + px]
 			var c := _terrain_color(h, Island.slope(x, z), x, z)
 			var dh := Island.height(x - 4.0, z - 4.0) - Island.height(x + 4.0, z + 4.0)
 			var shade := clampf(1.0 + dh * 0.05, 0.72, 1.28)
 			c = Color(clampf(c.r * shade, 0.0, 1.0), clampf(c.g * shade, 0.0, 1.0), clampf(c.b * shade, 0.0, 1.0))
-			img.set_pixel(px, py, c.lerp(paper, 0.22))
+			img.set_pixel(px, py, c.lerp(paper, 0.22 if classic else 0.42))
+	if not classic:
+		var ink := Color(0.34, 0.24, 0.14)
+		var coast := Color(0.23, 0.15, 0.08)
+		for py in n:
+			for px in n:
+				var h0 := hh[py * n + px]
+				if px + 1 >= n and py + 1 >= n:
+					continue
+				var hr := hh[py * n + min(px + 1, n - 1)] if px + 1 < n else h0
+				var hd := hh[min(py + 1, n - 1) * n + px] if py + 1 < n else h0
+				if h0 > -0.4 and hr > -0.4 and int(floor(h0 / 3.0)) != int(floor(hr / 3.0)):
+					img.set_pixel(px, py, ink)
+				elif h0 > -0.4 and hd > -0.4 and int(floor(h0 / 3.0)) != int(floor(hd / 3.0)):
+					img.set_pixel(px, py, ink)
+				elif (h0 > -0.4) != (hr > -0.4) and px + 1 < n:
+					img.set_pixel(px, py, coast)
+					img.set_pixel(px + 1, py, coast)
+	print("AB mapclassic=%d 0=parchment wash + ink contours, 1=old relief bake" % (1 if classic else 0))
 	return img
 
 
@@ -3806,6 +3855,7 @@ func _feeltest_step(delta: float) -> void:
 # LEFT_SHOULDER(L1)=9, RIGHT_SHOULDER(R1)=10, dpad 11-14.
 var pad_enabled := true
 var _hud_classic := false
+var _map_classic := false
 var _stam_pin := -1.0
 var _glyph_on := true          # --noglyph pins prompts to touch wording (row 4 back-arm)
 var _padtest_on := false

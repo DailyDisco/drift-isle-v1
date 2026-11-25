@@ -1652,7 +1652,34 @@ restyle) is closed** - four 120 px measured circles with drawn icons, stamina ri
 button, clock/hint on dark pills: 6.0-11.1:1 contrast sampled from live day and night frames,
 56-130 dp touch targets across the three-aspect check (`wm size` restored), and priced free by
 `prim_ab` against `--hudclassic`. Full numbers and the icon-legibility traps it caught are in
-`docs/evidence/polish/hud/notes.md`. Next: item 3 - parchment atlas and journal on paper.
+`docs/evidence/polish/hud/notes.md`.
+
+### Phase 4 item 3 close: the atlas is a chart on paper, and the journal is a page
+
+`--mapclassic` restores the old bake for `prim_ab.sh`; everything else here shipped.
+The base map wash deepened from 0.22 to 0.42 paper blend and gained a second pass:
+3 m ink contours plus a heavier coastline stroke, sampled from a height grid built in the
+same sweep as the colors so boot length does not change (heights were the boot-clock risk;
+the grid costs one `Island.height()` call per pixel, the same as before). The atlas and
+journal panels got a paper border and an ink rule under the header; the full-map player
+marker became a round red pin with a white keyline (a 12 px red square vanished into the
+new contours). Journal contrast on paper, computed from the style colors: heading 10.2:1,
+body 6.5:1, region header 4.6:1, undiscovered region names darkened from 3.5:1 to 5.2:1.
+Five desktop captures and the numbers: `docs/evidence/polish/atlas/`.
+
+Two real bugs came out of screenshotting this. The minimap **never drew the base map**:
+`set_base_map()` parented the preview TextureRect before applying `PRESET_FULL_RECT`, so
+the rect measured `S:(0,0)` in a live run - the minimap had only ever shown the fog layer,
+and a fully-explored fog read as a dark void (invisible in normal play because opaque
+parchment fog hides exactly this). Fixed by configure-then-parent, the order
+`_preview_tex` already used. Second: the journal `ScrollContainer` does not clip by
+default, so entries painted under the CLOSE button; `clip_contents = true`. Both proven
+fixed in the captures. Test hooks added with the `--revealall` (prints `fog_clear=147427`
+of 147456), `--mapopen` and `--journal` DEBUG lines; the first `--revealall` revealed a
+5 m puddle because the radius is metres, not map pixels - fixed to `Island.SIZE * 1.5`.
+Desktop-only evidence; the bake is boot-time, not per-frame, and the `--mapclassic` arm
+is the tablet pricing handle if doubted. **Item 3 is closed.** Next: item 4 - the
+before/after board in `docs/style/before-after`.
 
 ## Final gate and final session
 

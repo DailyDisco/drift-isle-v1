@@ -151,7 +151,10 @@ summaries near the top describe the pass they were written in.
   and light shafts mark them, rabbits wander and are discovered by proximity. The journal and the
   atlas are organised region first, and each region names itself and its own progress.
 - Fog-of-war atlas: parchment hides the island, walking punches clear patches, found items stamp
-  the map, live minimap top-right, full atlas panel with a player marker.
+  the map, live minimap top-right (draws the chart beneath explored fog), full atlas panel drawn as
+  a chart on paper: 3 m ink contours, coastline stroke, round red player pin with a white keyline.
+  Journal and atlas headers sit on a paper border with an ink rule; hooks `--mapclassic`,
+  `--revealall`, `--mapopen`, `--journal` (evidence: docs/evidence/polish/atlas/).
 - Field Journal lists found entries with their text and "???" for the rest.
 - Versioned JSON save in `user://`, autosave a few seconds after a discovery and on Android
   pause/focus loss; verified surviving `pm clear` reinstalls and force-stops.

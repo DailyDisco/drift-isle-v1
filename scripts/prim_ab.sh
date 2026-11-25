@@ -154,6 +154,7 @@ for c in $CONFIGS; do
 		glyph)     die "arm 'glyph' is shipped default since row 4; use noglyph to A/B it back" ;;
 		noglyph)   run noglyph "--noglyph" ;;  # phase 3 row 4 shipped device-following prompts; this pins them to touch
 		hudclassic) run hudclassic "--hudclassic" ;;  # phase 4 item 2 shipped round icon buttons + stamina ring; this restores the old pills+band to price them
+		mapclassic) run mapclassic "--mapclassic" ;;  # phase 4 item 3 shipped parchment atlas + ink contours; this restores the old relief bake to price it
 		nofog)     run nofog "--nofog" ;;
 		ramp)      run ramp "--ramp 0.32" ;;
 		zenith)    run zenith "--zenith 0.6" ;;

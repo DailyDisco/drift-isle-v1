@@ -26,13 +26,14 @@ var joy_pos := Vector2.ZERO
 var joy_id := -1
 var cam_id := -1
 var base_tex: ImageTexture
+var preview_box: Control
 var preview_fog: TextureRect
 var fullmap: Control
 var fullmap_holder: Control
 var fullmap_view: Control     # the 560x560 map area: pinch zoom, drag pan, tap to inspect
 var fullmap_fog: TextureRect
 var fullmap_base: TextureRect
-var player_dot: ColorRect
+var player_dot: Control
 var travel_box: VBoxContainer # one button per found table, offered only while at a found table
 var travel_hint: Label
 var inspect_label: Label      # name + region of the stamped mark under the last tap
@@ -221,6 +222,7 @@ func _build_hud() -> void:
 	var prev := Control.new()
 	prev.custom_minimum_size = Vector2(160, 160)
 	panel.add_child(prev)
+	preview_box = prev
 	preview_fog = TextureRect.new()
 	_preview_tex(prev, preview_fog, true)
 
@@ -422,13 +424,21 @@ func _preview_tex(parent: Control, tr: TextureRect, fog: bool) -> void:
 func set_base_map(img: Image) -> void:
 	base_tex = ImageTexture.create_from_image(img)
 	var prev_base := TextureRect.new()
-	# Insert base below the fog preview: rebuild the preview child order.
-	preview_fog.get_parent().add_child(prev_base)
-	preview_fog.get_parent().move_child(prev_base, 0)
+	# Insert base below the fog preview in the preview CONTAINER (preview_box), by name
+	# rather than through preview_fog.get_parent(): the fog rect gets re-parented when the
+	# full-map view builds, and whichever run order wins, the minimap base lands where the
+	# fog sits on top of it. Measured before this: with fully explored fog the minimap was a
+	# dark void (the base never drew); the full map drew the same texture fine.
+	# Configure BEFORE parenting (the same order _preview_tex uses): with add_child first the
+	# FULL_RECT anchor resolved to a zero-size rect - measured UIBASE rect=S:(0,0) - and the
+	# minimap base drew nothing at any fog state.
 	prev_base.set_anchors_preset(Control.PRESET_FULL_RECT)
 	prev_base.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	prev_base.stretch_mode = TextureRect.STRETCH_SCALE
+	prev_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	prev_base.texture = base_tex
+	preview_box.add_child(prev_base)
+	preview_box.move_child(prev_base, 0)
 	fullmap_base.texture = base_tex
 
 
@@ -515,7 +525,7 @@ func _process(delta: float) -> void:
 	if fullmap.visible:
 		var s := 560.0 / Island.MAP_SIZE
 		var c := Island.world_to_map(world.player.global_position.x, world.player.global_position.z)
-		player_dot.position = Vector2(c) * s - Vector2(6, 6)
+		player_dot.position = Vector2(c) * s - Vector2(10, 10)
 		# The travel rows change only when the feet or the found list do, but the feet move
 		# under the judgement, so the question is retried a few times a second - and then
 		# only the question: a cheap string signature, and a row rebuild on change.
@@ -716,6 +726,11 @@ func _line(img: Image, a: Vector2, b: Vector2, w: float, col: Color) -> void:
 
 ## The stamina ring around the jump button - same calm-while-full, amber-to-hot semantics as
 ## the old band, just attached to the thing that spends it.
+func _draw_player_dot(dot: Control) -> void:
+	dot.draw_circle(Vector2(10, 10), 8.0, Color(0.97, 0.95, 0.90, 0.95))
+	dot.draw_circle(Vector2(10, 10), 5.5, Color(0.85, 0.24, 0.14))
+
+
 func _draw_stam_ring(ring: Control) -> void:
 	# Measured reality over authored intent: the button renders 120 px wide (icon + button
 	# internals), so the ring centre and radius come from the parent's actual size - a
@@ -761,6 +776,8 @@ func _panel(title: String) -> VBoxContainer:
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.94, 0.89, 0.76, 0.97)
 	sb.set_corner_radius_all(18)
+	sb.set_border_width_all(3)
+	sb.border_color = Color(0.55, 0.44, 0.30, 0.9)
 	sb.set_content_margin_all(22)
 	pc.add_theme_stylebox_override("panel", sb)
 	center.add_child(pc)
@@ -772,6 +789,11 @@ func _panel(title: String) -> VBoxContainer:
 	head.add_theme_font_size_override("font_size", 34)
 	head.add_theme_color_override("font_color", Color(0.25, 0.18, 0.10))
 	box.add_child(head)
+	# ink rule under the header: journal and atlas are pages, not dialogs
+	var rule := ColorRect.new()
+	rule.color = Color(0.34, 0.24, 0.14, 0.7)
+	rule.custom_minimum_size = Vector2(0, 2)
+	box.add_child(rule)
 	return box
 
 
@@ -798,9 +820,10 @@ func _build_fullmap() -> void:
 	_preview_tex(fullmap_view, fullmap_base, false)
 	fullmap_fog = TextureRect.new()
 	_preview_tex(fullmap_view, fullmap_fog, true)
-	player_dot = ColorRect.new()
-	player_dot.color = Color(0.95, 0.35, 0.2)
-	player_dot.size = Vector2(12, 12)
+	player_dot = Control.new()   # round pin, white keyline - a red square vanished into the ink contours
+	player_dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	player_dot.size = Vector2(20, 20)
+	player_dot.draw.connect(_draw_player_dot.bind(player_dot))
 	fullmap_view.add_child(player_dot)
 	# Tap a stamped mark and it reads back: name and region, in small type under the map.
 	inspect_label = Label.new()
@@ -1097,6 +1120,7 @@ func _build_journal() -> void:
 	journal = box.get_parent().get_parent()
 	journal.visible = false
 	var scroll := ScrollContainer.new()
+	scroll.clip_contents = true   # entries must not paint under the CLOSE button
 	scroll.custom_minimum_size = Vector2(640, 420)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(scroll)
@@ -1160,7 +1184,7 @@ func _rebuild_journal() -> void:
 				row.add_child(body)
 			else:
 				name_l.text = "???  -  not found yet"
-				name_l.add_theme_color_override("font_color", Color(0.5, 0.46, 0.38))
+				name_l.add_theme_color_override("font_color", Color(0.4, 0.36, 0.30))
 				row.add_child(name_l)
 			journal_box.add_child(row)
 
@@ -1229,7 +1253,7 @@ func _rebuild_residents() -> void:
 			row.add_child(body)
 		else:
 			name_l.text = "???  -  not met yet"
-			name_l.add_theme_color_override("font_color", Color(0.5, 0.46, 0.38))
+			name_l.add_theme_color_override("font_color", Color(0.4, 0.36, 0.30))
 			row.add_child(name_l)
 		journal_box.add_child(row)
 	# The device gate reads this: a screenshot proves the panel drew, this proves it drew the
