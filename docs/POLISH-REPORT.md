@@ -1380,10 +1380,73 @@ framing, and no claim about the floor rests on it.
 
 ## Phase 3: touch and gamepad
 
-Not started - see "Where this stopped" below for why. What exists is a verified map, not a change:
+Under way from 25 Nov under the round-3 owner decision. Row 1 (two-finger camera-while-walking)
+is **measured, root-caused, and fixed on armed switches**; the pricing A/B and the ship decision
+close it next, then (b)-(d). What also exists is a verified input map, from before the work started:
 the input path, every touch target's real on-panel size, and the absence of any gamepad code were
 read out of `ui_layer.gd` / `player.gd` / `camera_rig.gd` / `project.godot`, and one number in the
 first draft of that map was corrected against the device.
+
+### Row 1: camera-while-walking and two-finger taps - measured and root-caused
+
+This goal's save reference, read live off the tablet before the first device run (25 Nov 00:16,
+`save_player.json` md5): `20d6580533e3ac9e6a62ed5a01e0e379`. Every probe run in this section asserted
+it unchanged, and it is unchanged at this writing.
+
+**The harness was broken twice before the game could even be judged.** (1) `scripts/touch2_probe.py`
+drives the pad through `sendevent`, and the Android 16 policy on this tablet now closes `/dev/input/*`
+to the shell user - `getevent -pl` cannot open a single touchscreen node, so the sendevent path is
+dead. The replacement is `scripts/touch2.java`: an `app_process` injector that builds the same
+hold-A-drag-B gesture as a real two-pointer `MotionEvent` and injects it through the OS's own
+`InputManager` (adb shell holds `INJECT_EVENTS`; no root). It cost three real-device cycles to get
+right, each caught by engine/dispatcher logs rather than assumption: `ActivityThread.systemMain()`
+needs `Looper.prepareMainLooper()`; `eventTime` must be absolute `uptimeMillis`, not a delta (the
+dispatcher rejected every event); and `ACTION_POINTER_DOWN` is 5, not 6 (with 6 the dispatcher saw a
+POINTER_UP and dropped the rest of the gesture as `touching pointers don't match`). The runner is
+`scripts/touch2_p3_run.sh` (disposable lane, lane proven, player-save invariance asserted, game
+stopped and `dev_args.txt` removed on the way out - the tablet ends idle).
+(2) `ui_layer.setup` read `OS.get_cmdline_user_args()` directly, but on the tablet dev switches
+arrive *only* through `world._dev_args()` (the `dev_args.txt` channel), so `--touchlog` and
+`--hudpass` were silently dead in every on-device probe the report has ever logged. Fixed to use the
+same channel as the world; `ui_layer.gd:96`.
+
+**Two independent defects, both measured with `--touchlog` on today's HUD (HEAD APK, lane `touch2`,
+`INJECT OK`, player save unchanged every run):**
+- **The mouse-emulation double steals the camera slot.** Godot's Android layer synthesises one mouse
+  event per touch, and the pad's mouse fallback happily assigns `cam_id = 0` to the *joystick
+  finger's* phantom double before the second real finger arrives (baseline `open` probe: `press
+  idx=0 ... joy=0 cam=0`, then `press idx=1 ... cam=0` - the look finger seen but unassigned, 0/3
+  rounds with yaw moving). So the camera was dead with a second finger **anywhere**, not just under
+  the cluster. Round 2's cluster-overlap diagnosis only explains the button areas.
+- **A Button press never falls through to a sibling.** `--hudpass`'s `MOUSE_FILTER_PASS` alone does
+  nothing for `pad`: a Button calls `accept_event()` on press, which ends fall-through, and `pad` is
+  a *sibling* of the cluster, not an ancestor (armed-`--hudpass` probe at the JUMP centre: the B
+  press never reached `pad` at all). `--hudpass` had "measured cost nothing" recorded against it
+  while doing literally nothing - it was never working.
+
+**Fixes (both default-off switches with `AB` proof lines and `prim_ab.sh` arms `hudpass`,
+`mouseguard`, `two_finger_fix`):** `--mouseguard` = while armed, no mouse event may touch the pad's
+finger slots (`AB mouseguard=1 touchscreen=true`); `--hudpass` v2 = PASS *plus* a `gui_input` shim
+that mirrors every event the control receives into the pad handler - the pad's own
+`cam_id == -1`/index-match guards make double arrivals idempotent, and the buttons still fire their
+own taps.
+
+**The matrix, same build, same injector, three rounds per cell, verdict from the engine's own lines
+(`docs/evidence/polish/touch2p3/`):**
+
+| arms | open (2000,900) | jump (2642,1575) | preview (2700,240) |
+| --- | --- | --- | --- |
+| none | dead, cam=0 on every press, 0/3 yaw | B press eaten by the Button, 0/3 yaw | (same class as jump) |
+| `--mouseguard` | **INPUT WORKS 3/3**, cam=1, yaw 4.238->4.071 | dead (Button still eats the press) | - |
+| `--hudpass` alone | dead (phantom mouse still wins) | - | - |
+| `--hudpass --mouseguard` | - | **INPUT WORKS 3/3**, yaw moves | **INPUT WORKS 3/3**, yaw moves |
+
+Still open on row 1: the *tap* half (button fires while the walk finger is held - the fix routes
+look-drag and tap through the same path but tap firing itself is unmeasured on-device), the `--hudpass`
+targets list vs the TALK button (not in the pass list; it appears only near an NPC), the pricing A/B
+(`base` vs `two_finger_fix` - an input-path change is expected to be free, and that expectation is
+the thing being priced), and the ship decision (flip both defaults on, keep the arms for
+attribution).
 
 - **The dp arithmetic was wrong at first and the device fixed it.** UI is built in a 1280x720 base
   space stretched to the panel; the game's own report in the baseline log says `scale=2.300`

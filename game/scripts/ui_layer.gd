@@ -86,13 +86,21 @@ var _pt_report := 2.5
 var _touch_log := false      # --touchlog: print what the pad actually receives, per finger
 var _drag_logged := 0          # the log shows the first few camera drags, enough to see it move
 var _hud_pass := false       # --hudpass: let a look drag that starts on a HUD button reach the pad
+var _mouse_guard := false    # --mouseguard: on the tablet Godot synthesises one mouse event per
+                             # touch; while armed NO mouse event may touch the pad slots at all
 
 func setup(w) -> void:
 	world = w
 	layer = 10
-	var _args: PackedStringArray = OS.get_cmdline_user_args()
+	# Dev switches on the tablet arrive ONLY through world._dev_args(): the launcher cannot pass
+	# user args (world.gd's dev_args.txt note), so reading the bare cmdline here meant --touchlog
+	# and --hudpass were silently dead in every on-device probe. Same channel as the world, now.
+	var _args: PackedStringArray = w._dev_args()
 	_touch_log = "--touchlog" in _args
 	_hud_pass = "--hudpass" in _args
+	_mouse_guard = "--mouseguard" in _args
+	if _mouse_guard:
+		print("AB mouseguard=1 touchscreen=%s" % DisplayServer.is_touchscreen_available())
 	root = Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -126,13 +134,20 @@ func _hud_pass_apply() -> void:
 	# jump=2642,1575 at scale 2.300 on 2944x1840), with the atlas preview another block in the
 	# top-right corner. Every one of those Controls stops input, so a look drag that begins under the
 	# right thumb never reaches `pad` and the camera does not move while the joystick finger is held.
-	# PASS keeps the tap (the button still fires on press+release inside itself) and lets the same touch
-	# continue down to `pad`, so steering and tapping stop being mutually exclusive.
+	# PASS keeps the tap (the button still fires on press+release inside itself) and lets the same
+	# touch continue down to `pad`, so steering and tapping stop being mutually exclusive.
+	# The trap the first version missed: a Button calls accept_event() on press, which ends the
+	# fall-through before a SIBLING under it ever sees the touch - `pad` is a sibling of the
+	# cluster, not an ancestor, so PASS alone moved nothing (measured: 2642,1575 press never
+	# reached pad). The shim mirrors every event the button does receive straight into the pad
+	# handler; the pad's own guards (cam_id == -1 before assigning, index match before clearing)
+	# keep the double-arrivals idempotent.
 	var targets: Array = [cluster, stam, preview_fog.get_parent()]
 	for c in cluster.get_children():
 		targets.append(c)
 	for c in targets:
 		c.mouse_filter = Control.MOUSE_FILTER_PASS
+		c.gui_input.connect(func(ev): _on_pad_gui(ev))
 	print("AB hudpass=1 controls=%d" % targets.size())
 
 
@@ -506,6 +521,8 @@ func _on_pad_gui(ev: InputEvent) -> void:
 				_drag_logged += 1
 				print("TOUCHLOG camdrag idx=%d rel=%.0f yaw=%.4f" % [ev.index, ev.relative.x, world.rig.yaw])
 	elif ev is InputEventMouseButton:
+		if _mouse_guard:
+			return  # Godot's Android mouse-emulation doubles; the real touch owns the finger slots
 		if ev.button_index == MOUSE_BUTTON_LEFT:
 			if ev.pressed and in_move.call(ev.position.x) and joy_id == -1:
 				joy_id = 0
@@ -522,6 +539,8 @@ func _on_pad_gui(ev: InputEvent) -> void:
 				if cam_id == 0:
 					cam_id = -1
 	elif ev is InputEventMouseMotion:
+		if _mouse_guard:
+			return
 		if joy_id == 0 and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
 			_set_joy(ev.position)
 		elif cam_id == 0 and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
