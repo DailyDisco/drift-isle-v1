@@ -155,6 +155,9 @@ summaries near the top describe the pass they were written in.
   a chart on paper: 3 m ink contours, coastline stroke, round red player pin with a white keyline.
   Journal and atlas headers sit on a paper border with an ink rule; hooks `--mapclassic`,
   `--revealall`, `--mapopen`, `--journal` (evidence: docs/evidence/polish/atlas/).
+- Look board: `docs/style/before-after/` - the eight Phase 4 shots side by side, baseline
+  `756cc41` vs HEAD, all desktop captures (`scripts/board_shots.sh`; refresh the after side at the
+  final commit).
 - Field Journal lists found entries with their text and "???" for the rest.
 - Versioned JSON save in `user://`, autosave a few seconds after a discovery and on Android
   pause/focus loss; verified surviving `pm clear` reinstalls and force-stops.

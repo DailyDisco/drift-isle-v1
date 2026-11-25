@@ -1678,8 +1678,28 @@ fixed in the captures. Test hooks added with the `--revealall` (prints `fog_clea
 of 147456), `--mapopen` and `--journal` DEBUG lines; the first `--revealall` revealed a
 5 m puddle because the radius is metres, not map pixels - fixed to `Island.SIZE * 1.5`.
 Desktop-only evidence; the bake is boot-time, not per-frame, and the `--mapclassic` arm
-is the tablet pricing handle if doubted. **Item 3 is closed.** Next: item 4 - the
-before/after board in `docs/style/before-after`.
+is the tablet pricing handle if doubted. **Item 3 is closed.**
+
+### Phase 4 item 4 close: the before/after board
+
+`docs/style/before-after/` holds the eight named shots (harbour noon, harbour dusk,
+night, aerial day, moor, hollow, lake shore, peak) as side-by-side jpgs, before = the
+polish baseline `756cc41` (checked out detached, captured, branch restored), after =
+`efe6b64`. Every frame is a **desktop** capture via `scripts/run_desktop.sh` SNAPSHOT -
+the README says so on its first lines; the tablet surface stays the gate shots. Pairs
+share `--fresh --lane boardlane`, `--hour`, and `--at` + `--face` so position and
+heading match; the composed `peak.jpg` confirms pixel-for-pixel alignment, and the
+`harbour-noon` pair shows the headline deltas: muted grade -> warm saturated grade,
+text-pill HUD -> round icon buttons, blank tan minimap -> chart with visible terrain.
+`scripts/board_shots.sh` regenerates either side; `capture-{before,after}.txt` pin the
+commits. **The after side must be re-shot at the final close-out commit** (one command)
+- the board then names the shipped build.
+
+Two capture-loop traps fixed in `board_shots.sh` while building this: the board helper
+must survive the baseline checkout (kept untracked, guard checks tracked-clean only),
+and the baseline `run_desktop.sh` predates the app_userdata shot purge, so the helper
+deletes that file itself before every run or a failed baseline run re-ships stale
+pixels.
 
 ## Final gate and final session
 
