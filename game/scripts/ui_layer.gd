@@ -707,6 +707,7 @@ func _build_fullmap() -> void:
 	close.pressed.connect(_toggle_fullmap)
 	box.add_child(close)
 	_atlas_close = close
+	_make_footer(close.get_parent())
 	set_region_legend("isle")
 
 
@@ -989,6 +990,7 @@ func _build_journal() -> void:
 	close.pressed.connect(_toggle_journal)
 	box.add_child(close)
 	_journal_close = close
+	_make_footer(close.get_parent())
 
 
 func _rebuild_journal() -> void:
@@ -1151,6 +1153,7 @@ func _build_settings() -> void:
 	close.pressed.connect(toggle_settings)
 	box.add_child(close)
 	_settings_close = close
+	_make_footer(close.get_parent())
 	# The panel covers the thumb cluster, so CLOSE is the only way out by touch: report it the
 	# same way as the rows, because a control the harness cannot locate is a control nobody can
 	# prove works.
@@ -1262,6 +1265,9 @@ func set_reduced_motion(on: bool) -> void:
 
 ## The hint has to describe the controls the player actually chose, not the default layout.
 func move_hint() -> String:
+	if _prompt_mode == "pad":
+		# The pad layout does not mirror; left stick always walks.
+		return "Left stick to walk. Right stick to look. %s to jump - hold it in the air to glide." % _g("A")
 	if bool(SaveService.setting("right_hand")):
 		return "Drag the RIGHT side to walk. Drag the LEFT side to look around."
 	return "Drag the LEFT side to walk. Drag the RIGHT side to look around."
@@ -1318,6 +1324,81 @@ var _pad_hi: Button
 var _pt_t := 0.0
 var _pt_vy := 0.0
 var _pt_yaw0 := 0.0
+
+# --- phase 3 row 4: the prompts follow the last device used ------------------------------
+# `glyphs` is the opt-out back-arm (--noglyph): every prompt pinned to the touch wording the
+# game shipped with before pads existed. `_prompt_mode` is touch / keyboard / pad, and on a pad
+# it also tracks WHICH family - a PlayStation player must not be told "A".
+var glyphs := true
+var _prompt_mode := "touch"
+var _pad_family := "xbox"
+var _pad_families := {}        # device id -> family, resolved once per pad
+var _footers: Array = []       # the one-line gamepad hints inside journal / atlas / settings
+
+## Which glyph set a pad name implies. Pure on purpose: the padtest harness asserts both
+## branches without a pad plugged in - a wrong name match is the only way this can fail.
+static func glyph_family(joy_name: String) -> String:
+	var n := joy_name.to_lower()
+	for key in ["sony", "dualsense", "dualshock", "wireless controller", "playstation", "ds4", "ds5"]:
+		if n.contains(key):
+			return "ps"
+	return "xbox"
+
+## The glyph for a logical button in the family the player is actually holding.
+func _g(b: String) -> String:
+	if _pad_family == "ps":
+		return {"A": "✕", "B": "○", "X": "□", "Y": "△", "LB": "L1", "RB": "R1"}.get(b, b)
+	return b
+
+func _set_prompt_mode(m: String) -> void:
+	if not glyphs or m == _prompt_mode:
+		return
+	_prompt_mode = m
+	print("PROMPT mode=%s family=%s" % [m, _pad_family])
+	if hint != null:
+		hint.text = move_hint()
+	_refresh_pad_footers()
+
+func note_pad(device: int) -> void:
+	if not _pad_families.has(device):
+		_pad_families[device] = glyph_family(Input.get_joy_name(device))
+	_pad_family = _pad_families[device]
+	_set_prompt_mode("pad")
+
+func _pad_footer_text() -> String:
+	if not glyphs or _prompt_mode != "pad":
+		return ""
+	return "%s select   %s back   D-pad move focus" % [_g("A"), _g("B")]
+
+func _refresh_pad_footers() -> void:
+	var t := _pad_footer_text()
+	for l in _footers:
+		l.text = t
+		l.visible = t != ""
+
+## One footer hint per panel; invisible and empty in touch mode, so the touch layout is
+## byte-for-byte what it was before pads existed.
+func _make_footer(parent: Node) -> void:
+	var l := Label.new()
+	l.add_theme_font_size_override("font_size", 20)
+	l.add_theme_color_override("font_color", Color(0.4, 0.34, 0.27))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.visible = false
+	parent.add_child(l)
+	_footers.append(l)
+
+func _input(ev: InputEvent) -> void:
+	# Device detection for the prompt switch, in one place. A resting stick is not input.
+	if not glyphs:
+		return
+	if ev is InputEventJoypadButton:
+		note_pad(ev.device)
+	elif ev is InputEventJoypadMotion and absf(ev.axis_value) > 0.2:
+		note_pad(ev.device)
+	elif ev is InputEventScreenTouch and ev.pressed:
+		_set_prompt_mode("touch")
+	elif ev is InputEventKey and ev.pressed and not ev.echo:
+		_set_prompt_mode("keyboard")
 
 func _pad_update_modal() -> void:
 	if world != null and world.player != null:
@@ -1655,5 +1736,53 @@ func _padtest_step(delta: float) -> void:
 		28:
 			if _pt_t > 0.3:
 				print("PADTEST settings_close=%d" % (1 if not _settings_open else 0))
+				world._pt_phase = 29
+				_pt_t = 0.0
+		29:
+			# Row 4: glyph family is a pure name->family decision; both branches assertible
+			# without hardware. Then the live prompt must show PAD wording with the Xbox-family
+			# glyph (an unnamed injected pad), and a finger must pin it back to touch.
+			var fam_ps := 1 if (glyph_family("Wireless Controller") == "ps"
+					and glyph_family("Sony Interactive Entertainment DualSense Wireless Controller") == "ps") else 0
+			var fam_xbo := 1 if (glyph_family("Xbox 360 Wired Controller") == "xbox"
+					and glyph_family("") == "xbox") else 0
+			print("PADTEST fam_ps=%d fam_xbox=%d" % [fam_ps, fam_xbo])
+			world._pt_jb(JOY_BUTTON_A, true)
+			world._pt_phase = 30
+			_pt_t = 0.0
+		30:
+			world._pt_jb(JOY_BUTTON_A, false)
+			world._pt_phase = 31
+			_pt_t = 0.0
+		31:
+			if _pt_t > 0.2:
+				# A presses while a panel is open never jump, so this press changed nothing but
+				# the prompt mode. Footer must be lit in the journal... nothing is open now, so
+				# open it and check the footer there.
+				print("PADTEST prompt_pad=%d footer=%d" % [
+					1 if hint.text.contains("Left stick") else 0,
+					1 if (_footers.size() == 3 and _footers[0].visible) else 0])
+				_toggle_journal()
+				world._pt_phase = 32
+				_pt_t = 0.0
+		32:
+			if _pt_t > 0.2:
+				var st := InputEventScreenTouch.new()
+				st.pressed = true
+				st.index = 5
+				st.position = Vector2(50, 900)   # left half, off any button
+				Input.parse_input_event(st)
+				world._pt_phase = 33
+				_pt_t = 0.0
+		33:
+			if _pt_t > 0.3:
+				var up := InputEventScreenTouch.new()
+				up.pressed = false
+				up.index = 5
+				Input.parse_input_event(up)
+				print("PADTEST prompt_touch=%d footer_off=%d" % [
+					1 if hint.text.contains("Drag the") else 0,
+					1 if not _footers[0].visible else 0])
+				_toggle_journal()
 				print("PADTEST done")
 				world._padtest_on = false

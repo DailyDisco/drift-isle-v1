@@ -2235,6 +2235,8 @@ func _build_player() -> void:
 	print("AB feel=%d coyote=0.10 deadzone=0.12 run_thr=0.75" % (0 if _ua.has("--nofeel") else 1))
 	pad_enabled = not _ua.has("--nopad")
 	print("AB pad=%d LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus" % (1 if pad_enabled else 0))
+	_glyph_on = not _ua.has("--noglyph")
+	print("AB glyph=%d prompts follow last device; family from pad name (sony->PS, else Xbox)" % (1 if _glyph_on else 0))
 	if pad_enabled:
 		_register_pad_maps()
 	if _ua.has("--padtest") and pad_enabled:
@@ -2257,6 +2259,7 @@ func _build_player() -> void:
 
 func _build_ui() -> void:
 	ui = preload("res://scripts/ui_layer.gd").new()
+	ui.glyphs = _glyph_on
 	add_child(ui)
 	ui.setup(self)
 	EventBus.toast.connect(ui.show_toast)
@@ -3788,6 +3791,7 @@ func _feeltest_step(delta: float) -> void:
 # engine build, not assumed from Xbox layout: A/B/X/Y = 0/1/2/3, BACK=4, GUIDE=5, START=6,
 # LEFT_SHOULDER(L1)=9, RIGHT_SHOULDER(R1)=10, dpad 11-14.
 var pad_enabled := true
+var _glyph_on := true          # --noglyph pins prompts to touch wording (row 4 back-arm)
 var _padtest_on := false
 var _pt_phase := 0
 

@@ -130,6 +130,14 @@ summaries near the top describe the pass they were written in.
   highlight is a stylebox moved by the caret. While any panel or dialogue is open, A is accept
   and never a jump (`player.ui_modal`). B closes innermost-first (settings > atlas > journal);
   a dialogue is advanced by Y and cannot be backed out mid-line.
+- **Prompts follow the last device used (row 4).** The move-hint and a one-line footer in each
+  of journal / atlas / settings switch to pad wording when a pad is used - with the glyph set
+  read from the pad itself: `Input.get_joy_name` matching sony / dualsense / dualshock /
+  "wireless controller" / playstation gets ✕ ○ □ △ (and L1/R1), anything else gets
+  A B X Y (and LB/RB). The first finger tap switches everything back to the touch wording,
+  which is byte-for-byte the pre-pad string; the pad footers are invisible in touch mode, so
+  the touch layout never moved. `--noglyph` pins prompts to touch on a pad build (the A/B
+  back-arm); `--padtest` phases 29-33 measure both family branches and the live switch.
 - 61 hand-named discoveries across Places / Views / Curios / Creatures in three regions; crystals
   and light shafts mark them, rabbits wander and are discovered by proximity. The journal and the
   atlas are organised region first, and each region names itself and its own progress.

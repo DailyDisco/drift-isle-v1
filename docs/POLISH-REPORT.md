@@ -1383,9 +1383,11 @@ framing, and no claim about the floor rests on it.
 Under way from 25 Nov under the round-3 owner decision. **Row 1 (two-finger camera-while-walking and
 button taps) is PASS and shipped default**, and **row 2 (coyote 0.10 s, stick deadzone 0.12 with
 rescale, run threshold 0.75) is PASS and shipped default** - both measured, priced free, post-flip
-regression green. **Row 3 (gamepad through InputMap + focus nav in every menu) is PASS and
-shipped default** - 13/13 `--padtest` assertions on the tablet, priced free, mapping table in
-`docs/STATUS.md`. Next: row 4 (d) controller glyph switching. What also exists is a verified
+regression green. **Row 4 (d) controller glyph switching is PASS and shipped default** -
+16/16 `--padtest` assertions on the tablet including both family branches and the live
+device-switch, priced free; prompts, family rule, and back-arm are documented in
+`docs/STATUS.md`. Phase 3 items are now all closed: next is the exit gate,
+`DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh`. What also exists is a verified
 input map, from before the work started:
 the input path, every touch target's real on-panel size, and the absence of any gamepad code were
 read out of `ui_layer.gd` / `player.gd` / `camera_rig.gd` / `project.godot`, and one number in the
@@ -1539,6 +1541,32 @@ atlas/settings/back through InputMap, with focus navigation in every menu).
   unmoved stick is nothing. `prim_ab.sh`: new `pad` (dies, shipped) and `nopad` arms.
 - Battery: 43% -> 56% (owner charged the tablet mid-session); save invariant held through both
   padtest runs and the 2-run attribution (md5 unchanged from the goal reference).
+
+**Row 4 close: PASS, shipped default on 25 Nov** (on-screen prompts switch between touch and
+gamepad glyphs based on the last device used).
+- **What switches**: the walk hint, plus a new one-line footer inside journal, atlas and
+  settings ("<A> select  <B> back  D-pad move focus"). Device detection is one `_input` hook:
+  any joypad button or >0.2 stick motion claims pad, the first finger press claims touch, a key
+  claims keyboard. In touch mode the footers are empty and invisible and `move_hint()` returns
+  the pre-pad string byte-for-byte - the shipped touch build is textually unchanged.
+- **Glyph family** comes from the pad's own name (`Input.get_joy_name`): sony / dualsense /
+  dualshock / "wireless controller" / playstation / ds4 / ds5 -> ✕ ○ □ △ L1 R1; everything
+  else -> A B X Y LB RB. Both branches are asserted by a PURE function in the harness
+  (`fam_ps=1 fam_xbox=1`), so the rule is measured even though no pad is on hand to name
+  itself - the same honest limit as row 3: family resolution runs at real-pad connect time.
+- **Measured**: `--padtest` phases 29-33, 16/16 on desktop AND tablet
+  (`docs/evidence/polish/pad/device-glyphs.log`): pad input -> `prompt_pad=1 footer=1`; one
+  injected `InputEventScreenTouch` -> `PROMPT mode=touch`, `prompt_touch=1 footer_off=1`.
+  Back-arm self-verifies (`noglyph-back.log`): every pad control still works while prompts pin
+  to touch (`prompt_pad=0 footer=0`, all earlier assertions unchanged).
+  A mid-fix boot-order bug (`ui` Nil at arg-parse time) was caught by the desktop run, not the
+  device: the flag now applies at `_build_ui`; the log flood it caused (20k `get_yaw` on Nil)
+  is what a broken `_ready` looks like in this log filter.
+- **Priced free** (`docs/evidence/polish/glyphab/ab/attribution.tsv`): base vs `--noglyph`
+  byte-identical (fps 60/59, draw 187/188, prim 159706/164300, vram 212.7, n=38) - string
+  selection on device-switch events is nothing. `prim_ab.sh`: `glyph` (dies, shipped) and
+  `noglyph` arms.
+- Battery 59% -> 58%; save invariant held through both padtest runs and the 2-run attribution.
 
 *Observation, 25 Nov 00:45 (mid-turn, unexplained by this session): commit `32e21e2` landed the root
 `AGENTS.md` that round-2 item 6 had deliberately left untracked. Same repo identity as every other
