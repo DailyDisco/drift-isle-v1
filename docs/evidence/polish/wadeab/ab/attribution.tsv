@@ -1,0 +1,9 @@
+# Frame-budget attribution (TABLET_SERIAL, commit 81fa311-dirty, hour pinned 12.00, route wade, 60s per run, medians of the engine PERF line, one system hidden per run)
+config	flags	fps_med	fps_min	draw_med	draw_max	prim_med	prim_max	vram_med	samples
+base	-	60	56	46	48	87538	87742	199.2	24
+noseamerge	--noseamerge	59	56	46	48	87538	87742	199.2	23
+row3look	--nowrap --nofolgrad --nofoljit --notergrad	60	56	46	48	87538	87742	199.2	22
+noadjust	--noadjust	59	55	46	48	87538	87742	199.2	22
+norim	--norim	59	57	46	48	87538	87742	199.2	22
+hudclassic	--hudclassic	59	57	46	48	87568	87772	205.4	22
+mapclassic	--mapclassic	59	55	46	48	87538	87742	199.2	22
