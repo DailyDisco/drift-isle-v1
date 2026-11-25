@@ -90,6 +90,81 @@ a life sim. A full life-sim restructure (home routine, seasons, economy, activit
 different product and needs its own plan; it would also discard most of what the island
 already does well.
 
+## Borrowed from other games
+
+The design principles here are not invented. The clearest public framework is the Project
+Horseshoe analysis summarised as "Designing for Coziness": coziness is the fantasy of
+**safety, abundance and softness**, and it is negated by extrinsic rewards, danger,
+responsibility, distraction, intense stimulus, vast distances, non-consensual social
+situations, confinement, deception and opulence. That single list is why this plan bans
+currency, timers, streaks and fail states.
+
+| Game | What it does well | What Drift Isle takes |
+|---|---|---|
+| A Short Hike | No time limit and no losing condition; landmarks and signs that pull curiosity; natural walls gate progress; short, informal dialogue; region-based adaptive music | Three micro-interactions per region that are not journal entries; short lines; music layers by region and hour; natural gates instead of locked doors |
+| Cozy Grove | Real-time days, a new small set of tasks each day, no time skipping, story first | A "today" page and daily availability, but reset at the in-game dawn, not the real clock (see departures) |
+| Spiritfarer | Characters researched and specific; a hug as a core gesture; a symbolic place; music as a lead | One warm gesture per resident at the end of their story; the old lighthouse as the symbolic place; a specific object per person, not a generic reward |
+| Unpacking | Wordless story told through objects; thousands of item-specific sounds | Each keepsake gets one line of provenance and an inspect interaction; object sounds on the shelf |
+| Coffee Talk | A cafe as a third place; rain, windows, passers-by; brewing as a tactile process; no rush; mistakes recoverable | The soup pot is a three-step tactile ritual, skippable after the first time; a bench and a long table as third places; reset, never punish |
+| Lake | A fixed two-week stay; a mail route; small-town relationships; dialogue choices | A weekly letter or delivery to the hut; a bounded stay in the fiction; one choice per resident story that changes a line, not the ending |
+| Alba | One island, conservation tasks, photography, a community petition | A community project (relight the old lighthouse) advanced by rituals; a "sketch the view" interaction at vistas |
+| Wanderstop | A tea ritual; rest as the theme; a fighter who is forced to stop | The ritual is the rest. The game never rewards doing it faster, and never turns it into a grind |
+| Animal Crossing | Real-time clock, villager routines, seasons, festivals; "trigger of play" and "imagination gap" in the art | Two to three daily positions per resident; a weekly shared table; visual triggers in the background; no weed-style guilt |
+| Stardew Valley | Day and energy loop, relationships, festivals; cooking deliberately not profitable so it stays a pleasure | Rituals pay in lines, notes and world changes, never in money or power; the day ends at the hut |
+| A Short Hike, Alba, Lake | Small maps with many reasons to stop, not large maps with few | Density over size: no fourth region before the five have people |
+
+### Six additions, ranked by cost
+
+1. **Micro-interactions.** Sit on a bench, lean on a rail, ring a bell, feed a gull, light a
+   lamp. Three per region, no journal entry, no reward, one short line. This is the cheapest
+   way to make detours pay. (A Short Hike, the cozy framework.)
+2. **Keepsake provenance.** Each keepsake gets one line of where it came from, shown when the
+   shelf is inspected. The shelf already exists; this makes it readable. (Unpacking.)
+3. **A non-human companion.** One gull that appears at the harbour and follows at a distance.
+   No mechanics, no feeding meter. (Low-intensity companionship, the cozy framework.)
+4. **Letters.** One letter per resident per story step, delivered to the hut door and kept on
+   the shelf. Cheap narrative, no new systems. (Lake.)
+5. **The long table.** Once every seven in-game days, three residents share a table at dusk.
+   The player brings one ingredient, gets one line each, no transaction. (Animal Crossing,
+   Stardew Valley.)
+6. **The old lighthouse.** A five-stage community project: clean the glass, find the wick,
+   mend the mechanism, carry the oil, light the beam. Each stage is advanced by a different
+   resident's ritual; the beam returns as the epilogue after the summit. This is the one
+   ambitious addition, and it pays off Maren's story and the opening image. (Alba, Spiritfarer.)
+
+Recommended for 1.0: 1, 2, 3, 4 and 6. Add 5 only if M12 lands early. Do not add a farming,
+crafting, currency, season or shop system to pay for any of them.
+
+### Deliberate departures
+
+- **Compressed days, not real time.** Cozy Grove and Animal Crossing run on the real clock,
+  which creates a daily return habit but punishes absence and encourages clock-changing. An
+  8-minute in-game day lets a session contain two or three days, so the ritual loop is visible
+  in one sitting and a missed day costs nothing.
+- **No relationship points.** Resident progress is a small set of story steps with concrete
+  conditions, not an affection meter to grind.
+- **No economy.** No currency, shop, inventory management or crafting tree. Rituals pay in
+  lines, notes, keepsakes and visible changes.
+- **No streak.** The journal records what happened, never what you failed to do.
+
+### Sources
+
+- Project Horseshoe, "Designing for Coziness" (Tanya X. Short et al.):
+  https://www.gamedeveloper.com/design/designing-for-coziness and
+  https://www.projecthorseshoe.com/reports/featured/ph17r3.htm
+- Spiritfarer design interview, Game Developer:
+  https://www.gamedeveloper.com/design/inside-the-thoughtful-design-of-thunder-lotus-i-spiritfarer-i-
+- Coffee Talk design deep dive, Game Developer:
+  https://www.gamedeveloper.com/design/deep-dive-making-a-cozy-therapeutic-experience-in-i-coffee-talk-i-
+- A Short Hike: https://en.wikipedia.org/wiki/A_Short_Hike
+- Cozy Grove: https://en.wikipedia.org/wiki/Cozy_Grove
+- Unpacking: https://en.wikipedia.org/wiki/Unpacking_(video_game)
+- Lake: https://en.wikipedia.org/wiki/Lake_(video_game)
+- Alba: A Wildlife Adventure: https://en.wikipedia.org/wiki/Alba:_A_Wildlife_Adventure
+- Wanderstop: https://en.wikipedia.org/wiki/Wanderstop
+- Animal Crossing: New Horizons: https://en.wikipedia.org/wiki/Animal_Crossing:_New_Horizons
+- Stardew Valley: https://en.wikipedia.org/wiki/Stardew_Valley
+
 ## Tone rules
 
 - Warm, specific, plain. No whimsy for its own sake, no irony, no grimness.

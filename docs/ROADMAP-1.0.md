@@ -735,7 +735,10 @@ that changes because you did it.
 2. Framework: `RitualService` (or an extension of `SaveService`) with
    `rituals: {id: {last_day, count}}`, `can_do(id)`, `do(id)`, one prompt, one line, one
    journal note, one world change. Additive save key, type-checked on load.
-3. Implement the harbour ritual (Pell's soup pot) end to end on the tablet.
+3. Implement the harbour ritual (Pell's soup pot) end to end on the tablet. Make it a
+   three-step tactile process (choose, stir, ladle), skippable after the first time, and a
+   mistake resets rather than punishes. Borrow the shape from Coffee Talk's brewing, not its
+   ingredients.
 4. Journal gains "Today on the island": available rituals, done ones, and the count.
 
 **Out of scope.** The other four rituals, new residents, new regions.
@@ -782,6 +785,10 @@ gives every region a daily reason to be there.
    and at least one ritual is reachable without a gated ability.
 6. Check every resident and ritual against the tone rules and the 1.0 boundary in
    `docs/DESIGN-1.0.md`. A ritual that is a chore, a streak or a currency is out.
+7. Add the cheap warmth items from `docs/DESIGN-1.0.md` "Borrowed from other games": three
+   micro-interactions per region, one line of provenance per keepsake, a gull that keeps you
+   company, and one letter per story step. The old lighthouse community project is optional:
+   start it only if steps 1 to 6 land with turns to spare, and never at the cost of a ritual.
 
 **Out of scope.** New discoverables, new abilities, new regions, a fourth region, farming,
 crafting, currency, seasons or a sleep meter (see `docs/DESIGN-1.0.md`).
