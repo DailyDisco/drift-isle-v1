@@ -504,10 +504,22 @@ func _ready() -> void:
 		print("AB notergrad")
 	if _dev_args().has("--wetband"):
 		# Row 5's wet sand: same early read as --tergrad, because the shore colour is baked into
-		# vertices while the terrain builds. Self-verifying the way every switch here is: print the
-		# weight the band will actually apply at the waterline on flat sand, not just that a flag was set.
+		# vertices while the terrain builds. The arithmetic weight printed 0.99 while the sand stayed
+		# dry, so it is not proof: this run also reports the height and slope the park it was cropped
+		# at really has (the band's window needs h<1.15 and s<0.30), and after the build it reports
+		# where the tint actually landed.
 		wet_band = true
-		print("AB wetband wet_k(h=0.2,flat)=%.2f" % (1.0 - smoothstep(0.15, 1.15, 0.2)))
+		var wa := _dev_args()
+		var wai := wa.find("--at")
+		if wai >= 0 and wai + 1 < wa.size():
+			var wp := wa[wai + 1].split(",")
+			if wp.size() >= 2:
+				wet_probe = Vector3(float(wp[0]), 0.0, float(wp[1]))
+				print("AB wetband probe=(%.0f,%.0f) h=%.2f s=%.2f (band tints h<1.9, gate s<0.30)"
+					  % [wet_probe.x, wet_probe.z, Island.height(wet_probe.x, wet_probe.z),
+						 Island.slope(wet_probe.x, wet_probe.z)])
+		else:
+			print("AB wetband no --at probe: the tinted bounding box is all this run can localise")
 	if _dev_args().has("--nowetband"):
 		wet_band = false
 		print("AB nowetband wet_k=0.00 (the shipped shore, dry sand to the waterline)")
@@ -522,10 +534,18 @@ func _ready() -> void:
 			_table_ids.append(tid)
 	_build_env()
 	_build_content()
+	wet_in_build = true
 	_build_terrain()
+	wet_in_build = false
 	if wet_band:
-		var wb := "AB wetband tinted=%d of %d shore colour calls (h<1.15: %d, s<0.30: %d)" % [wet_tinted, wet_calls, wet_low, wet_flat]
-		print(wb + " - 0 tinted means the band's window misses the heights the shore actually has")
+		var wb := "AB wetband mesh %d/%d vertices tinted | all colour calls %d/%d at build time" % [wet_mesh_tinted, wet_mesh, wet_tinted, wet_calls]
+		wb += " | tinted vertex bbox x[%.0f..%.0f] z[%.0f..%.0f]" % [wet_min.x, wet_max.x, wet_min.z, wet_max.z]
+		if is_inf(wet_nearest):
+			wb += " | probe: none"
+		else:
+			wb += " | within 40 m of probe: %d, nearest tinted vertex %.0f m at (%.0f, %.1f, %.0f) h=%.2f colour=(%.2f,%.2f,%.2f)" % [
+				wet_near, wet_nearest, wet_at.x, wet_at.y, wet_at.z, wet_at.y, wet_col.r, wet_col.g, wet_col.b]
+		print(wb)
 	_build_water()
 	_build_structures()
 	_build_foliage()
@@ -1028,8 +1048,16 @@ var wet_band := false
 # shore actually has. These two counters are read out at the end of the terrain build.
 var wet_calls := 0
 var wet_tinted := 0
-var wet_low := 0
-var wet_flat := 0
+var wet_probe := Vector3(INF, 0.0, INF)   # --at park, so the count can be read at the framing cropped
+var wet_min := Vector3(INF, 0.0, INF)
+var wet_max := Vector3(-INF, 0.0, -INF)
+var wet_near := 0
+var wet_nearest := INF
+var wet_at := Vector3(INF, INF, INF)   # position and height of the tinted vertex nearest the probe
+var wet_col := Color(1, 1, 1)          # the colour that vertex was given, after the wet lerp
+var wet_mesh := 0            # shore colour calls made by the terrain mesh build
+var wet_mesh_tinted := 0     # ... of those, the ones actually tinted: this is the visible number
+var wet_in_build := false    # set only around _build_terrain(), to separate mesh from map pixels
 
 
 func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color:
@@ -1044,21 +1072,39 @@ func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color
 	c = c.lerp(Color(0.50, 0.47, 0.45), smoothstep(0.55, 0.95, s))          # cliffs go rocky
 	c = c.lerp(Color(0.30, 0.34, 0.31), smoothstep(13.0, 19.5, h) * (1.0 - smoothstep(0.75, 1.05, s)))
 	c = c.lerp(Color(0.93, 0.95, 0.97), smoothstep(20.0, 24.5, h))          # snow on the peak
-	# Phase 2 row 5: the wet band. Here it has to be a height band, not a distance-to-water field,
-	# because this colour is baked per vertex and the terrain mesh steps 3.09 m (res 110 over 340 m):
-	# a band thinner than one step samples a single vertex and scallops instead of lining. 1.15 m of
-	# height is 12-20 m of beach on this island's gentle shore, and the low-slope gate keeps it off the
-	# cliffs, whose faces do not go wet in a ring. The colour is the dry sand read through a film of
-	# standing water - darker, and the blue that dry sand has been holding back - not a black smudge.
+	# Phase 2 row 5: the wet band, a height band because this colour is baked per vertex and the
+	# terrain mesh steps 3.09 m (res 110 over 340 m) - a band thinner than one step samples a single
+	# vertex and scallops instead of lining. The window is measured, not guessed. It started at
+	# smoothstep(0.15, 1.15, h) and that band cannot be seen: the tinted vertex 7 m in front of the
+	# crop's camera sits at h=0.81, where that curve leaves only 0.17 of weight, so the vertex was
+	# handed colour (0.88, 0.81, 0.59) - dry sand is (0.90, 0.82, 0.60) - and the whole cropped beach
+	# moved by at most 0.83 grey levels. Everything below h~0.5 that the old band tinted hardest is
+	# under the water sheet anyway. The authored sand-to-grass ramp starts at h=0.9, so the visible
+	# dry strip is roughly h 0..0.9 and the window is now centred on it: full weight below 0.6, gone
+	# by 1.9. The low-slope gate stays, to keep it off the cliff faces.
 	if wet_band:
 		wet_calls += 1
-		if h < 1.15:
-			wet_low += 1
-		if s < 0.30:
-			wet_flat += 1
-		var wet := (1.0 - smoothstep(0.15, 1.15, h)) * (1.0 - clampf(s / 0.30, 0.0, 1.0))
+		if wet_in_build:
+			wet_mesh += 1
+		var wet := (1.0 - smoothstep(0.6, 1.9, h)) * (1.0 - clampf(s / 0.30, 0.0, 1.0))
 		if wet > 0.05:
 			wet_tinted += 1
+			if wet_in_build:
+				# Where, not just how many. The first version printed a global count and that count was
+				# worthless: it said 984 calls tinted while the cropped beach stayed dry to within 0.83
+				# grey levels, and a number with no coordinate cannot tell whether the band missed the
+				# shore or the shore the camera sees is drawn by something this function does not touch.
+				wet_mesh_tinted += 1
+				wet_min = Vector3(minf(wet_min.x, x), 0.0, minf(wet_min.z, z))
+				wet_max = Vector3(maxf(wet_max.x, x), 0.0, maxf(wet_max.z, z))
+				if not is_inf(wet_probe.x):
+					var d := Vector2(x - wet_probe.x, z - wet_probe.z).length()
+					if d <= 40.0:
+						wet_near += 1
+					if d < wet_nearest:
+						wet_nearest = d
+						wet_at = Vector3(x, h, z)
+						wet_col = c.lerp(Color(0.44, 0.40, 0.33), wet * 0.62)
 		c = c.lerp(Color(0.44, 0.40, 0.33), wet * 0.62)
 	# Mottling, at the specified 0.10 of peak darkening. The intent was already written here; the
 	# original 0.055 was too small to survive the filmic curve, so a wide meadow rendered as one flat

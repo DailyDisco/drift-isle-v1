@@ -1,0 +1,14 @@
+row 5 crop run  device=TABLET_SERIAL  commit=3dcfbd6-dirty
+lane=p5ctl  hour pinned=12.0  ready_timeout=120s
+SAVE_PRE=20d6580533e3ac9e6a62ed5a01e0e379
+BATTERY_START=  level: 59
+hollow: skipped (ONLY=wetflat)
+seashore: skipped (ONLY=wetflat)
+wetflat proof: 11-24 22:49:52.052 13659 13706 I godot   : DEVAT player=(-60.29054, 2.049336, 121.5151)
+wetflat png=1504075 bytes
+aerial: skipped (ONLY=wetflat)
+aerial_nofog: skipped (ONLY=wetflat)
+dev_args cleared; app force-stopped
+BATTERY_END=  level: 59
+SAVE_POST=20d6580533e3ac9e6a62ed5a01e0e379
+player save md5 unchanged: yes
