@@ -107,6 +107,15 @@ unidentified and I am not naming one.
 it contains a hole (self-tested: a complete 15-min window passes, a 162 s hole fails, a log that died at 44 s
 fails). The suite script itself is untouched.
 
+The collector tooling carries its own ad-hoc verification (14/14 checks, labelled ad-hoc, not suite green): a
+complete window is accepted, a 162 s hole and a 44 s log are both refused, the poll collector never issues
+`logcat -c` (so it cannot clear the buffer it is reading), a save read that returns nothing aborts a run before
+any device traffic rather than comparing two empty hashes, `OUT`/`LANE` come from the environment so lanes cannot
+collide, and the copies committed in `tools/` are byte-identical to the versions that produced these logs.
+Canonical gates on the committed tree: `./scripts/validate.sh` → `VALIDATE OK` (exit 0), `scripts/tools_selftest.py`
+→ `23/23 PASS`.
+
 **Your call, whenever, if you want the root cause:** say so and I will spend one short run bisecting it
 (`logcat -d` poll vs streaming pipe, and whether `screenrecord`'s teardown is what takes the pipe down). It is
-not blocking: the re-run in progress (lane `p4keep2`) is collected with the poll method.
+not blocking: both shipped-look sessions (lanes `p4keep2`, `p4keep3`) were collected with the poll method and
+their logs pass the span and hole checks.
