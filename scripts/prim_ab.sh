@@ -51,7 +51,8 @@ MD5_PRE=$(player_md5)
 case "$ROUTE" in
 	demo) ROUTEFLAGS="--demo" ;;
 	at)   ROUTEFLAGS="--at $AT --face $ATFACE" ;;
-	*)    die "unknown ROUTE '$ROUTE' (demo at)" ;;
+	wade) ROUTEFLAGS="--at $AT --face $ATFACE --wade" ;;   # park IN the wading band (phase 4 close-out: the floor's dips are wading-state)
+	*)    die "unknown ROUTE '$ROUTE' (demo at wade)" ;;
 esac
 TSV=$OUT/ab/attribution.tsv
 HDR="# Frame-budget attribution ($S, commit $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty), hour pinned $HOURF, route $ROUTE$( [ "$ROUTE" = at ] && echo " parked at $AT facing $ATFACE"), ${DUR}s per run, medians of the engine PERF line, one system hidden per run)"

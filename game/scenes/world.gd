@@ -438,6 +438,7 @@ var _dev_deep := 0.0
 var _dev_at_anchor := ""  # dev teleport onto a discoverable's own crystal
 var _dev_meet_all := false
 var _dev_journal := false
+var _dev_wade := false     # --wade: park at the --at point IN the wading band (see teleport block)
 var _dev_talk := false
 # Harbor residents: {node, res, y0, phase, mark}. talk_res is whoever is in earshot,
 # talk_line is the line currently on screen.
@@ -671,6 +672,13 @@ func _ready() -> void:
 	# needs the same ground AND the same heading, and on a tablet the gameplay rig is the only
 	# camera there is, so the heading has to come from the game rather than from a thumb.
 	var ffi := ua.find("--face")
+	if ua.find("--wade") >= 0:
+		# The parked-route instrument could never reach the wading state: snap_to_land always slides
+		# onto dry standing ground, and the frame dips that the floor clause counts live almost only
+		# in that state (measured: under-55 share wading 29-61%, dry 5-9%). --wade parks at the raw
+		# --at point instead, and self-verifies with Island.depth that the spot really is in the
+		# wading band. The teleport block honours it; unset, nothing anywhere else changes.
+		_dev_wade = true
 	if ffi >= 0 and ffi + 1 < ua.size():
 		var fp := String(ua[ffi + 1]).split(",")
 		if fp.size() > 1:
@@ -996,7 +1004,20 @@ func _ready() -> void:
 		_meet_all()
 	if not is_inf(at_x):
 		var tp := Island.snap_to_land(at_x, at_z, 1.6, 26.0)
-		if not is_inf(tp.x):
+		if _dev_wade:
+			# Park in the wading band at the raw point. Depth is the player's own rule
+			# (player.gd: depth>0 wades, >WADE_DEPTH 0.85 stops a walk cold), so the parked
+			# spot is provably in the state every dip sample carried.
+			var dpt := Island.depth(at_x, at_z)
+			if dpt > 0.0 and dpt <= 0.85:
+				player.global_position = Vector3(at_x, Island.height(at_x, at_z) + 0.4, at_z)
+				print("AB wade=1 depth=%.2f pos=%s (parked IN the wading band)" % [dpt, str(player.global_position)])
+				print("DEVAT player=%s" % str(player.global_position))
+			else:
+				print("AB wade=0 depth=%.2f --at point is not a wading spot; falling back to land" % dpt)
+				if not is_inf(tp.x):
+					player.global_position = tp + Vector3(0, 0.4, 0)
+		elif not is_inf(tp.x):
 			player.global_position = tp + Vector3(0, 0.4, 0)
 			print("DEVAT player=%s" % str(player.global_position))
 	if _dev_journal:
