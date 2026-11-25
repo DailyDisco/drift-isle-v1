@@ -136,12 +136,13 @@ for c in $CONFIGS; do
 		folgrad)   run folgrad "--folgrad" ;;   # phase 2 row 4: canopy vertical gradient
 		foljit)    run foljit "--foljit" ;;     # phase 2 row 4: canopy per-instance value break
 		tergrad)   run tergrad "--tergrad" ;;   # phase 2 row 4: terrain vertex-colour gradient (CPU side)
+		row3look)  run row3look "--nowrap --nofolgrad --nofoljit --notergrad" ;;  # row 4 kept -> this is the pre-row-4 look, same build
 		nofog)     run nofog "--nofog" ;;
 		ramp)      run ramp "--ramp 0.32" ;;
 		zenith)    run zenith "--zenith 0.6" ;;
 		nohud)     run nohud "--nohud" ;;
 		noscene)   run noscene "--noscene" ;;
-		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad)" ;;
+		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look)" ;;
 	esac
 done
 

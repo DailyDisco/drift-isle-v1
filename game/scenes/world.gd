@@ -18,18 +18,23 @@ shader_type spatial;
 uniform vec3 leaf = vec3(0.2, 0.42, 0.22);
 uniform float amp = 0.10;
 uniform float emis = 0.04;
-// Phase 2 row 4 (storybook material, canopy family). Both are inert by construction: at grad_k = 0 and
-// jit_k = 0 the two multipliers below evaluate to exactly 1.0, so ALBEDO is `leaf` to the last bit and a
-// build without the flags is the same image as the build that shipped row 3. Proven by the attribution
-// table's `base` row being unchanged, not asserted.
+// Phase 2 row 4 (storybook material, canopy family). Both terms ship at 1.0 now, on the look read, not on
+// the attribution table - the table only proved all five row-4 terms are free (docs/evidence/polish/
+// p2row4ab/ab/attribution.tsv). What decided this is the equal-geometry crop read in docs/POLISH-REPORT.md:
+// the canopy gradient and the per-canopy value break were the two terms that improved the picture at both
+// noon and dusk, while the two ground terms and the prop wrap did not (see that row's look-read tables for
+// the measured luminance, chroma-spread and RMSE numbers behind each verdict).
+// 0.0 remains exactly inert: at grad_k = 0 and jit_k = 0 the two multipliers below evaluate to 1.0, so
+// ALBEDO is `leaf` to the last bit. That is what `--nofolgrad` / `--nofoljit` use to price the shipped look
+// against the pre-row-4 image on ONE build, and it is why the off direction is kept rather than deleted.
 //   grad_k - the canopy base sits in its own shade and the top catches the key, which is what makes a
 //            stacked blob read as one round form instead of a cloud of facets.
 //   jit_k  - a per-canopy value break, so a stand of them is not one flat mass. It rides the sway phase
 //            already in INSTANCE_CUSTOM.r (unique per instance, deterministic, free to read).
 // Neither needs a light() function, which matters: writing light() here would take over every light on
 // the material, including the harbour lamps that light the trees at night.
-uniform float grad_k = 0.0;
-uniform float jit_k = 0.0;
+uniform float grad_k = 1.0;
+uniform float jit_k = 1.0;
 varying float v_y;
 varying float v_jit;
 void vertex() {
@@ -468,6 +473,11 @@ func _ready() -> void:
 	if _dev_args().has("--tergrad"):
 		ter_grad = true
 		print("AB tergrad")
+	if _dev_args().has("--notergrad"):
+		# The off direction, needed the same early reason: the colours are baked at build, so an
+		# after-build switch could not undo them.
+		ter_grad = false
+		print("AB notergrad")
 	_rng.seed = Island.SEED
 	Atlas.ensure()
 	# The map's tables: the forgotten survey stake in the isle plus that region's survey posts.
@@ -620,6 +630,25 @@ func _ready() -> void:
 		# attribution table. Art.set_rim walks the material cache, so it works after the build.
 		Art.set_rim(false)
 		print("AB norim rimmed=%d" % Art._mats.size())
+	if ua.has("--nowrap"):
+		# Once row 4's wrap is shipped (Art.wrap_terrain / Art.wrap_props default to true), this is the
+		# switch that prices it: the same build, the row-3 diffuse, no rebuild. --terwrap and --propwrap
+		# stay in for reproducibility of the attribution table that measured the way in, and are simply
+		# no-ops on a build that ships the wrap.
+		Art.set_wrap_terrain(false)
+		Art.set_wrap_props(false)
+		print("AB nowrap diffuse=%d" % Art.vc_mat().diffuse_mode)
+	if ua.has("--nofolgrad") or ua.has("--nofoljit"):
+		# The off direction for the two canopy terms, for the same reason: session A/B of a kept look has
+		# to happen on one build, and a rebuild would put a second variable in the window.
+		for m in _foliage_cache.values():
+			if ua.has("--nofolgrad"):
+				m.set_shader_parameter("grad_k", 0.0)
+			if ua.has("--nofoljit"):
+				m.set_shader_parameter("jit_k", 0.0)
+		print("AB nofolgrad=%s nofoljit=%s canopies=%d" % [
+			"1" if ua.has("--nofolgrad") else "0",
+			"1" if ua.has("--nofoljit") else "0", _foliage_cache.size()])
 	if ua.has("--terwrap"):
 		# Phase 2 row 4 (POLISH-BRIEF: "a storybook material: wrap lighting ... on terrain"). The engine's
 		# wrap diffuse is a material property, not a shader, so this costs no draws and no extra pass - but

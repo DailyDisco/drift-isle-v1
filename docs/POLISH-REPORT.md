@@ -1065,6 +1065,58 @@ before it passed - `INSTANCE_CUSTOM` is a vertex-stage builtin, so the canopy ji
 not compile in the fragment stage. The build was fixed by evaluating it in `vertex()` and passing it down
 as a varying.
 
+### Row 4 look read: which term moves what, measured in pixels
+
+Stills come from `harbor_pass.sh frames` on one installed build, one switch per run, into a leaf dir per
+state (`docs/evidence/polish/p2row4{base,cand,terwrap,tergrad,propwrap}/`). The noon pair is a valid
+comparison because the sky region is **bit-identical** across states - mean `r=0.80995 g=0.751469
+b=0.668602` in base, `--terwrap` and all-five alike, and `RMSE(sky) = 0.0000417` (JPEG noise) against
+`RMSE(ground) = 0.0075` - so the ground difference is the switch, not the clock, the exposure or the framing.
+Both runs print `CLOCK pinned hour=10.00` for the noon pose and `17.50` for the dusk pose.
+
+Ground, noon, one 1200x420 box, mean channel values:
+
+| state | r | g | b | luminance mean | chroma spread (max-min) |
+|---|---|---|---|---|---|
+| base | 0.847 | 0.880 | 0.678 | 0.802 | 0.202 |
+| `--terwrap` only | 0.722 | 0.761 | 0.585 | 0.690 | 0.176 |
+| all five terms | 0.732 | 0.770 | 0.604 | 0.702 | 0.166 |
+
+**What it is evidence of:** the terrain wrap term takes 14% of the luminance and 13% of the chroma spread out
+of the largest surface in the frame, at noon. The canopy and vertex-gradient terms add almost nothing back
+(0.690 to 0.702) and the vision read of the equal-geometry stack says what that does to the look: the base
+ground reads as the most vibrant of the three, the wrap-only ground as greyest **and banded**, and the
+all-terms ground as equally muted but smooth again (the gradient breaks the band the wrap alone produced).
+At dusk the same crops read the other way: warmer ground and a softer trunk terminator, with base looking
+like flat midday shading there - which is the half of this the noon result does not settle, and why the
+per-hour question stays open in `docs/QUESTIONS.md`.
+
+**The four-row read settles the noon ground.** `r4-grass-day-attr.jpg` stacks the same crop as
+`base | --terwrap | --tergrad | all five`, equal geometry, no padding, and the read is unambiguous: row 1
+(base) is the most vibrant and the only one that still reads as a clean sunlit green; row 2 (`--terwrap`) is
+darker, drained and shows banding across the gradient; row 3 (`--tergrad`) is the palest band of the four,
+lifted toward a milky wash whose variation is too weak to read as variation; row 4 (all five) is the greyest
+band and has the clearest posterised step. Banding appears in the wrap rows and not in base, at the same crop
+and the same codec, so it is the term's gradient quantising on a large flat surface, not a compression
+artifact. **Decision: neither ground term ships** - `--terwrap` and `--tergrad` stay available and default
+off, and the row keeps the terms that survive on their own crops (canopy, and props if the prop read holds).
+That is a look decision, not a floor decision: the attribution table above already showed all five are free.
+
+**What it is not evidence of:** that either hour is wrong. `surf_over_sky` - the number that moves 0.97 to
+0.87 with this change - is *reported, never gated* by `check_frame.sh day` (`scripts/check_frame.sh:15`,
+`:57`), so there is no gate saying the bright noon ground was a defect, and I will not invent one to justify
+the darkening. The split (dusk clearly better, noon clearly less vibrant) is a taste call and is written up
+as the open question in `docs/QUESTIONS.md`; a per-hour blend is not free, because `diffuse_mode` is a binary
+material property, so blending the ground wrap by `day_k` needs the terrain on a shader, not a flag.
+
+Two self-corrections belong in this section. The first noon read was built with `magick +append` on crops of
+*different* heights, so ImageMagick padded the short cells white and the vision model correctly reported them
+missing and answered from proxies - the "blank grass column" in that first composite was my bug, not a
+capture failure. And the first per-switch sweep passed `OUT=docs/evidence/polish` (the parent), so each state
+wrote `first-day.jpg`, `dock-dusk.jpg`, ... into the same folder and the next run overwrote the previous one;
+`--terwrap`'s first still set was lost that way and the sweep was re-run with a leaf dir per state. Both
+pitfalls are recorded in the frame-budget skill so the next session does not repeat them.
+
 ## Phase 3: touch and gamepad
 
 Not started - see "Where this stopped" below for why. What exists is a verified map, not a change:

@@ -50,3 +50,21 @@ form), so it is not folded into row 4's table.
 
 **Your call, whenever:** name which surfaces should stop being perfectly matte, or say the matte look is the
 look and I will mark that half of row 5 met-by-decision with your word for it.
+
+## Row 4 - if the ground terms help at dusk and hurt at noon, is that a per-hour blend or a no
+
+⏳ Open while the per-switch stills are being re-read (the first read of the noon comparison was compromised
+by padded cells in my own composite, so nothing is concluded - see `docs/POLISH-REPORT.md` row 4).
+
+The dusk read of the same crops is unambiguous: the wrapped, gradient ground reads as low warm light instead
+of a flat grey wash. If the noon read says the same terms grey the open ground out, the honest options are
+(a) keep them all day, (b) keep them and weight the terrain gradient by `day_k` so it fades at high sun -
+which is what row 3's `--zenith` already does for the sky, so the mechanism exists and is cheap, or (c) keep
+the prop and canopy terms and drop the terrain one.
+
+**Done instead of waiting:** all five terms stay switchable and default off, so whichever way this goes costs
+a flag flip, not a rebuild, and the session pair that prices the kept look already has an off arm
+(`prim_ab.sh`'s `row3look`).
+
+**Your call, whenever, if the read splits by hour:** blend, keep as-is, or drop the terrain term. I will not
+pick a taste for you on evidence from one hour of the day.

@@ -205,7 +205,17 @@ depth haze off, the haze's own floor row) and `--fov <n>` (any vertical FOV on o
 shader's horizon-to-zenith `pow()`, authored 0.450) and `--zenith <0..1>` (darken the noon zenith toward
 itself, weighted by `day_k` so the dusk and night ramps are untouched), also armed in `prim_ab.sh`. Both are
 measured and **not shipped** - at the spawn framing they buy no dome spread at all, and the sea and land
-bands lose about 0.7 points paying for it. The build also prints `UPOINT journal=x,y ...` and
+bands lose about 0.7 points paying for it. Phase 2 row 4 added the storybook material terms: `--terwrap` and
+`--propwrap` put the terrain and prop material families on the engine's wrap diffuse
+(`diffuse_mode = DIFFUSE_LAMBERT_WRAP`; prints `AB terwrap diffuse=2` and `AB propwrap cached=71 wrapped=57`,
+the 14 emissive props excluded as the rim light excludes them), `--folgrad` / `--foljit` turn the canopy
+shader's vertical gradient and per-instance value break (`AB folgrad=1 foljit=0 canopies=12`), and
+`--tergrad` re-colours the terrain mesh's vertex colours, which is why it is read **before**
+`_build_terrain()` - baked colours cannot be changed afterwards. All five default to off, and each has an off
+direction (`--nowrap`, `--nofolgrad`, `--nofoljit`, `--notergrad`, printing `AB nowrap diffuse=0`,
+`AB nofolgrad=… nofoljit=…`, `AB notergrad`) so a kept look and the row-3 look can be priced against each
+other in **one** build instead of two; `scripts/prim_ab.sh` arms each term individually and `row3look` runs
+all four off directions together. The build also prints `UPOINT journal=x,y ...` and
 `TALKPOINT x y`: the HUD is authored in a 1280x720 base space and stretched by Godot, so the only
 reliable tap coordinates are the ones the engine reports (a `wm size` calculation tapped 600 px
 away from the button on the first attempt).
