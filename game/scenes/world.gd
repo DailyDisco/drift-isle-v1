@@ -107,9 +107,15 @@ void fragment() {
 	// and a world-cell hash draws squares at a grazing angle no matter how small the cell, which is
 	// the lattice the crop caught. foam_k dithers in screen pixels instead: same job, and a screen
 	// grid cannot align to the coastline.
-	float dith_world = fract(sin(dot(floor(wpos.xz * 4.0), vec2(12.9898, 78.233))) * 43758.5453);
-	float dith_screen = fract(sin(dot(floor(SCREEN_UV * vec2(1024.0, 640.0)), vec2(12.9898, 78.233))) * 43758.5453);
-	wd += (mix(dith_world, dith_screen, foam_k) - 0.5) * 0.4;
+	// Close-out fix 1: mix() evaluates BOTH arms, so the shipped build (foam_k = 0.0) was paying a
+	// live screen-dither hash it never used. A uniform branch picks the arm with zero look change at
+	// any foam_k; only the trig count changes. Wading-shore park priced the water fragment at ~10 fps.
+	float dith = fract(sin(dot(floor(wpos.xz * 4.0), vec2(12.9898, 78.233))) * 43758.5453);
+	if (foam_k >= 0.5)
+	{
+		dith = fract(sin(dot(floor(SCREEN_UV * vec2(1024.0, 640.0)), vec2(12.9898, 78.233))) * 43758.5453);
+	}
+	wd += (dith - 0.5) * 0.4;
 	wd = max(0.0, wd);
 	float shore = 1.0 - smoothstep(0.0, 1.7, wd);
 	float n1 = sin(wpos.x * 0.55 + t * 1.9) * cos(wpos.z * 0.50 - t * 1.5);
@@ -121,9 +127,12 @@ void fragment() {
 	// The foam phase rides the same kind of world-cell hash (1.4 m cells), so the breaking line is
 	// built out of squares and the waterline reads scalloped instead of as a foam contour. foam_k hands
 	// the break to a smooth 12 m / 9 m beat: still two wavelengths that never repeat together, no grid.
-	float hsh_cell = fract(sin(dot(floor(wpos.xz * 0.7), vec2(12.9898, 78.233))) * 43758.5453);
-	float hsh_smooth = 0.5 + 0.5 * sin(wpos.x * 0.52 + t * 0.43) * cos(wpos.z * 0.70 - t * 0.31);
-	float hsh = mix(hsh_cell, hsh_smooth, foam_k);
+	// Same dead-arm branch as the dither above: shipped foam_k=0 no longer pays the smooth beat's trig.
+	float hsh = fract(sin(dot(floor(wpos.xz * 0.7), vec2(12.9898, 78.233))) * 43758.5453);
+	if (foam_k >= 0.5)
+	{
+		hsh = 0.5 + 0.5 * sin(wpos.x * 0.52 + t * 0.43) * cos(wpos.z * 0.70 - t * 0.31);
+	}
 	float fnoise = sin((wpos.x + wpos.z) * 1.5 + t * 2.3 + n2 * 3.2 + hsh * 6.2831) * 0.5 + 0.5;
 	// The crest term is the sparkle: it must fade with distance or it tiles the whole sea
 	// with a periodic dot lattice. The shoreline foam is geometry-bound, so it can stay.
