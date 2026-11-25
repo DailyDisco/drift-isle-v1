@@ -466,7 +466,7 @@ candidates, and that is a hypothesis, not a measurement. Phase 4 should print th
 ### Phase 4 item 1 close: the video-memory breakdown the finding demanded (25 Nov)
 
 Measured with `--vramreport` (`world._vramreport_step`, arm `vramrep`; runner
-`scripts/vramreport_run.sh`; three tablet runs in `docs/evidence/polish/vram/`, agreeing to
+`scripts/vramreport_run.sh`; seven tablet runs in `docs/evidence/polish/vram/`, agreeing to
 0.1 MB, plus a desktop headless pass that confirms the harness runs but shows 0.0 counters
 because headless has no GPU).
 
@@ -484,13 +484,15 @@ because headless has no GPU).
   **2.6 MB**, stable at t+30.
 - **What the CanvasLayer holds: 0.0 MB hidden, 0.6 MB freed.** Hiding the HUD moves video
   139.4 -> 139.3 at spawn and 142.0 -> 141.9 at t+30; freeing it outright (irreversible, run
-  last) lands 0.6 MB below the panels baseline - identical in every clean run. The texture
-  walk found nothing reachable on the clean harness; the atlas preview read directly from its
-  member is 384², 0.56 MB, matching `island.gd`'s `MAP_SIZE = 384`. (The walk's first
-  version listed two 384² previews, but it also threw ~50 errors per census on a getter that
-  does not exist in this build - `get_theme_stylebox_override` - so its reach is not trusted;
-  the direct member read is. Two harness bugs were found this way and fixed: that getter,
-  and `ui.set_clock`/`ui.set_talk` running after the deliberate free.)
+  last) lands 0.6 MB below the panels baseline - identical in every clean run. The final
+  harness's texture walk finds exactly two reachable textures: the atlas base and fog mask,
+  384² each, 0.56 MB apiece, matching `island.gd`'s `MAP_SIZE = 384` - and the direct
+  `ui.base_tex` member read agrees. Three harness bugs surfaced before the walk was trustworthy
+  (each caught by reading the evidence log, not by trusting the run to exit 0): a getter that
+  does not exist in this build (`get_theme_stylebox_override`), property-list entries without a
+  `class` key (`sp["class"]` aborted the recursion mid-tree, which is what made one intermediate
+  build report an empty walk), and `ui.set_clock`/`ui.set_talk` firing after the deliberate
+  free. All three fixed; the deltas never moved across any of it.
 - **The old 132.8 MB number does not reproduce on the current build.** It was a session-depth
   measurement (session medians run ~212 MB while walking); the same hide experiment at spawn
   and at t+30 here moves 0.1 MB. The walking-to-standing difference (~70 MB) is world-side
@@ -498,7 +500,7 @@ because headless has no GPU).
   What Phase 4 actually starts with: the HUD is VRAM-free, the <250 MB target has real margin,
   and a restyle can cost itself up to the panel-upload order of magnitude without touching
   the floor.
-- Save invariant held across all six tablet harness runs (lane `vr`, md5 unchanged at
+- Save invariant held across all seven tablet harness runs (lane `vr`, md5 unchanged at
   `c942334e...`); battery 43 -> 46% (owner charging). The goal's live save reference moved
   from `9fd23cfa...` (read 13:12) to `c942334e...` (first harness pre-read 13:21) with no
   harness in between - treated as gameplay per the working rules, not restored.
@@ -1642,7 +1644,7 @@ of scope - but noted so the next session does not treat the file as foreign.*
 ## Phase 4: HUD and UI
 
 Under way from 25 Nov. **Item 1 (the video-memory breakdown the finding demanded) is closed**
-- measured with `--vramreport`, six tablet runs agreeing: the HUD holds 0.0 MB hidden / 0.6 MB
+- measured with `--vramreport`, seven tablet runs agreeing: the HUD holds 0.0 MB hidden / 0.6 MB
 freed, the old 132.8 MB claim does not reproduce on this build, and the engine exposes only
 video|texture|buffer (no static/dynamic/vertex split exists; probed). Numbers and the honest
 limits are in the "Phase 4 item 1 close" section under the superseded finding. Next: item 2 -

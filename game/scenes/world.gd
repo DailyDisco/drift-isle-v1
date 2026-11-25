@@ -3936,7 +3936,7 @@ func _vram_walk(n: Node, seen: Dictionary, rows: Array) -> void:
 			var sb := _theme_override_sb(n, ov)
 			if sb != null:
 				for sp in sb.get_property_list():
-					if sp.type == TYPE_OBJECT and not String(sp["class"]).is_empty():
+					if sp.type == TYPE_OBJECT and not String(sp.get("class", "")).is_empty():
 						var st = sb.get(sp.name)
 						if st is Texture2D and not seen.has(st.get_instance_id()):
 							seen[st.get_instance_id()] = true
