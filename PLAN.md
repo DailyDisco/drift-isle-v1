@@ -11,6 +11,21 @@ The only state is the `Current milestone` line in `docs/ROADMAP-1.0.md`. Read it
 then run that milestone's own `Paste as /goal` block. On a fresh checkout it reads
 `M0`.
 
+Run it with Hermes:
+
+```
+/goal M0 of docs/ROADMAP-1.0.md: baseline, reconciliation, and the 1.0 contract.
+```
+
+Or with omp, which takes the same text as one argument:
+
+```
+omp --goal "M0 of docs/ROADMAP-1.0.md: baseline, reconciliation, and the 1.0 contract."
+```
+
+The full contract (verify, constraints, boundaries, stop when) is in the milestone's own
+`Paste as /goal` block.
+
 Read first: `docs/AGENT-RULES.md`, `docs/STATUS.md`, and the milestone's own section.
 
 Rules: one milestone per goal, 20 continuation turns, no publishing or spending,

@@ -45,8 +45,9 @@ Before touching anything, read:
 4. For any content, art, audio or onboarding decision, `docs/DESIGN-1.0.md` (the experience
    bar). For art specifics, `docs/ART-DIRECTION.md`. For perf work, `docs/POLISH-REPORT.md`.
 
-Paste block shape for Hermes or omp (if your harness spells the command `/goals`, paste the
-same block; only the command name changes):
+Paste block shape for Hermes, or pass the same text to omp as one argument
+(`omp --goal "<text>"`). If your harness spells the command `/goals`, paste the same block;
+only the command name changes:
 
 ```
 /goal M4 of docs/ROADMAP-1.0.md: release engineering and CI.
