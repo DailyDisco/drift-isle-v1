@@ -11,8 +11,12 @@ and 30 fps, applied under your finger and read back after a relaunch. Version 0.
 frame rate on the scripted spawn-to-dock-and-back touch walk, measured on the tablet with power save
 off: median 60.0 fps before the art pass (clean worktree at 9813214) and 59.0 after it (13 and 14
 samples, min 55, max 61), so the whole look pass costs one frame against a 55 fps gate.
-`verify_adhoc.sh` last recorded 72 PASS, EXIT=0 at `391215d` (2026-11-24, over the rebuilt sky-geometry day
-gate, play save byte-identical at both ends of the run, battery 52 -> 54%); the run immediately before it
+`verify_adhoc.sh` last recorded 73 PASS, EXIT=0 at `80e88e4` (2026-11-25, the Phase 3 exit
+gate: touch fix, feel, gamepad maps and glyph switching all shipped; play save byte-identical
+at both ends plus the suite's own 25 s re-checks; battery 57 -> 54%;
+`docs/evidence/polish/p3exit/`). The run before it recorded 72 PASS, EXIT=0 at `391215d`
+(2026-11-24, over the rebuilt sky-geometry day gate, play save byte-identical at both ends of
+the run, battery 52 -> 54%); the run immediately before it
 failed two steps and both failures were agent interference, recorded in `POLISH-REPORT.md`. An AAB builds
 end to end but is debug-signed, because there is no release keystore: see "Play internal-track prep".
 

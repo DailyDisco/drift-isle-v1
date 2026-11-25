@@ -1,0 +1,73 @@
+  PASS validate.sh
+  PASS climb gained 14.1 m (DEMO climb y0=10.2 y1=24.3)
+  PASS glide fall rate 2.44 m/s (free fall would be ~45)
+  PASS demo completed
+  PASS build  80M
+  PASS zipalign -P 16
+  PASS install (user 0)
+  PASS world assembled
+  PASS mobile 3D scaling active
+  PASS fps=60
+  PASS moved 104,2,88 -> 93,2,106
+  PASS stamina drained to 74 while running, recovered to 100
+  PASS found=1
+  PASS save restored
+  PASS screenshot 295406B
+  PASS dev args reached the debug build
+  PASS clock pinned on device (CLOCK pinned hour=24.00)
+  PASS stars in view 584 of 2200 (engine count)
+  PASS day fps=60 with the new sky
+  PASS tablet panel is live (a drag moved the frame)
+  PASS residents placed (NPCS built=10)
+  PASS resident detected in earshot (NPC near res_maren dist=2.4)
+  PASS talk point inside the panel (1656,1219 of 2944 x 1840)
+  PASS tap opened a conversation
+  PASS dialogue panel drew over the world (920788 px changed)
+  PASS the conversation finished and met the resident (NPC met res_maren total=1/10)
+  PASS journal button reported by the engine at 1656,1575
+  PASS journal lists the resident you met (JOURNAL residents listed=10 met=1)
+  PASS all 10 residents have working dialogue (10 distinct conversations)
+  PASS met count reached 10 of 10
+  PASS journal shows 10 of 10 met
+  PASS journal panel is on screen with the resident list (486579 px differ)
+  PASS residents survive a relaunch (save has met=10)
+  PASS settings read at boot (11-25 03:48:17.505  9438  9477 I godot   : SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60)
+  PASS SETTINGS button reported at 2290,1575
+  PASS settings panel is on screen (1140290 px differ, 13 row buttons reported)
+  PASS tap applied set text
+  PASS tap applied set joy
+  PASS tap applied set right_hand
+  PASS tap applied set reduced_motion
+  PASS tap applied set fps30
+  PASS 30 fps mode engaged (11-25 03:48:44.664  9438  9477 I godot   : SETTINGS set fps30 text=1.18 joy=1.20 right_hand=true motion=true fps=30)
+  PASS the chosen row visibly changed state (196724 px differ)
+  PASS settings panel closed by touch
+  PASS right-thumb mode moves the player from the right side (pos=110,2,93 -> pos=108,1,110)
+  PASS left half no longer moves the player (pos=108,1,110 -> pos=108,1,110)
+  PASS all five settings persist across relaunch (11-25 03:49:11.255  9785  9836 I godot   : SETTINGS loaded text=1.18 joy=1.20 right_hand=true motion=true fps=30)
+  PASS settings reset to defaults (11-25 03:49:35.474 10000 10068 I godot   : SETTINGS reset text=1.00 joy=1.00 right_hand=false motion=false fps=60)
+  PASS all five regions carry their content (11-25 03:49:55.736 10218 10294 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30)
+  PASS the moor's landmarks are in the scene (11-25 03:49:55.582 10218 10294 I godot   : MOOR landmarks=7 heather=281 tufts)
+  PASS the game knows the player is standing on the moor (11-25 03:49:59.569 10218 10294 I godot   : REGION here=moor name=Greydown Moor found=0/22)
+  PASS the moor had nothing recorded before this walk (11-25 03:49:59.569 10218 10294 I godot   : REGION here=moor name=Greydown Moor found=0/22)
+  PASS a moor discovery actually landed (3 -> 4 found)
+  PASS the moor looks like somewhere else (2131750 px differ from the harbour at the same hour)
+  PASS the Field Journal lists the moor and its progress (11-25 03:50:20.284 10218 10294 I godot   : JOURNAL regions isle=3/21 moor=1/22 hollow=0/23 lake=0/29 peak=0/30 rows=125)
+  PASS the atlas names the region you are in and how much you know (11-25 03:50:31.251 10444 10484 I godot   : ATLAS footer="Greydown Moor  -  1 of 22 found.  Heather upland behind a single pass. Colder, quieter, older.")
+  PASS the moor footer carries the moor's own description
+  PASS all five regions carry their content (11-25 03:51:14.672 10900 10959 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30)
+  PASS the hollow's landmarks are in the scene (11-25 03:51:14.605 10900 10959 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns)
+  PASS the game knows the player is standing in the hollow (11-25 03:51:18.473 10900 10959 I godot   : REGION here=hollow name=Wren Hollow found=0/23)
+  PASS the hollow had nothing recorded before this walk (11-25 03:51:18.473 10900 10959 I godot   : REGION here=hollow name=Wren Hollow found=0/23)
+  PASS a hollow discovery actually landed (4 -> 7 found)
+  PASS the hollow looks like somewhere else (3819030 px differ from tab_set_base.png)
+  PASS the hollow looks like somewhere else (3412560 px differ from tab_moor.png)
+  PASS the Field Journal lists the hollow and its progress (11-25 03:52:00.918 11099 11145 I godot   : JOURNAL regions isle=3/21 moor=1/22 hollow=3/23 lake=0/29 peak=0/30 rows=125)
+  PASS the atlas names the hollow you are standing in (11-25 03:52:12.591 11274 11334 I godot   : ATLAS footer="Wren Hollow  -  3 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains.")
+  PASS the hollow footer carries the hollow's own description
+  PASS device logs are free of script errors
+  PASS save.json restored to the profile (md5 matches ./scripts/tablet-save-backup-save.json)
+  PASS save_player.json restored to the profile (md5 matches ./scripts/tablet-save-backup-save_player.json)
+  PASS save.json still intact 25 s after the restore (md5 5febc100...)
+  PASS save_player.json still intact 25 s after the restore (md5 20d65805...)
+AD-HOC VERIFICATION PASSED

@@ -1386,8 +1386,11 @@ rescale, run threshold 0.75) is PASS and shipped default** - both measured, pric
 regression green. **Row 4 (d) controller glyph switching is PASS and shipped default** -
 16/16 `--padtest` assertions on the tablet including both family branches and the live
 device-switch, priced free; prompts, family rule, and back-arm are documented in
-`docs/STATUS.md`. Phase 3 items are now all closed: next is the exit gate,
-`DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh`. What also exists is a verified
+`docs/STATUS.md`. **The Phase 3 exit gate has passed at `80e88e4`**: `DEVICE=TABLET_SERIAL
+./scripts/verify_adhoc.sh` -> **EXIT 0, 73 PASS / 0 FAIL** ("AD-HOC VERIFICATION PASSED"),
+03:43-03:53, battery 57 -> 54%, and the suite itself re-verified the play save md5
+`20d65805...` - equal to this goal's live reference - twice after its own restore, 25 s
+apart (`docs/evidence/polish/p3exit/verify_adhoc-2026-11-25.log`). Phase 3 is closed. What also exists is a verified
 input map, from before the work started:
 the input path, every touch target's real on-panel size, and the absence of any gamepad code were
 read out of `ui_layer.gd` / `player.gd` / `camera_rig.gd` / `project.godot`, and one number in the
