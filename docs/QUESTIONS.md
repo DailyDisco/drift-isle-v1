@@ -119,3 +119,20 @@ Canonical gates on the committed tree: `./scripts/validate.sh` → `VALIDATE OK`
 (`logcat -d` poll vs streaming pipe, and whether `screenrecord`'s teardown is what takes the pipe down). It is
 not blocking: both shipped-look sessions (lanes `p4keep2`, `p4keep3`) were collected with the poll method and
 their logs pass the span and hole checks.
+## Row 5 (water): which straight edge the eye catches, and the framing that cannot show a shoreline
+
+Neither of these blocks the work; both are recorded so the next session does not re-derive them.
+
+1. **Three straight edges exist in the water, and the crop cannot say which one the harbour line at y≈470
+   is.** The near sheet is a finite world-axis square with its own hard colour edge (proved by
+   `--aerial --nofog`); the seabed is declared a flat -8 m outside the island's 340 m box, which snaps `wd`,
+   `base` and `ALPHA` in a single frame (`world.gd:86-87`, `97`, `114`); and the ripple normals are switched
+   off by distance, fully gone at 110 m from the centre (`world.gd:83`), while the park sits at 133 m. The
+   planned `--seamerge` switch removes the second one only, and the re-crop answers the question: if the line
+   moves or softens it was the box clamp, if it is untouched it is the square edge or the `detail` fade. No
+   opinion is recorded before that run.
+2. **`--athollow` cannot frame the waterline it is named for.** It parks correctly
+   (`DEVAT hollow_pool=(-74.2, 3.9, 61.6)`) but the follow camera looks down into the island interior, and the
+   captured frame contains no near waterline at all. Anything that needs a shallows crop must pass `--face`
+   toward open water as well. Recorded because the switch's own comment ("the frame has to show the water")
+   reads as a guarantee the frame does not keep.

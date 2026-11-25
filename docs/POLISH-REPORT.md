@@ -1315,6 +1315,57 @@ question, (3) implement the missing *wet sand* band and a *merge* term for the j
 defaults off and prints its own `AB <name>` line, (4) price both on the same parked framing, (5) decide on the
 crop read, not on the numbers.
 
+### The crops were taken first, and two of the six acceptance items failed on the current build
+
+`build/row5-crop.sh` (committed beside its output in `docs/evidence/polish/p2row5crops/`) launches one
+framing per photo through the launcher intent, refuses to photograph anything that has not printed a `PERF`
+line, proves the lane and the pinned clock per framing, and clears `dev_args.txt` and force-stops at the end.
+Four framings: `--athollow`, the same sea-facing park the cost was billed at, the engine's `--aerial` drone,
+and `--aerial --nofog`. The save is unchanged (`20d6580533e3ac9e6a62ed5a01e0e379` before and after), battery
+45%. The wrapper was self-tested against a stubbed `adb` first, and one of those stub scenarios caught a real
+hazard on the device run: the first attempt launched `com.godot.game.GodotActivity` directly, Android 16
+refuses a non-exported activity (`audit_probe.sh:77`), and every framing died with `launch failed`; the
+exported launcher activity is `GodotAppLauncher` (`prim_ab.sh:30`). It also left `dev_args.txt` behind on the
+tablet after the failure, which would have made the player's next launch a fresh disposable lane - cleared by
+hand, and the wrapper now clears it on every exit path.
+
+What the frames show, with the pixel evidence and the code line each one belongs to:
+
+1. **There is a hard sea-line, and it is straight.** At the sea-facing park the water changes from patterned
+mint to featureless warm grey across a **perfectly straight horizontal line at y≈470 running the full 2944 px
+width** (crop `crop_seam_zoom.png`, read at 250%: "no foam, no whitecaps, no broad gradient... a hard edge
+softened by only a 2-4 px blend band"). A line that straight cannot be geometry or weather; it is a code
+boundary. Two candidates, both straight by construction: the seabed is declared a flat **-8 m** everywhere
+outside the island's 340 m box (`th = mix(-8.0, th, inside)`, `world.gd:86-87`), which snaps `wd` to exactly
+8.0 and therefore snaps both `base` (`world.gd:97`) and `ALPHA` (`world.gd:114`) in one frame; and the ripple
+normals are switched off by distance (`detail`, `world.gd:83`, fully gone at 110 m from the island centre -
+the park is at 133 m). The `--aerial --nofog` frame settles that the near sheet is also a **finite
+world-axis square with its own hard colour edge** (read: teal square, straight edges, "the only square
+geometry in the scene belongs to the water plane"; the land is organic), so there is a third edge to merge
+later. Which of the three the eye catches at the harbour is exactly what the merge switch is for: it removes
+one, re-crops, and the line either moves or it does not.
+2. **The lake-shallows checkerboard is still there**, in the near-shore band, and it is not stylisation.
+`crop_foam_zoom.png` shows a regular, perspective-warped **square lattice of alternating pale-teal and
+near-white cells**, ~12-16 px in the source in far water and 40-60 px near the shore, with the intended soft
+squiggle ripples sitting on top of it. The mechanism is not texture sampling - this shader samples no water
+texture at all - it is the two `floor()`-quantised hashes: the foam phase `hsh` on a `floor(wpos.xz * 0.7)`
+grid, i.e. ~1.4 m cells (`world.gd:100`), and the depth dither on `floor(wpos.xz * 4.0)`, i.e. 0.25 m cells
+(`world.gd:91`). Quantised per world cell rather than per screen pixel, they draw squares, and at a grazing
+angle those squares are exactly the reported lattice. The comment at `world.gd:89-90` says the dither exists
+to keep the shallows gradient smooth; on the tablet it is itself the checkerboard.
+3. **There is no wet sand**, confirmed twice by eye (cream sand runs to the waterline with no darker band, at
+both the harbour and the hollow framing) and once by the code search above. This acceptance item has never
+been implemented.
+4. **Foam does not read as a line.** The white touching the shore is the light cells of the same lattice, so
+the waterline comes out scalloped rather than as a foam contour - the same defect as 2, not a separate one.
+5. `--athollow` is the wrong framing for this row and is recorded as such: it parks correctly
+(`DEVAT hollow_pool=(-74.2, 3.9, 61.6)`) but the follow camera looks down into the island interior, so that
+frame contains no near waterline at all. A future shallows crop has to add `--face` pointing at the water.
+
+Side observation, instrument-only: the drone camera bills `draw=625 prim=190,412` (`--aerial` and
+`--aerial --nofog` agree) against the parked harbour's 43 draws. That is the whole-island frame, not a player
+framing, and no claim about the floor rests on it.
+
 ## Phase 3: touch and gamepad
 
 Not started - see "Where this stopped" below for why. What exists is a verified map, not a change:

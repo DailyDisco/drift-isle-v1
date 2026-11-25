@@ -1,0 +1,16 @@
+row 5 crop run  device=TABLET_SERIAL  commit=a62a0e2
+lane=p5crop  hour pinned=12.0  ready_timeout=120s
+SAVE_PRE=20d6580533e3ac9e6a62ed5a01e0e379
+BATTERY_START=  level: 45
+hollow proof: 11-24 21:33:35.476 29780 29835 I godot   : DEVAT hollow_pool=(-74.2, 3.936316, 61.6)
+hollow png=1905710 bytes
+seashore proof: 11-24 21:33:48.809 29998 30049 I godot   : DEVAT player=(-60.0, 2.170058, 120.0)
+seashore png=1440105 bytes
+aerial proof: 11-24 21:34:11.054 30240 30288 I godot   : PERF fps=57 draw=625 prim=190412 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+aerial png=2423083 bytes
+aerial_nofog proof: 11-24 21:34:29.728 30408 30456 I godot   : PERF fps=60 draw=625 prim=190412 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+aerial_nofog png=2872367 bytes
+dev_args cleared; app force-stopped
+BATTERY_END=  level: 45
+SAVE_POST=20d6580533e3ac9e6a62ed5a01e0e379
+player save md5 unchanged: yes
