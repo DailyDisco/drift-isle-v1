@@ -1,0 +1,17 @@
+11-25 01:55:31.566 18663 18706 I godot   : DEVARGS ["--fresh", "--lane", "ft", "--feeltest"]
+11-25 01:55:31.566 18663 18706 I godot   : DEVARGS ["--fresh", "--lane", "ft", "--feeltest"]
+11-25 01:55:31.566 18663 18706 I godot   : DEVARGS ["--fresh", "--lane", "ft", "--feeltest"]
+11-25 01:55:31.566 18663 18706 I godot   : DEVARGS ["--fresh", "--lane", "ft", "--feeltest"]
+11-25 01:55:31.566 18663 18706 I godot   : DEVARGS ["--fresh", "--lane", "ft", "--feeltest"]
+11-25 01:55:31.566 18663 18706 I godot   : DEVARGS ["--fresh", "--lane", "ft", "--feeltest"]
+11-25 01:55:33.774 18663 18706 I godot   : DEVARGS ["--fresh", "--lane", "ft", "--feeltest"]
+11-25 01:55:33.774 18663 18706 I godot   : AB feeltest=1
+11-25 01:55:33.774 18663 18706 I godot   : DEVARGS ["--fresh", "--lane", "ft", "--feeltest"]
+11-25 01:55:33.784 18663 18706 I godot   : AB hudpass=1 controls=9
+11-25 01:55:33.787 18663 18706 I godot   : DEVARGS ["--fresh", "--lane", "ft", "--feeltest"]
+11-25 01:55:33.787 18663 18706 I godot   : SAVE lane=ft
+11-25 01:55:36.712 18663 18706 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-25 01:55:41.840 18663 18706 I godot   : FT run_probe v_in=0.80 speed=2.94 running=0
+11-25 01:55:42.540 18663 18706 I godot   : FT deadzone_probe v_in=0.10 speed=0.05
+11-25 01:55:43.521 18663 18706 I godot   : FT coyote_probe jumped=0 press_airtime=0.06 vy_peak=0.0
+11-25 01:55:43.522 18663 18706 I godot   : FEELTEST done

@@ -27,6 +27,11 @@ const WADE_DEPTH := 0.85       # water deeper than this over your head stops a w
 
 var ui_move := Vector2.ZERO      # from the touch joystick, camera space
 var ui_jump := false
+# Phase 3 row 2 (POLISH-BRIEF: "coyote ~0.10 s; radial deadzone ~0.12 with rescale; run reachable
+# without a full-edge push"). Armed with --feel; every number below is what --feeltest measures.
+var feel := false
+var running := false             # was a local; the feeltest reads it
+var _coyote := 0.0               # seconds of grace left after leaving the floor
 var cam_yaw := 0.0
 var in_water := false
 var walk_phase := 0.0
@@ -153,6 +158,8 @@ func set_lantern_lit(on: bool) -> void:
 func _physics_process(delta: float) -> void:
 	_deep_log_t = maxf(0.0, _deep_log_t - delta)
 	var grounded := is_on_floor()
+	if feel:
+		_coyote = 0.10 if grounded else maxf(0.0, _coyote - delta)
 	if not grounded:
 		velocity.y -= GRAVITY * delta
 	elif velocity.y < 0.0 and not climbing:
@@ -167,6 +174,11 @@ func _physics_process(delta: float) -> void:
 
 	var kv := Input.get_vector("move_left", "move_right", "move_forward", "move_back")
 	var v := kv if kv.length() > 0.12 else ui_move
+	if feel and kv.length() <= 0.12:
+		# Radial deadzone on the stick only (the keyboard path already has its 0.12 gate above),
+		# with the output rescaled so 1.0 deflection still means full speed after the cut.
+		var _l := v.length()
+		v = Vector2.ZERO if _l < 0.12 else v / _l * clampf((_l - 0.12) / 0.88, 0.0, 1.0)
 	v = v.limit_length(1.0)
 	var dir := Basis(Vector3.UP, cam_yaw) * Vector3(v.x, 0.0, v.y)
 	dir = dir.limit_length(1.0)
@@ -179,9 +191,10 @@ func _physics_process(delta: float) -> void:
 		velocity.y = CLIMB_SPEED
 		velocity.x = move_toward(velocity.x, dir.x * 1.4, 20.0 * delta)
 		velocity.z = move_toward(velocity.z, dir.z * 1.4, 20.0 * delta)
-	elif _jump_buffer > 0.0 and grounded:
+	elif _jump_buffer > 0.0 and (grounded or (feel and _coyote > 0.0)):
 		velocity.y = JUMP_VELOCITY
 		_jump_buffer = 0.0
+		_coyote = 0.0
 
 	var want_glide := can_glide and jump_held and not grounded and not climbing \
 		and velocity.y < 1.5 and stamina > 0.0
@@ -192,7 +205,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, fwd.x, 12.0 * delta)
 		velocity.z = move_toward(velocity.z, fwd.z, 12.0 * delta)
 
-	var running := (Input.is_action_pressed("run") or v.length() > 0.92) and stamina > 1.0
+	running = (Input.is_action_pressed("run") or v.length() > (0.75 if feel else 0.92)) and stamina > 1.0
 	if gliding:
 		stamina = maxf(0.0, stamina - STAMINA_GLIDE * delta)
 	elif climbing:

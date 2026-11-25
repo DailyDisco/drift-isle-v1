@@ -2230,6 +2230,12 @@ func _build_player() -> void:
 	add_child(player)
 	var spawn := Island.snap_to_land(104.0, 88.0, 2.0, 5.0)
 	player.global_position = spawn + Vector3(0, 0.4, 0)
+	var _ua := _dev_args()
+	player.feel = not _ua.has("--nofeel")
+	print("AB feel=%d coyote=0.10 deadzone=0.12 run_thr=0.75" % (0 if _ua.has("--nofeel") else 1))
+	if _ua.has("--feeltest"):
+		_ft_on = true
+		print("AB feeltest=1")
 	rig = preload("res://scripts/camera_rig.gd").new()
 	# The first frame is the whole pitch, and it used to face inland: waking at the harbour and
 	# looking at a hillside meant a new player never saw the harbour - the dock, the boat, the
@@ -2327,6 +2333,7 @@ func _update_aurora(delta: float) -> void:
 
 
 func _process(delta: float) -> void:
+	_feeltest_step(delta)
 	if _dev_hour > 0.0:
 		# Pin, do not just seed. The clock reaches the frame through more than one path, so
 		# a one-shot override in _ready was gone by the time the device rendered anything -
@@ -3675,3 +3682,90 @@ func region_found(region: String) -> int:
 		if String(e.get("region", "isle")) == region and SaveService.is_found(String(e.id)):
 			n += 1
 	return n
+
+
+# ------------------------------------------------------------- phase 3 row 2: the feeltest
+# --feeltest measures the three feel numbers (coyote window, stick deadzone, run threshold) on the
+# engine's own clock. It exists because adb-injected taps cannot hit a 0.10 s window reliably
+# (~30 ms jitter each way); this runs the same scenario deterministically on any build, feel armed
+# or not, on desktop headless or the tablet. One FT line per probe, then FEELTEST done.
+# The coyote scenario steps the player 1.3 m above spawn ground: with GRAVITY 24 and the -0.6
+# ground-stick velocity that is a ~0.31 s fall, longer than jump-buffer(0.15) + press-at(0.06),
+# so the no-coyote arm CANNOT land-jump from a surviving buffer and fake a pass.
+# Phases after the leave-floor instant tick on PHYSICS time, not _process time: headless _process
+# can run ~1800 fps and would sail through the 0.10 s coyote window between two physics ticks.
+var _ft_on := false
+var _ft_phase := 0
+var _ft_t := 0.0
+var _ft_vy := 0.0
+var _ft_jumped := false
+
+func _physics_process(_delta: float) -> void:
+	_feeltest_physics_step(_delta)
+
+func _feeltest_physics_step(delta: float) -> void:
+	if _ft_phase < 4:
+		return
+	_ft_t += delta
+	match _ft_phase:
+		4:
+			if not player.is_on_floor():
+				_ft_phase = 5
+				_ft_t = 0.0
+			elif _ft_t > 0.3:
+				print("FT coyote_probe skipped=never_left_floor")
+				print("FEELTEST done")
+				_ft_on = false
+				_ft_phase = 9
+		5:
+			if _ft_t >= 0.06:  # press inside the 0.10 s coyote window
+				player.ui_jump = true
+				_ft_phase = 6
+				_ft_t = 0.0
+		6:
+			player.ui_jump = false  # two physics frames of ui_jump = exactly one jump_press
+			_ft_phase = 7
+			_ft_t = 0.0
+		7:
+			if player.velocity.y > _ft_vy:
+				_ft_vy = player.velocity.y
+			if _ft_vy > 1.0:  # only an applied jump goes positive; free fall never does
+				_ft_jumped = true
+			if player.is_on_floor() or _ft_t > 1.5:
+				print("FT coyote_probe jumped=%d press_airtime=%.2f vy_peak=%.1f" % [
+					1 if _ft_jumped else 0, 0.06, _ft_vy])
+				print("FEELTEST done")
+				_ft_on = false
+				_ft_phase = 9
+
+func _feeltest_step(delta: float) -> void:
+	if not _ft_on or _ft_phase >= 4:
+		return
+	_ft_t += delta
+	match _ft_phase:
+		0:
+			if _ft_t > 2.0:  # world assembled, nothing else steering the player
+				player.ui_move = Vector2(0.80, 0.0)
+				_ft_phase = 1
+				_ft_t = 0.0
+		1:
+			# 55.0 accel reaches the target velocity well inside 0.7 s.
+			if _ft_t > 0.7:
+				print("FT run_probe v_in=0.80 speed=%.2f running=%d" % [
+					Vector2(player.velocity.x, player.velocity.z).length(),
+					1 if player.running else 0])
+				player.ui_move = Vector2(0.10, 0.0)
+				_ft_phase = 2
+				_ft_t = 0.0
+		2:
+			if _ft_t > 0.7:
+				print("FT deadzone_probe v_in=0.10 speed=%.2f" %
+					Vector2(player.velocity.x, player.velocity.z).length())
+				player.ui_move = Vector2.ZERO
+				_ft_phase = 3
+				_ft_t = 0.0
+		3:
+			if _ft_t > 0.6:  # let the released stick stop the body first
+				player.global_position += Vector3(0.0, 1.3, 0.0)
+				_ft_phase = 4
+				_ft_t = 0.0

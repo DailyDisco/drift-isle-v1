@@ -1,0 +1,9 @@
+AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+AB feeltest=1
+AB hudpass=1 controls=9
+SAVE lane=ft1
+WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+FT run_probe v_in=0.80 speed=4.42 running=1
+FT deadzone_probe v_in=0.10 speed=0.00
+FT coyote_probe jumped=1 press_airtime=0.06 vy_peak=7.8
+FEELTEST done

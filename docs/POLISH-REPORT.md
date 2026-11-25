@@ -1381,9 +1381,11 @@ framing, and no claim about the floor rests on it.
 ## Phase 3: touch and gamepad
 
 Under way from 25 Nov under the round-3 owner decision. **Row 1 (two-finger camera-while-walking and
-button taps) is PASS and shipped default** - measured, priced free, post-flip regression green. Next:
-row 2 (b) coyote time, stick deadzone, run threshold/toggle. What also exists is a verified input
-map, from before the work started:
+button taps) is PASS and shipped default**, and **row 2 (coyote 0.10 s, stick deadzone 0.12 with
+rescale, run threshold 0.75) is PASS and shipped default** - both measured, priced free, post-flip
+regression green. Next: row 3 (c) the gamepad through InputMap - move, camera, jump/glide, talk, run,
+journal, atlas, settings, back - with focus navigation in every menu. What also exists is a verified
+input map, from before the work started:
 the input path, every touch target's real on-panel size, and the absence of any gamepad code were
 read out of `ui_layer.gd` / `player.gd` / `camera_rig.gd` / `project.godot`, and one number in the
 first draft of that map was corrected against the device.
@@ -1473,6 +1475,34 @@ attribution).
   now `die` pointing at the replacement `notouchfix` arm.
 - Battery across the close: 46% -> 42%. Save invariant held through 9 probe runs and 3 attribution
   runs (`20d6580533e3ac9e6a62ed5a01e0e379`, the goal reference, unchanged).
+
+**Row 2 close: PASS, shipped default on 25 Nov** (coyote 0.10 s, radial deadzone 0.12 + rescale,
+run threshold 0.92 -> 0.75; the brief's "or run toggle" option was not needed - the threshold is
+reachable now). Measured with a new deterministic in-engine mode, `--feeltest` (`world.gd`): a
+scripted scenario on the engine's own clock, because adb-injected taps (~30 ms jitter each way)
+cannot hit a 100 ms coyote window reliably. Phases after the leave-floor instant tick on PHYSICS
+time - the first harness version ticked on `_process` and headless `_process` runs ~1800 fps, which
+sailed through the coyote window and produced a false negative on the armed arm; that was caught
+because the armed arm still printed `jumped=0`, which it must not.
+- **Before / after, all three numbers, same binary both arms** (`docs/evidence/polish/feel/`):
+  run_probe v_in=0.80 -> `speed=2.94 running=0` baseline vs `speed=4.42 running=1` feel;
+  deadzone_probe v_in=0.10 -> `speed=0.05` (drifts) vs `speed=0.00` (absorbed);
+  coyote_probe press at 0.06 s after leaving the floor -> `jumped=0 vy_peak=0.0` vs
+  `jumped=1 vy_peak=7.8` (JUMP_VELOCITY 8.2 minus a gravity tick - the jump really applied).
+  The scenario steps the player 1.3 m up: ~0.31 s fall at GRAVITY 24, longer than buffer(0.15) +
+  press-at(0.06), so the baseline arm cannot land-jump off a surviving buffer and fake a pass.
+  Desktop-headless and tablet rows are digit-identical (`desktop-arm*.log`, `device-arm*.log`).
+- **Ship flip verified on-device** (`shipped-default.log`): no flags -> `AB feel=1`, all three
+  probes at the feel values. The opt-out self-verifies and re-creates the old numbers exactly
+  (`nofeel-back.log`: `AB feel=0`, 2.94/0.05/jumped=0).
+- **Priced free** (`docs/evidence/polish/feelab/ab/attribution.tsv`, 90 s scripted route, hour
+  pinned): base and `nofeel` rows byte-identical (fps 60/59, draw 187/188, prim 159706/164300,
+  vram 212.7, n=38) - the scripted walk sits at ui_move 0.78, which rescales to exactly 0.75 and
+  stays a walk, so no frame-path difference. `prim_ab.sh`: `feel` arm now `die`s, new `nofeel` arm.
+- The deadzone is applied on the stick path only (the keyboard path keeps its existing 0.12
+  vector-gate); output rescales `(l-0.12)/0.88` so a full-edge push is still exactly full speed.
+- Battery 42% -> 40%; save invariant held through 4 feeltest runs and the 2-run attribution
+  (md5 unchanged from the goal reference).
 
 *Observation, 25 Nov 00:45 (mid-turn, unexplained by this session): commit `32e21e2` landed the root
 `AGENTS.md` that round-2 item 6 had deliberately left untracked. Same repo identity as every other
