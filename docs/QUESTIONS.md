@@ -22,6 +22,10 @@ left open for the canopies.
 hand, priced on the attribution table like anything else, and re-checked against the night frames before it
 is kept. Declining it is fine - it just means pillar 4's wrap term covers ground and props, not trees.
 
+**Owner verdict, round 2 (24 Nov): declined for this goal; milestone-2 candidate.** A custom `light()`
+takes over every lamp and campfire light for a term nobody asked to see at night. The wrap question for
+canopies stays open on this list rather than being answered by a hand-written light model.
+
 ## Row 4 - per-instance colour variation on props needs vertex-coloured prop meshes
 
 The cheap channel for "these five crates are not all exactly the same colour" is `MultiMesh` instance
@@ -37,6 +41,10 @@ would have been inert - the worst kind of measurement.
 colour array and switching those layers onto the vertex-colour material to get per-instance variation on
 props. No draw calls change, but it is a mesh-build change per layer, so it deserves its own attribution
 row rather than being folded into this one.
+
+**Owner verdict, round 2 (24 Nov): declined for this goal; milestone-2 candidate.** It is a mesh rebuild
+per layer and needs its own attribution row, which is exactly what the paragraph above asked for - the
+answer is that the row is not in this milestone's budget.
 
 ## Row 4 - roughness variation is the last item of checklist row 5 I have not priced
 

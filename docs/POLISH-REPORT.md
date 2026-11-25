@@ -1591,3 +1591,40 @@ material and `ui_layer.gd` edits.
 Gates for this pass: `./scripts/validate.sh` exit 0 `VALIDATE OK`, `scripts/tools_selftest.py` 23/23,
 `./scripts/build_android.sh` exit 0 `BUILD OK`, four device runs plus one headless batch, save md5
 `20d6580533e3ac9e6a62ed5a01e0e379` unchanged on every run, no mp4 staged.
+
+
+## Owner decisions, round 2 (24 Nov 2026)
+
+Recorded verbatim in intent, with what each one changes.
+
+1. **`verify_adhoc.sh` is not blocked; the hazard note was stale.** The two-save rescue landed in
+   `d65a9aa` (11-23 20:13): the script loops `for SV in save.json save_player.json`, backing both up before
+   `pm clear` (lines 29-35) and restoring both with an md5 verify and a 25 s re-check (lines 434-470). The
+   suite has run twice in this goal with `VERIFY_EXIT=0` and both saves restored md5-matched. My
+   "blocked prerequisite" entry in `docs/STATUS.md` and the older "needs fixing first" paragraph above it
+   are corrected in place. The suite runs at the **Phase 3 exit** with the tablet idle. If the rebuilt day
+   gate (`391215d`) moves the clip or ramp verdict, fix the gate or record the number - do not record
+   `EXIT 0` as blocked.
+2. **`foam_k` is not shipped.** A broken foam line is not better than the lattice, and the sea-line merge is
+   the win from this row. Organic, continuous foam is **deferred to the next milestone** as its own item.
+3. **Both open look items in `docs/QUESTIONS.md` are declined for this goal** and kept there as milestone-2
+   candidates: no canopy `light()` wrap (it takes over every lamp and campfire light for a term nobody asked
+   to see at night), and no prop vertex-colour rebuild (a mesh rebuild per layer that needs its own
+   attribution row).
+4. **Player save reference moves to `20d6580533e3ac9e6a62ed5a01e0e379`.** The owner played on the tablet between
+   15:23 and 16:40, so the reference moved from `8a2544c1...`: day 76 to 81, found 17 to 24, met
+   `res_nettle`, quest `res_nettle/reading_the_air`, new ability `stamina_2`. Nothing to restore; the
+   per-phase md5 check continues against the new reference.
+5. **Phase 3 then Phase 4, in this order, one commit per item so a pause loses nothing:** (a) the
+   camera-while-walking defect plus two-finger Talk/jump/action taps, on the two-finger inject harness with
+   `--touchlog` and `--hudpass`; (b) coyote time, stick deadzone, and run threshold or run toggle;
+   (c) gamepad move, camera, jump/glide, talk, run, journal, atlas, settings and back through `InputMap`,
+   with focus navigation in every menu; (d) controller glyph switching; (e) Phase 4 legibility - HUD text
+   contrast, touch-target size, HUD scale; (f) parchment atlas and journal restyle and the phone-aspect
+   layout pass, last. At turn 15, report whether (d) to (f) fit and what I recommend dropping.
+6. **The untracked root `AGENTS.md` is from another session** and stays uncommitted.
+
+My read on (5), for the record: (a) and (b) are the ones that change how the game feels in the hand and
+both are measurable with the harness I already have; (c) is the largest surface and needs focus navigation
+in every menu, which is where I expect hidden work; (d), (e) and (f) are real but cosmetic next to (a). At
+turn 15 I will say plainly which of (d)-(f) I would drop rather than leave half done.

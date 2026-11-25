@@ -636,10 +636,13 @@ That probe fired for real on the pristine 9813214 build today and refused the ca
 table above is from the same worktree plus boot-time argument scaffolding, documented in
 `docs/evidence/before/harbour/build.txt`. Since then every pass reports `PASS player save untouched`.
 
-**Not done:** `verify_adhoc.sh` was not re-run in this pass. Its save rescue backs up
-`files/save.json` while the player lane writes `files/save_player.json`, so its `pm clear` step is a
-hazard to a real profile and needs fixing first. Also untouched by request: night sun and moon
-behaviour.
+**Not done, corrected 2026-11-24 (owner, round 2):** the hazard described below was **fixed in
+`d65a9aa`** (11-23 20:13). `scripts/verify_adhoc.sh` now loops `for SV in save.json save_player.json`,
+backing up both before `pm clear` (lines 29-35) and restoring both with an md5 verify plus a 25 s
+re-check (lines 434-470). The suite has since run twice in this goal with `VERIFY_EXIT=0` and both saves
+restored md5-matched, so `verify_adhoc.sh` is **not blocked** and is scheduled for the Phase 3 exit with
+the tablet idle. This paragraph is kept as history because the comment inside the script still narrates
+the old bug. Also untouched by request: night sun and moon behaviour.
 
 
 ## 2026-11-24 evening - phase 2 row 5: one look fix shipped, one mechanism measured dead
@@ -661,8 +664,18 @@ behaviour.
 - **Gates:** `./scripts/validate.sh` exit 0 `VALIDATE OK`; `scripts/tools_selftest.py` 23/23;
   `./scripts/build_android.sh` exit 0 `BUILD OK`; five device runs this pass, save md5
   `20d6580533e3ac9e6a62ed5a01e0e379` unchanged on each, `dev_args` cleared, no mp4 staged.
-- **Blocked prerequisite, not a skipped chore:** the amended acceptance asks for `verify_adhoc.sh` EXIT 0,
-  but this file already records (above) that its rescue backs up `files/save.json` while the player lane
-  writes `files/save_player.json`, so its `pm clear` step is a live hazard to a real profile and "needs
-  fixing first". Fixing the harness is a row of its own; running it as-is to satisfy a checkbox is not
-  something I will do to the owner's save.
+- **`verify_adhoc.sh` is not blocked (owner ruling, round 2).** I recorded it as blocked on the hazard
+  note above and that was wrong: the note is stale, the two-save rescue landed in `d65a9aa`, and the suite
+  has already passed twice in this goal with `VERIFY_EXIT=0` and both saves md5-matched. Corrected above.
+  It runs at the Phase 3 exit with the tablet idle. If the rebuilt day gate (`391215d`) moves the clip or
+  ramp verdict, fix the gate or record the number; do not report EXIT 0 as blocked.
+- **Owner decisions, round 2 (24 Nov).** `foam_k` is not shipped and organic continuous foam is deferred to
+  the next milestone. Both open look items in `docs/QUESTIONS.md` - the canopy `light()` wrap and the
+  vertex-coloured prop mesh rebuild - are declined for this goal and kept as milestone-2 candidates. The
+  player save reference is now `20d6580533e3ac9e6a62ed5a01e0e379`, moved by the owner playing 15:23-16:40 (day
+  76 to 81, found 17 to 24, met `res_nettle`, quest `res_nettle/reading_the_air`, ability `stamina_2`);
+  nothing to restore, per-phase md5 check continues. The untracked root `AGENTS.md` belongs to another
+  session and stays uncommitted. Phase 3 then 4 in the owner's order (camera-while-walking and two-finger
+  taps; coyote time, stick deadzone, run threshold or toggle; gamepad through `InputMap` with focus
+  navigation; controller glyph switching; HUD legibility; parchment/journal and phone-aspect last), one
+  commit per item, with a fit report for items d-f at turn 15.
