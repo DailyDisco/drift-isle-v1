@@ -1448,6 +1448,11 @@ targets list vs the TALK button (not in the pass list; it appears only near an N
 the thing being priced), and the ship decision (flip both defaults on, keep the arms for
 attribution).
 
+*Observation, 25 Nov 00:45 (mid-turn, unexplained by this session): commit `32e21e2` landed the root
+`AGENTS.md` that round-2 item 6 had deliberately left untracked. Same repo identity as every other
+commit; likely the owner or the other session's own decision. Not reverted - history rewrites are out
+of scope - but noted so the next session does not treat the file as foreign.*
+
 - **The dp arithmetic was wrong at first and the device fixed it.** UI is built in a 1280x720 base
   space stretched to the panel; the game's own report in the baseline log says `scale=2.300`
   (`UPOINT ... scale=2.300`), so 1 base px = 2.300 / 2.125 = 1.08 dp. Dividing base-space px by 2.125
