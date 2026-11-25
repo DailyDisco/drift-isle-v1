@@ -1157,6 +1157,15 @@ missing - its wrapper echoed the start/end levels outside the redirect, so they 
 into `build/session-B-row3look.log`. The save invariant held on both: `20d6580533e3ac9e6a62ed5a01e0e379`
 before and after each run, re-read at the end of the pair.
 
+A second bookkeeping flaw showed up while archiving: both shipped-look wrappers redirected their protocol output
+to one fixed path (`build/session-A2-keep.log`), so the confirm run overwrote the first shipped-look run's
+protocol log before it could be archived. Nothing measured is lost - that run's battery 40% at both ends, its
+`HEAD a9af72f`, arm and save md5 before and after were read off the file while it still held them and are stated
+above and in commit `e628f7a` - but the raw protocol log for `p4keep2` does not exist. The runner now writes
+`$OUT/runner-protocol.log` inside its own evidence directory, and `p2row4keep3/runner-protocol.log` is the first
+tracked copy: lane, HEAD, arm, battery, save md5 before and after, clip sizes, the suite's own expected
+`Terminated: 15` of its collector at teardown, `found=37`, `wall minutes 15`.
+
 ### The shipped look re-run with a collector that survived: two sessions over the bar, and an instrument too wide to attribute it
 
 `docs/evidence/polish/p2row4keep2/` (lane `p4keep2`, HEAD `a9af72f`, same build as the arm that lost its log, no

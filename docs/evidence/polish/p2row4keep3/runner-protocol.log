@@ -1,0 +1,30 @@
+HEAD=a9af72f
+ARM=shipped canopy look (no EXTRA)
+2026-11-24T20:47:32-06:00
+BATTERY_START=  level: 40
+SAVE_PRE=20d6580533e3ac9e6a62ed5a01e0e379
+phase session: lane=p4keep3 save md5 20d6580533e3ac9e6a62ed5a01e0e379
+-- session segment 1 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/p2row4keep3/session/seg1.mp4 59020982 B / 120s
+  tapped TALK at 1656,1219
+-- session segment 2 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/p2row4keep3/session/seg2.mp4 61016079 B / 120s
+  tapped TALK at 1656,1219
+-- session segment 3 (2 min, 720p/4 Mbps)
+  clip docs/evidence/polish/p2row4keep3/session/seg3.mp4 56870379 B / 120s
+  tapped TALK at 1656,1219
+-- session: 519s more play, no recording
+./scripts/audit_probe.sh: line 239: 58331 Terminated: 15          ( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2> /dev/null )
+session start epoch 1795574887
+first FOUND   : 11-24 20:48:11.228 I/godot   (21101): FOUND dock total=1/125
+first NPC open: none
+first NPC met : none
+found total   : found=37
+wall minutes  : 15
+  11-24 20:47:51.118 I/godot   (21101): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-24 20:47:56.624 I/godot   (21101): UPOINT journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575 scale=2.300
+  player save md5 unchanged (20d6580533e3ac9e6a62ed5a01e0e379)
+phase session done
+SESSION_EXIT=0
+SAVE_POST=20d6580533e3ac9e6a62ed5a01e0e379
+BATTERY_END=  level: 40

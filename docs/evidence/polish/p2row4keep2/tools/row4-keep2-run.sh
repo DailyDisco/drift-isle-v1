@@ -37,5 +37,5 @@ fi
 	wait "$POLL" 2>/dev/null
 	echo "SAVE_POST=$(player_md5)"
 	echo "BATTERY_END=$(adb -s "$S" shell dumpsys battery | grep -m1 level | tr -d '\r')"
-} > build/session-A2-keep.log 2>&1
+} > "$OUT/runner-protocol.log" 2>&1
 echo "RUNNER_A2_EXIT=$?"
