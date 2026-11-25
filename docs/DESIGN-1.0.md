@@ -122,8 +122,8 @@ currency, timers, streaks and fail states.
    shelf is inspected. The shelf already exists; this makes it readable. (Unpacking.)
 3. **A non-human companion.** One gull that appears at the harbour and follows at a distance.
    No mechanics, no feeding meter. (Low-intensity companionship, the cozy framework.)
-4. **Letters.** One letter per resident per story step, delivered to the hut door and kept on
-   the shelf. Cheap narrative, no new systems. (Lake.)
+4. **Letters.** One letter per resident at the end of their story, delivered to the hut door
+   and kept on the shelf. Ten letters, not thirty. (Lake.)
 5. **The long table.** Once every seven in-game days, three residents share a table at dusk.
    The player brings one ingredient, gets one line each, no transaction. (Animal Crossing,
    Stardew Valley.)
@@ -132,7 +132,8 @@ currency, timers, streaks and fail states.
    resident's ritual; the beam returns as the epilogue after the summit. This is the one
    ambitious addition, and it pays off Maren's story and the opening image. (Alba, Spiritfarer.)
 
-Recommended for 1.0: 1, 2, 3, 4 and 6. Add 5 only if M12 lands early. Do not add a farming,
+Recommended for 1.0: items 1 to 4 in M12b (the warmth pass). Item 6, the old lighthouse, is a
+post-1.0 candidate. Add 5 (the long table) only if M12 lands early. Do not add a farming,
 crafting, currency, season or shop system to pay for any of them.
 
 ### Deliberate departures
@@ -226,5 +227,7 @@ crafting, currency, season or shop system to pay for any of them.
 - M11 writes `docs/SLICE-OF-LIFE.md` against this bar. If the spec contradicts this file,
   this file wins.
 - M12 checks every resident and ritual against the tone rules and the boundary above.
+- M12b checks the warmth items (micro-interactions, provenance, the gull, letters) against the
+  same rules, and adds no new system.
 - M8 and M10 check the presentation bar; M9 checks the audio bar; M13 checks onboarding.
 - A proposed feature that serves none of the pillars is cut, whatever it costs to build.

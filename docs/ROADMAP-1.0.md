@@ -183,7 +183,8 @@ flowchart LR
   M3 --> M11
   M11 --> M12
   M5 --> M13
-  M12 --> M13
+  M12 --> M12b
+  M12b --> M13
   M8 --> M14
   M13 --> M14
   M4 --> M15
@@ -210,6 +211,7 @@ them in number order; it keeps the tree and the docs coherent.
 | M10 Character and world shapes | Programmer art | yes |
 | M11 Slice-of-life framework | No daily rhythm | yes |
 | M12 People and rituals | Empty moor and hollow | yes |
+| M12b Warmth pass | Non-collectible interactions, readable keepsakes, a gull, letters | yes |
 | M13 Onboarding | A cold, unguided first five minutes | yes |
 | M14 Performance and thermal | 12.3% under 55 fps, no soak | yes |
 | M15 Store and closed test | No installable, signed, listed build | yes (plus owner) |
@@ -221,21 +223,22 @@ them in number order; it keeps the tree and the docs coherent.
 
 ## M0: Baseline, reconciliation, and the 1.0 contract
 
-**Why.** The plan's numbers must come from one clean build, and the tree currently has
-uncommitted row 4 art work (`game/scenes/world.gd`, `game/scripts/art.gd`,
-`scripts/prim_ab.sh`, `docs/QUESTIONS.md`, `docs/evidence/polish/p2row4ab/`).
+**Why.** The plan's numbers must come from one clean build. Row 4 is already measured and
+committed as `a082016`, but later probes left in-flight work in the tree (`AGENTS.md`,
+`game/scenes/world.gd`, `scripts/prim_ab.sh`, and new evidence folders). Reconcile that first,
+then measure, so the baseline names one commit.
 
 **Work.**
 
-1. Commit the plan of record: `docs/ROADMAP-1.0.md`, `docs/DESIGN-1.0.md`,
-   `docs/QUESTIONS.md`, and `docs/evidence/polish/p2row4ab/`. No code change in this commit, so
-   the branch has a clean base and both plan documents are tracked when an executor reads them.
+1. Confirm the plan of record is committed: `docs/ROADMAP-1.0.md` and `docs/DESIGN-1.0.md`
+   are already at `2495010` and `4e9f740`. Commit any remaining in-flight work on the branch, or
+   park it on its own branch with a note. Do not measure a dirty tree.
 2. Save protocol (section 2.1).
 3. Merge `gfx/harbor-first-five-minutes` into `main` locally. Create `release/1.0` from it.
    No push.
-4. Decide row 4: measure `--folgrad` and `--foljit` against the perf floor with one 15-minute
-   session on a disposable lane. Keep or revert. Record the numbers in `docs/POLISH-REPORT.md`
-   and close the open questions in `docs/QUESTIONS.md` with the decision, not a promise.
+4. Row 4 is already measured and committed as `a082016`; do not redo it. Read
+   `docs/QUESTIONS.md`, close any question the commits already answered with the decision, and
+   make sure `docs/POLISH-REPORT.md` carries the numbers.
 5. Run `./scripts/validate.sh`, `python3 scripts/tools_selftest.py`, and
    `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh`.
 6. Write `docs/BASELINE-1.0.md` with: commit hash, APK and AAB sizes, cold start empty and
@@ -243,7 +246,7 @@ uncommitted row 4 art work (`game/scenes/world.gd`, `game/scripts/art.gd`,
    check count, and the current version code and name.
 7. Set `Current milestone: **M1**` at the top of this file, then tag `m0-baseline`.
 
-**Out of scope.** Any new feature, any art change beyond deciding row 4, any doc rewrite.
+**Out of scope.** Any new feature, any art change, any doc rewrite.
 
 **Acceptance.**
 
@@ -257,8 +260,8 @@ uncommitted row 4 art work (`game/scenes/world.gd`, `game/scripts/art.gd`,
       `Current milestone` line reads `M1`.
 - [ ] Player save md5 unchanged.
 
-**Stop rule.** If row 4 cannot be priced inside the session, revert it, commit the revert with
-the reason, and move on. Do not leave the tree dirty.
+**Stop rule.** If the in-flight work cannot be committed or parked inside the session, stop and
+write the handoff. Do not measure a dirty tree and do not leave it dirty.
 
 **Paste as `/goal`.**
 
@@ -785,10 +788,6 @@ gives every region a daily reason to be there.
    and at least one ritual is reachable without a gated ability.
 6. Check every resident and ritual against the tone rules and the 1.0 boundary in
    `docs/DESIGN-1.0.md`. A ritual that is a chore, a streak or a currency is out.
-7. Add the cheap warmth items from `docs/DESIGN-1.0.md` "Borrowed from other games": three
-   micro-interactions per region, one line of provenance per keepsake, a gull that keeps you
-   company, and one letter per story step. The old lighthouse community project is optional:
-   start it only if steps 1 to 6 land with turns to spare, and never at the cost of a ritual.
 
 **Out of scope.** New discoverables, new abilities, new regions, a fourth region, farming,
 crafting, currency, seasons or a sleep meter (see `docs/DESIGN-1.0.md`).
@@ -808,6 +807,50 @@ crafting, currency, seasons or a sleep meter (see `docs/DESIGN-1.0.md`).
 verify: 14 residents and 5 rituals validator-clean, journal/atlas list them, knowledge-free probe meets >=2 residents, save persists, gate EXIT=0.
 constraints: docs/ROADMAP-1.0.md section 2. Reuse the existing resident and quest schemas.
 boundaries: no new discoverables, abilities or regions.
+stop when: two failed corrections, tablet unavailable, or turn 20.
+```
+
+---
+
+## M12b: The warmth pass
+
+**Why.** M12 makes the island inhabited. This milestone makes it feel lived in: small
+interactions that are not collectibles, keepsakes you can read, a gull that keeps you company,
+and letters that arrive after a story step. It is separate so M12 fits inside one session.
+
+**Work.**
+
+1. Micro-interactions: three per region, 15 in total. Sit, lean, ring, feed, light. One
+   prompt, one short line, no journal entry, no reward, no state beyond the animation and the
+   line.
+2. Keepsake provenance: one line per keepsake in the content table, shown when the shelf is
+   inspected. The shelf already exists; this makes it readable.
+3. A gull: one non-human companion at the harbour, follows at a distance, no feeding meter, no
+   mechanics. It never blocks a prompt.
+4. Letters: one letter per resident at the end of their story, delivered to the hut door and
+   kept on the shelf. Ten letters, not thirty. Data-driven, through the M2 string table,
+   additive save key.
+5. Validator: every keepsake has a provenance line; every micro-interaction has standable
+   ground and a region; every letter key exists.
+
+**Out of scope.** New residents, new rituals, the old lighthouse community project, any new
+system or currency.
+
+**Acceptance.**
+
+- [ ] 15 micro-interactions, three per region, each with a prompt and a line.
+- [ ] The shelf inspect shows the provenance line for every keepsake.
+- [ ] The gull appears at the harbour and follows without mechanics.
+- [ ] A letter appears after a resident's story ends and survives a relaunch.
+- [ ] Validator green; gate exits 0; perf floor met.
+
+**Paste as `/goal`.**
+
+```
+/goal M12b of docs/ROADMAP-1.0.md: the warmth pass.
+verify: 15 micro-interactions, shelf provenance for every keepsake, the gull, a letter after a completed step surviving relaunch, validator green, gate EXIT=0.
+constraints: docs/ROADMAP-1.0.md section 2. Additive save keys only.
+boundaries: no new residents or rituals, no lighthouse project, no new systems.
 stop when: two failed corrections, tablet unavailable, or turn 20.
 ```
 
@@ -973,9 +1016,10 @@ If the schedule slips, cut from the top. Do not cut the bottom.
 2. Haptics and credits.
 3. Phone-specific layout tuning (keep the 2400x1080 smoke check; drop the bespoke layout).
 4. Spanish (keep M2's string spine so a later language is cheap).
-5. Residents from 14 to 10 (keep at least one per region), rituals from 5 to 3.
-6. The peak ritual and the observatory log.
-7. Camera sensitivity and invert Y settings.
+5. The warmth pass (M12b). It is warmth, not a ship blocker.
+6. Residents from 14 to 10 (keep at least one per region), rituals from 5 to 3.
+7. The peak ritual and the observatory log.
+8. Camera sensitivity and invert Y settings.
 
 Never cut: M0, M1, M4, M13, M14, M15. Those are the difference between a demo and a product.
 
