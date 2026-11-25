@@ -16,6 +16,37 @@ gate, play save byte-identical at both ends of the run, battery 52 -> 54%); the 
 failed two steps and both failures were agent interference, recorded in `POLISH-REPORT.md`. An AAB builds
 end to end but is debug-signed, because there is no release keystore: see "Play internal-track prep".
 
+## Polish pass: phase 2 row status (2026-11-25)
+
+Row-by-row, so the next session can read the state off this file instead of chat memory. Full measurements
+for every line live in `docs/POLISH-REPORT.md`, evidence under `docs/evidence/polish/`.
+
+| row | what it was | state | shipped? |
+|---|---|---|---|
+| 1 | rim light + depth haze | measured, kept | yes, both free on the attribution table |
+| 2 | vignette, tonemap, FOV | measured | no: vignette off by default (costs 12-33 points), Filmic kept, FOV stays 62 - 56 passes the day gate and misses the floor |
+| 3 | noon horizon ramp + zenith | measured | no: buys no dome spread at the spawn framing and the sea/land bands pay ~0.7 points |
+| 4 | storybook material (wrap, gradients, per-instance noise) | attributed per material family, then decided on the look read; shipped arm session-measured, floor miss awaiting its confirm session | 2 of 5: canopy gradient and per-canopy value break ship; terrain wrap, terrain vertex gradient and prop wrap stay switchable at default off |
+| 5 | water and the sea-line merge | not started | next |
+
+Row 4's look decision is settled and its shipped arm is now measured over a full walk - and it **misses the
+floor**: 450 samples, median 58 fps, **30.4% under 55**, prim med 138,189 (max 257,946), draw med 109 (max 294),
+212.8 MB. The rejected row-3-look arm on the same build gave 8.4% under 55 with *more* primitives (161,508) and
+*more* draws (138), so the miss is not this row's five material terms - it also differs in shape (67% of its
+dipping samples were in the water, and it dipped most while standing still). A single session is not a verdict
+under the amended rule, so a second confirm session (lane `p4keep3`) is running before this is recorded as a
+floor miss. Earlier in the same pair, the first shipped-look run lost its log 46 s in when the session's
+`adb logcat` collector died silently (cause unidentified); the re-run used a second, poll-based collector, and the
+two collectors agreed to within 1% (450 vs 455 samples). All runs held the player save at
+`20d6580533e3ac9e6a62ed5a01e0e379`. Full tables and the sample-count check every session log now needs:
+`POLISH-REPORT.md`, section "Row 4 confirmation sessions".
+
+Also open, filed mid-pass by the owner and belongs to phase 3: **"I can't look around while walking at the same
+time."** The thumb cluster covers 1332x345 px of the camera half on the panel, and every control over the touch
+pad stops input there; `--touchlog` / `--hudpass` and `scripts/touch2_probe.py` exist to settle it on the tablet,
+not on an argument. Phase 3 (touch, gamepad) and phase 4 (UI, opening with the HUD video-memory breakdown) have
+not otherwise started.
+
 The sections below are in the order they were verified, so the newest work is at the bottom and the
 summaries near the top describe the pass they were written in.
 

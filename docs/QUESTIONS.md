@@ -68,3 +68,45 @@ a flag flip, not a rebuild, and the session pair that prices the kept look alrea
 
 **Your call, whenever, if the read splits by hour:** blend, keep as-is, or drop the terrain term. I will not
 pick a taste for you on evidence from one hour of the day.
+
+## Phase 3 - "can't look around while walking": measure the routing first, or ship the pass-through and check after
+
+Your bug report is an instruction, and it is the only phase-3 item I can act on without waiting, so it moved up.
+What is settled and what is not:
+
+- Settled from the code and your own `UPOINT` log: the look half starts at 45% of canvas width, and the thumb
+  cluster (JOURNAL / ATLAS / SETTINGS / JUMP) covers 1332x345 px of it on the panel, plus the stamina band and
+  the atlas preview. Every one of those controls is `MOUSE_FILTER_STOP`, and one finger cannot both hold JUMP and
+  turn the camera. The joystick is in the other half, so the walking side is not the suspect.
+- Not settled: which control actually eats your second finger. Headless cannot answer this - an injected
+  `InputEventScreenTouch` reaches no `Control.gui_input` at all (0 hits even on a bare full-rect control I
+  planted as a test of the harness itself), and `adb shell input swipe` is single-pointer, so it cannot express
+  two fingers. That is why the probe drives `sendevent` slots on the real tablet instead.
+- Ready and idle by default: `--touchlog` (prints which finger the pad took and the first four camera drags) and
+  `--hudpass` (sets `MOUSE_FILTER_PASS` on exactly those 7 controls; `AB hudpass=1 controls=7`, and `validate.sh`
+  boots with 0 `TOUCHLOG` lines, so an unarmed build is today's HUD).
+
+**Done instead of waiting:** both switches ship off, the two-finger probe is written and its verdict logic is
+verified against a stubbed `adb` (21/21 ad-hoc checks, three distinguishable outcomes, hard stop if the save
+moves), and the tablet queue is single-tracked so the two never overlap.
+
+**Your call, whenever:** measure first (build with `--touchlog`, run the probe on today's HUD, then patch what it
+convicts - my recommendation, because a wrong `mouse_filter` change can eat a tap and the geometry argument is
+not a verdict) or fix first (build with `--hudpass`, then verify both states). Either way it is one build and one
+~4-minute probe, so the answer is at most one device slot away.
+
+## The session log collector dies on its own - cause unidentified, worked around, not fixed
+
+Two 15-minute sessions in a row produced a log that stopped 46 s and 30 s in while the engine kept running, and
+`phase session done` still printed, so the run reported success on 18 of ~440 samples. Nothing in
+`scripts/audit_probe.sh` kills the pipe that early (only the `kill $LOGPID` at the end), so the cause is
+unidentified and I am not naming one.
+
+**Done instead of waiting:** a second, poll-based collector for the re-run - read-only `logcat -d` dumps every
+45 s, plus a merger that refuses to call a log a measurement when the span is shorter than the protocol or when
+it contains a hole (self-tested: a complete 15-min window passes, a 162 s hole fails, a log that died at 44 s
+fails). The suite script itself is untouched.
+
+**Your call, whenever, if you want the root cause:** say so and I will spend one short run bisecting it
+(`logcat -d` poll vs streaming pipe, and whether `screenrecord`'s teardown is what takes the pipe down). It is
+not blocking: the re-run in progress (lane `p4keep2`) is collected with the poll method.

@@ -83,9 +83,16 @@ var hud_atlas: Button
 var hud_jump: Button
 var _pt_report := 2.5
 
+var _touch_log := false      # --touchlog: print what the pad actually receives, per finger
+var _drag_logged := 0          # the log shows the first few camera drags, enough to see it move
+var _hud_pass := false       # --hudpass: let a look drag that starts on a HUD button reach the pad
+
 func setup(w) -> void:
 	world = w
 	layer = 10
+	var _args: PackedStringArray = OS.get_cmdline_user_args()
+	_touch_log = "--touchlog" in _args
+	_hud_pass = "--hudpass" in _args
 	root = Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -108,6 +115,25 @@ func setup(w) -> void:
 	_build_hud()
 	_build_fullmap()
 	_build_journal()
+	if _hud_pass:
+		_hud_pass_apply()
+
+
+func _hud_pass_apply() -> void:
+	# The owner's report: "I can't look around while walking at the same time". The camera half of the
+	# pad starts at 45% of the panel width, and on the real panel the thumb cluster covers 1332x345 px
+	# of it (the game's own UPOINT line: journal=1656,1575 atlas=1973,1575 settings=2290,1575
+	# jump=2642,1575 at scale 2.300 on 2944x1840), with the atlas preview another block in the
+	# top-right corner. Every one of those Controls stops input, so a look drag that begins under the
+	# right thumb never reaches `pad` and the camera does not move while the joystick finger is held.
+	# PASS keeps the tap (the button still fires on press+release inside itself) and lets the same touch
+	# continue down to `pad`, so steering and tapping stop being mutually exclusive.
+	var targets: Array = [cluster, stam, preview_fog.get_parent()]
+	for c in cluster.get_children():
+		targets.append(c)
+	for c in targets:
+		c.mouse_filter = Control.MOUSE_FILTER_PASS
+	print("AB hudpass=1 controls=%d" % targets.size())
 
 
 func _build_vignette() -> void:
@@ -461,6 +487,9 @@ func _on_pad_gui(ev: InputEvent) -> void:
 				pad.queue_redraw()
 			elif cam_id == -1:
 				cam_id = ev.index
+			if _touch_log:
+				print("TOUCHLOG press idx=%d x=%d y=%d joy=%d cam=%d" % [ev.index,
+					int(ev.position.x), int(ev.position.y), joy_id, cam_id])
 		else:
 			if ev.index == joy_id:
 				joy_id = -1
@@ -473,6 +502,9 @@ func _on_pad_gui(ev: InputEvent) -> void:
 			_set_joy(ev.position)
 		elif ev.index == cam_id:
 			world.rig.drag(ev.relative.x, ev.relative.y)
+			if _touch_log and _drag_logged < 4:
+				_drag_logged += 1
+				print("TOUCHLOG camdrag idx=%d rel=%.0f yaw=%.4f" % [ev.index, ev.relative.x, world.rig.yaw])
 	elif ev is InputEventMouseButton:
 		if ev.button_index == MOUSE_BUTTON_LEFT:
 			if ev.pressed and in_move.call(ev.position.x) and joy_id == -1:

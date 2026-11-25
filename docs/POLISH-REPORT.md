@@ -1117,6 +1117,128 @@ wrote `first-day.jpg`, `dock-dusk.jpg`, ... into the same folder and the next ru
 `--terwrap`'s first still set was lost that way and the sweep was re-run with a leaf dir per state. Both
 pitfalls are recorded in the frame-budget skill so the next session does not repeat them.
 
+**Row 4 confirmation sessions: one arm measured, the other arm's log lost at 46 s.**
+
+The look decision is above; these two runs were to confirm that the shipped look holds the floor over a
+15-minute touch walk. They were run on the same APK (`HEAD=a9af72f`, 80,655,926 B, installed 19:17), one
+with the shipped canopy terms and one with the row-3 look (`EXTRA="--nowrap --nofolgrad --nofoljit
+--notergrad"`, lane `p3look`), 3 x 2 min of recording plus the walk on to 15 minutes.
+
+| arm | lane | samples | under-55 | fps min/med/max | draw min/med/max | prim med | vram | verdict |
+|---|---|---|---|---|---|---|---|---|
+| shipped canopy look | `p4keep` | **18** (46 s of 15 min) | - | - | - | - | 212.7 | **unusable: the log died** |
+| row-3 look | `p3look` | **440** (900 s) | **8.4%** | 47 / 59 / 61 | 70 / 138 / 207 | 161,508 | 212.8 MB | passes the floor |
+
+The `p3look` row is the first 900 s sliced out of a device-side `logcat` dump
+(`docs/evidence/polish/p2row3look/session/engine-recovered-15min.log`, the unsliced 1,847-line dump beside
+it) and measured with `scripts/session_stats.py`: median 59 fps against a floor of 58, 8.4% of samples under
+55 against a 12.3% allowance, worst draw step 1.49x the median against the 2x allowance, 13% of samples with
+the player below y=0 (in water), 0.5 m/s median speed. So the row-3 image - the look this pass *rejected* -
+is comfortably inside the floor, and nothing in the shipped two canopy terms can be blamed for a floor miss
+until the other half of the pair exists.
+
+**What broke, stated as a measurement fact and not as a cause.** `audit_probe.sh phase_session` streams the
+engine log with one background `adb logcat -v time -s godot:V` collector for the whole run. In both runs the
+collector stopped writing 46 s and 30 s in: the files are 10,551 B and 13,924 B where a full 15-minute session
+in this repo is 84-109 KB, `pgrep -fl logcat` shows no collector process while the walk is still running, and
+`adb -s TABLET_SERIAL logcat -d -s godot:V` on the tablet still shows the engine's `PERF` lines arriving. Nothing
+in the script kills the pipe that early - the only `kill $LOGPID` is at the end - so **the cause is
+unidentified**, and the failure mode is silent: the run prints `phase session done`, the save is intact, the
+clips are 62 MB each, and the measurement is 18 samples. `p2row4keep`'s window cannot be recovered at all,
+because the next launch runs `logcat -c` and the buffer's oldest godot line is now the next session's boot.
+
+Two consequences recorded here so the next session does not trust a session log by default: a session log has
+to be checked for `PERF` sample count against wall minutes before it is read as a perf measurement (a 15-minute
+session is ~440 samples; 18 is a dead pipe), and `phase_session`'s collector needs to re-arm itself and report
+deaths before any further 15-minute row can be judged. `tools_selftest.py` does not cover the collector.
+
+Battery: 44% at the start of the shipped-look run, 40% after it. The row-3-look run's battery bookkeeping is
+missing - its wrapper echoed the start/end levels outside the redirect, so they went to the terminal and not
+into `build/session-B-row3look.log`. The save invariant held on both: `20d6580533e3ac9e6a62ed5a01e0e379`
+before and after each run, re-read at the end of the pair.
+
+### The shipped look re-run with a collector that survived: the floor is not met, and not by this row's material
+
+`docs/evidence/polish/p2row4keep2/` (lane `p4keep2`, HEAD `a9af72f`, same build as the arm that lost its log, no
+`EXTRA`, `SEGS=3 SESSION_MIN=15`). The suite's own streaming collector survived this run - 455 `PERF` samples in
+`session/engine.log` - and the poll collector, merged and sliced to the run's own `SAVE lane=p4keep2` line, gives
+450 (`session/engine-recovered-15min.log`). Two independent collectors on one run agree to within 1%, which is
+what makes the number usable. The merged poll log is 2,045 samples over 69 min before slicing because the first
+dump re-read the previous run's buffer; the slice is what makes it this run's window.
+
+| arm (one 15-min touch walk each) | n | under 55 | fps min/med/max | draw med/max | worst draw step | prim med/max | VRAM |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| row-3 look (`--nowrap --nofolgrad --nofoljit --notergrad`) | 440 | 8.4% | 47/59/61 | 138/207 | 1.49x | 161,508/198,128 | 212.8 MB |
+| shipped look (this row's terms on) | 450 | **30.4%** | 43/58/61 | 109/294 | 2.70x | 138,189/257,946 | 212.8 MB |
+
+The shipped look carries **fewer** primitives (median 138,189 vs 161,508) and **fewer** draws (109 vs 138) and
+still spends 3.6x as many frames under 55. So this miss is not the cost of row 4's material terms - on this walk
+they are the cheapest thing in the frame - which is the same conclusion commit `57ccd9b` reached about the dips
+from the other direction. Two shapes differ sharply between the two walks, and both are observed, not explained:
+this walk was in the water for 67% of its dipping samples (147 of them, against 13%/146 for the row-3 arm) and it
+dipped most while standing still (37% of 200 still samples, 40% of 110 walking samples, 14% of 139 running
+samples). Per-region under-55 share, share of samples in the region: bottle 100%/9, cove 86%/29, bell 71%/14,
+survey 71%/31, bluff 38%/24, cloak 29%/28, peak 22%/218, hollow 4%/26.
+
+Two budget lines that the medians hide also break here, and are recorded rather than averaged away: `prim`
+reached 257,946 against a 230k budget and `draw` reached 294 against ~100, with a 2.70x single-step draw jump
+(the 2x rule). Battery 40% at both ends, so nothing here is a low-power artifact. Save invariant held:
+`20d6580533e3ac9e6a62ed5a01e0e379` before and after, read with the corrected save path (`adb exec-out`, not
+`adb shell exec-out` - the latter hashes an empty string and would have made this check pass vacuously).
+
+Under the amended rule a single session is not a verdict: a miss counts on a second confirm session. That session
+is the next thing on the tablet (lane `p4keep3`, same protocol). If it confirms, row 4's *material decision* still
+stands - it was made on the look reads and priced as free on the parked table - and the row closes with a measured
+floor miss whose cause is outside this row's five terms, which is a Phase 2 finding about the floor, not about the
+storybook material.
+
+### Filed mid-pass by the owner: "I can't look around while walking at the same time"
+
+Reported while the session pair was on the tablet. It is a Phase 3 (touch) defect, filed here because it
+arrived during Phase 2 and because the evidence that bears on it is a HUD coordinate table this pass already
+measures.
+
+The pad splits the panel by width: the move half is the left 45% (`half := pad.size.x * 0.45`) and everything
+else is the camera half, and two fingers are already modelled - `joy_id` and `cam_id` are separate indices, so
+a second finger while walking is accepted by the code (`ui_layer.gd:455-463`). What is not modelled is what
+sits on top of the pad. `pad` is added to `root` first and the HUD after it, and every HUD control that stops
+input wins the touch before the pad ever sees it. On the panel, from the game's own `UPOINT` line
+(`journal=1656,1575 atlas=1973,1575 settings=2290,1575 jump=2642,1575 scale=2.300` on 2944x1840), the thumb
+cluster covers x 1483-2815 by y 1402-1747: **1332x345 px, 45% of the panel width, entirely inside the camera
+half**, with the atlas preview another block in the top-right corner. That is exactly where a right thumb
+rests when a left thumb is on the joystick.
+
+So the code-level argument is: a look drag that begins on the cluster or the preview is consumed by a `Button`
+or `PanelContainer` and never reaches `world.rig.drag()`. **That is an argument, not a measured verdict**, and
+the reason it is still an argument is a harness limit found while trying to measure it: a headless run cannot
+test touch routing at all. Injected `InputEventScreenTouch` reaches `Control.gui_input` zero times in
+`--headless` - checked against a bare full-rect `MOUSE_FILTER_STOP` Control with both
+`Input.parse_input_event()` and `Window.push_input(ev, false)` - so a headless probe reporting "nothing
+receives the touch" reports its own harness. And `adb shell input swipe`, which every scripted walk in this
+repo uses, is single-pointer: it cannot express two fingers, which is why the defect survived every session run
+so far.
+
+Two switches were added to price the question, both inert unless armed and both off the shipped build's
+default path (`validate.sh` after them: `VALIDATE OK`, zero `TOUCHLOG` lines):
+
+- `--touchlog` prints what the pad actually receives, per finger:
+  `TOUCHLOG press idx=.. x=.. y=.. joy=.. cam=..` after the finger is assigned, plus the first four camera
+  drags with the yaw they produced.
+- `--hudpass` sets `MOUSE_FILTER_PASS` on the cluster, its four buttons, the stamina band and the atlas
+  preview (7 controls: `AB hudpass=1 controls=7`, headless boot on `--lane hudpass`, no script errors). PASS
+  keeps the tap - a `Button` still fires on press and release inside itself - and lets the same touch continue
+  down to the pad, which is the candidate fix if the routing test convicts those controls.
+
+`scripts/touch2_probe.py` drives the real touchscreen with `sendevent` in two slots - joystick finger held in the
+move half while a second finger presses and drags at a chosen point - and reads the verdict out of the engine's
+own `TOUCHLOG` lines, with three distinguishable outcomes (input works / dead box / pad never saw the touch)
+and a hard stop if `files/save_player.json` moves. Its logic was verified against a stubbed `adb` on `PATH`
+(21 checks, `kind: ad_hoc`): node discovery skips `gpio-keys`, the real abs range is read and scaled, the
+generated gesture opens slot 1 with its own tracking id and presses exactly on 2642,1575, both fingers are
+lifted, the launch is fresh on a disposable lane with the log cleared first, and a moved save fails the run
+even when the input looks healthy. What it has **not** yet done is run on the tablet, so the defect's cause is
+still an argument and the candidate fix is still unproven.
+
 ## Phase 3: touch and gamepad
 
 Not started - see "Where this stopped" below for why. What exists is a verified map, not a change:

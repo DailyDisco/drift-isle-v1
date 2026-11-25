@@ -1,0 +1,397 @@
+--------- beginning of main
+11-24 20:29:07.204 16348 16400 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-24 20:29:07.275 16348 16400 I godot   : Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-24 20:29:08.069 16348 16400 I godot   : 
+11-24 20:29:08.795 16348 16400 I godot   : DEVARGS ["--fresh", "--lane", "p4keep2", "--hour", "10"]
+11-24 20:29:08.795 16348 16400 I godot   : DEVARGS ["--fresh", "--lane", "p4keep2", "--hour", "10"]
+11-24 20:29:11.351 16348 16400 I godot   : MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-24 20:29:11.351 16348 16400 I godot   : MOOR landmarks=7 heather=281 tufts
+11-24 20:29:11.444 16348 16400 I godot   : MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-24 20:29:11.461 16348 16400 I godot   : MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-24 20:29:11.461 16348 16400 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-24 20:29:11.539 16348 16400 I godot   : MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-24 20:29:11.541 16348 16400 I godot   : MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-24 20:29:11.541 16348 16400 I godot   : LAKE landmarks=8 reeds=760 lily=120
+11-24 20:29:11.544 16348 16400 I godot   : PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-24 20:29:11.544 16348 16400 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-24 20:29:11.546 16348 16400 I godot   : HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-24 20:29:11.751 16348 16400 I godot   : MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-24 20:29:11.779 16348 16400 I godot   : MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-24 20:29:11.780 16348 16400 I godot   : MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-24 20:29:11.780 16348 16400 I godot   : MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-24 20:29:11.780 16348 16400 I godot   : MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-24 20:29:11.809 16348 16400 I godot   : MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-24 20:29:11.809 16348 16400 I godot   : MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-24 20:29:11.809 16348 16400 I godot   : MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-24 20:29:11.809 16348 16400 I godot   : MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-24 20:29:11.838 16348 16400 I godot   : MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-24 20:29:11.838 16348 16400 I godot   : TREES broad=64 fir=50 willow=5
+11-24 20:29:11.846 16348 16400 I godot   : MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-24 20:29:11.906 16348 16400 I godot   : MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-24 20:29:11.938 16348 16400 I godot   : MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-24 20:29:11.970 16348 16400 I godot   : MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-24 20:29:12.003 16348 16400 I godot   : MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-24 20:29:12.005 16348 16400 I godot   : MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-24 20:29:12.006 16348 16400 I godot   : MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-24 20:29:12.007 16348 16400 I godot   : MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-24 20:29:12.007 16348 16400 I godot   : MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-24 20:29:12.080 16348 16400 I godot   : MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-24 20:29:12.091 16348 16400 I godot   : MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-24 20:29:12.092 16348 16400 I godot   : MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-24 20:29:12.092 16348 16400 I godot   : MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-24 20:29:12.136 16348 16400 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-24 20:29:12.142 16348 16400 I godot   : DEVARGS ["--fresh", "--lane", "p4keep2", "--hour", "10"]
+11-24 20:29:12.142 16348 16400 I godot   : SAVE lane=p4keep2
+11-24 20:29:12.142 16348 16400 I godot   : FRESH save ignored by --fresh: this run cannot read the player's progress
+11-24 20:29:15.854 16348 16400 I godot   : PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-24 20:29:15.854 16348 16400 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-24 20:29:15.854 16348 16400 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-24 20:29:15.854 16348 16400 E godot   :    GDScript backtrace (most recent call first):
+11-24 20:29:15.854 16348 16400 E godot   :        [0] _ready (res://scenes/world.gd:615)
+11-24 20:29:15.854 16348 16400 I godot   : SCALING fsr 0.78
+11-24 20:29:15.856 16348 16400 I godot   : MOTION reduced=false k=1.0
+11-24 20:29:15.863 16348 16400 I godot   : NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+11-24 20:29:15.863 16348 16400 I godot   : STORIES residents=10 with_story=10 pending=10 keepsakes=0
+11-24 20:29:15.863 16348 16400 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-24 20:29:15.863 16348 16400 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-24 20:29:15.910 16348 16400 I godot   : CLOCK pinned hour=10.00
+11-24 20:29:15.910 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:15.911 16348 16400 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-24 20:29:15.911 16348 16400 I godot   : REGION here=isle name=Drift Isle found=0/21
+11-24 20:29:20.795 16348 16400 I godot   : PERF fps=57 draw=97 prim=129386 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-24 20:29:21.296 16348 16400 I godot   : UPOINT journal=1656,1575 atlas=1973,1575 jump=2642,1575 settings=2290,1575 scale=2.300
+11-24 20:29:21.561 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:22.797 16348 16400 I godot   : PERF fps=60 draw=94 prim=124686 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-24 20:29:24.060 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:24.811 16348 16400 I godot   : PERF fps=60 draw=95 prim=124698 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-24 20:29:26.560 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:26.828 16348 16400 I godot   : PERF fps=60 draw=97 prim=124806 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-24 20:29:28.847 16348 16400 I godot   : PERF fps=60 draw=121 prim=151314 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-24 20:29:29.061 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:30.864 16348 16400 I godot   : PERF fps=60 draw=122 prim=153464 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-24 20:29:31.561 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:32.880 16348 16400 I godot   : PERF fps=60 draw=121 prim=153452 vram=212.7 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-24 20:29:34.060 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:34.896 16348 16400 I godot   : PERF fps=60 draw=125 prim=151668 vram=212.8 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-24 20:29:35.941 16348 16400 I godot   : FOUND dock total=1/125
+11-24 20:29:36.570 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:36.888 16348 16400 I godot   : PERF fps=59 draw=133 prim=152098 vram=212.8 found=1 pos=106,2,91 stam=99 climb=0 glide=0
+11-24 20:29:36.970 16348 16400 I godot   : NPC near res_maren dist=4.2
+11-24 20:29:36.971 16348 16400 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-24 20:29:38.905 16348 16400 I godot   : PERF fps=54 draw=137 prim=140106 vram=212.8 found=1 pos=113,1,104 stam=73 climb=0 glide=0
+11-24 20:29:39.430 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:40.430 16348 16400 I godot   : TRAVERSE deep-block at=(116.4332, -0.825552, 109.9925)
+11-24 20:29:40.924 16348 16400 I godot   : PERF fps=50 draw=119 prim=122674 vram=212.7 found=1 pos=116,-1,110 stam=58 climb=0 glide=0
+11-24 20:29:42.149 16348 16400 I godot   : TRAVERSE deep-block at=(116.4397, -0.825162, 109.9854)
+11-24 20:29:42.498 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:42.948 16348 16400 I godot   : PERF fps=47 draw=175 prim=123750 vram=212.8 found=1 pos=116,-1,110 stam=100 climb=0 glide=0
+11-24 20:29:44.955 16348 16400 I godot   : PERF fps=47 draw=174 prim=123572 vram=212.8 found=1 pos=116,-1,110 stam=85 climb=0 glide=0
+11-24 20:29:45.711 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:46.959 16348 16400 I godot   : PERF fps=47 draw=174 prim=123572 vram=212.8 found=1 pos=116,-1,110 stam=58 climb=0 glide=0
+11-24 20:29:48.861 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:48.879 16348 16400 I godot   : TRAVERSE deep-block at=(116.4406, -0.825697, 109.9837)
+11-24 20:29:48.990 16348 16400 I godot   : PERF fps=48 draw=151 prim=126300 vram=212.8 found=1 pos=116,-1,110 stam=86 climb=0 glide=0
+11-24 20:29:50.818 16348 16400 I godot   : TRAVERSE deep-block at=(116.4704, -0.825697, 109.9535)
+11-24 20:29:50.987 16348 16400 I godot   : PERF fps=46 draw=151 prim=126372 vram=212.8 found=1 pos=116,-1,110 stam=96 climb=0 glide=0
+11-24 20:29:51.974 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:53.012 16348 16400 I godot   : PERF fps=48 draw=151 prim=126372 vram=212.8 found=1 pos=116,-1,110 stam=70 climb=0 glide=0
+11-24 20:29:55.005 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:55.036 16348 16400 I godot   : PERF fps=49 draw=146 prim=125540 vram=212.7 found=1 pos=116,-1,110 stam=63 climb=0 glide=0
+11-24 20:29:55.731 16348 16400 I godot   : TRAVERSE deep-block at=(116.4708, -0.825213, 109.9533)
+11-24 20:29:57.025 16348 16400 I godot   : PERF fps=48 draw=154 prim=125972 vram=212.8 found=1 pos=117,-1,110 stam=100 climb=0 glide=0
+11-24 20:29:58.128 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:29:59.031 16348 16400 I godot   : PERF fps=49 draw=154 prim=125824 vram=212.8 found=1 pos=119,-1,105 stam=82 climb=0 glide=0
+11-24 20:30:01.024 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:30:01.065 16348 16400 I godot   : PERF fps=53 draw=147 prim=125746 vram=212.8 found=1 pos=123,-1,99 stam=56 climb=0 glide=0
+11-24 20:30:03.072 16348 16400 I godot   : PERF fps=47 draw=141 prim=136672 vram=212.8 found=1 pos=124,-1,98 stam=90 climb=0 glide=0
+11-24 20:30:04.122 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:30:05.076 16348 16400 I godot   : PERF fps=48 draw=151 prim=140102 vram=212.8 found=1 pos=123,-0,96 stam=95 climb=0 glide=0
+11-24 20:30:07.087 16348 16400 I godot   : PERF fps=48 draw=158 prim=142504 vram=212.8 found=1 pos=122,1,88 stam=69 climb=0 glide=0
+11-24 20:30:07.209 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:30:09.081 16348 16400 I godot   : PERF fps=60 draw=152 prim=142612 vram=212.7 found=1 pos=121,1,78 stam=66 climb=0 glide=0
+11-24 20:30:09.844 16348 16400 I godot   : MARK near=5 of=109 r=46
+11-24 20:30:11.088 16348 16400 I godot   : PERF fps=55 draw=117 prim=141130 vram=212.8 found=1 pos=120,1,77 stam=100 climb=0 glide=0
+11-24 20:30:11.449 16348 16400 I godot   : NPC near res_nettle dist=4.2
+11-24 20:30:11.924 16348 16400 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-24 20:30:12.501 16348 16400 I godot   : MARK near=5 of=109 r=46
+11-24 20:30:13.111 16348 16400 I godot   : PERF fps=61 draw=139 prim=142794 vram=212.8 found=1 pos=111,2,69 stam=80 climb=0 glide=0
+11-24 20:30:15.017 16348 16400 I godot   : MARK near=5 of=109 r=46
+11-24 20:30:15.138 16348 16400 I godot   : PERF fps=60 draw=133 prim=141596 vram=212.8 found=1 pos=100,3,59 stam=54 climb=0 glide=0
+11-24 20:30:17.150 16348 16400 I godot   : PERF fps=60 draw=133 prim=141810 vram=212.8 found=1 pos=98,3,58 stam=92 climb=0 glide=0
+11-24 20:30:17.510 16348 16400 I godot   : MARK near=3 of=109 r=46
+11-24 20:30:19.136 16348 16400 I godot   : PERF fps=59 draw=130 prim=141672 vram=212.8 found=1 pos=92,3,57 stam=93 climb=0 glide=0
+11-24 20:30:20.025 16348 16400 I godot   : MARK near=2 of=109 r=46
+11-24 20:30:21.152 16348 16400 I godot   : PERF fps=60 draw=132 prim=141360 vram=212.8 found=1 pos=77,1,57 stam=67 climb=0 glide=0
+11-24 20:30:22.521 16348 16400 I godot   : MARK near=2 of=109 r=46
+11-24 20:30:23.144 16348 16400 I godot   : PERF fps=60 draw=116 prim=139492 vram=212.7 found=1 pos=68,3,57 stam=69 climb=0 glide=0
+11-24 20:30:25.024 16348 16400 I godot   : MARK near=2 of=109 r=46
+11-24 20:30:25.159 16348 16400 I godot   : PERF fps=60 draw=118 prim=139746 vram=212.8 found=1 pos=67,3,57 stam=100 climb=0 glide=0
+11-24 20:30:27.181 16348 16400 I godot   : PERF fps=60 draw=107 prim=139120 vram=212.8 found=1 pos=57,5,65 stam=79 climb=0 glide=0
+11-24 20:30:27.532 16348 16400 I godot   : MARK near=7 of=109 r=46
+11-24 20:30:29.198 16348 16400 I godot   : PERF fps=60 draw=96 prim=138284 vram=212.8 found=1 pos=45,3,74 stam=53 climb=0 glide=0
+11-24 20:30:30.032 16348 16400 I godot   : MARK near=10 of=109 r=46
+11-24 20:30:31.219 16348 16400 I godot   : PERF fps=61 draw=94 prim=136990 vram=212.8 found=1 pos=44,3,75 stam=94 climb=0 glide=0
+11-24 20:30:32.531 16348 16400 I godot   : MARK near=12 of=109 r=46
+11-24 20:30:33.232 16348 16400 I godot   : PERF fps=60 draw=94 prim=136990 vram=212.8 found=1 pos=42,4,82 stam=91 climb=0 glide=0
+11-24 20:30:34.558 16348 16400 I godot   : GATE need=climb missing=1 at=(40.55004, 7.412063, 90.29647)
+11-24 20:30:35.030 16348 16400 I godot   : MARK near=14 of=109 r=46
+11-24 20:30:35.250 16348 16400 I godot   : PERF fps=60 draw=89 prim=136958 vram=212.8 found=1 pos=39,9,95 stam=64 climb=0 glide=0
+11-24 20:30:37.272 16348 16400 I godot   : PERF fps=60 draw=75 prim=154124 vram=212.7 found=1 pos=38,10,102 stam=75 climb=0 glide=0
+11-24 20:30:37.529 16348 16400 I godot   : MARK near=14 of=109 r=46
+11-24 20:30:39.287 16348 16400 I godot   : PERF fps=61 draw=73 prim=154024 vram=212.8 found=1 pos=39,10,104 stam=100 climb=0 glide=0
+11-24 20:30:40.032 16348 16400 I godot   : MARK near=13 of=109 r=46
+11-24 20:30:41.305 16348 16400 I godot   : PERF fps=60 draw=67 prim=135678 vram=212.8 found=1 pos=45,6,116 stam=77 climb=0 glide=0
+11-24 20:30:42.612 16348 16400 I godot   : MARK near=6 of=109 r=46
+11-24 20:30:43.315 16348 16400 I godot   : PERF fps=54 draw=66 prim=135666 vram=212.8 found=1 pos=51,-0,128 stam=51 climb=0 glide=0
+11-24 20:30:45.315 16348 16400 I godot   : PERF fps=51 draw=76 prim=134102 vram=212.8 found=1 pos=51,-0,128 stam=97 climb=0 glide=0
+11-24 20:30:45.498 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:30:47.339 16348 16400 I godot   : PERF fps=51 draw=67 prim=131778 vram=212.8 found=1 pos=54,-1,129 stam=89 climb=0 glide=0
+11-24 20:30:47.768 16348 16400 I godot   : TRAVERSE deep-block at=(55.72662, -0.85004, 129.8314)
+11-24 20:30:48.475 16348 16400 I godot   : MARK near=2 of=109 r=46
+11-24 20:30:49.346 16348 16400 I godot   : PERF fps=49 draw=68 prim=129858 vram=212.8 found=1 pos=56,-1,130 stam=63 climb=0 glide=0
+11-24 20:30:51.335 16348 16400 I godot   : PERF fps=46 draw=88 prim=120258 vram=212.8 found=1 pos=56,-1,130 stam=76 climb=0 glide=0
+11-24 20:30:51.590 16348 16400 I godot   : MARK near=2 of=109 r=46
+11-24 20:30:53.350 16348 16400 I godot   : PERF fps=48 draw=88 prim=120268 vram=212.8 found=1 pos=57,-1,130 stam=100 climb=0 glide=0
+11-24 20:30:54.636 16348 16400 I godot   : TRAVERSE deep-block at=(60.31748, -0.845189, 128.4682)
+11-24 20:30:54.715 16348 16400 I godot   : MARK near=3 of=109 r=46
+11-24 20:30:55.355 16348 16400 I godot   : PERF fps=50 draw=95 prim=120742 vram=212.8 found=1 pos=61,-1,128 stam=76 climb=0 glide=0
+11-24 20:30:55.651 16348 16400 I godot   : TRAVERSE deep-block at=(61.1138, -0.84387, 127.884)
+11-24 20:30:56.666 16348 16400 I godot   : TRAVERSE deep-block at=(61.89527, -0.842025, 127.3157)
+11-24 20:30:57.371 16348 16400 I godot   : PERF fps=52 draw=93 prim=120480 vram=212.7 found=1 pos=63,-1,127 stam=53 climb=0 glide=0
+11-24 20:30:57.726 16348 16400 I godot   : MARK near=3 of=109 r=46
+11-24 20:30:59.384 16348 16400 I godot   : PERF fps=49 draw=66 prim=131766 vram=212.8 found=1 pos=63,-1,127 stam=98 climb=0 glide=0
+11-24 20:31:00.702 16348 16400 I godot   : MARK near=3 of=109 r=46
+11-24 20:31:01.387 16348 16400 I godot   : PERF fps=51 draw=67 prim=133878 vram=212.8 found=1 pos=65,-0,124 stam=88 climb=0 glide=0
+11-24 20:31:03.409 16348 16400 I godot   : PERF fps=55 draw=79 prim=136516 vram=212.8 found=1 pos=71,2,115 stam=62 climb=0 glide=0
+11-24 20:31:03.452 16348 16400 I godot   : MARK near=4 of=109 r=46
+11-24 20:31:05.410 16348 16400 I godot   : PERF fps=60 draw=69 prim=128904 vram=212.8 found=1 pos=74,3,109 stam=78 climb=0 glide=0
+11-24 20:31:05.944 16348 16400 I godot   : MARK near=5 of=109 r=46
+11-24 20:31:07.420 16348 16400 I godot   : PERF fps=60 draw=71 prim=128938 vram=212.8 found=1 pos=74,3,107 stam=100 climb=0 glide=0
+11-24 20:31:08.446 16348 16400 I godot   : MARK near=5 of=109 r=46
+11-24 20:31:09.424 16348 16400 I godot   : PERF fps=60 draw=87 prim=137762 vram=212.8 found=1 pos=73,3,93 stam=75 climb=0 glide=0
+11-24 20:31:10.941 16348 16400 I godot   : MARK near=5 of=109 r=46
+11-24 20:31:11.444 16348 16400 I godot   : PERF fps=60 draw=89 prim=137712 vram=212.7 found=1 pos=71,2,79 stam=55 climb=0 glide=0
+11-24 20:31:13.440 16348 16400 I godot   : MARK near=5 of=109 r=46
+11-24 20:31:13.458 16348 16400 I godot   : PERF fps=60 draw=81 prim=137864 vram=212.8 found=1 pos=71,2,78 stam=99 climb=0 glide=0
+11-24 20:31:15.475 16348 16400 I godot   : PERF fps=60 draw=99 prim=137960 vram=212.8 found=1 pos=64,4,72 stam=87 climb=0 glide=0
+11-24 20:31:15.956 16348 16400 I godot   : MARK near=5 of=109 r=46
+11-24 20:31:17.493 16348 16400 I godot   : PERF fps=60 draw=102 prim=137182 vram=212.8 found=1 pos=54,5,62 stam=61 climb=0 glide=0
+11-24 20:31:18.442 16348 16400 I godot   : MARK near=6 of=109 r=46
+11-24 20:31:19.512 16348 16400 I godot   : PERF fps=60 draw=121 prim=157632 vram=212.8 found=1 pos=50,7,58 stam=81 climb=0 glide=0
+11-24 20:31:20.943 16348 16400 I godot   : MARK near=6 of=109 r=46
+11-24 20:31:21.528 16348 16400 I godot   : PERF fps=60 draw=125 prim=162776 vram=212.8 found=1 pos=47,7,57 stam=99 climb=0 glide=0
+11-24 20:31:23.117 16348 16400 I godot   : FOUND easel total=2/125
+11-24 20:31:23.456 16348 16400 I godot   : MARK near=10 of=109 r=46
+11-24 20:31:23.545 16348 16400 I godot   : PERF fps=60 draw=130 prim=161706 vram=212.8 found=2 pos=32,5,56 stam=73 climb=0 glide=0
+11-24 20:31:25.561 16348 16400 I godot   : PERF fps=60 draw=114 prim=161064 vram=212.7 found=2 pos=20,7,55 stam=59 climb=0 glide=0
+11-24 20:31:25.943 16348 16400 I godot   : MARK near=13 of=109 r=46
+11-24 20:31:27.575 16348 16400 I godot   : PERF fps=60 draw=117 prim=161200 vram=212.8 found=2 pos=19,7,56 stam=100 climb=0 glide=0
+11-24 20:31:28.445 16348 16400 I godot   : MARK near=13 of=109 r=46
+11-24 20:31:29.602 16348 16400 I godot   : PERF fps=60 draw=171 prim=162660 vram=212.8 found=2 pos=11,10,61 stam=84 climb=0 glide=0
+11-24 20:31:30.124 16348 16400 I godot   : ATLAS footer="Lantern Lake  -  0 of 29 found.  Fresh water, reed channels, and everything on the island comes here to drink at dusk."
+11-24 20:31:30.125 16348 16400 I godot   : REGION here=lake name=Lantern Lake found=0/29
+11-24 20:31:30.573 16348 16400 I godot   : GATE need=climb missing=1 at=(4.980422, 10.67209, 65.20746)
+11-24 20:31:31.016 16348 16400 I godot   : MARK near=22 of=109 r=46
+11-24 20:31:31.637 16348 16400 I godot   : PERF fps=56 draw=187 prim=188884 vram=212.8 found=2 pos=-2,7,70 stam=58 climb=0 glide=0
+11-24 20:31:32.160 16348 16400 I godot   : FOUND lake_ferry total=3/125
+11-24 20:31:33.656 16348 16400 I godot   : PERF fps=59 draw=173 prim=161938 vram=212.7 found=3 pos=-5,4,72 stam=87 climb=0 glide=0
+11-24 20:31:33.720 16348 16400 I godot   : MARK near=30 of=109 r=46
+11-24 20:31:35.625 16348 16400 I godot   : PERF fps=57 draw=170 prim=161860 vram=212.7 found=3 pos=-5,4,72 stam=100 climb=0 glide=0
+11-24 20:31:36.254 16348 16400 I godot   : MARK near=30 of=109 r=46
+11-24 20:31:37.639 16348 16400 I godot   : PERF fps=59 draw=170 prim=161860 vram=212.7 found=3 pos=-5,4,72 stam=100 climb=0 glide=0
+11-24 20:31:38.816 16348 16400 I godot   : MARK near=30 of=109 r=46
+11-24 20:31:39.654 16348 16400 I godot   : PERF fps=60 draw=170 prim=161860 vram=212.7 found=3 pos=-5,4,72 stam=100 climb=0 glide=0
+11-24 20:31:41.376 16348 16400 I godot   : MARK near=30 of=109 r=46
+11-24 20:31:41.659 16348 16400 I godot   : PERF fps=55 draw=152 prim=161436 vram=212.8 found=3 pos=-5,4,72 stam=100 climb=0 glide=0
+11-24 20:31:43.122 16348 16400 I godot   : GATE need=night missing=1 at=(-5.620787, 3.311891, 74.16479)
+11-24 20:31:43.698 16348 16400 I godot   : PERF fps=60 draw=158 prim=163274 vram=212.8 found=3 pos=-7,2,77 stam=95 climb=0 glide=0
+11-24 20:31:43.923 16348 16400 I godot   : MARK near=31 of=109 r=46
+11-24 20:31:44.778 16348 16400 I godot   : TRAVERSE deep-block at=(-7.936547, -0.821117, 82.1905)
+11-24 20:31:45.693 16348 16400 I godot   : PERF fps=53 draw=163 prim=159318 vram=212.8 found=3 pos=-8,-1,82 stam=68 climb=0 glide=0
+11-24 20:31:46.766 16348 16400 I godot   : MARK near=32 of=109 r=46
+11-24 20:31:47.721 16348 16400 I godot   : PERF fps=53 draw=132 prim=186744 vram=212.7 found=3 pos=-8,-1,82 stam=67 climb=0 glide=0
+11-24 20:31:48.310 16348 16400 I godot   : TRAVERSE deep-block at=(-7.920572, -0.816917, 82.17661)
+11-24 20:31:49.641 16348 16400 I godot   : MARK near=32 of=109 r=46
+11-24 20:31:49.743 16348 16400 I godot   : PERF fps=51 draw=136 prim=164748 vram=212.8 found=3 pos=-8,-1,82 stam=100 climb=0 glide=0
+11-24 20:31:51.747 16348 16400 I godot   : PERF fps=53 draw=137 prim=164750 vram=212.8 found=3 pos=-8,-1,82 stam=80 climb=0 glide=0
+11-24 20:31:52.565 16348 16400 I godot   : MARK near=32 of=109 r=46
+11-24 20:31:53.758 16348 16400 I godot   : PERF fps=52 draw=137 prim=164750 vram=212.8 found=3 pos=-8,-1,82 stam=54 climb=0 glide=0
+11-24 20:31:55.264 16348 16400 I godot   : TRAVERSE deep-block at=(-7.920066, -0.816917, 82.17645)
+11-24 20:31:55.461 16348 16400 I godot   : MARK near=32 of=109 r=46
+11-24 20:31:55.757 16348 16400 I godot   : PERF fps=51 draw=159 prim=202692 vram=212.8 found=3 pos=-8,-1,82 stam=92 climb=0 glide=0
+11-24 20:31:57.780 16348 16400 I godot   : PERF fps=50 draw=159 prim=202536 vram=212.8 found=3 pos=-8,-1,82 stam=92 climb=0 glide=0
+11-24 20:31:58.511 16348 16400 I godot   : MARK near=32 of=109 r=46
+11-24 20:31:59.804 16348 16400 I godot   : PERF fps=51 draw=161 prim=202716 vram=212.8 found=3 pos=-8,-1,82 stam=66 climb=0 glide=0
+11-24 20:32:01.453 16348 16400 I godot   : MARK near=32 of=109 r=46
+11-24 20:32:01.815 16348 16400 I godot   : PERF fps=51 draw=210 prim=229512 vram=212.7 found=3 pos=-8,-1,82 stam=71 climb=0 glide=0
+11-24 20:32:02.279 16348 16400 I godot   : TRAVERSE deep-block at=(-7.919269, -0.816917, 82.17598)
+11-24 20:32:03.821 16348 16400 I godot   : PERF fps=49 draw=210 prim=241424 vram=212.8 found=3 pos=-8,-1,82 stam=100 climb=0 glide=0
+11-24 20:32:03.879 16348 16400 I godot   : TRAVERSE deep-block at=(-7.889217, -0.816917, 82.16698)
+11-24 20:32:04.490 16348 16400 I godot   : MARK near=31 of=109 r=46
+11-24 20:32:04.962 16348 16400 I godot   : TRAVERSE deep-block at=(-6.233572, -0.797747, 81.66293)
+11-24 20:32:05.839 16348 16400 I godot   : PERF fps=49 draw=207 prim=228562 vram=212.8 found=3 pos=-4,-1,81 stam=78 climb=0 glide=0
+11-24 20:32:07.430 16348 16400 I godot   : MARK near=30 of=109 r=46
+11-24 20:32:07.842 16348 16400 I godot   : PERF fps=53 draw=197 prim=227644 vram=212.8 found=3 pos=3,1,80 stam=56 climb=0 glide=0
+11-24 20:32:08.094 16348 16400 I godot   : GATE need=swim missing=1 at=(4.476686, 0.987008, 80.80046)
+11-24 20:32:09.848 16348 16400 I godot   : PERF fps=53 draw=204 prim=201492 vram=212.8 found=3 pos=4,0,81 stam=98 climb=0 glide=0
+11-24 20:32:10.409 16348 16400 I godot   : MARK near=30 of=109 r=46
+11-24 20:32:11.872 16348 16400 I godot   : PERF fps=49 draw=207 prim=201168 vram=212.8 found=3 pos=7,1,82 stam=96 climb=0 glide=0
+11-24 20:32:13.345 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:32:13.869 16348 16400 I godot   : PERF fps=51 draw=215 prim=178798 vram=212.8 found=3 pos=10,2,83 stam=83 climb=0 glide=0
+11-24 20:32:15.858 16348 16400 I godot   : PERF fps=54 draw=206 prim=177720 vram=212.7 found=3 pos=10,2,83 stam=94 climb=0 glide=0
+11-24 20:32:16.172 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:32:17.875 16348 16400 I godot   : PERF fps=52 draw=212 prim=178416 vram=212.8 found=3 pos=9,2,83 stam=100 climb=0 glide=0
+11-24 20:32:19.063 16348 16400 I godot   : MARK near=28 of=109 r=46
+11-24 20:32:19.881 16348 16400 I godot   : PERF fps=50 draw=216 prim=178284 vram=212.8 found=3 pos=7,1,82 stam=99 climb=0 glide=0
+11-24 20:32:21.896 16348 16400 I godot   : PERF fps=50 draw=219 prim=178402 vram=212.7 found=3 pos=5,1,81 stam=100 climb=0 glide=0
+11-24 20:32:21.960 16348 16400 I godot   : MARK near=29 of=109 r=46
+11-24 20:32:23.892 16348 16400 I godot   : PERF fps=52 draw=194 prim=225394 vram=212.8 found=3 pos=5,1,81 stam=100 climb=0 glide=0
+11-24 20:32:24.841 16348 16400 I godot   : MARK near=31 of=109 r=46
+11-24 20:32:25.945 16348 16400 I godot   : PERF fps=52 draw=202 prim=226272 vram=212.8 found=3 pos=-0,1,79 stam=97 climb=0 glide=0
+11-24 20:32:26.606 16348 16400 I godot   : GATE need=night missing=1 at=(-3.529459, 1.191141, 78.30604)
+11-24 20:32:27.612 16348 16400 I godot   : MARK near=31 of=109 r=46
+11-24 20:32:27.948 16348 16400 I godot   : PERF fps=54 draw=238 prim=242062 vram=212.8 found=3 pos=-10,3,73 stam=81 climb=0 glide=0
+11-24 20:32:28.464 16348 16400 I godot   : FOUND lake_spring_holes total=4/125
+11-24 20:32:29.941 16348 16400 I godot   : PERF fps=57 draw=190 prim=227938 vram=212.8 found=4 pos=-14,4,69 stam=98 climb=0 glide=0
+11-24 20:32:30.225 16348 16400 I godot   : MARK near=30 of=109 r=46
+11-24 20:32:31.945 16348 16400 I godot   : PERF fps=60 draw=196 prim=228068 vram=212.8 found=4 pos=-16,5,68 stam=100 climb=0 glide=0
+11-24 20:32:32.442 16348 16400 I godot   : FOUND rabbit_pip total=5/125
+11-24 20:32:32.701 16348 16400 I godot   : ATLAS footer="Drift Isle  -  3 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-24 20:32:32.701 16348 16400 I godot   : REGION here=isle name=Drift Isle found=3/21
+11-24 20:32:32.759 16348 16400 I godot   : MARK near=28 of=109 r=46
+11-24 20:32:33.560 16348 16400 I godot   : FOUND hollow_herbag total=6/125
+11-24 20:32:33.717 16348 16400 I godot   : FOUND hollow_dye total=7/125
+11-24 20:32:33.939 16348 16400 I godot   : PERF fps=57 draw=246 prim=256250 vram=212.8 found=7 pos=-30,8,66 stam=75 climb=0 glide=0
+11-24 20:32:33.994 16348 16400 I godot   : ATLAS footer="Wren Hollow  -  2 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains."
+11-24 20:32:33.995 16348 16400 I godot   : REGION here=hollow name=Wren Hollow found=2/23
+11-24 20:32:34.877 16348 16400 I godot   : FOUND hollow_cave total=8/125
+11-24 20:32:34.984 16348 16400 I godot   : FOUND hollow_orchard total=9/125
+11-24 20:32:35.283 16348 16400 I godot   : MARK near=28 of=109 r=46
+11-24 20:32:35.953 16348 16400 I godot   : PERF fps=60 draw=211 prim=255532 vram=212.7 found=9 pos=-44,3,64 stam=54 climb=0 glide=0
+11-24 20:32:37.784 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:32:37.964 16348 16400 I godot   : PERF fps=61 draw=190 prim=232776 vram=212.8 found=9 pos=-44,3,64 stam=98 climb=0 glide=0
+11-24 20:32:39.995 16348 16400 I godot   : PERF fps=61 draw=194 prim=232942 vram=212.8 found=9 pos=-52,3,69 stam=87 climb=0 glide=0
+11-24 20:32:40.282 16348 16400 I godot   : MARK near=30 of=109 r=46
+11-24 20:32:40.581 16348 16400 I godot   : FOUND hollow_owl total=10/125
+11-24 20:32:41.049 16348 16400 I godot   : FOUND hollow_pins total=11/125
+11-24 20:32:42.011 16348 16400 I godot   : PERF fps=58 draw=177 prim=231034 vram=212.8 found=11 pos=-65,4,76 stam=61 climb=0 glide=0
+11-24 20:32:42.157 16348 16400 I godot   : FOUND hollow_forge total=12/125
+11-24 20:32:42.831 16348 16400 I godot   : MARK near=28 of=109 r=46
+11-24 20:32:44.014 16348 16400 I godot   : PERF fps=60 draw=173 prim=229538 vram=212.8 found=12 pos=-70,4,79 stam=81 climb=0 glide=0
+11-24 20:32:45.330 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:32:46.033 16348 16400 I godot   : PERF fps=59 draw=166 prim=228940 vram=212.8 found=12 pos=-71,3,82 stam=99 climb=0 glide=0
+11-24 20:32:46.362 16348 16400 I godot   : FOUND hollow_cross total=13/125
+11-24 20:32:46.458 16348 16400 I godot   : FOUND hollow_kiln total=14/125
+11-24 20:32:46.948 16348 16400 I godot   : FOUND stamina_3 total=15/125
+11-24 20:32:46.948 16348 16400 I godot   : PLAYER flask=1 stamina_max=112
+11-24 20:32:46.948 16348 16400 I godot   : ABIL grant=stamina_3 total=1
+11-24 20:32:47.851 16348 16400 I godot   : MARK near=20 of=109 r=46
+11-24 20:32:47.907 16348 16400 I godot   : ATLAS footer="Drift Isle  -  3 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-24 20:32:47.907 16348 16400 I godot   : REGION here=isle name=Drift Isle found=3/21
+11-24 20:32:48.083 16348 16400 I godot   : PERF fps=58 draw=132 prim=225842 vram=212.8 found=15 pos=-76,1,97 stam=73 climb=0 glide=0
+11-24 20:32:50.103 16348 16400 I godot   : PERF fps=53 draw=113 prim=224180 vram=212.7 found=15 pos=-78,-1,103 stam=60 climb=0 glide=0
+11-24 20:32:50.698 16348 16400 I godot   : MARK near=17 of=109 r=46
+11-24 20:32:52.119 16348 16400 I godot   : PERF fps=50 draw=117 prim=224120 vram=212.8 found=15 pos=-78,-1,103 stam=103 climb=0 glide=0
+11-24 20:32:53.595 16348 16400 I godot   : MARK near=16 of=109 r=46
+11-24 20:32:54.130 16348 16400 I godot   : PERF fps=51 draw=110 prim=223732 vram=212.8 found=15 pos=-76,-0,108 stam=97 climb=0 glide=0
+11-24 20:32:56.135 16348 16400 I godot   : PERF fps=51 draw=100 prim=222986 vram=212.8 found=15 pos=-72,1,119 stam=70 climb=0 glide=0
+11-24 20:32:56.477 16348 16400 I godot   : MARK near=11 of=109 r=46
+11-24 20:32:58.142 16348 16400 I godot   : PERF fps=51 draw=83 prim=173728 vram=212.8 found=15 pos=-70,1,123 stam=97 climb=0 glide=0
+11-24 20:32:59.456 16348 16400 I godot   : MARK near=10 of=109 r=46
+11-24 20:33:00.146 16348 16400 I godot   : PERF fps=51 draw=90 prim=173828 vram=212.8 found=15 pos=-67,1,125 stam=109 climb=0 glide=0
+11-24 20:33:00.263 16348 16400 I godot   : FOUND cove total=16/125
+11-24 20:33:02.176 16348 16400 I godot   : PERF fps=50 draw=85 prim=132138 vram=212.8 found=16 pos=-57,-0,131 stam=82 climb=0 glide=0
+11-24 20:33:02.342 16348 16400 I godot   : MARK near=10 of=109 r=46
+11-24 20:33:04.179 16348 16400 I godot   : PERF fps=43 draw=82 prim=103308 vram=212.7 found=16 pos=-53,-1,133 stam=75 climb=0 glide=0
+11-24 20:33:05.568 16348 16400 I godot   : MARK near=11 of=109 r=46
+11-24 20:33:06.178 16348 16400 I godot   : PERF fps=52 draw=88 prim=136482 vram=212.8 found=16 pos=-53,-1,133 stam=112 climb=0 glide=0
+11-24 20:33:08.200 16348 16400 I godot   : PERF fps=52 draw=97 prim=136676 vram=212.8 found=16 pos=-48,0,132 stam=95 climb=0 glide=0
+11-24 20:33:08.478 16348 16400 I godot   : MARK near=12 of=109 r=46
+11-24 20:33:10.207 16348 16400 I godot   : PERF fps=53 draw=125 prim=155508 vram=212.8 found=16 pos=-35,0,130 stam=68 climb=0 glide=0
+11-24 20:33:11.392 16348 16400 I godot   : MARK near=16 of=109 r=46
+11-24 20:33:12.226 16348 16400 I godot   : PERF fps=50 draw=125 prim=192012 vram=212.8 found=16 pos=-33,0,130 stam=101 climb=0 glide=0
+11-24 20:33:14.236 16348 16400 I godot   : PERF fps=50 draw=131 prim=192192 vram=212.8 found=16 pos=-32,0,128 stam=107 climb=0 glide=0
+11-24 20:33:14.409 16348 16400 I godot   : MARK near=18 of=109 r=46
+11-24 20:33:15.195 16348 16400 I godot   : GATE need=swim missing=1 at=(-27.27151, 0.506816, 123.2556)
+11-24 20:33:15.954 16348 16400 I godot   : ATLAS footer="Lantern Lake  -  2 of 29 found.  Fresh water, reed channels, and everything on the island comes here to drink at dusk."
+11-24 20:33:15.954 16348 16400 I godot   : REGION here=lake name=Lantern Lake found=2/29
+11-24 20:33:16.239 16348 16400 I godot   : PERF fps=53 draw=153 prim=198472 vram=212.8 found=16 pos=-25,-0,120 stam=81 climb=0 glide=0
+11-24 20:33:17.222 16348 16400 I godot   : MARK near=24 of=109 r=46
+11-24 20:33:17.701 16348 16400 I godot   : FOUND lake_heron_reeds total=17/125
+11-24 20:33:18.258 16348 16400 I godot   : PERF fps=55 draw=133 prim=211122 vram=212.7 found=17 pos=-21,0,117 stam=77 climb=0 glide=0
+11-24 20:33:20.028 16348 16400 I godot   : MARK near=24 of=109 r=46
+11-24 20:33:20.255 16348 16400 I godot   : PERF fps=51 draw=115 prim=213850 vram=212.8 found=17 pos=-21,1,116 stam=112 climb=0 glide=0
+11-24 20:33:21.307 16348 16400 I godot   : FOUND lake_water_cushion total=18/125
+11-24 20:33:21.551 16348 16400 I godot   : NPC near res_moira dist=4.2
+11-24 20:33:21.837 16348 16400 I godot   : TALKPOINT 1656 1219 scale=2.300
+11-24 20:33:22.274 16348 16400 I godot   : PERF fps=56 draw=154 prim=237664 vram=212.8 found=18 pos=-21,3,105 stam=93 climb=0 glide=0
+11-24 20:33:22.397 16348 16400 I godot   : FOUND lake_drinking_flats total=19/125
+11-24 20:33:22.665 16348 16400 I godot   : MARK near=33 of=109 r=46
+11-24 20:33:24.301 16348 16400 I godot   : PERF fps=55 draw=176 prim=240294 vram=212.8 found=19 pos=-21,1,90 stam=67 climb=0 glide=0
+11-24 20:33:25.385 16348 16400 I godot   : MARK near=32 of=109 r=46
+11-24 20:33:26.289 16348 16400 I godot   : PERF fps=55 draw=162 prim=250900 vram=212.8 found=19 pos=-21,1,87 stam=103 climb=0 glide=0
+11-24 20:33:28.213 16348 16400 I godot   : MARK near=31 of=109 r=46
+11-24 20:33:28.267 16348 16400 I godot   : FOUND post_hollow total=20/125
+11-24 20:33:28.305 16348 16400 I godot   : PERF fps=55 draw=191 prim=252784 vram=212.8 found=20 pos=-24,3,83 stam=106 climb=0 glide=0
+11-24 20:33:29.625 16348 16400 I godot   : GATE need=night missing=1 at=(-29.42094, 5.700246, 76.21964)
+11-24 20:33:29.656 16348 16400 I godot   : ATLAS footer="Drift Isle  -  4 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-24 20:33:29.656 16348 16400 I godot   : REGION here=isle name=Drift Isle found=4/21
+11-24 20:33:29.992 16348 16400 I godot   : ATLAS footer="Wren Hollow  -  11 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains."
+11-24 20:33:29.992 16348 16400 I godot   : REGION here=hollow name=Wren Hollow found=11/23
+11-24 20:33:30.307 16348 16400 I godot   : PERF fps=60 draw=229 prim=255662 vram=212.8 found=20 pos=-33,5,72 stam=80 climb=0 glide=0
+11-24 20:33:30.707 16348 16400 I godot   : MARK near=29 of=109 r=46
+11-24 20:33:32.322 16348 16400 I godot   : PERF fps=59 draw=213 prim=255638 vram=212.7 found=20 pos=-39,3,65 stam=81 climb=0 glide=0
+11-24 20:33:33.224 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:33:34.337 16348 16400 I godot   : PERF fps=59 draw=216 prim=256428 vram=212.8 found=20 pos=-40,3,64 stam=112 climb=0 glide=0
+11-24 20:33:35.741 16348 16400 I godot   : MARK near=31 of=109 r=46
+11-24 20:33:36.067 16348 16400 I godot   : FOUND hollow_staithe total=21/125
+11-24 20:33:36.372 16348 16400 I godot   : PERF fps=60 draw=183 prim=249702 vram=212.8 found=21 pos=-52,2,62 stam=92 climb=0 glide=0
+11-24 20:33:38.342 16348 16400 I godot   : MARK near=28 of=109 r=46
+11-24 20:33:38.393 16348 16400 I godot   : PERF fps=56 draw=165 prim=230984 vram=212.8 found=21 pos=-61,-0,60 stam=65 climb=0 glide=0
+11-24 20:33:40.385 16348 16400 I godot   : PERF fps=52 draw=153 prim=230372 vram=212.7 found=21 pos=-62,-0,60 stam=107 climb=0 glide=0
+11-24 20:33:41.105 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:33:42.400 16348 16400 I godot   : PERF fps=60 draw=153 prim=230372 vram=212.7 found=21 pos=-62,-0,60 stam=112 climb=0 glide=0
+11-24 20:33:43.602 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:33:44.401 16348 16400 I godot   : PERF fps=60 draw=153 prim=230372 vram=212.7 found=21 pos=-62,-0,60 stam=112 climb=0 glide=0
+11-24 20:33:46.099 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:33:46.424 16348 16400 I godot   : PERF fps=60 draw=154 prim=230298 vram=212.7 found=21 pos=-62,-0,60 stam=112 climb=0 glide=0
+11-24 20:33:48.434 16348 16400 I godot   : PERF fps=61 draw=155 prim=230302 vram=212.8 found=21 pos=-62,-0,60 stam=112 climb=0 glide=0
+11-24 20:33:48.599 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:33:50.227 16348 16400 I godot   : FOUND hollow_pool total=22/125
+11-24 20:33:50.452 16348 16400 I godot   : PERF fps=59 draw=178 prim=254782 vram=212.8 found=22 pos=-63,-0,61 stam=111 climb=0 glide=0
+11-24 20:33:51.106 16348 16400 I godot   : MARK near=27 of=109 r=46
+11-24 20:33:51.198 16348 16400 I godot   : FOUND hollow_mill total=23/125
+11-24 20:33:52.463 16348 16400 I godot   : PERF fps=60 draw=294 prim=257946 vram=212.8 found=23 pos=-72,4,66 stam=85 climb=0 glide=0
+11-24 20:33:53.648 16348 16400 I godot   : MARK near=19 of=109 r=46
+11-24 20:33:54.462 16348 16400 I godot   : PERF fps=61 draw=277 prim=251358 vram=212.7 found=23 pos=-83,4,72 stam=70 climb=0 glide=0
+11-24 20:33:56.143 16348 16400 I godot   : FOUND hollow_shelter total=24/125
+11-24 20:33:56.149 16348 16400 I godot   : MARK near=18 of=109 r=46
+11-24 20:33:56.475 16348 16400 I godot   : PERF fps=59 draw=229 prim=253918 vram=212.8 found=24 pos=-84,4,72 stam=112 climb=0 glide=0
+11-24 20:33:58.490 16348 16400 I godot   : PERF fps=60 draw=207 prim=252566 vram=212.8 found=24 pos=-87,6,81 stam=97 climb=0 glide=0
+11-24 20:33:58.681 16348 16400 I godot   : MARK near=15 of=109 r=46
+11-24 20:33:58.897 16348 16400 I godot   : ATLAS footer="Drift Isle  -  4 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-24 20:33:58.897 16348 16400 I godot   : REGION here=isle name=Drift Isle found=4/21
+11-24 20:34:00.526 16348 16400 I godot   : PERF fps=56 draw=117 prim=230080 vram=212.8 found=24 pos=-93,-0,94 stam=71 climb=0 glide=0
+11-24 20:34:01.465 16348 16400 I godot   : MARK near=13 of=109 r=46
+11-24 20:34:02.540 16348 16400 I godot   : PERF fps=50 draw=127 prim=206890 vram=212.8 found=24 pos=-93,-1,96 stam=97 climb=0 glide=0
+11-24 20:34:04.261 16348 16400 I godot   : TRAVERSE deep-block at=(-93.06188, -0.844201, 97.10039)
+11-24 20:34:04.550 16348 16400 I godot   : MARK near=12 of=109 r=46
+11-24 20:34:04.551 16348 16400 I godot   : PERF fps=48 draw=128 prim=207128 vram=212.8 found=24 pos=-93,-1,97 stam=110 climb=0 glide=0
+11-24 20:34:06.560 16348 16400 I godot   : PERF fps=47 draw=129 prim=207130 vram=212.8 found=24 pos=-93,-1,97 stam=84 climb=0 glide=0
+11-24 20:34:07.651 16348 16400 I godot   : MARK near=12 of=109 r=46
+11-24 20:34:08.577 16348 16400 I godot   : PERF fps=50 draw=127 prim=206622 vram=212.7 found=24 pos=-93,-1,97 stam=72 climb=0 glide=0
+11-24 20:34:09.650 16348 16400 I godot   : TRAVERSE deep-block at=(-93.05653, -0.84197, 97.09367)
+11-24 20:34:10.570 16348 16400 I godot   : PERF fps=49 draw=138 prim=203808 vram=212.8 found=24 pos=-93,-1,97 stam=112 climb=0 glide=0
+11-24 20:34:10.715 16348 16400 I godot   : MARK near=12 of=109 r=46
+11-24 20:34:12.608 16348 16400 I godot   : PERF fps=48 draw=139 prim=203810 vram=212.8 found=24 pos=-93,-1,97 stam=95 climb=0 glide=0
+11-24 20:34:13.834 16348 16400 I godot   : MARK near=12 of=109 r=46
+11-24 20:34:14.601 16348 16400 I godot   : PERF fps=49 draw=139 prim=203810 vram=212.8 found=24 pos=-93,-1,97 stam=69 climb=0 glide=0
+11-24 20:34:16.628 16348 16400 I godot   : PERF fps=48 draw=141 prim=224452 vram=212.8 found=24 pos=-93,-1,97 stam=99 climb=0 glide=0
+11-24 20:34:16.927 16348 16400 I godot   : MARK near=12 of=109 r=46
+11-24 20:34:18.621 16348 16400 I godot   : PERF fps=45 draw=146 prim=225476 vram=212.8 found=24 pos=-91,-1,97 stam=108 climb=0 glide=0
+11-24 20:34:20.018 16348 16400 I godot   : MARK near=13 of=109 r=46
+11-24 20:34:20.658 16348 16400 I godot   : PERF fps=50 draw=165 prim=226526 vram=212.8 found=24 pos=-84,0,96 stam=82 climb=0 glide=0
+11-24 20:34:21.990 16348 16400 I godot   : ATLAS footer="Wren Hollow  -  15 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains."
+11-24 20:34:21.990 16348 16400 I godot   : REGION here=hollow name=Wren Hollow found=15/23
+11-24 20:34:22.657 16348 16400 I godot   : PERF fps=55 draw=177 prim=227882 vram=212.7 found=24 pos=-73,2,95 stam=76 climb=0 glide=0
+11-24 20:34:22.706 16348 16400 I godot   : MARK near=22 of=109 r=46
