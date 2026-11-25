@@ -88,6 +88,7 @@ var _drag_logged := 0          # the log shows the first few camera drags, enoug
 var _hud_pass := false       # --hudpass: let a look drag that starts on a HUD button reach the pad
 var _mouse_guard := false    # --mouseguard: on the tablet Godot synthesises one mouse event per
                              # touch; while armed NO mouse event may touch the pad slots at all
+var _walk_logged := false    # --touchlog: one walk assertion line per joystick press cycle
 
 func setup(w) -> void:
 	world = w
@@ -97,10 +98,16 @@ func setup(w) -> void:
 	# and --hudpass were silently dead in every on-device probe. Same channel as the world, now.
 	var _args: PackedStringArray = w._dev_args()
 	_touch_log = "--touchlog" in _args
-	_hud_pass = "--hudpass" in _args
-	_mouse_guard = "--mouseguard" in _args
-	if _mouse_guard:
-		print("AB mouseguard=1 touchscreen=%s" % DisplayServer.is_touchscreen_available())
+	# Phase 3 row 1 shipped on 25 Nov: both fixes are the default path now (priced free -
+	# docs/evidence/polish/p3fix: fix and base rows byte-identical, medians equal to the digit,
+	# two matched runs). The opt-out arms are what prim_ab.sh's `notouchfix` A/Bs back to.
+	_hud_pass = not ("--nohudpass" in _args)
+	_mouse_guard = not ("--nomouseguard" in _args)
+	if not _hud_pass:
+		print("AB nohudpass=1 pre-fix button path (accept_event eats the look drag)")
+	if not _mouse_guard:
+		print("AB nomouseguard=1 touchscreen=%s (mouse doubles may steal finger slots)"
+			% DisplayServer.is_touchscreen_available())
 	root = Control.new()
 	root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -142,13 +149,21 @@ func _hud_pass_apply() -> void:
 	# reached pad). The shim mirrors every event the button does receive straight into the pad
 	# handler; the pad's own guards (cam_id == -1 before assigning, index match before clearing)
 	# keep the double-arrivals idempotent.
-	var targets: Array = [cluster, stam, preview_fog.get_parent()]
+	var targets: Array = [cluster, stam, preview_fog.get_parent(), talk_btn, dlg_next]
 	for c in cluster.get_children():
 		targets.append(c)
 	for c in targets:
 		c.mouse_filter = Control.MOUSE_FILTER_PASS
 		c.gui_input.connect(func(ev): _on_pad_gui(ev))
 	print("AB hudpass=1 controls=%d" % targets.size())
+
+
+func _ui_jump_down() -> void:
+	world.player.ui_jump = true
+	if _touch_log:
+		# The tap half of Phase 3 row 1: a button must fire while the walk finger is held.
+		# Gated by --touchlog so the shipped path prints nothing new.
+		print("TOUCHLOG tap jump")
 
 
 func _build_vignette() -> void:
@@ -239,7 +254,7 @@ func _build_hud() -> void:
 	jb.add_theme_stylebox_override("hover", jsb)
 	jb.add_theme_stylebox_override("pressed", jsb)
 	jb.add_theme_font_size_override("font_size", 30)
-	jb.button_down.connect(func(): world.player.ui_jump = true)
+	jb.button_down.connect(_ui_jump_down)
 	jb.button_up.connect(func(): world.player.ui_jump = false)
 	cluster.add_child(jb)
 	hud_jump = jb
@@ -509,6 +524,7 @@ func _on_pad_gui(ev: InputEvent) -> void:
 			if ev.index == joy_id:
 				joy_id = -1
 				world.player.ui_move = Vector2.ZERO
+				_walk_logged = false
 				pad.queue_redraw()
 			if ev.index == cam_id:
 				cam_id = -1
@@ -521,7 +537,7 @@ func _on_pad_gui(ev: InputEvent) -> void:
 				_drag_logged += 1
 				print("TOUCHLOG camdrag idx=%d rel=%.0f yaw=%.4f" % [ev.index, ev.relative.x, world.rig.yaw])
 	elif ev is InputEventMouseButton:
-		if _mouse_guard:
+		if _mouse_guard and DisplayServer.is_touchscreen_available():
 			return  # Godot's Android mouse-emulation doubles; the real touch owns the finger slots
 		if ev.button_index == MOUSE_BUTTON_LEFT:
 			if ev.pressed and in_move.call(ev.position.x) and joy_id == -1:
@@ -539,7 +555,7 @@ func _on_pad_gui(ev: InputEvent) -> void:
 				if cam_id == 0:
 					cam_id = -1
 	elif ev is InputEventMouseMotion:
-		if _mouse_guard:
+		if _mouse_guard and DisplayServer.is_touchscreen_available():
 			return
 		if joy_id == 0 and (ev.button_mask & MOUSE_BUTTON_MASK_LEFT) != 0:
 			_set_joy(ev.position)
@@ -553,6 +569,9 @@ func _set_joy(p: Vector2) -> void:
 		off = off.normalized() * joy_r
 	joy_pos = joy_center + off
 	world.player.ui_move = off / joy_r
+	if _touch_log and not _walk_logged and world.player.ui_move.length() > 0.5:
+		_walk_logged = true
+		print("TOUCHLOG walk ui_move=%.2f" % world.player.ui_move.length())
 	pad.queue_redraw()
 
 

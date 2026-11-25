@@ -142,15 +142,16 @@ for c in $CONFIGS; do
 		foamcell)  run foamcell "--foamcell" ;;    # phase 2 row 5: foam phase + depth dither off the world grid
 		wetband)   run wetband "--wetband" ;;      # phase 2 row 5: wet sand band, baked into terrain vertices
 		row5look)  run row5look "--seamerge --foamcell --wetband" ;;  # all three row-5 changes together, same build
-		hudpass)   run hudpass "--hudpass" ;;    # phase 3 row 1: HUD buttons pass a look drag through
-		mouseguard) run mouseguard "--mouseguard" ;;  # phase 3 row 1: touch doubles must not steal the camera slot
-		two_finger_fix) run two_finger_fix "--hudpass --mouseguard" ;;  # both row-1 arms together
+		hudpass)   die "arm 'hudpass' is shipped default since row 1; use notouchfix to A/B it back" ;;
+		mouseguard) die "arm 'mouseguard' is shipped default since row 1; use notouchfix to A/B it back" ;;
+		two_finger_fix) die "arm 'two_finger_fix' is shipped default since row 1; use notouchfix" ;;
+		notouchfix) run notouchfix "--nohudpass --nomouseguard" ;;  # phase 3 row 1 shipped the fix; this A/Bs back
 		nofog)     run nofog "--nofog" ;;
 		ramp)      run ramp "--ramp 0.32" ;;
 		zenith)    run zenith "--zenith 0.6" ;;
 		nohud)     run nohud "--nohud" ;;
 		noscene)   run noscene "--noscene" ;;
-		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look seamerge noseamerge foamcell wetband row5look hudpass mouseguard two_finger_fix)" ;;
+		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look seamerge noseamerge foamcell wetband row5look notouchfix)" ;;
 	esac
 done
 

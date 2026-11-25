@@ -42,6 +42,11 @@ public class touch2 {
         int steps = Integer.parseInt(args[5]);
         int rounds = Integer.parseInt(args[6]);
         long ms = Long.parseLong(args[7]);
+        // Optional finger-A target: when present, A is pushed to (ax2, ay2) right after B lands,
+        // so the walk is real (the stick is held off-centre) for the rest of the round. A tap test
+        // pairs DRAG_PX=0 with this: walk engaged + a zero-distance press-release on a button.
+        boolean shifted = args.length >= 10;
+        float ax2 = shifted ? Float.parseFloat(args[8]) : ax, ay2 = shifted ? Float.parseFloat(args[9]) : ay;
 
         // InputManager via the system context (no Activity needed under app_process).
         Class.forName("android.os.Looper").getMethod("prepareMainLooper").invoke(null);
@@ -66,6 +71,10 @@ public class touch2 {
             long t0 = android.os.SystemClock.uptimeMillis();
             send(t0, android.os.SystemClock.uptimeMillis(), DOWN, ax, ay, 0, 0, false); sleep(ms);
             send(t0, android.os.SystemClock.uptimeMillis(), P_DOWN | (1 << 8), ax, ay, bx, by, true);  sleep(ms);
+            if (shifted) {
+                send(t0, android.os.SystemClock.uptimeMillis(), MOVE, ax2, ay2, bx, by, true); sleep(ms);
+                ax = ax2; ay = ay2;
+            }
             for (int i = 1; i <= steps; i++) {
                 send(t0, android.os.SystemClock.uptimeMillis(), MOVE | (1 << 8), ax, ay, bx + drag * i / steps, by, true);
                 sleep(ms);

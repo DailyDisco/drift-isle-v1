@@ -1380,9 +1380,10 @@ framing, and no claim about the floor rests on it.
 
 ## Phase 3: touch and gamepad
 
-Under way from 25 Nov under the round-3 owner decision. Row 1 (two-finger camera-while-walking)
-is **measured, root-caused, and fixed on armed switches**; the pricing A/B and the ship decision
-close it next, then (b)-(d). What also exists is a verified input map, from before the work started:
+Under way from 25 Nov under the round-3 owner decision. **Row 1 (two-finger camera-while-walking and
+button taps) is PASS and shipped default** - measured, priced free, post-flip regression green. Next:
+row 2 (b) coyote time, stick deadzone, run threshold/toggle. What also exists is a verified input
+map, from before the work started:
 the input path, every touch target's real on-panel size, and the absence of any gamepad code were
 read out of `ui_layer.gd` / `player.gd` / `camera_rig.gd` / `project.godot`, and one number in the
 first draft of that map was corrected against the device.
@@ -1447,6 +1448,31 @@ targets list vs the TALK button (not in the pass list; it appears only near an N
 (`base` vs `two_finger_fix` - an input-path change is expected to be free, and that expectation is
 the thing being priced), and the ship decision (flip both defaults on, keep the arms for
 attribution).
+
+**Row 1 close: PASS, shipped default on 25 Nov.** The open questions above each got their answer:
+- **Tap half, measured.** The injector grew a real walk (finger A pushed to `ui_move=0.78`, proven by
+  the new gated `TOUCHLOG walk` line) and a zero-distance tap (`DRAG=0`). With the fix armed, a jump
+  tap under a held walk finger printed `TOUCHLOG tap jump` 3/3 rounds (`engine-jump-tap-*.log`); the
+  TALK and dialog-NEXT buttons joined the pass list (now 9 controls) so a look-drag starting on them
+  steers too. The TALK tap itself needs an NPC in range, which the injector cannot stage; its press
+  path is the same Button that was just measured, and its drag pass-through is the same shim.
+- **Priced free, twice.** `base` vs `--hudpass --mouseguard` on the scripted route, hour pinned,
+  90 s each (`docs/evidence/polish/p3fix/ab/attribution.tsv`): fps 60/59, draw median 187, prim
+  median 159706, vram 212.7 - identical to the digit. The first fix run's max spike (draw 247,
+  prim 214930) was chased: a second fix run and a second base run came back byte-identical
+  (187/188/159706/164300), so it was a one-sample route-timing drift, not a render cost. (The
+  parser's drop-first-3 detail is what hid the climb-frame peak in the clean runs - verified
+  against the raw log.)
+- **Ship flip, verified.** Both fixes are now the DEFAULT (`_hud_pass = not --nohudpass`,
+  `_mouse_guard = not --nomouseguard`); the mouse guard is additionally scoped to
+  `DisplayServer.is_touchscreen_available()` so desktop mouse QA is untouched. Post-flip regression
+  on the installed build with NO flags: jump tap under walk fires 3/3, open-half two-finger look
+  INPUT WORKS 3/3 with yaw moving. The opt-out arms self-verify (`AB nohudpass=1`,
+  `AB nomouseguard=1 touchscreen=true`) and re-create the exact old failure (cam=0 phantom,
+  0/3 yaw) - the instrument still works. `prim_ab.sh` arms: `hudpass`/`mouseguard`/`two_finger_fix`
+  now `die` pointing at the replacement `notouchfix` arm.
+- Battery across the close: 46% -> 42%. Save invariant held through 9 probe runs and 3 attribution
+  runs (`20d6580533e3ac9e6a62ed5a01e0e379`, the goal reference, unchanged).
 
 *Observation, 25 Nov 00:45 (mid-turn, unexplained by this session): commit `32e21e2` landed the root
 `AGENTS.md` that round-2 item 6 had deliberately left untracked. Same repo identity as every other

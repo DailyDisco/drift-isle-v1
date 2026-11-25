@@ -45,9 +45,9 @@ if ! adb -s "$S" shell dumpsys power | grep -q mWakefulness=Awake; then
   adb -s "$S" shell wm dismiss-keyguard
   sleep 4
 fi
-adb -s "$S" shell "CLASSPATH=/data/local/tmp/touch2.jar app_process / touch2 345 1450 $TX $TY 320 8 3 80"
+adb -s "$S" shell "CLASSPATH=/data/local/tmp/touch2.jar app_process / touch2 345 1450 $TX $TY ${DRAG:-320} 8 3 80 $((345 + ${ASHIFT:-0})) 1450"
 sleep 1
-LOG="$OUT/engine-$T${EXTRA:+-}${EXTRA#--}.log"
+LOG="$OUT/engine-${NAME:-$T}${EXTRA:+-}${EXTRA#--}.log"
 adb -s "$S" shell "logcat -d -s godot:V" > "$LOG"
 md5post=$(adb -s "$S" exec-out run-as "$PKG" cat files/save_player.json | md5)
 adb -s "$S" shell am force-stop "$PKG"
