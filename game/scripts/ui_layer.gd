@@ -327,7 +327,10 @@ func _build_hud() -> void:
 	_label_shadow(hint)
 	var hint_panel := PanelContainer.new()
 	hint_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	hint_panel.position = Vector2(16, -76)
+	# Grow UP from a fixed bottom margin: a wrapped two-line hint (long strings at text
+	# 1.3, caught on the ES device pass) must extend upward, never below the bottom edge.
+	hint_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	hint_panel.position = Vector2(16, -12)
 	var hsb := StyleBoxFlat.new()
 	hsb.bg_color = Color(0.05, 0.08, 0.10, 0.72)
 	hsb.set_corner_radius_all(14)
@@ -1369,22 +1372,40 @@ func _refresh_settings_ui() -> void:
 			b.modulate = Color(0.62, 0.88, 0.55) if vals[i] == cur else Color(0.95, 0.93, 0.88)
 
 
+func _set_hud_btn_label(b: Button, key: String) -> void:
+	# Classic pills localize their caption; shipped icon circles stay icon-only and
+	# keep the current-language string in metadata (for tooltips/a11y) instead of
+	# growing the thumb cluster off the screen.
+	if b == null:
+		return
+	if classic_hud:
+		b.text = tr(key)
+	elif b.has_meta("hud_label"):
+		b.set_meta("hud_label", tr(key))
+
+
 func refresh_locale() -> void:
 	## M3: a language change mid-run changes every tr() result. Repaint every text
 	## surface that can be on screen right now. Panels that are closed repaint on their
 	## next open anyway; the world re-pushes the event-driven labels it owns
 	## (counter, dialogue, region toast) from its own locale_changed handler.
 	if hud_journal != null:
-		hud_journal.text = tr("ui.hud.journal")
-		hud_atlas.text = tr("ui.hud.atlas")
-		hud_settings.text = tr("ui.hud.settings")
-		hud_jump.text = tr("ui.hud.jump")
+		# Shipped HUD is icon-only circles: .text on a non-classic button draws a label
+		# INSIDE the circle and grows the HBox until JUMP leaves the screen (caught on
+		# device, ES pass). Repaint text only for classic pills; icons never localize.
+		_set_hud_btn_label(hud_journal, "ui.hud.journal")
+		_set_hud_btn_label(hud_atlas, "ui.hud.atlas")
+		_set_hud_btn_label(hud_settings, "ui.hud.settings")
+		_set_hud_btn_label(hud_jump, "ui.hud.jump")
 	if talk_btn != null:
+		# Unlike the cluster circles, the talk button is a labeled pill in every mode
+		# (set_talk above) — anchored standalone, so its width cannot push anything off.
 		talk_btn.text = tr("ui.btn.next") if _dlg_open else tr("ui.hud.talk")
 	if completion != null:
 		completion.text = tr("ui.hud.complete")
 	if hint != null:
 		hint.text = move_hint()
+		_fit_hint()
 	if toast != null and toast.modulate.a > 0.0:
 		# A toast's text was resolved at show time in the OLD locale; it would need the
 		# world's key to re-resolve. It fades within ~3 s: retire it instead of showing
@@ -1459,6 +1480,22 @@ func rescale_text(scale: float) -> void:
 	if root == null:
 		return
 	_scale_labels(root, scale)
+	_fit_hint()
+
+
+func _fit_hint() -> void:
+	# The hint is the widest sentence the UI shows, and some locales only exceed the
+	# design width above the shipped text-size maximum (es at 1.3 ran off the right edge
+	# on the tablet). Above the safe width, wrap on words; below it, leave the label
+	# exactly as authored so the common look is byte-for-byte unchanged.
+	if hint == null:
+		return
+	var maxw := 1232.0
+	hint.autowrap_mode = TextServer.AUTOWRAP_OFF
+	hint.custom_minimum_size = Vector2.ZERO
+	if hint.get_minimum_size().x > maxw:
+		hint.custom_minimum_size = Vector2(maxw, 0)
+		hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 
 func _scale_labels(n: Node, scale: float) -> void:

@@ -1,0 +1,107 @@
+--------- beginning of main
+11-26 16:38:44.941  7644  7688 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-26 16:38:44.993  7644  7688 I godot   : Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-26 16:38:45.520  7644  7688 I godot   : 
+11-26 16:38:46.460  7644  7688 I godot   : SETTINGS language=system
+11-26 16:38:46.461  7644  7688 I godot   : I18N en rows=525 locale=en fallback=en
+11-26 16:38:46.461  7644  7688 I godot   : I18N es rows=525 language=system active=en
+11-26 16:38:46.461  7644  7688 I godot   : DEVARGS ["--lane", "m3es1", "--hour", "12.0"]
+11-26 16:38:46.461  7644  7688 I godot   : DEVARGS ["--lane", "m3es1", "--hour", "12.0"]
+11-26 16:38:46.461  7644  7688 I godot   : DEVARGS ["--lane", "m3es1", "--hour", "12.0"]
+11-26 16:38:46.461  7644  7688 I godot   : DEVARGS ["--lane", "m3es1", "--hour", "12.0"]
+11-26 16:38:46.461  7644  7688 I godot   : DEVARGS ["--lane", "m3es1", "--hour", "12.0"]
+11-26 16:38:46.461  7644  7688 I godot   : DEVARGS ["--lane", "m3es1", "--hour", "12.0"]
+11-26 16:38:48.954  7644  7688 I godot   : MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-26 16:38:48.954  7644  7688 I godot   : MOOR landmarks=7 heather=281 tufts
+11-26 16:38:49.049  7644  7688 I godot   : MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-26 16:38:49.066  7644  7688 I godot   : MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-26 16:38:49.066  7644  7688 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-26 16:38:49.144  7644  7688 I godot   : MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-26 16:38:49.145  7644  7688 I godot   : MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-26 16:38:49.145  7644  7688 I godot   : LAKE landmarks=8 reeds=760 lily=120
+11-26 16:38:49.149  7644  7688 I godot   : PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-26 16:38:49.149  7644  7688 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-26 16:38:49.151  7644  7688 I godot   : HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-26 16:38:49.355  7644  7688 I godot   : MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-26 16:38:49.383  7644  7688 I godot   : MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-26 16:38:49.383  7644  7688 I godot   : MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-26 16:38:49.384  7644  7688 I godot   : MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-26 16:38:49.384  7644  7688 I godot   : MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-26 16:38:49.411  7644  7688 I godot   : MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-26 16:38:49.411  7644  7688 I godot   : MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-26 16:38:49.411  7644  7688 I godot   : MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-26 16:38:49.411  7644  7688 I godot   : MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-26 16:38:49.438  7644  7688 I godot   : MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-26 16:38:49.439  7644  7688 I godot   : TREES broad=64 fir=50 willow=5
+11-26 16:38:49.446  7644  7688 I godot   : MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-26 16:38:49.502  7644  7688 I godot   : MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-26 16:38:49.533  7644  7688 I godot   : MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-26 16:38:49.564  7644  7688 I godot   : MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-26 16:38:49.596  7644  7688 I godot   : MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-26 16:38:49.598  7644  7688 I godot   : MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-26 16:38:49.599  7644  7688 I godot   : MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-26 16:38:49.599  7644  7688 I godot   : MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-26 16:38:49.599  7644  7688 I godot   : MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-26 16:38:49.668  7644  7688 I godot   : MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-26 16:38:49.679  7644  7688 I godot   : MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-26 16:38:49.680  7644  7688 I godot   : MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-26 16:38:49.680  7644  7688 I godot   : MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-26 16:38:49.711  7644  7688 I godot   : DEVARGS ["--lane", "m3es1", "--hour", "12.0"]
+11-26 16:38:49.711  7644  7688 I godot   : AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-26 16:38:49.711  7644  7688 I godot   : AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-26 16:38:49.711  7644  7688 I godot   : AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-26 16:38:49.711  7644  7688 I godot   : AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-26 16:38:49.712  7644  7688 I godot   : DEVARGS ["--lane", "m3es1", "--hour", "12.0"]
+11-26 16:38:49.746  7644  7688 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-26 16:38:49.749  7644  7688 I godot   : AB hudpass=1 controls=9
+11-26 16:38:49.752  7644  7688 I godot   : DEVARGS ["--lane", "m3es1", "--hour", "12.0"]
+11-26 16:38:49.752  7644  7688 I godot   : SAVE lane=m3es1
+11-26 16:38:49.759  7644  7688 I godot   : PROGRESS loaded abil=0 quest=0 flags=0
+11-26 16:38:49.762  7644  7688 I godot   : SETTINGS language=es
+11-26 16:38:49.762  7644  7688 I godot   : I18N en rows=525 locale=es fallback=en
+11-26 16:38:49.762  7644  7688 I godot   : I18N es rows=525 language=es active=es
+11-26 16:38:49.798  7644  7688 I godot   : JOURNAL residents listed=10 met=0
+11-26 16:38:49.798  7644  7688 I godot   : ATLAS travel near= offered= found=0 of 5 tables
+11-26 16:38:49.798  7644  7688 I godot   : ATLAS footer="Drift Isle  -  1 de 21 hallados.  Faro, puerto y el pico que los vigila a los dos."
+11-26 16:38:49.798  7644  7688 I godot   : SETTINGS loaded text=1.30 joy=1.00 right_hand=false motion=false fps=60 language=es
+11-26 16:38:53.453  7644  7688 I godot   : AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-26 16:38:53.577  7644  7688 I godot   : PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=2% moor=0% hollow=0% lake=0% peak=0%
+11-26 16:38:53.577  7644  7688 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-26 16:38:53.577  7644  7688 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-26 16:38:53.577  7644  7688 E godot   :    GDScript backtrace (most recent call first):
+11-26 16:38:53.577  7644  7688 E godot   :        [0] _ready (res://scenes/world.gd:735)
+11-26 16:38:53.577  7644  7688 I godot   : SCALING fsr 0.78
+11-26 16:38:53.595  7644  7688 I godot   : MOTION reduced=false k=1.0
+11-26 16:38:53.603  7644  7688 I godot   : NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+11-26 16:38:53.603  7644  7688 I godot   : STORIES residents=10 with_story=10 pending=10 keepsakes=0
+11-26 16:38:53.603  7644  7688 I godot   : WORLD READY found=1 total=125 met=0 loaded=true hour=12.00 player=(115.2058, 1.823101, 96.28099)
+11-26 16:38:53.603  7644  7688 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-26 16:38:53.789  7644  7688 I godot   : CLOCK pinned hour=12.00
+11-26 16:38:53.790  7644  7688 I godot   : MARK near=4 of=109 r=46
+11-26 16:38:53.790  7644  7688 I godot   : NPC near res_osric dist=1.0
+11-26 16:38:53.790  7644  7688 I godot   : ATLAS footer="Drift Isle  -  1 de 21 hallados.  Faro, puerto y el pico que los vigila a los dos."
+11-26 16:38:53.790  7644  7688 I godot   : REGION here=isle name=Drift Isle found=1/21
+11-26 16:38:53.791  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:38:57.018  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:38:57.873  7644  7688 I godot   : PERF fps=58 draw=92 prim=121348 vram=223.5 found=1 pos=115,2,96 stam=100 climb=0 glide=0
+11-26 16:38:58.037  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:38:58.373  7644  7688 I godot   : UPOINT journal=1913,1522 atlas=2194,1522 jump=2755,1522 settings=2474,1522 scale=2.300
+11-26 16:38:58.787  7644  7688 I godot   : MARK near=4 of=109 r=46
+11-26 16:38:59.039  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:38:59.886  7644  7688 I godot   : PERF fps=58 draw=90 prim=118828 vram=223.5 found=1 pos=115,2,96 stam=100 climb=0 glide=0
+11-26 16:39:00.052  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:39:01.051  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:39:01.402  7644  7688 I godot   : MARK near=4 of=109 r=46
+11-26 16:39:01.901  7644  7688 I godot   : PERF fps=58 draw=89 prim=118744 vram=223.5 found=1 pos=115,2,96 stam=100 climb=0 glide=0
+11-26 16:39:02.068  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:39:03.071  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:39:03.918  7644  7688 I godot   : PERF fps=55 draw=89 prim=118744 vram=223.5 found=1 pos=115,2,96 stam=100 climb=0 glide=0
+11-26 16:39:04.068  7644  7688 I godot   : MARK near=4 of=109 r=46
+11-26 16:39:04.086  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:39:05.102  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:39:05.918  7644  7688 I godot   : PERF fps=57 draw=89 prim=118744 vram=223.5 found=1 pos=115,2,96 stam=100 climb=0 glide=0
+11-26 16:39:06.104  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:39:06.717  7644  7688 I godot   : MARK near=4 of=109 r=46
+11-26 16:39:07.118  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300
+11-26 16:39:07.919  7644  7688 I godot   : PERF fps=57 draw=89 prim=118744 vram=223.5 found=1 pos=115,2,96 stam=100 climb=0 glide=0
+11-26 16:39:08.134  7644  7688 I godot   : TALKPOINT 1713 1200 scale=2.300

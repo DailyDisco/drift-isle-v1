@@ -1,5 +1,26 @@
 # Drift Isle: build status
 
+Updated: 2026-11-26, after the M3 device gate (owner-released tablet).
+
+**M3 complete (roadmap 1.0).** Spanish ships: `strings.csv` is `keys,en,es` (525 rows,
+zero blank ES, per-row placeholder parity enforced by the guard; EN column byte-identical
+to M2 on all shared rows), `language: system|en|es` is an additive `SaveService.settings`
+key applied before first paint with an in-place repaint of every visible surface on live
+switch, and the bundled **Open Sans SemiBold** covers every Spanish glyph. The
+owner-released tablet gate (TABLET_SERIAL, 15:44-16:39, battery 42->41%) proved on the final
+build: ES in all five surfaces (settings, atlas, journal, dialogue, toast) at text 1.0 and
+1.3 on 2944x1840 plus a 1280x720 leg, edge-ink scan clean on all 13 frames (residual edge
+pixels are the atlas panel's side rails, glyph-complete by vision check), and
+`SETTINGS loaded ... language=es` after relaunch on lane `m3es1` (`dev-final-relaunch.log`);
+the EN control stays `active=en`. The device pass caught two text-fit defects static review
+and headless boots had missed — ES `AJUSTES` clipping the HUD cluster's bottom-right anchor,
+and the Spanish move-hint running off the right edge at 1.3 — both fixed in `ui_layer.gd`
+(labelless icon circles + `_fit_hint()` word-wrap above a 1232 px safe width) and re-proven;
+EN is visually unchanged. The live player save was never written (md5 `b8383871...` before
+and after, mtime predates the gate; per-save settings keep ES in the disposable lane).
+Evidence, the two-defect writeup and the 17-row [REVIEW] handover: `docs/evidence/m3/`.
+`Current milestone` is now M4; M3's open items are owner review opinions, not blockers.
+
 Updated: 2026-11-26, after the M3 Spanish pass (code complete, device proof pending).
 
 **M3 status: implementation complete and locally verified; device acceptance pending a

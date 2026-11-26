@@ -1,13 +1,11 @@
 # M3 acceptance: Spanish and locale switching
 
-Status: **code complete; device checks pending.** The tablet was not usable under the
-standing save-safety rule: at 10:06 the game was running in the foreground with no dev
-args (launched 09:04), the player position and fog had advanced relative to the M2 vault,
-and the live save md5 continued to change between sample windows (106094e2... at 10:06,
-12fa857f... at 11:10, stable within each 12 s window). That is hand-play state drift; per
-ROADMAP 2.1 and the goal constraint ("do not use the tablet if played by hand"), no
-device writes were made. The owner confirm sent during the run was not answered.
-No milestone state advanced on partial evidence.
+Status: **PASSED on device 2026-11-26.** Owner released the tablet for M3 ("use the
+tablet for m3") after the morning hand-play drift made the device unavailable. The gate
+ran 15:44-16:39 CST on TABLET_SERIAL (battery 42% -> 41%) with disposable lanes
+(`m3es1`, `m3enctl`, `m3enctl2`); the live player save was not modified by any capture
+(see "Device run" below). Two real ES text-fit defects were found by the device pass,
+fixed, and re-proven; the final APK build (post-fix) carries every captured frame.
 
 ## Acceptance items (roadmap M3)
 
@@ -15,16 +13,64 @@ No milestone state advanced on partial evidence.
 |---|---|---|
 | Every string row has ES | done | `game/content/i18n/strings.csv` 525 rows, `keys,en,es`, zero blank ES; placeholder parity asserted per row by `validate_content.gd` |
 | EN column untouched | done | merge asserted byte-identical EN against M2 rows (`EN drift rows (aligned): NONE`); M2 string guard passes in `validate.log` |
-| validate.sh passes with both columns | done | `validate.log` (`VALIDATE OK`, 125 entries, 10 residents, 0 errors) |
-| Save integrity suite still green | done | `test-save.log` (`SAVE TEST OK (15 cases...)`) after the M3 changes |
-| Tools self-test | done | `python3 scripts/tools_selftest.py` -> 23/23 PASS (run after the M3 scripts edits; script files themselves unchanged by M3) |
-| Font covers Spanish glyphs | done (headless) | `font-proof.log`: `FONT face=Open Sans SemiBold size=16`, `FONT missing=[] all_covered=true` for `á é í ó ú ü ñ ¿ ¡ Á É Í Ó Ú Ü Ñ` |
-| ES actually renders | done (headless) | `es-boot.log`: save with `language=es` boots `I18N es rows=525 language=es active=es`; ATLAS footer printed in Spanish (`0 de 21 hallados...`); fresh lane boots `language=system active=en` |
-| Language persists across relaunch | headless yes, device pending | same `es-boot.log`: `SETTINGS loaded ... language=es` on a second boot of the same lane. Device `SETTINGS language=es` after relaunch: pending tablet |
-| Settings row `language: system/en/es`, live refresh | code done | `save_service.gd` additive `settings.language`, `apply_engine_settings()` -> `Strings.apply_language()`; `EventBus.locale_changed` repaints HUD/journal/atlas/settings/legend; visible choices ENGLISH/ESPAÑOL/SISTEMA render in both locales |
-| Device frames ES at 1.0 and 1.3, 1280x720 + 2944x1840, no clipping | **pending (tablet)** | procedure below; `--textscale <f>` dev arg added (prints `TEXTSCALE applied ...` for self-verification) |
+| validate.sh passes with both columns | done | `validate.log` (final build; `VALIDATE OK`) |
+| Save integrity suite still green | done | `test-save.log` (`SAVE TEST OK (15 cases...)`) re-run after the two UI fixes |
+| Tools self-test | done | `scripts/tools_selftest.py` 23/23 PASS; no file under `scripts/` changed after that run |
+| Font covers Spanish glyphs | done | `font-proof.log`: `FONT face=Open Sans SemiBold size=16`, `FONT missing=[] all_covered=true` for `á é í ó ú ü ñ ¿ ¡ Á É Í Ó Ú Ü Ñ` |
+| ES renders in every panel on the tablet | done | `frames/` JPEGs (final build): settings, atlas, journal, dialogue (talk), toast at 1.3; toast at 1.0; journal at 1280x720. All read Spanish verbatim (vision-verified), HUD `AJUSTES/DIARIO/ATLAS/HABLAR`, footer `Drift Isle - 0 de 21 hallados. Faro, puerto y el pico que los vigila a los dos.` |
+| No clipped or overflowing text at 1.3 | done | pixel edge scan (non-background pixels within 10 px of any frame edge) on all 13 ES frames at 2944x1840 and 1280x720: all clean; the only residual edge ink is the atlas panel's dark side rails (frame, not text), vision-confirmed glyph-complete at both resolutions. EN control frame on the final build: also edge-clean (`en-final.log`) |
+| Language survives relaunch (device) | done | `dev-final-relaunch.log`, final build, lane `m3es1`: `SAVE lane=m3es1`, `SETTINGS loaded text=1.30 joy=1.00 right_hand=false motion=false fps=60 language=es`, `I18N es rows=525 language=es active=es` |
+| Settings row `language: system/en/es`, live refresh | done | on-device tap printed `SETTINGS set language ... language=es` and repainted every open surface without restart (ATLAS footer switched to Spanish in-frame) |
+| Device frames 1.0 + 1.3, 1280x720 + 2944x1840 | done | 13 frames captured; 7 kept as evidence JPEGs; `--textscale` self-verifies (`DEBUG textscale=1.30 setting=1.30`) |
 | `docs/LOCALIZATION.md` | done | key scheme, add-a-language procedure, non-translated list, font facts |
-| Owner review list | handed over | below |
+| Owner review list | handed over | below (not a blocker) |
+
+## Defects found by the device pass (fixed, re-proven)
+
+1. **HUD thumb-cluster clipped at the right edge in ES.** The four circle buttons carried
+   localized text labels; `AJUSTES` widened the cluster past its bottom-right anchor
+   (`Vector2(-500,-190)`, ui_layer.gd) at the 2.300 device scale and the pill was cut
+   mid-glyph. EN never reproduced it (shorter word). Fix: the cluster circles keep their
+   104x104 icon-only form and expose the localized word through button `meta` for
+   accessibility; the standalone talk pill keeps its visible text (anchored alone, it
+   cannot push anything). Verified: `UPOINT jump=2755,1522` restored, dark pixels in the
+   rightmost 60 columns dropped to 0.
+2. **Move-hint banner overflowed the right edge at text 1.3.** The banner PanelContainer
+   is bottom-left anchored and auto-sizes to its label; the ES sentence
+   (`Arrastra el lado IZQUIERDO para caminar. Arrastra el DERECHO para mirar alrededor.`)
+   exceeds the 1280 design width once scaled, and ran off-screen (`...para mirar alrededo`).
+   Fix (`_fit_hint()` in ui_layer.gd): above a 1232 px safe width the label wraps on
+   words, and the panel grows upward from a fixed bottom margin; below it nothing changes,
+   so the common look is untouched. EN fits at every shipped scale, so the wrap never
+   triggers for English. Verified on the final build across all 13 ES frames + EN control.
+
+Both classes are exactly what the roadmap M3 device check exists to catch: static review
+and headless boots passed for weeks.
+
+## Device run (2026-11-26, owner-released for M3)
+
+- Precheck 15:44: focus = launcher, last user input ~61 min old, no probe running, battery 42%.
+- Every launch used `--lane` (never touched `files/dev_args.txt`-free boots); saves written:
+  `save_m3es1.json`, `save_m3enctl*.json` only (disposable lanes).
+- Live save: md5 `b8383871084d9ac97aeb4b9b58fab26f` identical before and after the gate;
+  file mtime 14:43 predates the gate start (15:44); `save_player.json.bak` matches; the
+  player `settings` block contains no `language` key (per-save settings keep the
+  experiment in the lane file). The morning drift 106094e2 -> 12fa857f -> ebdff7b6 -> b8383871
+  all predates this run (the 14:57 availability probe already read b8383871) and is the
+  documented Android foreground-autosave behavior, not a gate write.
+- 1280x720 leg used temporary `wm size 1280x720` / `wm density 240`, restored and
+  re-verified (`Physical size: 1840x2944 / Physical density: 340`).
+- Cleanup: game force-stopped, `files/dev_args.txt` emptied, display restored.
+
+## Log and frame inventory (this directory)
+
+- `validate.log`, `test-save.log` — final-build validate + save suite.
+- `es-boot.log`, `font-proof.log` — headless ES boot and glyph coverage.
+- `dev-final-relaunch.log` — persistence proof on the final build.
+- `en-final.log` — EN regression control on the final build (`active=en`).
+- `es-atlas-13.log`, `es-journal-13.log` — panel boots with `active=es` + `SHOTSAVED err=0`.
+- `frames/*.jpg` — the seven representative device frames (5 surfaces at 1.3, toast at
+  1.0, journal at 1280x720).
 
 ## Owner review list ([REVIEW])
 
@@ -55,37 +101,7 @@ Open owner question (same shape as every row above, but policy-level): should pl
 region and item names stay English in ES the way `Drift Isle` does? The draft translates
 them; the EN column and the key spine make either answer a pure data change.
 
-## Device procedure for the next session (unchanged ROADMAP 2.1 discipline)
-
-1. `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` must first get past its own save rules:
-   copy the CURRENT live save into a fresh timestamped `build/save-vault/m3-pregate-<ts>/`,
-   verify md5 before/after at every step, never delete the copy.
-2. English regression: `-- --fresh --lane m3gate-en`, capture
-   `docs/evidence/m3/gate-frames/tablet-english.png`.
-3. Switch to Spanish via the settings row (tap `SPOT lang_es=` coordinate), confirm
-   `SETTINGS set language`, relaunch same lane, require `SETTINGS loaded ... language=es`.
-4. ES frames at text 1.0: journal, atlas, settings, dialogue, toast.
-5. Same lane `-- --textscale 1.3`: same five surfaces; then 1280x720 capture (scale 0.435).
-6. `-- --fresh --lane m3gate-en` frame proves defaults; final md5 check + restore the
-   live save exactly, then `adb shell input keyevent 122` and re-check md5 after 25 s.
-7. Update this file, set STATUS `Current milestone` to M4, one commit.
-
-## Notes for the implementer of step 3-5
-
-- The settings panel now has six rows; the gate script `verify_adhoc.sh` still taps only
-  its five original named rows and passes; `SPOT lang_en=`, `SPOT lang_es=`,
-  `SPOT lang_system=` are reported for M3's own taps.
-- Toasts in the previous locale are retired (faded out) on locale switch instead of being
-  re-localized mid-life; the device pass takes its toast screenshot after the switch.
-- `--textscale <f>` dev arg (world.gd): calls `set_setting("text", f)` + `apply_settings()`
-  and prints `DEBUG textscale=%.2f setting=%.2f` (applied AND stored — self-verifying).
-  Shipped UI tops at 1.18; 1.3 is a capture-only instrument, same class of harness arg
-  as `--at`/`--demo`, so it is deliberately not a `prim_ab.sh` arm.
-- Headless runs on the Mac need `--font-support=disabled` to avoid the macOS font path;
-  that flag is what validate.sh uses. Never run two headless boots against the same
-  user-dir; orphaned instances from timed-out shells must be killed first.
-
-## Translation audit (run 14:57, required by the goal constraint)
+## Translation audit (required by the goal constraint)
 
 Against `c8b20e4` (M2 committed catalog), programmatically, not by sampling:
 
@@ -100,13 +116,30 @@ Against `c8b20e4` (M2 committed catalog), programmatically, not by sampling:
   choices `ENGLISH`/`ESPAÑOL` — named in both locales on purpose so the row that
   changes language is always findable.
 
-## Device-availability log (why the device item stayed open)
+## Method notes (for the next device pass)
+
+- Toast frames use the engine-side `--shot --shotdelay <s>` capture (pulls
+  `files/shot.png` via run-as); `screencap` races the 2.2 s toast fade.
+- The settings panel now has six rows; `verify_adhoc.sh` still taps only its five
+  original named rows and passes; `SPOT lang_en=`, `SPOT lang_es=`, `SPOT lang_system=`
+  are reported for locale taps. Tap coordinates move with text scale; re-read `SPOT`
+  after every scale change, and verify state after every tap.
+- Toasts in the previous locale are retired (faded) on locale switch instead of being
+  re-localized mid-life.
+- `--textscale <f>` (world.gd) is a capture-only instrument that prints
+  `DEBUG textscale=%.2f setting=%.2f` (applied AND stored, self-verifying). Shipped UI
+  tops at 1.18; 1.3 exceeds it deliberately, so the hint wrap and cluster fixes above
+  also buy margin over the shipped range.
+- Headless runs on the Mac need `--font-support=disabled` (what validate.sh uses); never
+  two headless boots against the same user-dir; kill orphaned godot processes first.
+- Edge-ink scan (10 px band, sum-RGB < 270 = ink) reproduces the visual check
+  mechanically; run it on every future locale frame set before reading frames by eye.
+
+## Device-availability log (morning, before the owner release)
 
 - 10:06 game hand-launched 09:04 in foreground; live save advanced (106094e2...).
 - 11:10 save drifted again (12fa857f...); owner confirm (10 min) unanswered.
 - 11:14 save drifted again (ebdff7b6...); second owner confirm (10 min) unanswered.
-- 14:57 game backgrounded behind the launcher, no competing probe, save stable 20 s —
-  but last real touch ~15 min prior and live save now b8383871...; the M3 gate would
-  force-kill the backgrounded session to install its APK. Constraint "do not use the
-  tablet if played by hand" + AGENTS one-process rule = no device writes without an
-  explicit owner release. Procedure above is ready to run on release.
+- 14:57 backgrounded, save stable, now b8383871...; still no release, run held.
+- 15:44 owner release received; precheck showed launcher focus, last input ~61 min old;
+  gate proceeded above.
