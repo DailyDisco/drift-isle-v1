@@ -84,3 +84,29 @@ them; the EN column and the key spine make either answer a pure data change.
 - Headless runs on the Mac need `--font-support=disabled` to avoid the macOS font path;
   that flag is what validate.sh uses. Never run two headless boots against the same
   user-dir; orphaned instances from timed-out shells must be killed first.
+
+## Translation audit (run 14:57, required by the goal constraint)
+
+Against `c8b20e4` (M2 committed catalog), programmatically, not by sampling:
+
+- EN column byte-identical on all 521 shared rows — `EN drift (rewritten English): NONE`.
+  M3 added exactly four keys: `settings.language`, `settings.opt.lang_en`,
+  `settings.opt.lang_es`, `settings.opt.lang_system`. English was not rewritten.
+- Header is exactly `keys,en,es`; 525 rows; blank ES: **NONE**; placeholder-set
+  mismatch per row: **NONE**; raw key tokens leaked into ES cells: **NONE**.
+- ES identical to EN on 6 rows, all deliberate: `region.isle.name` (product title),
+  `ui.hud.atlas` (`ATLAS` is the Spanish word too), `atlas.inspect` (pure `%s  -  %s`
+  format, no words), `settings.opt.normal` (`NORMAL` identical), and the two language
+  choices `ENGLISH`/`ESPAÑOL` — named in both locales on purpose so the row that
+  changes language is always findable.
+
+## Device-availability log (why the device item stayed open)
+
+- 10:06 game hand-launched 09:04 in foreground; live save advanced (106094e2...).
+- 11:10 save drifted again (12fa857f...); owner confirm (10 min) unanswered.
+- 11:14 save drifted again (ebdff7b6...); second owner confirm (10 min) unanswered.
+- 14:57 game backgrounded behind the launcher, no competing probe, save stable 20 s —
+  but last real touch ~15 min prior and live save now b8383871...; the M3 gate would
+  force-kill the backgrounded session to install its APK. Constraint "do not use the
+  tablet if played by hand" + AGENTS one-process rule = no device writes without an
+  explicit owner release. Procedure above is ready to run on release.
