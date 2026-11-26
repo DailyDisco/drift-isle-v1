@@ -1,6 +1,19 @@
 # Drift Isle: build status
 
-Updated: 2026-11-20, after the harbour first-five-minutes pass.
+Updated: 2026-11-25, after the Phase 4 close-out attempt.
+
+**Phase 4 close-out, current facts (see `POLISH-REPORT.md` "Phase 4 item 5").** Cold start into an
+empty lane measures 7702 ms against the 10,448 ms reference - pass. The amended session floor is
+MISSED and confirmed: under-55 share 27.0%/32.9% on the same build (clause <=12.3%), with median 59,
+primitive counts and VRAM passing. Both allowed corrections are spent (water-shader dead-arm removal
+`aa041dc`, look-identical; full phase-2-look-off session still 30.9%), so per the brief the miss
+stands logged and an owner decision is open: re-base the floor, fund the early-run investigation
+(minutes 0-1 are where the shape changed vs P1), or revert look - not recommended, it does not
+recover the floor. A final `verify_adhoc.sh` gate is running on the current build; its result and
+the tablet captures land in the gate commit. Phase 4 items 1-4 shipped
+(`e2dcd2d..904f12a`): HUD holds ~0.6 MB (the old 132.8 MB finding does not reproduce), round icon
+buttons + stamina ring priced free, parchment atlas/journal shipped, before/after board in
+`docs/style/before-after/` (desktop comparison, after-side refresh pending the gate commit).
 
 **Current state in one paragraph.** Five regions on one walkable landmass - Drift Isle (21
 discoveries), Greydown Moor (22), Wren Hollow (23), the Lake (29) and the Peak (30), 125
