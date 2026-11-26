@@ -1,5 +1,25 @@
 # Drift Isle: build status
 
+Updated: 2026-11-26, after the M3 Spanish pass (code complete, device proof pending).
+
+**M3 status: implementation complete and locally verified; device acceptance pending a
+free tablet.** `strings.csv` is now `keys,en,es` (525 rows, zero blank ES, per-row
+placeholder parity enforced by the guard); `language: system|en|es` is an additive
+`SaveService.settings` key applied before first paint via `Strings.apply_language()`, with
+a sixth settings row and an in-place repaint of every visible surface on live switch
+(`EventBus.locale_changed`); the engine's bundled **Open Sans SemiBold** covers every
+Spanish glyph the catalog uses (`docs/evidence/m3/font-proof.log`); headless boots prove
+ES renders (`active=es`, Spanish atlas footer) and that a fresh lane stays English
+(`language=system active=en`). `validate.sh`, the save suite (15 cases) and the tools
+self-test (23/23) all pass with the M3 changes. What remains is roadmap work item 4 —
+device frames in ES at text 1.0/1.3 on both resolutions, and `SETTINGS loaded ...
+language=es` after a device relaunch. The tablet could not be used this run: the game was
+hand-launched 09:04 without dev args and the live save kept moving (md5 drift across
+sample windows), which ROADMAP 2.1 and the goal constraint define as do-not-touch; the
+owner confirm went unanswered. Full state, the [REVIEW] handover list and the exact device
+procedure: `docs/evidence/m3/acceptance.md`. `Current milestone` stays M3 until those
+frames exist.
+
 Updated: 2026-11-26, after the M2 string-extraction pass.
 
 **M2 complete (roadmap 1.0).** Every player-facing English string now resolves through one

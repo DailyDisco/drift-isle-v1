@@ -1,522 +1,526 @@
-keys,en
-disc.lighthouse.name,The Old Lighthouse
-disc.lighthouse.text,"Its lamp went out years ago, but the stairs are clean. Someone sweeps them every week."
-disc.hut.name,The Cartographer's Hut
-disc.hut.text,"Home. The atlas on the desk is yours now, and it is very, very blank."
-disc.windmill.name,The Old Windmill
-disc.windmill.text,"The blades still turn. Nobody remembers who oiled them, only that someone does."
-disc.stones.name,Standing Stones
-disc.stones.text,"Five stones, one of them warm even in the rain. Older than any map of the island."
-disc.dock.name,The Old Dock
-disc.dock.text,Barnacles up to the third plank. The best place to dangle your feet and think.
-disc.wreck.name,The Broken Prow
-disc.wreck.text,"A ship's nose, half a beach now. A family of crabs lives in the captain's bell."
-disc.peak.name,Peak Overlook
-disc.peak.text,"The whole island fits in one look from here. It is smaller than you thought, and better."
-disc.cliff_view.name,Cliff Edge
-disc.cliff_view.text,Wind so steady it holds your coat out like a wing. Sailbirds circle below you.
-disc.bluff.name,The Quiet Bluff
-disc.bluff.text,"Fog rolls in here like a slow tide, and the world past it simply does not exist."
-disc.cove.name,Lantern Cove
-disc.cove.text,"At night the cove glitters: lanternfish, or stars that fell, or both."
-disc.bottle.name,Message in a Bottle
-disc.bottle.text,"""To whoever finds this: the soup at the harbor is worth the trip."" Signed, nobody you know."
-disc.easel.name,Painter's Easel
-disc.easel.text,"An easel, a half-finished meadow, and no painter. The view matches the canvas exactly."
-disc.survey.name,Forgotten Survey
-disc.survey.text,"A surveyor's stake with a brass cap. Your handwriting, you realize, from a year you don't remember."
-disc.glow.name,Glowing Meadow
-disc.glow.text,"The grass here holds daylight and gives it back slowly, an hour after sunset."
-disc.bell.name,Harbor Bell
-disc.bell.text,"Rung twice a day: once for boats leaving, once for boats coming home. You can ring it too."
-disc.gloves.name,Climber's Gloves
-disc.gloves.text,"Chalk-soft leather, sized exactly for you, which is a little strange. The cliffs look shorter now."
-disc.gloves.soft,Hold JUMP against a cliff to climb it.
-disc.cloak.name,The Kite Cloak
-disc.cloak.text,"Light as a napkin, wide as a door, and clearly fond of wind. It pulls you toward the bluff."
-disc.cloak.soft,Hold JUMP in the air to glide.
-disc.rabbit_ash.name,Ash the Rabbit
-disc.rabbit_ash.text,"Grey as the path. Let you get all the way to one hop away, which for a rabbit is a hug."
-disc.rabbit_moss.name,Moss the Rabbit
-disc.rabbit_moss.text,Greenish. Suspiciously greenish. You decide not to investigate.
-disc.rabbit_pip.name,Pip the Rabbit
-disc.rabbit_pip.text,"A kit, small as a teacup, who follows you eleven steps before noticing and bolting."
-disc.moor_tower.name,Greydown Round Tower
-disc.moor_tower.text,Built round because round sheds the wind. The top fell in the old century and the heather has been growing up through the floor ever since.
-disc.moor_circle.name,The Heather Circle
-disc.moor_circle.text,"Seven stones, uneven as teeth. Stand in the middle at dusk and the pass looks like a doorway someone forgot to finish."
-disc.moor_bothy.name,The Shepherd's Bothy
-disc.moor_bothy.text,"Four walls, one good corner, and a door that has never once kept the weather out. Somebody still leaves a dry cup inside."
-disc.moor_peat.name,The Peat Fire
-disc.moor_peat.text,"A bank of burning peat that has not been let go out in nine years. It smells of honey and matches, and it is the warmest thing on the moor."
-disc.moor_lochan.name,Lochan Grey
-disc.moor_lochan.text,"Six steps deep and the colour of pewter. On a still day it holds the whole sky, and you have to step around the clouds to cross it."
-disc.moor_causeway.name,The Lantern Causeway
-disc.moor_causeway.text,"Eighteen slabs through the pass, and a lantern post on either side. The lamplighter comes up twice a week. She says the moor deserves to know where the path is."
-disc.moor_rim.name,The Rim Path
-disc.moor_rim.text,"The path runs along the top of the rim with the moor dropping away on one side and the sea on the other. Both of them, at once, which is unsettling and wonderful."
-disc.moor_pass_view.name,Pass Overlook
-disc.moor_pass_view.text,"The one gap in the rim. Watch the causeway from here and you can see every person who has ever come up, still walking."
-disc.moor_windgap.name,The Wind Gap
-disc.moor_windgap.text,Wind comes through this notch and does not slow down again. Coat on the line at the bothy dries in an hour and wears out in a year.
-disc.moor_lowcloud.name,The Low Cloud Shelf
-disc.moor_lowcloud.text,"Cloud lands here at exactly shoulder height. You can stand above it and throw heather stems down into it, which everyone does, once."
-disc.moor_peakestane.name,Peat Stane Top
-disc.moor_peakestane.text,"The highest bit of the moor, and no kind of peak. From it you can see the lighthouse, the harbour flats, and your own hut smoke if the wind is right."
-disc.moor_bell.name,The Drowned Bell
-disc.moor_bell.text,"A bell from the loch, propped on the bank. It still rings in a hard frost, once, and the shepherds count that as the moor clearing its throat."
-disc.moor_splitstone.name,The Split Stone
-disc.moor_splitstone.text,"Split clean in two, the gap wide enough to put your arm in and not far enough to see the far side. Nobody agrees what split it, and nobody minds."
-disc.moor_hermit.name,The Hermit's Shelf
-disc.moor_hermit.text,"A ledge under an overhang, with a dry ledge for a bed and a wet one for dishes. Whoever lived here left the dishes stacked. That is the whole story."
-disc.moor_cartwheel.name,The Cart Wheel Bog
-disc.moor_cartwheel.text,"A wheel, hub and spokes, sinking politely. Every winter it shows a little more, every summer the peat takes it back."
-disc.moor_blueglass.name,The Blue Glass Hollow
-disc.moor_blueglass.text,"Sea glass, worked into the turf by a hundred winters, so the hollow is veined with blue. Children come up for it. The moor keeps most of it."
-disc.moor_hares.name,The Hare Hollow
-disc.moor_hares.text,A hollow full of hares that sit dead still and then go off like stones from a sling. Sit down and they forget you in four minutes.
-disc.moor_herd.name,The Slow Herd
-disc.moor_herd.text,"Eleven moor sheep, all of them older than the bothy roof. They have decided the causeway is theirs and will not move, so you step over them."
-disc.moor_grouse.name,The Grouse Burst
-disc.moor_grouse.text,"Walk the heather wrong and twenty birds go up at once, all wings and indignation. They are sorry in about a minute and cross your path again, loudly."
-disc.moor_fox.name,Verrin's Ledge
-disc.moor_fox.text,"The fox the lamplighter named, because it walks the rim with her and judges her step. It is always exactly one ledge ahead."
-disc.hollow_mill.name,The Mill i' the Hollow
-disc.hollow_mill.text,"A wheel still on its axle with half its paddles gone, turning the race's water into nothing but noise. The sluice gate is oiled, which is the frightening part."
-disc.hollow_pool.name,Tarn Beck Pool
-disc.hollow_pool.text,"The island's only fresh water: twenty-two metres of open it, brown at the edges, cold enough to hurt your shins. Everything on this flank comes here to drink at dusk."
-disc.hollow_staithe.name,The Tilted Staithe
-disc.hollow_staithe.text,"Four posts and two planks, leaned over the water at an angle nobody intended. The boats went years ago; the angle stayed."
-disc.hollow_cave.name,Hermit's Cave
-disc.hollow_cave.text,A scoop in the bank with a flat stone before it and a drain scratched round the lip. Whoever lived here did not expect company but made room anyway.
-disc.hollow_orchard.name,The Wren Orchard
-disc.hollow_orchard.text,"Nine apple trees, all of them sour, all of them still cropped every September. Nobody in the hollow drinks the juice."
-disc.hollow_owl.name,The Owl Oak
-disc.hollow_owl.text,A split trunk with a boarded box nailed into the split and a smell under the bark. Look at it too long and something above you objects.
-disc.hollow_pins.name,Nine Pins
-disc.hollow_pins.text,"Nine stones in a ring that is not quite a ring. The gap in the circuit is a cart track, and the cart track is older than the road."
-disc.hollow_forge.name,The Cold Forge
-disc.hollow_forge.text,"A chimney, an anvil, and a heap of iron slag that has rusted into one grey cake. The last horse-shoe it struck is still on a wall in the harbour."
-disc.hollow_dye.name,The Dye Pits
-disc.hollow_dye.text,"Four stone troughs, still faintly blue in the seams where the rain cannot reach. There is a reason the woad grew on this side and not that."
-disc.hollow_well.name,The Well Head
-disc.hollow_well.text,"A stone lip, an iron ring, and a tin cup on a string. The string is new. The cup has never been taken."
-disc.hollow_bridge.name,The Log Bridge
-disc.hollow_bridge.text,"One tree over the burn, half a foot above the water and about as wide as a shoulder. Everything crosses it. Nothing crosses it carrying anything."
-disc.hollow_cross.name,The Blind Cross
-disc.hollow_cross.text,A carved cross with its face worn to a smooth grey nothing. Someone still kneels here: the grass in front of it is worn flat and bare.
-disc.hollow_kiln.name,The Runk Kiln
-disc.hollow_kiln.text,"A grass dome with a hole in its side and a scattering of blackened potatoes at the bottom. Somebody's crop, somebody's fire, nobody says whose."
-disc.hollow_shelter.name,The Three-Wall Shelter
-disc.hollow_shelter.text,Three good walls and a fourth made of weather. Built by somebody who knew exactly which way the weather comes from.
-disc.hollow_hurdles.name,The Birch Hurdles
-disc.hollow_hurdles.text,"A stack of woven hurdles cut this spring and laid this spring, waiting for a flock that grazes somewhere else now."
-disc.hollow_bell.name,The Bell Clog
-disc.hollow_bell.text,"A cow bell with its clapper gone, hung on a post where the wind can practise on it. It makes a sound like a door in an empty house."
-disc.hollow_weir.name,The Eel Weir
-disc.hollow_weir.text,Wattle woven in a V across the outflow. Nobody admits to having set it. There are always eels in it.
-disc.hollow_sedge.name,The Sedge Flat
-disc.hollow_sedge.text,"The ground goes flat and wet and the grass stands taller than your head, and the whole hollow disappears behind you like a door."
-disc.hollow_hanger.name,View frae the Hanger
-disc.hollow_hanger.text,"The woodland runs down the steep side and stops dead at a line, and below the line you can see the whole south of the island, and the sea past it."
-disc.hollow_otter.name,The Otter Raak
-disc.hollow_otter.text,"A slide of slick mud down the bank into the pool, and prints at the bottom with the toes showing. Made last night. Made more than once."
-disc.hollow_herbag.name,The Herbag Rug
-disc.hollow_herbag.text,"A turf raft you can stand on if you stand careful, cut through with channels of black water. It gives under your feet like a living thing breathing."
-disc.lake_drinking_flats.name,The Drinking Flats
-disc.lake_drinking_flats.text,"At dusk the whole flat goes from sand to a clutter of small mouths; the thin ones are herons, the thick ones deer. Stand long enough and the waterline comes."
-disc.lake_wet_stair.name,The Wet Stair
-disc.lake_wet_stair.text,"Seven steps from the bank to the water, each one worn thin at the middle. The seventh is always wet, which the stairs take for an insult and stand on anyway."
-disc.lake_boathouse.name,The Boathouse
-disc.lake_boathouse.text,"Open-roofed, with one boat still in the water and the oars crossed inside the way that means somebody was coming back. The water has been taking it in to the middle of the seat all season without a word about bailing."
-disc.lake_ferry.name,The Marsh Ferry
-disc.lake_ferry.text,"A sculler leaning on its leaning pole, its rope run to the bank and ending in one clean cut. It crosses three times a day, right on the hour, without anybody aboard."
-disc.lake_stilt_walk.name,The Stilt Walk
-disc.lake_stilt_walk.text,"Planks laid high enough to look down on wiggles, and the piles worn smooth in two lines, one for feet and one for knees. Cross slow, and the third plank sings before it will take you."
-disc.lake_headland_ledge.name,The Headland Ledge
-disc.lake_headland_ledge.text,"A knoll at the far end of the lake that ends in a small cliff, and a ledge at the top as level as a tabletop. From it the whole lake lies out a flat coin in your hand, and the lighthouse looks leaned over by a few degrees."
-disc.lake_drowned_crown.name,The Drowned Crown
-disc.lake_drowned_crown.text,"The drowned oak is dead to the waterline and the top is still living, and the top climbs clean with little hold. The marsh and the lake and the lighthouse: the world with the middle removed."
-disc.lake_reed_channel.name,The Reed Channel
-disc.lake_reed_channel.text,"The lane between the two reedbeds pinches to two arm-spans wide and keeps it for a long way. Above your head the whole lake is open, and the sound of it is different, like it is leaning in to listen."
-disc.lake_shallow_shelf.name,The Shallow Shelf
-disc.lake_shallow_shelf.text,Past the middle the bottom comes up to a shelf of white gravel and the sun reaches the whole way to it. The fish stand on the shelf in a neat row and will watch you leave before they move.
-disc.lake_deep_hole.name,The Deep Hole
-disc.lake_deep_hole.text,"One patch of water in the middle of the lake that simply takes the sky in, and the cold of it comes up your legs as you swim over. Something large goes through there once a day and is, it turns out, twice."
-disc.lake_drowned_cow.name,Drowned Cow
-disc.lake_drowned_cow.text,"The drowned cow is straight up the lake, and the water over her is so clear the sun goes straight through. The fish have adopted her ribs, and the ducks remain unconvinced."
-disc.lake_loaf.name,The Loaf
-disc.lake_loaf.text,"A loaf at the waterline of the shore, half bread and half lake. The ducks have considered it at length and the loaf is still going."
-disc.lake_mending_net.name,The Mending Net
-disc.lake_mending_net.text,"A net in the water with a braided brim, the mends knotted small as a dog's eye, one per day. The mender's horse left next to it, still warm, which the reeds seem to think is the whole of the story."
-disc.lake_underwater_table.name,The Underwater Desk
-disc.lake_underwater_table.text,"Three flat stones in the shallows worn like a person sat on them every day. One has an inkwell on it, and another a blackened map of this very island, slightly wrong at the shore."
-disc.lake_lantern.name,The Lake Lantern
-disc.lake_lantern.text,"A post set up in the water with a lamp over the top of it, lit at dusk and burning the same colour every night. Nobody comes to trim it, which is the whole point, the lake is quiet because it is being watched."
-disc.lake_sunken_garden.name,The Sunken Garden
-disc.lake_sunken_garden.text,"A row of flower pots sunk in the shallows, properly planted, actually growing, where the light still manages to reach. In spring the pots bloom underwater and the fish treat it exactly as it is."
-disc.lake_blue_sweater.name,The Blue Sweater
-disc.lake_blue_sweater.text,The drying rack leans over the water with a single blue sweater on it and a drying mark on the hook still. Whoever left it has gone somewhere that counts as reason.
-disc.lake_lily_field.name,The Waterlily Field
-disc.lake_lily_field.text,"The lilies at the lake's rim, which all go under at dusk as one. Out at night the whole field is a set of shut mouths, and the irised seams are the only red for a mile."
-disc.lake_heron_reeds.name,The Heron Reeds
-disc.lake_heron_reeds.text,"Some of the reeds lean a few degrees east; those are the ones the heron has slept in, and the others stand straight. Read them in September and the lean has moved by spring."
-disc.lake_water_cushion.name,The Water Cushion
-disc.lake_water_cushion.text,"A mat of round leaves thick enough to take your weight if you step in the middle and no further. The ducklings are trained on it, and you will be too, once."
-disc.lake_patient_heron.name,The Patient Heron
-disc.lake_patient_heron.text,"A grey heron in the shallows that has not moved since before you woke. The fish under its tail are lying down, and you see it off with a bow, which is not a rule but a custom."
-disc.lake_boathouse_pike.name,The Boathouse Pike
-disc.lake_boathouse_pike.text,"The large pike sits in the post-shadow under the boathouse and has never once come to the shore. It watches the boats come in, and that appears to be its whole job, and it is very good at it."
-disc.lake_locksmith.name,The Locksmith
-disc.lake_locksmith.text,"The beaver dammed the little burn that runs in about four metres short of the lake, and the overflow now runs onto the reedbed as a long slow porch. It has been seen standing on its own dam looking back at the water like a person checking its work."
-disc.lake_fireflies.name,The Firefly Shoal
-disc.lake_fireflies.text,"The fireflies come up out of the reeds in thin columns and sit on the surface of the water, and when one drops another takes its place. Stand low enough and you cannot tell which are in the sky and which are in the lake."
-disc.lake_night_choir.name,The Night Choir
-disc.lake_night_choir.text,"A line of frogs along the long shore that start together, all one note, which is the part that gets you. Stand still in the water for a minute and they stop, and you both admit it."
-disc.peak_tide_mouth.name,The Tide Mouth
-disc.peak_tide_mouth.text,"The mouth of the sea caves, a black waterline just above the tideline, and inside the steps are cut, not worn. With the lantern you can read the tread edges and count them, and the count says they are not enough to stop you coming back."
-disc.peak_undercut_gallery.name,The Undercut Gallery
-disc.peak_undercut_gallery.text,"A long low gallery under the sea caves, the floor held by a line of steps the water has polished. Walk with your eyes on the wall and it holds; when the water moves above, the roof makes a sound that is almost polite."
-disc.peak_low_passage.name,The Low Passage
-disc.peak_low_passage.text,"A passage so low you cross it on hands and knees, the floor warm from the sea far below. Halfway in, the wall gains a row of small exact notches cut to be steps, and they are either a cat's size or a child's, and both of those are the same thing."
-disc.peak_painted_vault.name,The Painted Vault
-disc.peak_painted_vault.text,"A high chamber whose ceiling is painted: the island, the sea, and a grin of sky lit green with a lamp light no one has touched since the paint went on. The painter was lying on their back that long, and the arm of the island is a little wrong, and no one has corrected it."
-disc.peak_ledger_wall.name,The Ledger Wall
-disc.peak_ledger_wall.text,"Small wooden ledges nailed up the cave wall, one for each winter, and each one holds a leaf and a tally scratched in chalk. Every leaf says calm sky, and the hand gets surer, and surer, and surer."
-disc.peak_still_water.name,The Still Water
-disc.peak_still_water.text,"The sea comes in here and stops at a lip, and it sits so still you could read your name out of it. Under the lantern it holds the sky, your lamp and your face all at once, and you stay a little longer than you meant to."
-disc.peak_nail_line.name,The Nail Line
-disc.peak_nail_line.text,"A run of iron pegs set into the cave wall, spaced like a drum and drawn tighter where the rock narrows. The last one is new-iron, and it points the way out, which is the kindest thing in the mountain."
-disc.peak_gallery_bats.name,The Gallery Bats
-disc.peak_gallery_bats.text,"They roost in the top gallery, hung in tight rows like a room of small and very polite elders. One of them has a white stripe down his back and he leads the lot now and then, like a head borrower who got in early."
-disc.peak_sunday_seal.name,The Sunday Seal
-disc.peak_sunday_seal.text,"He came in with the sea one Sunday and never went out with it again. He shows up at the cave mouth on the high water and, when you pass with the lantern, he turns his face toward the light and asks for nothing."
-disc.peak_summit_path.name,The Summit Path
-disc.peak_summit_path.text,"A stone stair cut into the north face, closed for a long time by a bar of rock that fitted its socket like a hand in a glove. The bar is out now, and the steps are worn by a great many more feet than any atlas accounts for."
-disc.peak_observatory.name,The Old Observatory
-disc.peak_observatory.text,"The dome is open to the sky, the lens is clean, and the eye has been aimed at one exact patch of that sky for as long as anyone kept the place lit. There is a chair, and the seat is worn shiny at the one spot that looks out over the widest of the island's sky."
-disc.peak_razor_edge.name,The Razor Edge
-disc.peak_razor_edge.text,"A ridge of rock a hand's width over, with the cloud shelf on both sides, deep enough to hear but not to see. The wind over it holds steady as a wall, and the crossing feels less like walking than being agreed with."
-disc.peak_kettle_ledge.name,The Kettle Ledge
-disc.peak_kettle_ledge.text,"A ledge cut in three steps above the sea caves, wide enough for a lean and a kettle. The tide takes no notice of it at all, it is a green wall face-down all day and a good place to think, and the birds up on the spine judge your footwork from above."
-disc.peak_bolt_step.name,The Bolt Step
-disc.peak_bolt_step.text,"Grips cut square into the rock, thumb-exact, one after another up as far as the eye can read, laid by a steady hand. The last one, just below the smooth ledge where they stop, is worn flat, and it is not your size."
-disc.peak_small_grip.name,The Small Grip
-disc.peak_small_grip.text,"Grips in the rock a child's hand apart, leading up to a tuft of the wind grass. The last one is worn shiny, the way a key wears a lock, and that is someone's whole story and a good one."
-disc.peak_cloud_box.name,The Cloud Box
-disc.peak_cloud_box.text,"A cedar box on a cairn at the top of the ridge, still dry, holding a log book in a case of oiled hide. The ink smudged long ago but the dates are exact, and every entry is two words: clear, seen."
-disc.peak_kite_line.name,The Kite Line
-disc.peak_kite_line.text,"A shelf where the wind fills, aimed straight at the ridge, with a chalked takeoff point worn to a groove by takeoffs. Stand on the mark and step off, and the line asks nothing of you but the landing: the other end of it is exactly the north bench."
-disc.peak_cloud_gate.name,The Cloud Gate
-disc.peak_cloud_gate.text,"The last steep gap on the way to the top, where the cloud fills the gap whole and the out is a two-foot window of blue. A glider finds the drift through it; walkers go around the long way and say nothing about it, which is the right thing to do."
-disc.peak_windside_thrush.name,The Wind-Side Thrush
-disc.peak_windside_thrush.text,"A thin cliff bird that sings on the far side of the wind, so the sound reaches you from the last place you heard it. You turn once and it is gone, and the note you last caught is still getting out."
-disc.peak_wind_grass.name,The Wind Grass
-disc.peak_wind_grass.text,"Blades so thin that the wind goes through them and leans them, all one way, all year. There is one day in August when the lot stands straight, and nobody on the island has agreed why, or minds."
-disc.peak_clock_lichen.name,The Clock Lichen
-disc.peak_clock_lichen.text,"A grey-green lichen that grows in slow rings, one ring to two years, keeping time like an honest dial. The newest ring is still wet, and the rest of the cliff is older than the library of it."
-disc.peak_cold_chimney.name,The Cold Chimney
-disc.peak_cold_chimney.text,"A chimney of three stones on the west shoulder, soot-black inside, never high enough to do anything. Someone, right up here, put the last fire out in the winter and left it to the west wind, and the stones still hold their shape."
-disc.peak_north_bench.name,The North Bench
-disc.peak_north_bench.text,"A bench cut into the north slope facing the widest patch of sky anywhere on the island. The seat is worn flat in one exact place and a little deeper in the middle, and whoever sat here was not waiting for anything with a name."
-disc.peak_sky_loop.name,The Sky Loop
-disc.peak_sky_loop.text,"Wind has worn a clean loop through the cliff rocks, and through the loop the north sky comes out in a small square. There is one evening a year when you can stand so only the sky shows in it, and everything else is out of the frame, for once."
-disc.peak_night_slate.name,The Night Slate
-disc.peak_night_slate.text,"A slate slab propped just south of the stair, in the full sun, notched in four long columns. You count them before you ask what they are: each one a night when the sky ran green, and someone up here said so."
-disc.post_moor.name,Third Survey Post
-disc.post_moor.text,"A stone post with a brass cap, set knee-deep in heather. Someone stood here with a theodolite and a great deal of patience, and then stood somewhere else."
-disc.post_hollow.name,Fourth Survey Post
-disc.post_hollow.text,"The post that fixes the tarn's height. The brass has gone green, but the number cut into it is still the honest one."
-disc.post_lake.name,Fifth Survey Post
-disc.post_lake.text,Driven into the marsh at the lake's edge so the water level could be argued about properly. It has won every argument since.
-disc.post_peak.name,First Survey Post
-disc.post_peak.text,"The zero the whole island was measured from, on a shelf of rock with a sighting notch. Look through it and the harbour fits exactly, which is either engineering or stubbornness."
-disc.peak_old_glass.name,The Spare Lens
-disc.peak_old_glass.text,A crate of packing straw and one disc of glass the size of a dinner plate. Held up to the lamp it throws the cave wall into the far corner of the room.
-disc.peak_swift_ledge.name,The Keeper's Ledge
-disc.peak_swift_ledge.text,"A ledge with a rope groove worn into its lip and a roof below it, three seconds away. The keepers had a fast way down and no interest in explaining it to visitors."
-disc.lake_spring_holes.name,The Boils
-disc.lake_spring_holes.text,"Three places where the lake boils up cold and clear: fresh water pushing out through the lake bed. On a flat calm the ripples never stop, and the ducks hold station over them."
-disc.lake_drowned_fence.name,The Drowned Fence
-disc.lake_drowned_fence.text,"Stubs in a straight line under the water, five of them, with a bar still lashed to the third. Someone fenced a field that is now the middle of a lake, and the fence is holding."
-disc.stamina_1.name,The Keeper's Brine Flask
-disc.stamina_1.text,Sealed with wax and still half full. It tastes of salt and heather and does exactly what the label promises: the next climb feels shorter than the last.
-disc.stamina_2.name,Heather Flask
-disc.stamina_2.text,"Buried in a peat pot at the pass, where someone knew a tired walker would come through. The cork is soft and the contents are strong."
-disc.stamina_3.name,The Miller's Tin
-disc.stamina_3.text,"A miller's working tin, tucked in the mill's sluice where the damp cannot follow. There is a thumbprint in the lid that has been polished for decades."
-disc.stamina_4.name,Reed-Cutter's Bottle
-disc.stamina_4.text,Left on the stilt walk where the cutting gets hard. Reed-cutters drink it weak and walk further than anyone on the island.
-disc.stamina_5.name,"Second Wind, Bottled"
-disc.stamina_5.text,"A pharmacy bottle with a hand-written label and no apology. It is disgusting, and it works, and the person who made it clearly did not need to sell it."
-disc.stamina_6.name,The Glassblower's Mistake
-disc.stamina_6.text,"A bottle that came out crooked and was kept anyway. The knot in the glass sits exactly under your palm when you hold it, which is why it was kept."
-region.isle.name,Drift Isle
-region.isle.blurb,"Lighthouse, harbour, and the peak that watches both."
-region.moor.name,Greydown Moor
-region.moor.blurb,"Heather upland behind a single pass. Colder, quieter, older."
-region.hollow.name,Wren Hollow
-region.hollow.blurb,"A wet, wooded bowl: alder, bracken, and a tarn that never drains."
-region.lake.name,Lantern Lake
-region.lake.blurb,"Fresh water, reed channels, and everything on the island comes here to drink at dusk."
-region.peak.name,Old Peak
-region.peak.blurb,"Sea caves, a dark way up, and the old observatory above the cloud."
-res.res_maren.name,Maren the Lamplighter
-res.res_maren.note,"Keeps the harbor lamp lit every evening, on principle."
-res.res_maren.line.1,You are the one the tide brought in. Well. The tide brings everyone eventually.
-res.res_maren.line.2,"I light the lamp every evening. Not because it is dark, mind. Because someone should."
-res.res_maren.line.3,"If you find your way up the cliff, look back before dark. The light is the only clock out here that keeps honest time."
-res.res_maren.line.4,Come back when the lamp is lit. I will save you the warm end of the bench.
-res.res_maren.step.harbor_light.ask.1,You are the one the tide brought in. Well. The tide brings everyone eventually.
-res.res_maren.step.harbor_light.ask.2,"I light the lamp every evening. Not because it is dark, mind. Because someone should."
-res.res_maren.step.harbor_light.ask.3,"There is an older lamp on the island, gone out years before my time. The Old Lighthouse, on the north. It still deserves a visitor."
-res.res_maren.step.harbor_light.reply.1,Go on then. Stand under the dead glass and look up through it at the sky.
-res.res_maren.step.harbor_light.reply.2,And come back with an opinion. I have kept that lamp alone long enough to want one.
-res.res_maren.step.old_light.ask.1,"Well. You stood under it. What did the dead glass look like, from the floor?"
-res.res_maren.step.old_light.ask.2,"I ask because I have never climbed it myself, and I am too old to start without being asked nicely."
-res.res_maren.step.old_light.reply.1,I will tell you what it looked like from here: out. A lamp that is out is not a dead thing. It is a thing waiting its turn.
-res.res_maren.step.lit_lamp.ask.1,You went back after dark. I could see you from the harbor; you waved at nothing in particular.
-res.res_maren.step.lit_lamp.ask.2,Take this off the shelf by my bed. A lamp does not keep itself lit out of duty. It keeps itself lit out of company.
-res.res_maren.step.lit_lamp.reply.1,"That is the wick-trimmer, and it is yours. Mine is older than the argument it is good at."
-res.res_maren.step.lit_lamp.reply.2,"Light the lamp every evening. Not because it is dark. Because someone should, and now it can be two someones."
-res.res_maren.step.lit_lamp.keepsake,"Maren's wick-trimmer, brass gone soft as cloth"
-res.res_osric.name,Osric the Dockwright
-res.res_osric.note,Built and mends the dock; names every timber after the wreck that gave it.
-res.res_osric.line.1,"Careful on the third plank. It sings before it gives, so listen and step over."
-res.res_osric.line.2,The wreck past the point gave us the timber. We gave it our name. Even trade.
-res.res_osric.line.3,"Rope is only rope until someone needs it. Then it is the whole world, thin as it is."
-res.res_osric.line.4,"If you mend anything on this island, mend it twice. The weather counts in halves."
-res.res_osric.step.timber_tally.ask.1,"Careful on the third plank. It sings before it gives, so listen and step over."
-res.res_osric.step.timber_tally.ask.2,Every timber on this dock is named after the wreck that gave it. I keep the tally on a slate in the shed.
-res.res_osric.step.timber_tally.ask.3,"The wreck past the point is the biggest name and the one I have never seen for myself. The Broken Prow, they call it now, as if it were furniture."
-res.res_osric.step.timber_tally.reply.1,"Go and stand by it. Count what is still ship in it, and come back and tell me if the name still fits."
-res.res_osric.step.prow_count.ask.1,"Well. Still a ship, then, or what does the tide think?"
-res.res_osric.step.prow_count.ask.2,Take the tally slate off the nail. A name you have seen for yourself is the only kind worth writing down.
-res.res_osric.step.prow_count.reply.1,Put the date against the name. Not for me. For whoever mends this dock after my hands are done with it.
-res.res_osric.step.square_knot.ask.1,Four of this island found and you have not once come to me for a knot. I am hurt. Here is one anyway.
-res.res_osric.step.square_knot.ask.2,Take it. It is the knot I tie on anything that matters twice.
-res.res_osric.step.square_knot.reply.1,Rope is only rope until someone needs it. You know that now. That is the whole story of rope.
-res.res_osric.step.square_knot.keepsake,"Osric's square knot, tied in a fathom of hard-laid rope and cut from the dock"
-res.res_pell.name,Pell the Soup-Keeper
-res.res_pell.note,Keeps the harbor pot on all day; takes issue with the note about her soup.
-res.res_pell.line.1,"Sit. Eat. You can tell your story afterwards, and it will be a better one with soup in it."
-res.res_pell.line.2,"Whoever wrote that note about my soup, they were understating it, and I have not forgiven them."
-res.res_pell.line.3,"Root, water, patience. That is the recipe. The rest is walking around an island being hungry."
-res.res_pell.line.4,"Pot is always on. Even for the gulls, especially for the rude ones."
-res.res_pell.step.pot_always_on.ask.1,"Sit. Eat. You can tell your story afterwards, and it will be a better one with soup in it."
-res.res_pell.step.pot_always_on.ask.2,"Root, water, patience. That is the recipe. The rest is walking around an island being hungry."
-res.res_pell.step.pot_always_on.ask.3,"The pot has been on since before you woke up. That is not hospitality, it is a schedule. Mind the difference."
-res.res_pell.step.pot_always_on.reply.1,"When you have walked far enough to be properly hungry rather than merely early, come back."
-res.res_pell.step.pot_always_on.reply.2,And bring me word of what the island is doing in the hollow. I keep the fire. I like to know who is keeping the rest.
-res.res_pell.step.word_from_the_hollow.ask.1,"The mill in the hollow, is the wheel still turning? And do not be kind. Kind soup tastes of nothing."
-res.res_pell.step.word_from_the_hollow.ask.2,There was a miller there once who mended with tar and prayed with rust. His wheel either turns or it does not.
-res.res_pell.step.word_from_the_hollow.reply.1,"So the hollow still earns its bread, even without the miller. Very well. The pot is bigger than he was."
-res.res_pell.step.word_from_the_hollow.reply.2,"One more thing, and then I am done at you for the day. There is a weir in that hollow, sticks in a bend. They keep eel in it."
-res.res_pell.step.the_keepers_eel.ask.1,"An eel out of that weir would be a day's work in a pot, and I have not asked anyone for anything in years."
-res.res_pell.step.the_keepers_eel.ask.2,"If there is one still keepered in it, tied with bass rope and marked with a slate, then the schedule holds, and the pot is welcome to it."
-res.res_pell.step.the_keepers_eel.reply.1,"Aye, that is the mark. That is a keeper's eel, and this soup has waited long enough for it."
-res.res_pell.step.the_keepers_eel.reply.2,Take the wooden ladle off the hook. It has stirred four thousand pots and it knows a good cook when it is handed over.
-res.res_pell.step.the_keepers_eel.keepsake,"Pell's soup ladle, one thumb-worn handle, scorched on the flat side"
-res.res_bram.name,Bram the Rope-Climber
-res.res_bram.note,"Teaches the cliff: hands on the rock, rest at the ledge, then look down."
-res.res_bram.line.1,You have the look of someone who has been staring at a cliff face. Good. They wait for you.
-res.res_bram.line.2,"Hands on the rock, not the rope. The rope is a promise, the rock is a fact."
-res.res_bram.line.3,"Your wind runs out faster than your arms do. Climb to the ledge, stop, breathe, then look down. That is the whole trick."
-res.res_bram.line.4,"Go on. The stone will not climb itself, and it is a very good day to be up it."
-res.res_bram.step.hands_on_rock.ask.1,You have the look of someone who has been staring at a cliff face. Good. They wait for you.
-res.res_bram.step.hands_on_rock.ask.2,"Hands on the rock, not the rope. The rope is a promise, the rock is a fact."
-res.res_bram.step.hands_on_rock.ask.3,"There is a pair of gloves on this island, put where gloves ought to be by someone who thought ahead. I have never been up as far as the thinking."
-res.res_bram.step.hands_on_rock.reply.1,"Climb to the ledge, stop, breathe, then look down. That is the whole trick, and I will not sell you the rest of it."
-res.res_bram.step.hands_on_rock.reply.2,"When you have the gloves on your hands, come and say so. I will know without you saying it."
-res.res_bram.step.gloves_on.ask.1,"Grips in the rock, a child's hand apart, and a tuft of the wind grass at the end of them."
-res.res_bram.step.gloves_on.ask.2,You have been up the wall. That is the trick and that is the whole of the lesson; the gloves are only the receipt.
-res.res_bram.step.gloves_on.reply.1,"Do not thank me for the instruction. Thank whoever hid the kit, and return the favor with someone else's hands."
-res.res_bram.step.the_second_ledge.ask.1,"Four of this island and one of them was vertical, or I miss my guess of you."
-res.res_bram.step.the_second_ledge.ask.2,I tied this off at the top of my last climb and never cut it down. A rope with nothing tied to it is just weather waiting.
-res.res_bram.step.the_second_ledge.reply.1,It is yours. Tie it where it will help the next person look down and enjoy it.
-res.res_bram.step.the_second_ledge.reply.2,"Go on now. The stone will not climb itself, and it is a very good day to be up it."
-res.res_bram.step.the_second_ledge.keepsake,"Bram's rope coil, weather-grey, tied off with the second ledge at the end of it"
-res.res_nettle.name,Nettle of the Gull Whistle
-res.res_nettle.note,Reads the air off a gull whistle; taught the island to glide instead of fall.
-res.res_nettle.line.1,"That whistle is not for the gulls. It is for me, so I remember I am standing on the edge on purpose."
-res.res_nettle.line.2,Falling is easy. Falling sideways takes practice and a bit of cloth.
-res.res_nettle.line.3,Watch how the birds drop before they turn. They are reading the same air you are about to stand on.
-res.res_nettle.line.4,Jump with your back to the wind and keep your feet quiet. The island catches anyone patient.
-res.res_nettle.step.reading_the_air.ask.1,"That whistle is not for the gulls. It is for me, so I remember I am standing on the edge on purpose."
-res.res_nettle.step.reading_the_air.ask.2,Falling is easy. Falling sideways takes practice and a bit of cloth.
-res.res_nettle.step.reading_the_air.ask.3,"There is a cloak on the west of this island, cut for the wind and not for the weather, whatever the rack in the hut says."
-res.res_nettle.step.reading_the_air.reply.1,Jump with your back to the wind and keep your feet quiet. The island catches anyone patient.
-res.res_nettle.step.reading_the_air.reply.2,Find the cloak. Come back when it is on and the wind has had its argument with you.
-res.res_nettle.step.cloak_found.ask.1,"Well. It fits, and it has not turned you into a kite, which is the usual first result."
-res.res_nettle.step.cloak_found.ask.2,Watch how the birds drop before they turn. They are reading the same air you are about to stand on.
-res.res_nettle.step.cloak_found.reply.1,"Hold it like it is a shelf, not a flag. The air under a shelf will hold a whole person, mostly."
-res.res_nettle.step.the_wind_reports.ask.1,"Four of this island, and I expect at least one of them was arrived at from the wrong side of a gap."
-res.res_nettle.step.the_wind_reports.ask.2,"Take the whistle. It is not for the gulls, and I have never successfully convinced anyone of that."
-res.res_nettle.step.the_wind_reports.reply.1,"It is for you, so you remember you are standing on the edge on purpose. Same reason it was for me."
-res.res_nettle.step.the_wind_reports.reply.2,"Blow it once at the top of anything and I will hear you from the harbor, and be smug about it."
-res.res_nettle.step.the_wind_reports.keepsake,"Nettle's gull whistle, bone, taped at the mouth where her teeth sit"
-res.res_tamsin.name,Tamsin of the Reed Bank
-res.res_tamsin.note,Rowed the reed ferry for years; gives out the snorkel on principle.
-res.res_tamsin.role,"rows the reed ferry's last bench, and counts what the lake gives back."
-res.res_tamsin.line.1,The lake is quieter than the sea. That is not a knock. It is just explaining itself less.
-res.res_tamsin.line.2,"I rowed the reed ferry for a long time, before it needed me less than I needed it."
-res.res_tamsin.line.3,"You are the one from the hut. The lake noticed you the first day, if you want my opinion."
-res.res_tamsin.step.dockside.ask.1,The lake is quieter than the sea. That is not a knock. It is just explaining itself less.
-res.res_tamsin.step.dockside.ask.2,"I rowed the reed ferry for a long time, before it needed me less than I needed it."
-res.res_tamsin.step.dockside.ask.3,"You are the one from the hut. The lake noticed you the first day, if you want my opinion."
-res.res_tamsin.step.dockside.reply.1,"Walk the shore, walk the reeds. When you have seen enough to be opinionated about it, come back, and you are welcome."
-res.res_tamsin.step.dockside.reply.2,"There is the usual: herons, starlings, one of them with a peg leg. Do not start a census."
-res.res_tamsin.step.reed_channel.ask.1,"One thing. The reed channel, between the low stones and the tall bank. Walk it end to end."
-res.res_tamsin.step.reed_channel.ask.2,"If the water still runs down it, the reeds on the far side stay green. That is for me, and for them."
-res.res_tamsin.step.reed_channel.reply.1,"Clean water, nothing stopped since the storm. A good result, which is more than most"
-res.res_tamsin.step.reed_channel.reply.2,The far reeds get another year. That is the whole point of a channel.
-res.res_tamsin.step.give_snorkel.ask.1,You have been to the far bank. I can tell by the way you squint at the water.
-res.res_tamsin.step.give_snorkel.ask.2,"I am done with the rowing, as you know. There is one thing on the shelf I was not sure what to do with."
-res.res_tamsin.step.give_snorkel.reply.1,"Here. A reed-bank snorkel, weighted for the lake bottom. Put it in, breathe to the side, and the water will show you everything it is holding."
-res.res_tamsin.step.give_snorkel.reply.2,"Swim until your lungs agree, not until they object. The lake has been around and is in no hurry to hurry."
-res.res_tamsin.step.give_snorkel.keepsake,"a heron bill from the reed bank, worn smooth by use"
-res.res_bryn.name,Bryn the Cavelamp
-res.res_bryn.note,Hangs a lamp in the swift cave three nights a week; passes the lantern on.
-res.res_bryn.role,"hanging a lamp in the swift cave three nights a week, and tipping the dark politely."
-res.res_bryn.line.1,You have been up the peak. Good. You know the west face goes dark well before the sun does.
-res.res_bryn.line.2,"There is a cave in the cleft where the swifts nest, and the light in it goes out on its own."
-res.res_bryn.line.3,I hang a lamp there three nights a week. My hands have gone bad this winter. That is the whole of it.
-res.res_bryn.step.rim_lamp.ask.1,You have been up the peak. Good. You know the west face goes dark well before the sun does.
-res.res_bryn.step.rim_lamp.ask.2,"There is a cave in the cleft where the swifts nest, and the light in it goes out on its own."
-res.res_bryn.step.rim_lamp.ask.3,I hang a lamp there three nights a week. My hands have gone bad this winter. That is the whole of it.
-res.res_bryn.step.rim_lamp.reply.1,"The dark up here is a good neighbor. It never takes, it only borrows. But it borrows the swifts' evening."
-res.res_bryn.step.rim_lamp.reply.2,"So. Keep your eyes open up there, and tell me what you find."
-res.res_bryn.step.swift_ledge.ask.1,"The nests are high, under the main ledge. Look for the white stone that is white from guano, and count how many roofs there are in it."
-res.res_bryn.step.swift_ledge.ask.2,The climbing will take it if you hold the rock and not the rock's opinion.
-res.res_bryn.step.swift_ledge.reply.1,"Eleven roofs, eleven families, none missing a corner. Good."
-res.res_bryn.step.swift_ledge.reply.2,Honest work. I have hung the lamp higher so it clears the guano. Do not wipe that away. The swifts know the shape of it.
-res.res_bryn.step.give_lantern.ask.1,"You have been up there in weather. You know the face, and you know when the light is thin."
-res.res_bryn.step.give_lantern.ask.2,"Lamplighters pass on what they were given. I am giving it on. The fee, if you ask, is zero."
-res.res_bryn.step.give_lantern.reply.1,"Here. A cave lantern. Small flame, long wick, brass over the glass. Hold it at arm's length and the cave will tell you the distance by how long your light takes to come back."
-res.res_bryn.step.give_lantern.reply.2,Light the nests first and the dark second. That is the entire job.
-res.res_bryn.step.give_lantern.keepsake,"a spare wick from the swift cave, coiled in a tin, hooked on a bent nail"
-res.res_elspeth.name,Elspeth of the Blank Chart
-res.res_elspeth.note,Pins what is true to the old chart table; the new chart is mostly blank on purpose.
-res.res_elspeth.role,"keeps the old chart table, and the new chart, which is mostly blank."
-res.res_elspeth.line.1,"This table held four charts. One is on the wall, two are in a museum, and one is yours and you do not know it yet."
-res.res_elspeth.line.2,"I pin what is true and cut away what is not. A good chart, like a good fence, is mostly honest work."
-res.res_elspeth.step.chart_table.ask.1,"This table held four charts. One is on the wall, two are in a museum, and one is yours and you do not know it yet."
-res.res_elspeth.step.chart_table.ask.2,"I pin what is true and cut away what is not. A good chart, like a good fence, is mostly honest work."
-res.res_elspeth.step.chart_table.reply.1,"Mark down what you find. I will pin down what you see. Where the two disagree, that is the interesting part."
-res.res_elspeth.step.chart_table.reply.2,"The old chart's pinholes are still in the wood. The island has not moved an inch, which is very rude of it."
-res.res_elspeth.step.moor_pins.ask.1,"You have been walking the moor. I can smell the heather and the peat smoke, in that order."
-res.res_elspeth.step.moor_pins.ask.2,"Walk me through what you have seen there, and I will pin the moor's corner to the wall where the old pinholes say it belongs."
-res.res_elspeth.step.moor_pins.reply.1,Everything lands where the old pins say it lands. The moor has been standing there longer than my argument.
-res.res_elspeth.step.moor_pins.reply.2,The next corner has been waiting even longer. The rain-worn one.
-res.res_elspeth.step.give_map_piece.ask.1,"Eight corners of Wren Hollow, and every one of them lands on a mark from a chart I did not draw."
-res.res_elspeth.step.give_map_piece.ask.2,There is a piece on the table I was not sure what to do with. Now I am sure.
-res.res_elspeth.step.give_map_piece.reply.1,"Here. The hollow's corner of the old chart. The ink has gone where the rain touched it, and the margin is somebody else's pencil."
-res.res_elspeth.step.give_map_piece.reply.2,Hang it under the others. They have been alone long enough.
-res.res_elspeth.step.give_map_piece.keepsake,"a brass chart pin, worn soft by thumb"
-res.res_moira.name,Moira of the Low Dock
-res.res_moira.note,Mends the wherry the others gave up on; the mortise gets the old post or nothing.
-res.res_moira.role,"mends the wherry the others gave up on, and will not cut the same corner twice."
-res.res_moira.line.1,"There is a wherry in the slip behind the reed bank. I have been mending it since before you were here, and I will be mending it after you are gone."
-res.res_moira.line.2,Gone boats are not bad boats. Ours is soft in one mortise. I am looking for the old stem post. The original. I do not cut the same corner twice.
-res.res_moira.step.wherry.ask.1,"There is a wherry in the slip behind the reed bank. I have been mending it since before you were here, and I will be mending it after you are gone."
-res.res_moira.step.wherry.ask.2,Gone boats are not bad boats. Ours is soft in one mortise. I am looking for the old stem post. The original. I do not cut the same corner twice.
-res.res_moira.step.wherry.reply.1,Do not hurry it. A wherry keeps its old parts where its new parts cannot find them.
-res.res_moira.step.wherry.reply.2,"Walk the reed bank when the water is down. The lake gives back what it has finished with, if you wait."
-res.res_moira.step.stem_post.ask.1,"If the old post is standing in the reeds, you will know it by the dark end, the part that was always in the water. Come and get me. I am bringing the saw."
-res.res_moira.step.stem_post.ask.2,Gone boats wait for exactly this kind of errand.
-res.res_moira.step.stem_post.reply.1,"The original. Two hundred years of water and no knot. The lake was keeping it, and it was overdue."
-res.res_moira.step.stem_post.reply.2,"I will cut the mortise from a square of it, and I will carve the rest, so the part you keep and the part she fits carry the same scar."
-res.res_moira.step.stem_post.reply.3,"Two fish, one scar. One for her hatch, one for your shelf. When the boat is finished she will know they are brothers."
-res.res_moira.step.stem_post.keepsake,"a fish carved from the wherry's mast, knife scars and all"
-res.res_ned.name,Ned the Peak Keeper
-res.res_ned.note,Keeps the observatory; the stars lean into the crack and he takes notes.
-res.res_ned.role,"keeps the observatory's lamp, its glass, and the argument between them."
-res.res_ned.line.1,"The observatory is on the north shoulder, under the lean-to. The door sticks in fog. Push from the left."
-res.res_ned.line.2,"I keep it. The lamp, the glass, and the argument the glass and I have. Mostly the glass wins."
-res.res_ned.step.observatory.ask.1,"The observatory is on the north shoulder, under the lean-to. The door sticks in fog. Push from the left."
-res.res_ned.step.observatory.ask.2,"I keep it. The lamp, the glass, and the argument the glass and I have. Mostly the glass wins."
-res.res_ned.step.observatory.reply.1,"There is a crack in the glass. One thread, from the winter cold. The stars lean into it to be offended."
-res.res_ned.step.observatory.reply.2,"Keep my ear open. Somewhere on the peak there is a second glass, ordered by the keeper before me, and I would like to know where it is sleeping."
-res.res_ned.step.night_watch.ask.1,Come by on a foggy night and stand at the glass. One night is enough.
-res.res_ned.step.night_watch.ask.2,"The crack catches the moon. I want another pair of eyes on what it does, so I am fair about it."
-res.res_ned.step.night_watch.reply.1,"As I said. The crack takes the moonlight and lays it across the ceiling, and the stars lean into it."
-res.res_ned.step.night_watch.reply.2,Good eyes. My own stopped believing my own report.
-res.res_ned.step.old_glass.ask.1,"The keeper before me ordered a replacement glass from the mainland forty winters ago. The box is in the boulder shed, up from the west path."
-res.res_ned.step.old_glass.ask.2,"If it is still corked, the glass is still whole. Knock twice inside before you open it, out of respect for the cork."
-res.res_ned.step.old_glass.reply.1,"A new glass, forty winters in a box, and no scratch on it. The cork held, which is the whole story."
-res.res_ned.step.old_glass.reply.2,I will hang the old crack on the outside wall. It has earned a view.
-res.res_ned.step.give_chart.ask.1,"The new glass is on the table, and the stars look better through it. The keeper before me watched through it most of his life."
-res.res_ned.step.give_chart.ask.2,"He drew the sky the way the island and I draw it. Piece by piece, pin by pin."
-res.res_ned.step.give_chart.reply.1,"Here. The north half of it, in his hand, from the year the stars were still being named. The south half is yours by default."
-res.res_ned.step.give_chart.reply.2,"The sky is the biggest thing on this island, and knowing which piece is which is the only honest map."
-res.res_ned.step.give_chart.keepsake,"the old keeper's brass peephole, for small important eyes"
-ui.hud.journal,JOURNAL
-ui.hud.atlas,ATLAS
-ui.hud.settings,SET
-ui.hud.jump,JUMP
-ui.hud.talk,TALK
-ui.hud.day,Day %d   %02d:%02d
-ui.hud.found,Found %d / %d
-ui.hud.complete,Every corner of Drift Isle is on your map.
-ui.hint.pad,Left stick to walk. Right stick to look. %s to jump - hold it in the air to glide.
-ui.hint.touch_lh,Drag the LEFT side to walk. Drag the RIGHT side to look around.
-ui.hint.touch_rh,Drag the RIGHT side to walk. Drag the LEFT side to look around.
-ui.hint.pad_footer,%s select   %s back   D-pad move focus
-ui.btn.next,NEXT
-ui.btn.close,CLOSE
-ui.btn.finish,FINISH
-ui.toast.welcome_back,Welcome back to Drift Isle.
-ui.toast.found,Found: %s
-ui.toast.travel,The way is short when the chart remembers it: %s.
-ui.toast.aurora_1,"The lamp takes. Light comes off the water all the way round, and above it the sky begins to move."
-ui.toast.aurora_2,Keep the island: the aurora will come back on clear nights now.
-ui.toast.atlas_done,The atlas is finished. The lamp is lit again.
-ui.toast.gift,You now carry: %s.
-ui.gift.snorkel,a snorkel
-ui.gift.lantern,a lit lantern
-ui.toast.map_piece,"A corner of the old chart, in your pocket now."
-ui.toast.met,Met: %s
-ui.toast.met_all,The harbor knows your name now.
-ui.toast.region,You have come to %s.
-hint.swim,"Too deep to wade. Somewhere in the marsh, someone swims this channel regularly."
-hint.lantern,Too dark to read anything here. A lit lamp would change that.
-hint.climb,That rock is out of reach without climbing gloves.
-hint.glide,"The gap is wider than a jump, and a lot further down."
-hint.night,Not in daylight. Come back when it is properly dark and look again.
-hint.survey,"The way up is not yours yet. The atlas has to be filled in first, everywhere."
-hint.wade_deep,Too deep to wade from here. You would need a way to swim.
-hint.unknown,Not yet.
-journal.title,Field Journal
-journal.region_header,%s  -  %d / %d found
-journal.cat.places,Places
-journal.cat.views,Views
-journal.cat.curios,Curios
-journal.cat.creatures,Creatures
-journal.not_found,???  -  not found yet
-journal.residents_met,RESIDENTS MET
-journal.not_met,???  -  not met yet
-atlas.title,Atlas of Drift Isle
-atlas.tap_hint,Tap a stamped mark to read it.
-atlas.inspect,%s  -  %s
-atlas.travel_refused,The chart only carries you between places you have found yourself.
-atlas.travel_find_post,Find a survey post and the chart will learn to carry you.
-atlas.travel_stand_table,Stand at a chart table to travel.
-atlas.travel_go,TRAVEL
-atlas.footer,%s  -  %d of %d found.  %s
-settings.title,SETTINGS
-settings.text_size,Text size
-settings.joy_size,Joystick size
-settings.move_with,Move with
-settings.motion,Motion
-settings.frame_rate,Frame rate
-settings.opt.small,SMALL
-settings.opt.normal,NORMAL
-settings.opt.large,LARGE
-settings.opt.left_thumb,LEFT THUMB
-settings.opt.right_thumb,RIGHT THUMB
-settings.opt.full,FULL
-settings.opt.reduced,REDUCED
-settings.opt.smooth60,SMOOTH 60
-settings.opt.gentle30,GENTLE 30
-settings.save_note,"Saved right away, and back next time you open the game. Reduced motion stills the bobbing markers, the birds, the lighthouse beam and the camera's drift back to level."
-region.unknown.name,Nowhere
+keys,en,es
+disc.lighthouse.name,The Old Lighthouse,El Viejo Faro
+disc.lighthouse.text,"Its lamp went out years ago, but the stairs are clean. Someone sweeps them every week.","Su lámpara se apagó hace años, pero la escalera está limpia. alguien la barre cada semana."
+disc.hut.name,The Cartographer's Hut,La Cabaña del Cartógrafo
+disc.hut.text,"Home. The atlas on the desk is yours now, and it is very, very blank.","Casa. El atlas del escritorio ya es tuyo, y está muy, muy en blanco."
+disc.windmill.name,The Old Windmill,El Viejo Molino
+disc.windmill.text,"The blades still turn. Nobody remembers who oiled them, only that someone does.","Las aspas siguen girando. Nadie recuerda quién las engrasa, solo que alguien lo hace."
+disc.stones.name,Standing Stones,Círculo de Piedras
+disc.stones.text,"Five stones, one of them warm even in the rain. Older than any map of the island.","Cinco piedras, una de ellas tibia incluso bajo la lluvia. Más antiguas que cualquier mapa de la isla."
+disc.dock.name,The Old Dock,El Viejo Muelle
+disc.dock.text,Barnacles up to the third plank. The best place to dangle your feet and think.,Percebes hasta la tercera tabla. El mejor lugar para colgar los pies y pensar.
+disc.wreck.name,The Broken Prow,La Proa Rota
+disc.wreck.text,"A ship's nose, half a beach now. A family of crabs lives in the captain's bell.","La nariz de un barco, hoy mitad playa. Una familia de cangrejos vive en la campana del capitán."
+disc.peak.name,Peak Overlook,Mirador del Pico
+disc.peak.text,"The whole island fits in one look from here. It is smaller than you thought, and better.","Desde aquí la isla entera cabe en una mirada. Es más pequeña de lo que creías, y mejor."
+disc.cliff_view.name,Cliff Edge,El Borde del Acantilado
+disc.cliff_view.text,Wind so steady it holds your coat out like a wing. Sailbirds circle below you.,Un viento tan constante que te sostiene el abrigo como un ala. Las aves veleras giran debajo de ti.
+disc.bluff.name,The Quiet Bluff,El promontorio Silencioso
+disc.bluff.text,"Fog rolls in here like a slow tide, and the world past it simply does not exist.","Aquí la niebla entra como una marea lenta, y el mundo más allá simplemente no existe."
+disc.cove.name,Lantern Cove,Cala de la Linterna
+disc.cove.text,"At night the cove glitters: lanternfish, or stars that fell, or both.","De noche la cala brilla: peces linterna, o estrellas que cayeron, o las dos cosas."
+disc.bottle.name,Message in a Bottle,Mensaje en una Botella
+disc.bottle.text,"""To whoever finds this: the soup at the harbor is worth the trip."" Signed, nobody you know.",«Para quien encuentre esto: la sopa del puerto vale el viaje». Lo firma alguien que no conoces.
+disc.easel.name,Painter's Easel,Caballet de Pintor
+disc.easel.text,"An easel, a half-finished meadow, and no painter. The view matches the canvas exactly.","Un caballete, un prado a medio terminar, y ningún pintor. La vista encaja con el lienzo exactamente."
+disc.survey.name,Forgotten Survey,Levantamiento Olvidado
+disc.survey.text,"A surveyor's stake with a brass cap. Your handwriting, you realize, from a year you don't remember.","Un hito topográfico con caperuza de latón. Tu propia letra, te das cuenta, de un año que no recuerdas."
+disc.glow.name,Glowing Meadow,Prado Luminoso
+disc.glow.text,"The grass here holds daylight and gives it back slowly, an hour after sunset.","La hierba de aquí guarda la luz del día y la devuelve despacio, una hora después del atardecer."
+disc.bell.name,Harbor Bell,Campana del Puerto
+disc.bell.text,"Rung twice a day: once for boats leaving, once for boats coming home. You can ring it too.","Suena dos veces al día: una por los barcos que van, otra por los que vuelven. Tú también puedes tocarla."
+disc.gloves.name,Climber's Gloves,Guantes de Escalador
+disc.gloves.text,"Chalk-soft leather, sized exactly for you, which is a little strange. The cliffs look shorter now.","Cuero suave como tiza, ajustados a tu mano exacta, lo cual es un poco extraño. Los acantilados se ven más bajos ahora."
+disc.gloves.soft,Hold JUMP against a cliff to climb it.,Mantén SALTAR contra un acantilado para escalarlo.
+disc.cloak.name,The Kite Cloak,La Capa Cometa
+disc.cloak.text,"Light as a napkin, wide as a door, and clearly fond of wind. It pulls you toward the bluff.","Ligera como una servilleta, ancha como una puerta, y claramente amiga del viento. Te tira hacia el promontorio."
+disc.cloak.soft,Hold JUMP in the air to glide.,Mantén SALTAR en el aire para planear.
+disc.rabbit_ash.name,Ash the Rabbit,Ash la Coneja
+disc.rabbit_ash.text,"Grey as the path. Let you get all the way to one hop away, which for a rabbit is a hug.","Gris como el sendero. Te deja llegar hasta un saltito de distancia, que para una coneja equivale a un abrazo."
+disc.rabbit_moss.name,Moss the Rabbit,Moss la Coneja
+disc.rabbit_moss.text,Greenish. Suspiciously greenish. You decide not to investigate.,Verdosa. Sospechosamente verdosa. Decides no indagar.
+disc.rabbit_pip.name,Pip the Rabbit,Pip la Coneja
+disc.rabbit_pip.text,"A kit, small as a teacup, who follows you eleven steps before noticing and bolting.","Una cría pequeña como una taza, que te sigue once pasos antes de darse cuenta y salir despedida."
+disc.moor_tower.name,Greydown Round Tower,Torre Redonda del Páramo
+disc.moor_tower.text,Built round because round sheds the wind. The top fell in the old century and the heather has been growing up through the floor ever since.,"Redonda, porque lo redondo resbala del viento. La parte de arriba cayó en el siglo viejo, y desde entonces el brezo crece a través del suelo."
+disc.moor_circle.name,The Heather Circle,El Círculo del Brezo
+disc.moor_circle.text,"Seven stones, uneven as teeth. Stand in the middle at dusk and the pass looks like a doorway someone forgot to finish.","Siete piedras, desparejas como dientes. Al atardecer, de pie en el centro, el puerto parece una puerta que alguien olvidó terminar."
+disc.moor_bothy.name,The Shepherd's Bothy,El Refugio del Pastor
+disc.moor_bothy.text,"Four walls, one good corner, and a door that has never once kept the weather out. Somebody still leaves a dry cup inside.","Cuatro paredes, un buen rincón, y una puerta que nunca dejó fuera el clima. Alguien sigue dejando dentro una taza seca."
+disc.moor_peat.name,The Peat Fire,El Fuego de Turba
+disc.moor_peat.text,"A bank of burning peat that has not been let go out in nine years. It smells of honey and matches, and it is the warmest thing on the moor.","Un lecho de turba ardiente que llevan nueve años sin dejar apagar. Huele a miel y a fósforos, y es lo más cálido del páramo."
+disc.moor_lochan.name,Lochan Grey,Lochan Gris
+disc.moor_lochan.text,"Six steps deep and the colour of pewter. On a still day it holds the whole sky, and you have to step around the clouds to cross it.","Seis pasos de hondo y color de peltre. En un día en calma se guarda el cielo entero, y para cruzarlo hay que rodear las nubes."
+disc.moor_causeway.name,The Lantern Causeway,Calzada de las Linternas
+disc.moor_causeway.text,"Eighteen slabs through the pass, and a lantern post on either side. The lamplighter comes up twice a week. She says the moor deserves to know where the path is.","Dieciocho losas por el puerto, con un farol a cada lado. La farolera sube dos veces por semana. Dice que el páramo merece saber dónde está el sendero."
+disc.moor_rim.name,The Rim Path,Sendero del Borde
+disc.moor_rim.text,"The path runs along the top of the rim with the moor dropping away on one side and the sea on the other. Both of them, at once, which is unsettling and wonderful.","El sendero corre por lo alto del borde con el páramo cayendo a un lado y el mar al otro. Los dos a la vez, que inquieta y maravilla."
+disc.moor_pass_view.name,Pass Overlook,Mirador del Puerto
+disc.moor_pass_view.text,"The one gap in the rim. Watch the causeway from here and you can see every person who has ever come up, still walking.","El único hueco en el borde. Mira la calzada desde aquí y verás a todas las personas que alguna vez subieron, todavía caminando."
+disc.moor_windgap.name,The Wind Gap,La Brecha del Viento
+disc.moor_windgap.text,Wind comes through this notch and does not slow down again. Coat on the line at the bothy dries in an hour and wears out in a year.,El viento entra por esta raja y ya no afloja. El abrigo tendido junto al refugio se seca en una hora y se desgasta en un año.
+disc.moor_lowcloud.name,The Low Cloud Shelf,La repisa de Nubes Bajas
+disc.moor_lowcloud.text,"Cloud lands here at exactly shoulder height. You can stand above it and throw heather stems down into it, which everyone does, once.","La nube aterriza aquí exactamente a la altura del hombro. Puedes quedarte por encima y lanzarle tallos de brezo, cosa que todos hacen, una vez."
+disc.moor_peakestane.name,Peat Stane Top,Alto de la Turba
+disc.moor_peakestane.text,"The highest bit of the moor, and no kind of peak. From it you can see the lighthouse, the harbour flats, and your own hut smoke if the wind is right.","Lo más alto del páramo, y pico no es nada. Desde allí se ven el faro, los bajíos del puerto, y el humo de tu propia cabaña si el viento ayuda."
+disc.moor_bell.name,The Drowned Bell,La Campana Anegada
+disc.moor_bell.text,"A bell from the loch, propped on the bank. It still rings in a hard frost, once, and the shepherds count that as the moor clearing its throat.","Una campana del loch, apoyada en la orilla. Todavía suena en las heladas fuertes, una sola vez, y los pastores dicen que es el páramo despejándose la garganta."
+disc.moor_splitstone.name,The Split Stone,La Piedra Partida
+disc.moor_splitstone.text,"Split clean in two, the gap wide enough to put your arm in and not far enough to see the far side. Nobody agrees what split it, and nobody minds.","Partida limpia en dos; la brecha cabe un brazo dentro y no lo bastante para ver el otro lado. Nadie se pone de acuerdo en qué la partió, y a nadie le importa."
+disc.moor_hermit.name,The Hermit's Shelf,la repisa del Ermitaño
+disc.moor_hermit.text,"A ledge under an overhang, with a dry ledge for a bed and a wet one for dishes. Whoever lived here left the dishes stacked. That is the whole story.","Un saliente bajo un alero, con una repisa seca para dormir y otra mojada para los platos. Quien vivió aquí dejó los platos apilados. Esa es toda la historia."
+disc.moor_cartwheel.name,The Cart Wheel Bog,La Ciénaga de la Rueda
+disc.moor_cartwheel.text,"A wheel, hub and spokes, sinking politely. Every winter it shows a little more, every summer the peat takes it back.","Una rueda, cubo y radios, hundiéndose con educación. Cada invierno asoma un poco más, cada verano la turba se la devuelve."
+disc.moor_blueglass.name,The Blue Glass Hollow,La Hondonada del Cristal Azul
+disc.moor_blueglass.text,"Sea glass, worked into the turf by a hundred winters, so the hollow is veined with blue. Children come up for it. The moor keeps most of it.","Cristal de mar, trabajado por cien inviernos hasta quedar entre el césped, de modo que la hondonada está veteada de azul. Los niños suben por él. El páramo se queda con la mayor parte."
+disc.moor_hares.name,The Hare Hollow,la hondonada de las Liebres
+disc.moor_hares.text,A hollow full of hares that sit dead still and then go off like stones from a sling. Sit down and they forget you in four minutes.,Una hondonada llena de liebres que se quedan tiesas y luego salen disparadas como piedras de honda. Siéntate y te olvidan en cuatro minutos.
+disc.moor_herd.name,The Slow Herd,El Rebaño Lento
+disc.moor_herd.text,"Eleven moor sheep, all of them older than the bothy roof. They have decided the causeway is theirs and will not move, so you step over them.","Once ovejas del páramo, todas más viejas que el techo del refugio. Han decidido que la calzada es suya y no se mueven, así que las pasas por encima."
+disc.moor_grouse.name,The Grouse Burst,La Voladera de Urogallos
+disc.moor_grouse.text,"Walk the heather wrong and twenty birds go up at once, all wings and indignation. They are sorry in about a minute and cross your path again, loudly.","Pisa mal el brezo y veinte aves levantan el vuelo a la vez, puro ala e indignación. Se les pasa en un minuto y te cruzan el camino otra vez, ruidosamente."
+disc.moor_fox.name,Verrin's Ledge,El Saliente de Verrin
+disc.moor_fox.text,"The fox the lamplighter named, because it walks the rim with her and judges her step. It is always exactly one ledge ahead.","La zorra a la que la farolera puso nombre, porque anda con ella por el borde y le juzga el paso. Va siempre un saliente por delante."
+disc.hollow_mill.name,The Mill i' the Hollow,El Molino de la Hondonada
+disc.hollow_mill.text,"A wheel still on its axle with half its paddles gone, turning the race's water into nothing but noise. The sluice gate is oiled, which is the frightening part.","Una rueda aún en su eje, con la mitad de las palas perdidas, convirtiendo el agua de la carrera en puro ruido. La compuerta está engrasada, y eso es lo inquietante."
+disc.hollow_pool.name,Tarn Beck Pool,Estanque de Tarn Beck
+disc.hollow_pool.text,"The island's only fresh water: twenty-two metres of open it, brown at the edges, cold enough to hurt your shins. Everything on this flank comes here to drink at dusk.","La única agua dulce de la isla: veintidós metros despejados, marrón en las orillas, fría hasta dolerte en las espinillas. Todo lo que habita esta ladera viene a beber aquí al anochecer."
+disc.hollow_staithe.name,The Tilted Staithe,El Embarcadero Torcido
+disc.hollow_staithe.text,"Four posts and two planks, leaned over the water at an angle nobody intended. The boats went years ago; the angle stayed.","Cuatro postes y dos tablas, inclinados sobre el agua en un ángulo que nadie buscó. Los barcos se fueron hace años; el ángulo se quedó."
+disc.hollow_cave.name,Hermit's Cave,Cueva del Ermitaño
+disc.hollow_cave.text,A scoop in the bank with a flat stone before it and a drain scratched round the lip. Whoever lived here did not expect company but made room anyway.,"Una cavidad en la orilla con una losa plana delante y un canal raspado alrededor del borde. Quien vivió aquí no esperaba visitas, pero hizo sitio igualmente."
+disc.hollow_orchard.name,The Wren Orchard,El Huerto del Rascón
+disc.hollow_orchard.text,"Nine apple trees, all of them sour, all of them still cropped every September. Nobody in the hollow drinks the juice.","Nueve manzanos, todos agrios, todos seguidos cosechando cada septiembre. En la hondonada nadie bebe la sidra."
+disc.hollow_owl.name,The Owl Oak,El Roble del Búho
+disc.hollow_owl.text,A split trunk with a boarded box nailed into the split and a smell under the bark. Look at it too long and something above you objects.,Un tronco hendido con una caja entablada clavada en la grieta y un olor bajo la corteza. Míralo demasiado rato y algo arriba de ti protesta.
+disc.hollow_pins.name,Nine Pins,Nueve Pináculos
+disc.hollow_pins.text,"Nine stones in a ring that is not quite a ring. The gap in the circuit is a cart track, and the cart track is older than the road.","Nueve piedras en un círculo que no acaba de serlo. El hueco en el circuito es un camino de carros, y el camino de carros es más viejo que la carretera."
+disc.hollow_forge.name,The Cold Forge,La Forja Fría
+disc.hollow_forge.text,"A chimney, an anvil, and a heap of iron slag that has rusted into one grey cake. The last horse-shoe it struck is still on a wall in the harbour.","Una chimenea, un yunque, y un montón de escoria que se oxidó hasta volverse una sola masa gris. La última herradura que forjó sigue colgada en una pared del puerto."
+disc.hollow_dye.name,The Dye Pits,Los Pozos de Tinte
+disc.hollow_dye.text,"Four stone troughs, still faintly blue in the seams where the rain cannot reach. There is a reason the woad grew on this side and not that.","Cuatro pilones de piedra, todavía apenas azules en las junturas donde no llega la lluvia. Hay una razón por la que el pastel crecía en esta ladera y no en aquella."
+disc.hollow_well.name,The Well Head,El Manantial
+disc.hollow_well.text,"A stone lip, an iron ring, and a tin cup on a string. The string is new. The cup has never been taken.","Un brocal de piedra, un aro de hierro y un vaso de hojalata atado a un cordel. El cordel es nuevo. El vaso nunca se lo han llevado."
+disc.hollow_bridge.name,The Log Bridge,El Puente de Tronco
+disc.hollow_bridge.text,"One tree over the burn, half a foot above the water and about as wide as a shoulder. Everything crosses it. Nothing crosses it carrying anything.","Un árbol sobre el arroyo, medio pie sobre el agua y casi lo ancho de un hombro. Todo lo que cruza, lo cruza. Nada lo cruza cargando algo."
+disc.hollow_cross.name,The Blind Cross,La Cruz Ciega
+disc.hollow_cross.text,A carved cross with its face worn to a smooth grey nothing. Someone still kneels here: the grass in front of it is worn flat and bare.,Una cruz tallada con la cara borrada hasta volverse gris nada. Alguien sigue arrodillándose aquí: la hierba frente a ella está desgastada y pelada.
+disc.hollow_kiln.name,The Runk Kiln,El Horno de Patatas
+disc.hollow_kiln.text,"A grass dome with a hole in its side and a scattering of blackened potatoes at the bottom. Somebody's crop, somebody's fire, nobody says whose.","Una cúpula de hierba con un agujero al lado y un reguero de patatas quemadas en el fondo. La cosecha de alguien, el fuego de alguien, nadie dice de quién."
+disc.hollow_shelter.name,The Three-Wall Shelter,El Refugio de Tres Paredes
+disc.hollow_shelter.text,Three good walls and a fourth made of weather. Built by somebody who knew exactly which way the weather comes from.,Tres paredes buenas y una cuarta hecha de clima. La construyó alguien que sabía exactamente por dónde viene el clima.
+disc.hollow_hurdles.name,The Birch Hurdles,Las Vallas de Abedul
+disc.hollow_hurdles.text,"A stack of woven hurdles cut this spring and laid this spring, waiting for a flock that grazes somewhere else now.","Una pila de vallas tejidas cortada esta primavera y colocada esta primavera, esperando un rebaño que ahora pastorea en otra parte."
+disc.hollow_bell.name,The Bell Clog,El Zueco de Campana
+disc.hollow_bell.text,"A cow bell with its clapper gone, hung on a post where the wind can practise on it. It makes a sound like a door in an empty house.","Un cencerro de vaca sin badajo, colgado en un poste para que el viento practique con él. Hace un sonido como de puerta en una casa vacía."
+disc.hollow_weir.name,The Eel Weir,La Trampa de Anguilas
+disc.hollow_weir.text,Wattle woven in a V across the outflow. Nobody admits to having set it. There are always eels in it.,Mimbre tejido en V a través del desagüe. Nadie admite haberla puesto. Siempre hay anguilas dentro.
+disc.hollow_sedge.name,The Sedge Flat,La Llanura de Juncias
+disc.hollow_sedge.text,"The ground goes flat and wet and the grass stands taller than your head, and the whole hollow disappears behind you like a door.","El suelo se vuelve llano y mojado y la hierba se planta más alta que tu cabeza, y toda la hondonada desaparece detrás de ti como una puerta."
+disc.hollow_hanger.name,View frae the Hanger,Mirada desde la Ladera
+disc.hollow_hanger.text,"The woodland runs down the steep side and stops dead at a line, and below the line you can see the whole south of the island, and the sea past it.","El bosque baja por la ladera empinada y se corta en seco en una línea, y bajo la línea se ve el sur entero de la isla, y el mar más allá."
+disc.hollow_otter.name,The Otter Raak,La Deslizada de la Nutria
+disc.hollow_otter.text,"A slide of slick mud down the bank into the pool, and prints at the bottom with the toes showing. Made last night. Made more than once.","Un tobogán de lodo liso por la orilla hasta el estanque, y huellas abajo, con los dedos marcados. Hechas anoche. Hechas más de una vez."
+disc.hollow_herbag.name,The Herbag Rug,La Almohada de Turba
+disc.hollow_herbag.text,"A turf raft you can stand on if you stand careful, cut through with channels of black water. It gives under your feet like a living thing breathing.","Una balsa de césped donde puedes pararte si te paras con cuidado, surcada por canales de agua negra. Cede bajo tus pies como un ser vivo que respira."
+disc.lake_drinking_flats.name,The Drinking Flats,Los Bajíos de la Sed
+disc.lake_drinking_flats.text,"At dusk the whole flat goes from sand to a clutter of small mouths; the thin ones are herons, the thick ones deer. Stand long enough and the waterline comes.","Al anochecer el bajío entero pasa de arena a un revuelo de boquitas; las finas son garzas, las gruesas ciervos. Quédate el rato suficiente y la línea de agua llega."
+disc.lake_wet_stair.name,The Wet Stair,La Escalera Mojada
+disc.lake_wet_stair.text,"Seven steps from the bank to the water, each one worn thin at the middle. The seventh is always wet, which the stairs take for an insult and stand on anyway.","Siete peldaños de la orilla al agua, cada uno desgastado fino en el centro. El séptimo está siempre mojado, cosa que la escalera toma por un insulto y aguanta igualmente."
+disc.lake_boathouse.name,The Boathouse,El Astillero
+disc.lake_boathouse.text,"Open-roofed, with one boat still in the water and the oars crossed inside the way that means somebody was coming back. The water has been taking it in to the middle of the seat all season without a word about bailing.","Sin techo, con un bote aún en el agua y los remos cruzados adentro, en la forma que significa que alguien volvía. El agua lo ha ido tragando hasta la mitad del banco todo el verano, sin decir nada de achicarlo."
+disc.lake_ferry.name,The Marsh Ferry,La Balsa del Pantano
+disc.lake_ferry.text,"A sculler leaning on its leaning pole, its rope run to the bank and ending in one clean cut. It crosses three times a day, right on the hour, without anybody aboard.","Un bote de remos apoyado en su pértiga, la soga atada a la orilla y terminada en un corte limpio. Cruza tres veces al día, en punto, sin nadie a bordo."
+disc.lake_stilt_walk.name,The Stilt Walk,El Paseo sobre Pilotes
+disc.lake_stilt_walk.text,"Planks laid high enough to look down on wiggles, and the piles worn smooth in two lines, one for feet and one for knees. Cross slow, and the third plank sings before it will take you.","Tablas puestas tan altas que se puede mirar a las musarañas desde arriba, y los pilotes gastados lisos en dos líneas: una para los pies y otra para las rodillas. Cruza despacio, y la tercera tabla canta antes de dejarte pasar."
+disc.lake_headland_ledge.name,The Headland Ledge,El Saliente de la Punta
+disc.lake_headland_ledge.text,"A knoll at the far end of the lake that ends in a small cliff, and a ledge at the top as level as a tabletop. From it the whole lake lies out a flat coin in your hand, and the lighthouse looks leaned over by a few degrees.","Un cerro al fondo del lago que acaba en un acantilado chico, y arriba una repisa tan plana como un tablero. Desde ella el lago entero se abre como una moneda plana en tu mano, y el faro parece ladeado unos grados."
+disc.lake_drowned_crown.name,The Drowned Crown,La Copa Anegada
+disc.lake_drowned_crown.text,"The drowned oak is dead to the waterline and the top is still living, and the top climbs clean with little hold. The marsh and the lake and the lighthouse: the world with the middle removed.","El roble anegado está muerto hasta la línea de agua y la copa sigue viva, y la copa sube limpia, con poco agarre. El pantano, el lago y el faro: el mundo sin su medio."
+disc.lake_reed_channel.name,The Reed Channel,El Canal de Juncos
+disc.lake_reed_channel.text,"The lane between the two reedbeds pinches to two arm-spans wide and keeps it for a long way. Above your head the whole lake is open, and the sound of it is different, like it is leaning in to listen.","El carril entre los dos juncales se aprieta a dos brazadas y se mantiene así un buen trecho. Sobre tu cabeza el lago está del todo abierto, y suena distinto, como si se inclinara a escuchar."
+disc.lake_shallow_shelf.name,The Shallow Shelf,La Plataforma Clara
+disc.lake_shallow_shelf.text,Past the middle the bottom comes up to a shelf of white gravel and the sun reaches the whole way to it. The fish stand on the shelf in a neat row and will watch you leave before they move.,"Pasado el centro, el fondo sube hasta una plataforma de grava blanca y el sol la alcanza toda. Los peces se plantan en la plataforma en fila prolija y te miran irse antes de moverse."
+disc.lake_deep_hole.name,The Deep Hole,El Pozo Hondo
+disc.lake_deep_hole.text,"One patch of water in the middle of the lake that simply takes the sky in, and the cold of it comes up your legs as you swim over. Something large goes through there once a day and is, it turns out, twice.","Un parche de agua en medio del lago que sencillamente se traga el cielo, y su frío te sube por las piernas mientras nadas encima. Algo grande pasa por ahí una vez al día y, a resultas, dos."
+disc.lake_drowned_cow.name,Drowned Cow,La Vaca Anegada
+disc.lake_drowned_cow.text,"The drowned cow is straight up the lake, and the water over her is so clear the sun goes straight through. The fish have adopted her ribs, and the ducks remain unconvinced.","La vaca anegada está aguas arriba, y el agua sobre ella es tan clara que el sol la atraviesa de lleno. Los peces han adoptado sus costillas, y los patos siguen sin convencerse."
+disc.lake_loaf.name,The Loaf,La Hogaza
+disc.lake_loaf.text,"A loaf at the waterline of the shore, half bread and half lake. The ducks have considered it at length and the loaf is still going.","Una hogaza en la orilla del lago, medio pan medio agua. Los patos la han considerado largo rato, y la hogaza sigue ahí."
+disc.lake_mending_net.name,The Mending Net,La Red Remendada
+disc.lake_mending_net.text,"A net in the water with a braided brim, the mends knotted small as a dog's eye, one per day. The mender's horse left next to it, still warm, which the reeds seem to think is the whole of the story.","Una red en el agua con un borde trenzado, los remiendos anudados chicos como un ojo de perro, uno por día. Al lado quedó el caballo de quien la remienda, todavía tibio, cosa que los juncos parecen tomar por toda la historia."
+disc.lake_underwater_table.name,The Underwater Desk,El Escritorio Sumergido
+disc.lake_underwater_table.text,"Three flat stones in the shallows worn like a person sat on them every day. One has an inkwell on it, and another a blackened map of this very island, slightly wrong at the shore.","Tres losas planas en la orilla, gastadas como si alguien se sentara en ellas cada día. Una tiene un tintero, y otra un mapa ennegrecido de esta misma isla, ligeramente errado en la costa."
+disc.lake_lantern.name,The Lake Lantern,La Linterna del Lago
+disc.lake_lantern.text,"A post set up in the water with a lamp over the top of it, lit at dusk and burning the same colour every night. Nobody comes to trim it, which is the whole point, the lake is quiet because it is being watched.","Un poste clavado en el agua con una lámpara arriba, encendida al anochecer, del mismo color cada noche. Nadie va a recortarle la mecha, y ahí está la gracia: el lago está tranquilo porque lo están vigilando."
+disc.lake_sunken_garden.name,The Sunken Garden,El Jardín Sumergido
+disc.lake_sunken_garden.text,"A row of flower pots sunk in the shallows, properly planted, actually growing, where the light still manages to reach. In spring the pots bloom underwater and the fish treat it exactly as it is.","Una hilera de macetas hundidas en la orilla, bien plantadas, creciendo de verdad, allí donde la luz todavía se las arregla para llegar. En primavera las macetas florecen bajo el agua y los peces lo tratan exactamente como lo que es."
+disc.lake_blue_sweater.name,The Blue Sweater,El Cárdula Azul
+disc.lake_blue_sweater.text,The drying rack leans over the water with a single blue sweater on it and a drying mark on the hook still. Whoever left it has gone somewhere that counts as reason.,"El tendedero se asoma al agua con un solo cárdula azul colgado, y la marca de secado aún en la percha. Quien lo dejó se fue a algún lugar que cuenta como razón."
+disc.lake_lily_field.name,The Waterlily Field,El Prado de Nenúfares
+disc.lake_lily_field.text,"The lilies at the lake's rim, which all go under at dusk as one. Out at night the whole field is a set of shut mouths, and the irised seams are the only red for a mile.","Los nenúfares del borde del lago, que al anochecer se hunden todos a la vez de golpe. Estando fuera de noche, el prado entero es un puñado de bocas cerradas, y las costuras irisadas son lo único rojo en una milla."
+disc.lake_heron_reeds.name,The Heron Reeds,Los Juncos de la Garza
+disc.lake_heron_reeds.text,"Some of the reeds lean a few degrees east; those are the ones the heron has slept in, and the others stand straight. Read them in September and the lean has moved by spring.","Algunos juncos se inclinan unos grados al este; esos son aquellos en los que la garza ha dormido, y los demás se yerguen. Léelos en septiembre, y para la primavera la inclinación se habrá movido."
+disc.lake_water_cushion.name,The Water Cushion,El Cojín de Agua
+disc.lake_water_cushion.text,"A mat of round leaves thick enough to take your weight if you step in the middle and no further. The ducklings are trained on it, and you will be too, once.","Una estera de hojas redondas bastante espesa para aguantarte si pisas en el medio y no más allá. Los patitos ya están entrenados en él, y tú también lo estarás, una vez."
+disc.lake_patient_heron.name,The Patient Heron,La Garza Paciente
+disc.lake_patient_heron.text,"A grey heron in the shallows that has not moved since before you woke. The fish under its tail are lying down, and you see it off with a bow, which is not a rule but a custom.","Una garza gris en la orilla que no se ha movido desde antes de que despertaras. Los peces bajo su cola están echados, y te despides con una reverencia, que no es una norma sino una costumbre."
+disc.lake_boathouse_pike.name,The Boathouse Pike,El Lucio del Astillero
+disc.lake_boathouse_pike.text,"The large pike sits in the post-shadow under the boathouse and has never once come to the shore. It watches the boats come in, and that appears to be its whole job, and it is very good at it.","El lucio grande vive en la sombra del poste bajo el astillero y nunca una sola vez se ha arrimado a la orilla. Mira entrar los botes, y eso parece ser todo su trabajo, y lo hace muy bien."
+disc.lake_locksmith.name,The Locksmith,El Cerrajero
+disc.lake_locksmith.text,"The beaver dammed the little burn that runs in about four metres short of the lake, and the overflow now runs onto the reedbed as a long slow porch. It has been seen standing on its own dam looking back at the water like a person checking its work.","El castor ha embalsado el arroyo que entra, unos cuatro metros antes del lago, y el desborde ahora cae sobre el juncal como un largo porche lento. Se lo ha visto plantado sobre su propio dique mirando el agua de vuelta, como quien comprueba su trabajo."
+disc.lake_fireflies.name,The Firefly Shoal,El Cardumen de Lucirnagas
+disc.lake_fireflies.text,"The fireflies come up out of the reeds in thin columns and sit on the surface of the water, and when one drops another takes its place. Stand low enough and you cannot tell which are in the sky and which are in the lake.","Las lucirnagas suben de los juncos en columnas finas y se posan en la superficie del agua, y cuando una cae otra toma su lugar. Si te agachas lo bastante, no se sabe cuáles están en el cielo y cuáles en el lago."
+disc.lake_night_choir.name,The Night Choir,El Coro Nocturno
+disc.lake_night_choir.text,"A line of frogs along the long shore that start together, all one note, which is the part that gets you. Stand still in the water for a minute and they stop, and you both admit it.","Una hilera de ranas a lo largo de la orilla larga que arranca junta, en una sola nota, y esa es la parte que te atrapa. Quédate quieta en el agua un minuto y dejan de cantar, y las dos partes lo admiten."
+disc.peak_tide_mouth.name,The Tide Mouth,La Boca de Marea
+disc.peak_tide_mouth.text,"The mouth of the sea caves, a black waterline just above the tideline, and inside the steps are cut, not worn. With the lantern you can read the tread edges and count them, and the count says they are not enough to stop you coming back.","La boca de las cuevas marinas, una línea de agua negra justo sobre la línea de marea, y adentro los peldaños están tallados, no gastados. Con la linterna se leen los cantos de cada escalón y se los cuenta, y la cuenta dice que no alcanzan para que no vuelvas."
+disc.peak_undercut_gallery.name,The Undercut Gallery,La Galería Socavada
+disc.peak_undercut_gallery.text,"A long low gallery under the sea caves, the floor held by a line of steps the water has polished. Walk with your eyes on the wall and it holds; when the water moves above, the roof makes a sound that is almost polite.","Una galería larga y baja bajo las cuevas marinas, con el suelo sujeto por una hilera de peldaños que el agua ha pulido. Camina con los ojos en la pared y se mantiene; cuando el agua se muebe arriba, el techo hace un ruido casi educado."
+disc.peak_low_passage.name,The Low Passage,El Pasaje Bajo
+disc.peak_low_passage.text,"A passage so low you cross it on hands and knees, the floor warm from the sea far below. Halfway in, the wall gains a row of small exact notches cut to be steps, and they are either a cat's size or a child's, and both of those are the same thing.","Un pasaje tan bajo que lo cruzas a cuatro patas, con el suelo tibio por el mar muy abajo. A la mitad, la pared gana una hilera de muescas pequeñas y exactas talladas como escalones, y son de un gato o de un niño, y esas dos cosas son la misma."
+disc.peak_painted_vault.name,The Painted Vault,La Bóveda Pintada
+disc.peak_painted_vault.text,"A high chamber whose ceiling is painted: the island, the sea, and a grin of sky lit green with a lamp light no one has touched since the paint went on. The painter was lying on their back that long, and the arm of the island is a little wrong, and no one has corrected it.","Una cámara alta con el techo pintado: la isla, el mar, y una mueca de cielo verde de lámpara que nadie ha tocado desde que se secó la pintura. El pintor estuvo boca arriba todo ese rato, y el brazo de la isla está un poco torcido, y nadie lo ha corregido."
+disc.peak_ledger_wall.name,The Ledger Wall,La Pared de Cuentas
+disc.peak_ledger_wall.text,"Small wooden ledges nailed up the cave wall, one for each winter, and each one holds a leaf and a tally scratched in chalk. Every leaf says calm sky, and the hand gets surer, and surer, and surer.","Baldecillas de madera clavadas en la pared de la cueva, una por invierno, y cada una guarda una hoja y un tally rascado en tiza. Cada hoja dice cielo en calma, y la mano se vuelve más firme, y más firme, y más firme."
+disc.peak_still_water.name,The Still Water,La Aguas Quietas
+disc.peak_still_water.text,"The sea comes in here and stops at a lip, and it sits so still you could read your name out of it. Under the lantern it holds the sky, your lamp and your face all at once, and you stay a little longer than you meant to.","El mar entra aquí y se detiene en un brocal, y queda tan quieto que se podría leer tu nombre en él. Bajo la linterna guarda el cielo, tu lámpara y tu cara a la vez, y te quedas un poco más de lo que pensabas."
+disc.peak_nail_line.name,The Nail Line,La Línea de Clavos
+disc.peak_nail_line.text,"A run of iron pegs set into the cave wall, spaced like a drum and drawn tighter where the rock narrows. The last one is new-iron, and it points the way out, which is the kindest thing in the mountain.","Una hilera de clavijas de hierro metidas en la pared de la cueva, espaciadas como tambores y más juntas donde la roca se estrecha. La última es de hierro nuevo, y señala la salida, que es lo más amable de la montaña."
+disc.peak_gallery_bats.name,The Gallery Bats,Los Murciélagos de la Galería
+disc.peak_gallery_bats.text,"They roost in the top gallery, hung in tight rows like a room of small and very polite elders. One of them has a white stripe down his back and he leads the lot now and then, like a head borrower who got in early.","Duermen en la galería alta, colgados en filas apretadas como un cuarto de ancianos pequeños y muy educados. Uno lleva una raya blanca en el lomo, y de vez en cuando guía al grupo entero, como un cabecilla que llegó antes que nadie."
+disc.peak_sunday_seal.name,The Sunday Seal,La Foca del Domingo
+disc.peak_sunday_seal.text,"He came in with the sea one Sunday and never went out with it again. He shows up at the cave mouth on the high water and, when you pass with the lantern, he turns his face toward the light and asks for nothing.","Entró con el mar un domingo y nunca más salió con él. Se planta en la boca de la cueva en la marea alta, y cuando pasas con la linterna, vuelve la cara a la luz y no pide nada."
+disc.peak_summit_path.name,The Summit Path,El Sendero de la Cima
+disc.peak_summit_path.text,"A stone stair cut into the north face, closed for a long time by a bar of rock that fitted its socket like a hand in a glove. The bar is out now, and the steps are worn by a great many more feet than any atlas accounts for.","Una escalera de piedra tallada en la cara norte, cerrada mucho tiempo por un barrote de roca que encajaba en su hueco como una mano en un guante. El barrote ya está fuera, y los peldaños los han gastado muchos más pies de los que cualquier atlas alcanza a contar."
+disc.peak_observatory.name,The Old Observatory,El Viejo Observatorio
+disc.peak_observatory.text,"The dome is open to the sky, the lens is clean, and the eye has been aimed at one exact patch of that sky for as long as anyone kept the place lit. There is a chair, and the seat is worn shiny at the one spot that looks out over the widest of the island's sky.","La cúpula está abierta al cielo, la lente limpia, y el ocular apuntado a un punto exacto de ese cielo desde que alguien mantuvo el lugar encendido. Hay una silla, y el asiento está gastado hasta brillar justo en el punto que mira al pedazo de cielo más ancho de la isla."
+disc.peak_razor_edge.name,The Razor Edge,El Filo de Cuchillo
+disc.peak_razor_edge.text,"A ridge of rock a hand's width over, with the cloud shelf on both sides, deep enough to hear but not to see. The wind over it holds steady as a wall, and the crossing feels less like walking than being agreed with.","Una cresta de roca de un palmo de ancha, con la repisa de nubes a ambos lados, honda como para oírla pero no verla. El viento por encima se mantiene firme como un muro, y cruzarla se parece menos a caminar que a que el filo te lo conceda."
+disc.peak_kettle_ledge.name,The Kettle Ledge,La Repisa de la Haya
+disc.peak_kettle_ledge.text,"A ledge cut in three steps above the sea caves, wide enough for a lean and a kettle. The tide takes no notice of it at all, it is a green wall face-down all day and a good place to think, and the birds up on the spine judge your footwork from above.","Una repisa tallada en tres escalones sobre las cuevas marinas, amplia para un refugio y una haya. La marea no la toma en cuenta en absoluto, pasa el día de boca abajo en pared verde y es un buen sitio para pensar, y las aves de la cresta juzgan tus pasos desde arriba."
+disc.peak_bolt_step.name,The Bolt Step,El Peldaño de Pernos
+disc.peak_bolt_step.text,"Grips cut square into the rock, thumb-exact, one after another up as far as the eye can read, laid by a steady hand. The last one, just below the smooth ledge where they stop, is worn flat, and it is not your size.","Asideros tallados a escuadra en la roca, justos para el pulgar, uno tras otro hasta donde la vista alcanza a leerlos, puestos por una mano firme. El último, justo bajo la repisa lisa donde se acaban, está gastado plano, y no es de tu tamaño."
+disc.peak_small_grip.name,The Small Grip,El Asidero Pequeño
+disc.peak_small_grip.text,"Grips in the rock a child's hand apart, leading up to a tuft of the wind grass. The last one is worn shiny, the way a key wears a lock, and that is someone's whole story and a good one.","Asideros en la roca a lo ancho de una mano de niño, que suben hasta un mechón de la hierba del viento. El último está gastado de brillo, como una llave gasta la cerradura, y esa es la historia entera de alguien, y una buena."
+disc.peak_cloud_box.name,The Cloud Box,La Caja de las Nubes
+disc.peak_cloud_box.text,"A cedar box on a cairn at the top of the ridge, still dry, holding a log book in a case of oiled hide. The ink smudged long ago but the dates are exact, and every entry is two words: clear, seen.","Una caja de cedro sobre un túmulo en lo alto de la cresta, todavía seca, con un libro de registro forrado en cuero engrasado. La tinta se borró hace mucho pero las fechas son exactas, y cada entrada son dos palabras: claro, visto."
+disc.peak_kite_line.name,The Kite Line,La Línea del Cometa
+disc.peak_kite_line.text,"A shelf where the wind fills, aimed straight at the ridge, with a chalked takeoff point worn to a groove by takeoffs. Stand on the mark and step off, and the line asks nothing of you but the landing: the other end of it is exactly the north bench.","Una repisa donde el viento se llena, apuntada derechito a la cresta, con un punto de despegue tizado y gastado hasta surco por tanto despegue. Párate en la marca y da el paso: la línea no te pide nada salvo el aterrizaje, y su otro extremo es exactamente el banco norte."
+disc.peak_cloud_gate.name,The Cloud Gate,La Puerta de las Nubes
+disc.peak_cloud_gate.text,"The last steep gap on the way to the top, where the cloud fills the gap whole and the out is a two-foot window of blue. A glider finds the drift through it; walkers go around the long way and say nothing about it, which is the right thing to do.","La última hendedura empinada camino a la cima, donde la nube la rellena entera y la salida es una ventanita azul de dos pies. Un planeador encuentra la corriente por ahí; los caminantes dan la vuelta larga y no dicen nada, que es lo correcto."
+disc.peak_windside_thrush.name,The Wind-Side Thrush,El Zorzal del Otro Lado del Viento
+disc.peak_windside_thrush.text,"A thin cliff bird that sings on the far side of the wind, so the sound reaches you from the last place you heard it. You turn once and it is gone, and the note you last caught is still getting out.","Un pájaro de risco, fino, que canta al lado opuesto del viento, de modo que el sonido te llega desde el último sitio donde lo oíste. Te giras una vez y ya no está, y la nota que atrapaste al último todavía está saliendo."
+disc.peak_wind_grass.name,The Wind Grass,La Hierba del Viento
+disc.peak_wind_grass.text,"Blades so thin that the wind goes through them and leans them, all one way, all year. There is one day in August when the lot stands straight, and nobody on the island has agreed why, or minds.","Hojas tan finas que el viento las atraviesa y las inclina, todas a un lado, todo el año. Hay un día de agosto en que se yerguen todas, y nadie en la isla se ha puesto de acuerdo en por qué, ni le importa."
+disc.peak_clock_lichen.name,The Clock Lichen,El Liquen Reloj
+disc.peak_clock_lichen.text,"A grey-green lichen that grows in slow rings, one ring to two years, keeping time like an honest dial. The newest ring is still wet, and the rest of the cliff is older than the library of it.","Un liquen gris verdoso que crece en anillos lentos, un anillo cada dos años, marcando la hora como un reloj honrado. El anillo más nuevo está aún húmedo, y el resto del acantilado es más viejo que toda su biblioteca."
+disc.peak_cold_chimney.name,The Cold Chimney,La Chimenea Fría
+disc.peak_cold_chimney.text,"A chimney of three stones on the west shoulder, soot-black inside, never high enough to do anything. Someone, right up here, put the last fire out in the winter and left it to the west wind, and the stones still hold their shape.","Una chimenea de tres piedras en el hombro oeste, negra de hollín adentro, nunca bastante alta para nada. Alguien, justo aquí arriba, apagó la última lumbre en invierno y se la dejó al viento oeste, y las piedras siguen guardando su forma."
+disc.peak_north_bench.name,The North Bench,El Banco Norte
+disc.peak_north_bench.text,"A bench cut into the north slope facing the widest patch of sky anywhere on the island. The seat is worn flat in one exact place and a little deeper in the middle, and whoever sat here was not waiting for anything with a name.","Un banco tallado en la ladera norte, frente al pedazo de cielo más ancho de toda la isla. El asiento está plano en un lugar exacto y un poco más hondo en el centro, y quien se sentaba aquí no esperaba nada que tuviera nombre."
+disc.peak_sky_loop.name,The Sky Loop,El Ojo del Cielo
+disc.peak_sky_loop.text,"Wind has worn a clean loop through the cliff rocks, and through the loop the north sky comes out in a small square. There is one evening a year when you can stand so only the sky shows in it, and everything else is out of the frame, for once.","El viento ha horadado un ojo limpio en la roca del acantilado, y por el ojo el cielo norte sale en un cuadrito. Hay una tarde al año en que te puedes colocar de modo que solo el cielo se vea en él, y todo lo demás quede fuera del marco, por una vez."
+disc.peak_night_slate.name,The Night Slate,La Losa Nocturna
+disc.peak_night_slate.text,"A slate slab propped just south of the stair, in the full sun, notched in four long columns. You count them before you ask what they are: each one a night when the sky ran green, and someone up here said so.","Una losa apoyada justo al sur de la escalera, a pleno sol, con cuentas rascadas en cuatro columnas largas. Las cuentas salen antes de preguntar qué son: cada una es una noche en que el cielo corrió verde, y alguien aquí arriba lo dijo."
+disc.post_moor.name,Third Survey Post,Tercer Hito Topográfico
+disc.post_moor.text,"A stone post with a brass cap, set knee-deep in heather. Someone stood here with a theodolite and a great deal of patience, and then stood somewhere else.","Un poste de piedra con caperuza de latón, hundido hasta la rodilla en el brezo. Alguien se plantó aquí con un teodolito y muchísima paciencia, y luego se plantó en otra parte."
+disc.post_hollow.name,Fourth Survey Post,Cuarto Hito Topográfico
+disc.post_hollow.text,"The post that fixes the tarn's height. The brass has gone green, but the number cut into it is still the honest one.","El poste que fija la altura del tarn. El latón se ha puesto verde, pero el número tallado sigue siendo el honesto."
+disc.post_lake.name,Fifth Survey Post,Quinto Hito Topográfico
+disc.post_lake.text,Driven into the marsh at the lake's edge so the water level could be argued about properly. It has won every argument since.,Clavado en el pantano del borde del lago para que el nivel del agua pudiera discutirse como corresponde. Ha ganado todas las discusiones desde entonces.
+disc.post_peak.name,First Survey Post,Primer Hito Topográfico
+disc.post_peak.text,"The zero the whole island was measured from, on a shelf of rock with a sighting notch. Look through it and the harbour fits exactly, which is either engineering or stubbornness.","El cero desde el que se midió la isla entera, en una repisa de roca con una abertura de puntería. Mirando por ella, el puerto encaja exactamente, lo cual es ingeniería o terquedad."
+disc.peak_old_glass.name,The Spare Lens,La Lente de Repuesto
+disc.peak_old_glass.text,A crate of packing straw and one disc of glass the size of a dinner plate. Held up to the lamp it throws the cave wall into the far corner of the room.,"Un cajón de paja de embalaje y un disco de cristal del tamaño de un plato de comer. Alzado contra la lámpara, manda la pared de la cueva al rincón más lejano de la sala."
+disc.peak_swift_ledge.name,The Keeper's Ledge,La Repisa del Faro
+disc.peak_swift_ledge.text,"A ledge with a rope groove worn into its lip and a roof below it, three seconds away. The keepers had a fast way down and no interest in explaining it to visitors.",Una repisa con un surco de soga gastado en su canto y un techo tres segundos más abajo. Los fareros tenían una bajada rápida y ningún interés en explicársela a las visitas.
+disc.lake_spring_holes.name,The Boils,Los Hirvientes
+disc.lake_spring_holes.text,"Three places where the lake boils up cold and clear: fresh water pushing out through the lake bed. On a flat calm the ripples never stop, and the ducks hold station over them.","Tres sitios donde el lago hierve frío y claro: agua dulce que empuja desde el lecho. En calma absoluta los rizos no paran nunca, y los patos se estacionan encima."
+disc.lake_drowned_fence.name,The Drowned Fence,La Cerca Anegada
+disc.lake_drowned_fence.text,"Stubs in a straight line under the water, five of them, with a bar still lashed to the third. Someone fenced a field that is now the middle of a lake, and the fence is holding.","Restos en línea recta bajo el agua, cinco, con un listón aún atado al tercero. Alguien cercó un campo que hoy es el medio de un lago, y la cerca sigue aguantando."
+disc.stamina_1.name,The Keeper's Brine Flask,El Frasco de Salmuera del Farero
+disc.stamina_1.text,Sealed with wax and still half full. It tastes of salt and heather and does exactly what the label promises: the next climb feels shorter than the last.,"Sellado con cera y aún medio lleno. Sabe a sal y a brezo, y hace exactamente lo que promete la etiqueta: la siguiente subida se siente más corta que la anterior."
+disc.stamina_2.name,Heather Flask,Frasco de Brezo
+disc.stamina_2.text,"Buried in a peat pot at the pass, where someone knew a tired walker would come through. The cork is soft and the contents are strong.","Enterrado en una vasija de turba en el puerto, donde alguien sabía que pasaría un caminante cansado. El corcho está blando y el contenido es fuerte."
+disc.stamina_3.name,The Miller's Tin,La lata del Molinero
+disc.stamina_3.text,"A miller's working tin, tucked in the mill's sluice where the damp cannot follow. There is a thumbprint in the lid that has been polished for decades.","Una lata de trabajo de molinero, metida en la compuerta del molino donde la humedad no la alcanza. Tiene una huella de pulgar en la tapa, pulida durante décadas."
+disc.stamina_4.name,Reed-Cutter's Bottle,La Botella del Segador de Juncos
+disc.stamina_4.text,Left on the stilt walk where the cutting gets hard. Reed-cutters drink it weak and walk further than anyone on the island.,"Dejada en el paseo sobre pilotes, donde el corte se pone duro. Los segadores de juncos la beben floja y caminan más lejos que nadie en la isla."
+disc.stamina_5.name,"Second Wind, Bottled","Segundo Aire, Embotellado"
+disc.stamina_5.text,"A pharmacy bottle with a hand-written label and no apology. It is disgusting, and it works, and the person who made it clearly did not need to sell it.","Un frasco de farmacia con etiqueta a mano y sin una disculpa. Es asqueroso, y funciona, y quien lo hizo claramente no necesitaba venderlo."
+disc.stamina_6.name,The Glassblower's Mistake,El Error del Soplador de Vidrio
+disc.stamina_6.text,"A bottle that came out crooked and was kept anyway. The knot in the glass sits exactly under your palm when you hold it, which is why it was kept.","Una botella que salió chueca y aun así la guardaron. El nudo en el vidrio queda exactamente bajo tu palma al tomarla, y por eso la guardaron."
+region.isle.name,Drift Isle,Drift Isle
+region.isle.blurb,"Lighthouse, harbour, and the peak that watches both.","Faro, puerto y el pico que los vigila a los dos."
+region.moor.name,Greydown Moor,Páramo de Greydown
+region.moor.blurb,"Heather upland behind a single pass. Colder, quieter, older.","Tierras altas de brezo tras un solo puerto de montaña. Más frío, más silencio, más antigüedad."
+region.hollow.name,Wren Hollow,Hondonada del Rascón
+region.hollow.blurb,"A wet, wooded bowl: alder, bracken, and a tarn that never drains.","Un cuenco húmedo y boscoso: alisos, helechos y un tarn que nunca drena."
+region.lake.name,Lantern Lake,Lago de la Linterna
+region.lake.blurb,"Fresh water, reed channels, and everything on the island comes here to drink at dusk.","Agua dulce, canales entre juncos, y al anochecer todo lo que hay en la isla viene a beber aquí."
+region.peak.name,Old Peak,Viejo Pico
+region.peak.blurb,"Sea caves, a dark way up, and the old observatory above the cloud.","Cuevas marinas, una subida a oscuras, y arriba de las nubes, el viejo observatorio."
+res.res_maren.name,Maren the Lamplighter,Maren la Farolera
+res.res_maren.note,"Keeps the harbor lamp lit every evening, on principle.","Enciende la lámpara del puerto cada tarde, por convicción."
+res.res_maren.line.1,You are the one the tide brought in. Well. The tide brings everyone eventually.,"Eres tú a quien la marea trajo. Bueno. La marea, al final, trae a todo el mundo."
+res.res_maren.line.2,"I light the lamp every evening. Not because it is dark, mind. Because someone should.","Yo enciendo la lámpara cada tarde. No porque esté oscuro, ojo. Porque alguien tiene que hacerlo."
+res.res_maren.line.3,"If you find your way up the cliff, look back before dark. The light is the only clock out here that keeps honest time.","Si subes al acantilado, mira hacia atrás antes de que anochezca. Esa luz es el único reloj de por aquí que da la hora honesta."
+res.res_maren.line.4,Come back when the lamp is lit. I will save you the warm end of the bench.,Vuelve cuando la lámpara esté encendida. Te guardo el extremo tibio del banco.
+res.res_maren.step.harbor_light.ask.1,You are the one the tide brought in. Well. The tide brings everyone eventually.,"Eres tú a quien la marea trajo. Bueno. La marea, al final, trae a todo el mundo."
+res.res_maren.step.harbor_light.ask.2,"I light the lamp every evening. Not because it is dark, mind. Because someone should.","Yo enciendo la lámpara cada tarde. No porque esté oscuro, ojo. Porque alguien tiene que hacerlo."
+res.res_maren.step.harbor_light.ask.3,"There is an older lamp on the island, gone out years before my time. The Old Lighthouse, on the north. It still deserves a visitor.","En la isla hay una lámpara más antigua, apagada mucho antes que yo: el Viejo Faro, al norte. Todavía merece una visita."
+res.res_maren.step.harbor_light.reply.1,Go on then. Stand under the dead glass and look up through it at the sky.,"Anda, entonces. Ponte debajo del cristal muerto y míralo hacia arriba, a través de él, con el cielo detrás."
+res.res_maren.step.harbor_light.reply.2,And come back with an opinion. I have kept that lamp alone long enough to want one.,Y vuelve con una opinión. Llevo tanto tiempo con esa lámpara a solas que me gustaría tener una.
+res.res_maren.step.old_light.ask.1,"Well. You stood under it. What did the dead glass look like, from the floor?","Vaya. Estuviste debajo. ¿Qué se veía desde el suelo, en el cristal muerto?"
+res.res_maren.step.old_light.ask.2,"I ask because I have never climbed it myself, and I am too old to start without being asked nicely.","Lo pregunto porque yo nunca he subido, y soy demasiado vieja para empezar si no me lo piden con cariño."
+res.res_maren.step.old_light.reply.1,I will tell you what it looked like from here: out. A lamp that is out is not a dead thing. It is a thing waiting its turn.,Te diré lo que parecía desde aquí: apagado. Una lámpara apagada no es una cosa muerta. Es una cosa esperando su turno.
+res.res_maren.step.lit_lamp.ask.1,You went back after dark. I could see you from the harbor; you waved at nothing in particular.,Volviste de noche. Desde el puerto te veía; saludabas a algo en particular.
+res.res_maren.step.lit_lamp.ask.2,Take this off the shelf by my bed. A lamp does not keep itself lit out of duty. It keeps itself lit out of company.,Coge eso de la repisa junto a mi cama. Una lámpara no se mantiene encendida por deber. Se mantiene encendida por compañía.
+res.res_maren.step.lit_lamp.reply.1,"That is the wick-trimmer, and it is yours. Mine is older than the argument it is good at.","Ese es el recortamechas, y es tuyo. El mío es más viejo que la discusión en la que gana."
+res.res_maren.step.lit_lamp.reply.2,"Light the lamp every evening. Not because it is dark. Because someone should, and now it can be two someones.","Enciende la lámpara cada tarde. No porque esté oscuro. Porque alguien tiene que hacerlo, y ahora pueden ser dos alguien."
+res.res_maren.step.lit_lamp.keepsake,"Maren's wick-trimmer, brass gone soft as cloth","El recortamechas de Maren, con el latón suave como un paño"
+res.res_osric.name,Osric the Dockwright,Osric el Carpintero de Muelle
+res.res_osric.note,Built and mends the dock; names every timber after the wreck that gave it.,Construyó el muelle y lo repara; nombra cada madero por el naufragio que lo dio.
+res.res_osric.line.1,"Careful on the third plank. It sings before it gives, so listen and step over.",Cuidado con la tercera tabla. Canta antes de ceder: escúchala y pasa de largo.
+res.res_osric.line.2,The wreck past the point gave us the timber. We gave it our name. Even trade.,El naufragio de más allá del promontorio nos dio la madera. Nosotros le dimos nuestro nombre. Un intercambio justo.
+res.res_osric.line.3,"Rope is only rope until someone needs it. Then it is the whole world, thin as it is.","Una soga es solo una soga hasta que alguien la necesita. Entonces es el mundo entero, delgada como es."
+res.res_osric.line.4,"If you mend anything on this island, mend it twice. The weather counts in halves.","Si remiendas algo en esta isla, remiéndalo dos veces. El clima cuenta en mitades."
+res.res_osric.step.timber_tally.ask.1,"Careful on the third plank. It sings before it gives, so listen and step over.",Cuidado con la tercera tabla. Canta antes de ceder: escúchala y pasa de largo.
+res.res_osric.step.timber_tally.ask.2,Every timber on this dock is named after the wreck that gave it. I keep the tally on a slate in the shed.,"Cada madero de este muelle lleva el nombre del naufragio que lo dio. Llevo la cuenta en una pizarra, en el cobertizo."
+res.res_osric.step.timber_tally.ask.3,"The wreck past the point is the biggest name and the one I have never seen for myself. The Broken Prow, they call it now, as if it were furniture.","El naufragio del promontorio es el nombre más grande y el único que no he visto con mis ojos. Ahora le llaman la Proa Rota, como si fuera un mueble."
+res.res_osric.step.timber_tally.reply.1,"Go and stand by it. Count what is still ship in it, and come back and tell me if the name still fits.","Ve y quédate a su lado. Cuenta cuánto queda de barco en ello, y vuelve a decirme si el nombre todavía le queda."
+res.res_osric.step.prow_count.ask.1,"Well. Still a ship, then, or what does the tide think?","Vaya. Sigue siendo un barco, entonces, o ¿qué dice la marea?"
+res.res_osric.step.prow_count.ask.2,Take the tally slate off the nail. A name you have seen for yourself is the only kind worth writing down.,Toma la pizarra del clavo. Un nombre que has visto con tus ojos es el único que vale la pena escribir.
+res.res_osric.step.prow_count.reply.1,Put the date against the name. Not for me. For whoever mends this dock after my hands are done with it.,Pon la fecha junto al nombre. No por mí. Por quien remiende este muelle cuando mis manos ya no estén.
+res.res_osric.step.square_knot.ask.1,Four of this island found and you have not once come to me for a knot. I am hurt. Here is one anyway.,Cuatro sitios de la isla encontrados y ni una vez viniste a pedirme un nudo. Me ofendo. Toma uno igualmente.
+res.res_osric.step.square_knot.ask.2,Take it. It is the knot I tie on anything that matters twice.,Tómalo. Es el nudo que ato a todo lo que importa dos veces.
+res.res_osric.step.square_knot.reply.1,Rope is only rope until someone needs it. You know that now. That is the whole story of rope.,Una soga es solo una soga hasta que alguien la necesita. Eso ya lo sabes. Esa es toda la historia de las sogas.
+res.res_osric.step.square_knot.keepsake,"Osric's square knot, tied in a fathom of hard-laid rope and cut from the dock","El nudo derecho de Osric, atado en un brazo de cordón torcido y cortado del muelle"
+res.res_pell.name,Pell the Soup-Keeper,Pell la Guardiana de la Sopa
+res.res_pell.note,Keeps the harbor pot on all day; takes issue with the note about her soup.,Mantiene la olla del puerto al fuego todo el día; rechaza la nota sobre su sopa.
+res.res_pell.line.1,"Sit. Eat. You can tell your story afterwards, and it will be a better one with soup in it.","Siéntate. Come. Tu historia puedes contarla después, y será mejor con sopa dentro."
+res.res_pell.line.2,"Whoever wrote that note about my soup, they were understating it, and I have not forgiven them.","Quien escribió esa nota sobre mi sopa se quedó corto, y todavía no se lo he perdonado."
+res.res_pell.line.3,"Root, water, patience. That is the recipe. The rest is walking around an island being hungry.","Raíz, agua, paciencia. Esa es la receta. Lo demás es andar por una isla teniendo hambre."
+res.res_pell.line.4,"Pot is always on. Even for the gulls, especially for the rude ones.","La olla siempre está puesta. Hasta para las gaviotas, sobre todo para las maleducadas."
+res.res_pell.step.pot_always_on.ask.1,"Sit. Eat. You can tell your story afterwards, and it will be a better one with soup in it.","Siéntate. Come. Tu historia puedes contarla después, y será mejor con sopa dentro."
+res.res_pell.step.pot_always_on.ask.2,"Root, water, patience. That is the recipe. The rest is walking around an island being hungry.","Raíz, agua, paciencia. Esa es la receta. Lo demás es andar por una isla teniendo hambre."
+res.res_pell.step.pot_always_on.ask.3,"The pot has been on since before you woke up. That is not hospitality, it is a schedule. Mind the difference.","La olla lleva puesta desde antes de que despertaras. Eso no es hospitalidad, es un horario. Que se note la diferencia."
+res.res_pell.step.pot_always_on.reply.1,"When you have walked far enough to be properly hungry rather than merely early, come back.","Cuando hayas caminado bastante para tener un hambre de verdad y no apenas prisa temprana, vuelve."
+res.res_pell.step.pot_always_on.reply.2,And bring me word of what the island is doing in the hollow. I keep the fire. I like to know who is keeping the rest.,Y tráeme noticias de qué hace la isla en la hondonada. Yo cuido el fuego; me gusta saber quién cuida el resto.
+res.res_pell.step.word_from_the_hollow.ask.1,"The mill in the hollow, is the wheel still turning? And do not be kind. Kind soup tastes of nothing.","El molino de la hondonada, ¿la rueda sigue girando? Y no seas amable: la sopa amable no sabe a nada."
+res.res_pell.step.word_from_the_hollow.ask.2,There was a miller there once who mended with tar and prayed with rust. His wheel either turns or it does not.,Hubo allí un molinero que remendaba con brea y rezaba con óxido. Su rueda gira o no gira; no hay más.
+res.res_pell.step.word_from_the_hollow.reply.1,"So the hollow still earns its bread, even without the miller. Very well. The pot is bigger than he was.","Así que la hondonada sigue ganándose el pan, incluso sin el molinero. Muy bien. La olla es más grande que él."
+res.res_pell.step.word_from_the_hollow.reply.2,"One more thing, and then I am done at you for the day. There is a weir in that hollow, sticks in a bend. They keep eel in it.","Una cosa más, y ya terminé contigo por hoy. Hay una trampa en esa hondonada, varas en un recodo. Guardan anguilas en ella."
+res.res_pell.step.the_keepers_eel.ask.1,"An eel out of that weir would be a day's work in a pot, and I have not asked anyone for anything in years.","Una anguila de esa trampa sería una jornada de trabajo en una olla, y hace años que no le pido nada a nadie."
+res.res_pell.step.the_keepers_eel.ask.2,"If there is one still keepered in it, tied with bass rope and marked with a slate, then the schedule holds, and the pot is welcome to it.","Si todavía hay una guardada como manda, atada con cuerda de rafia y marcada con una pizarra, entonces el horario se sostiene, y la olla la acepta gustosa."
+res.res_pell.step.the_keepers_eel.reply.1,"Aye, that is the mark. That is a keeper's eel, and this soup has waited long enough for it.","Sí, esa es la marca. Esa es una anguila con guardián, y esta sopa ya esperó bastante."
+res.res_pell.step.the_keepers_eel.reply.2,Take the wooden ladle off the hook. It has stirred four thousand pots and it knows a good cook when it is handed over.,Quita la cuchara de madera del gancho. Ha removido cuatro mil ollas y conoce a una buena cocinera en cuanto se la ponen en la mano.
+res.res_pell.step.the_keepers_eel.keepsake,"Pell's soup ladle, one thumb-worn handle, scorched on the flat side","La cuchara de sopa de Pell, un mango gastado por el pulgar, quemada por el lado plano"
+res.res_bram.name,Bram the Rope-Climber,Bram el Escalador
+res.res_bram.note,"Teaches the cliff: hands on the rock, rest at the ledge, then look down.","Enseña el acantilado: manos a la roca, descanso en la repisa, y entonces mirar abajo."
+res.res_bram.line.1,You have the look of someone who has been staring at a cliff face. Good. They wait for you.,Tienes cara de alguien que ha estado mirando un acantilado fijamente. Bien. Ellos te esperan.
+res.res_bram.line.2,"Hands on the rock, not the rope. The rope is a promise, the rock is a fact.","Manos a la roca, no a la soga. La soga es una promesa; la roca es un hecho."
+res.res_bram.line.3,"Your wind runs out faster than your arms do. Climb to the ledge, stop, breathe, then look down. That is the whole trick.","Tu aire se acaba antes que tus brazos. Sube a la repisa, para, respira, y entonces mira abajo. Ese es el truco entero."
+res.res_bram.line.4,"Go on. The stone will not climb itself, and it is a very good day to be up it.","Anda. La piedra no se escala sola, y hoy es un día muy bueno para estar arriba."
+res.res_bram.step.hands_on_rock.ask.1,You have the look of someone who has been staring at a cliff face. Good. They wait for you.,Tienes cara de alguien que ha estado mirando un acantilado fijamente. Bien. Ellos te esperan.
+res.res_bram.step.hands_on_rock.ask.2,"Hands on the rock, not the rope. The rope is a promise, the rock is a fact.","Manos a la roca, no a la soga. La soga es una promesa; la roca es un hecho."
+res.res_bram.step.hands_on_rock.ask.3,"There is a pair of gloves on this island, put where gloves ought to be by someone who thought ahead. I have never been up as far as the thinking.","Hay un par de guantes en esta isla, puestos donde deben estar los guantes por alguien que pensó adelante. Yo nunca subí hasta donde llega el pensar."
+res.res_bram.step.hands_on_rock.reply.1,"Climb to the ledge, stop, breathe, then look down. That is the whole trick, and I will not sell you the rest of it.","Sube a la repisa, para, respira, y entonces mira abajo. Ese es el truco entero, y no te voy a vender el resto."
+res.res_bram.step.hands_on_rock.reply.2,"When you have the gloves on your hands, come and say so. I will know without you saying it.","Cuando tengas los guantes puestos, ven a decirlo. Lo sabré sin que lo digas."
+res.res_bram.step.gloves_on.ask.1,"Grips in the rock, a child's hand apart, and a tuft of the wind grass at the end of them.","Asideros en la roca, a lo ancho de una mano de niño, y al final de todos un mechón de la hierba del viento."
+res.res_bram.step.gloves_on.ask.2,You have been up the wall. That is the trick and that is the whole of the lesson; the gloves are only the receipt.,Has subido la pared. Ese es el truco y esa es la lección entera; los guantes son solo el recibo.
+res.res_bram.step.gloves_on.reply.1,"Do not thank me for the instruction. Thank whoever hid the kit, and return the favor with someone else's hands.","No me des las gracias a mí por la lección. Dale las gracias a quien escondió el equipo, y paga el favor con las manos de otro."
+res.res_bram.step.the_second_ledge.ask.1,"Four of this island and one of them was vertical, or I miss my guess of you.","Cuatro sitios de esta isla, y uno de ellos era vertical, o no te conozco."
+res.res_bram.step.the_second_ledge.ask.2,I tied this off at the top of my last climb and never cut it down. A rope with nothing tied to it is just weather waiting.,Yo até esto arriba en mi última subida y nunca lo bajé. Una soga sin nada atado es solo clima esperando.
+res.res_bram.step.the_second_ledge.reply.1,It is yours. Tie it where it will help the next person look down and enjoy it.,Es tuya. Átala donde ayude al siguiente a mirar abajo y disfrutarlo.
+res.res_bram.step.the_second_ledge.reply.2,"Go on now. The stone will not climb itself, and it is a very good day to be up it.","Anda ya. La piedra no se escala sola, y hoy es un día muy bueno para estar arriba."
+res.res_bram.step.the_second_ledge.keepsake,"Bram's rope coil, weather-grey, tied off with the second ledge at the end of it","El ovillo de soga de Bram, gris de intemperie, atado con la segunda repisa al final"
+res.res_nettle.name,Nettle of the Gull Whistle,Nettle del Silbato de Gaviota
+res.res_nettle.note,Reads the air off a gull whistle; taught the island to glide instead of fall.,Lee el aire con un silbato de gaviota; le enseñó a la isla a planear en vez de caer.
+res.res_nettle.line.1,"That whistle is not for the gulls. It is for me, so I remember I am standing on the edge on purpose.","Ese silbato no es para las gaviotas. Es para mí, para que recuerde que estoy en el borde a propósito."
+res.res_nettle.line.2,Falling is easy. Falling sideways takes practice and a bit of cloth.,Caer es fácil. Caer de lado requiere práctica y un poco de tela.
+res.res_nettle.line.3,Watch how the birds drop before they turn. They are reading the same air you are about to stand on.,Mira cómo se dejan caer las aves antes de girar. Están leyendo el mismo aire sobre el que vas a pararte.
+res.res_nettle.line.4,Jump with your back to the wind and keep your feet quiet. The island catches anyone patient.,Salta con la espalda al viento y mantén los pies tranquilos. La isla atrapa a cualquiera que tenga paciencia.
+res.res_nettle.step.reading_the_air.ask.1,"That whistle is not for the gulls. It is for me, so I remember I am standing on the edge on purpose.","Ese silbato no es para las gaviotas. Es para mí, para que recuerde que estoy en el borde a propósito."
+res.res_nettle.step.reading_the_air.ask.2,Falling is easy. Falling sideways takes practice and a bit of cloth.,Caer es fácil. Caer de lado requiere práctica y un poco de tela.
+res.res_nettle.step.reading_the_air.ask.3,"There is a cloak on the west of this island, cut for the wind and not for the weather, whatever the rack in the hut says.","Hay una capa al oeste de esta isla, cortada para el viento y no para la lluvia, diga lo que diga el tendedero de la cabaña."
+res.res_nettle.step.reading_the_air.reply.1,Jump with your back to the wind and keep your feet quiet. The island catches anyone patient.,Salta con la espalda al viento y mantén los pies tranquilos. La isla atrapa a cualquiera que tenga paciencia.
+res.res_nettle.step.reading_the_air.reply.2,Find the cloak. Come back when it is on and the wind has had its argument with you.,Encuentra la capa. Vuelve cuando la lleves puesta y el viento haya tenido su discusión contigo.
+res.res_nettle.step.cloak_found.ask.1,"Well. It fits, and it has not turned you into a kite, which is the usual first result.","Vaya. Te queda, y no te ha convertido en un cometa, que es el resultado habitual de la primera vez."
+res.res_nettle.step.cloak_found.ask.2,Watch how the birds drop before they turn. They are reading the same air you are about to stand on.,Mira cómo se dejan caer las aves antes de girar. Están leyendo el mismo aire sobre el que vas a pararte.
+res.res_nettle.step.cloak_found.reply.1,"Hold it like it is a shelf, not a flag. The air under a shelf will hold a whole person, mostly.","Sosténla como si fuera una repisa, no una bandera. El aire bajo una repisa aguanta a una persona entera, casi siempre."
+res.res_nettle.step.the_wind_reports.ask.1,"Four of this island, and I expect at least one of them was arrived at from the wrong side of a gap.","Cuatro sitios de la isla, y apuesto a que al menos uno se llegó desde el lado equivocado de un hueco."
+res.res_nettle.step.the_wind_reports.ask.2,"Take the whistle. It is not for the gulls, and I have never successfully convinced anyone of that.","Toma el silbato. No es para las gaviotas, y nunca he conseguido convencer a nadie de eso."
+res.res_nettle.step.the_wind_reports.reply.1,"It is for you, so you remember you are standing on the edge on purpose. Same reason it was for me.","Es para ti, para que recuerdes que estás en el borde a propósito. La misma razón por la que era para mí."
+res.res_nettle.step.the_wind_reports.reply.2,"Blow it once at the top of anything and I will hear you from the harbor, and be smug about it.","Toca una vez en lo alto de cualquier cosa y te oiré desde el puerto, y me lo tomaré con soberbia."
+res.res_nettle.step.the_wind_reports.keepsake,"Nettle's gull whistle, bone, taped at the mouth where her teeth sit","El silbato de gaviota de Nettle, de hueso, con cinta en la boquilla donde apoyan sus dientes"
+res.res_tamsin.name,Tamsin of the Reed Bank,Tamsin del Banco de Juncos
+res.res_tamsin.note,Rowed the reed ferry for years; gives out the snorkel on principle.,Remó la balsa de juncos durante años; entrega el esnórquel por convicción.
+res.res_tamsin.role,"rows the reed ferry's last bench, and counts what the lake gives back.","ocupa el último banco de la balsa de juncos, y cuenta lo que el lago devuelve."
+res.res_tamsin.line.1,The lake is quieter than the sea. That is not a knock. It is just explaining itself less.,El lago es más callado que el mar. No es una queja. Solo que se explica menos.
+res.res_tamsin.line.2,"I rowed the reed ferry for a long time, before it needed me less than I needed it.","Remé la balsa de juncos mucho tiempo, hasta que me necesitó menos de lo que yo a ella."
+res.res_tamsin.line.3,"You are the one from the hut. The lake noticed you the first day, if you want my opinion.","Eres tú el de la cabaña. El lago te notó el primer día, si quieres mi opinión."
+res.res_tamsin.step.dockside.ask.1,The lake is quieter than the sea. That is not a knock. It is just explaining itself less.,El lago es más callado que el mar. No es una queja. Solo que se explica menos.
+res.res_tamsin.step.dockside.ask.2,"I rowed the reed ferry for a long time, before it needed me less than I needed it.","Remé la balsa de juncos mucho tiempo, hasta que me necesitó menos de lo que yo a ella."
+res.res_tamsin.step.dockside.ask.3,"You are the one from the hut. The lake noticed you the first day, if you want my opinion.","Eres tú el de la cabaña. El lago te notó el primer día, si quieres mi opinión."
+res.res_tamsin.step.dockside.reply.1,"Walk the shore, walk the reeds. When you have seen enough to be opinionated about it, come back, and you are welcome.","Camina la orilla, camina los juncos. Cuando hayas visto bastante para tener una opinión formada, vuelve, y serás bienvenido."
+res.res_tamsin.step.dockside.reply.2,"There is the usual: herons, starlings, one of them with a peg leg. Do not start a census.","Está lo de siempre: garzas, estorninos, uno con pata de palo. No empieces un censo."
+res.res_tamsin.step.reed_channel.ask.1,"One thing. The reed channel, between the low stones and the tall bank. Walk it end to end.","Una cosa. El canal de juncos, entre las piedras bajas y la banca alta. Recórrelo de punta a punta."
+res.res_tamsin.step.reed_channel.ask.2,"If the water still runs down it, the reeds on the far side stay green. That is for me, and for them.","Si el agua todavía baja por él, los juncos del otro lado se mantienen verdes. Eso es por mí, y por ellos."
+res.res_tamsin.step.reed_channel.reply.1,"Clean water, nothing stopped since the storm. A good result, which is more than most","Agua limpia, nada atascado desde la tormenta. Un buen resultado, que es más de lo que casi"
+res.res_tamsin.step.reed_channel.reply.2,The far reeds get another year. That is the whole point of a channel.,Los juncos de allá ganan otro año. De eso se trata un canal.
+res.res_tamsin.step.give_snorkel.ask.1,You have been to the far bank. I can tell by the way you squint at the water.,Has estado en la otra orilla. Se nota en cómo entrecierras los ojos mirando el agua.
+res.res_tamsin.step.give_snorkel.ask.2,"I am done with the rowing, as you know. There is one thing on the shelf I was not sure what to do with.","Ya terminé con el remar, como sabes. Hay una cosa en la repisa que no supe qué hacer con ella."
+res.res_tamsin.step.give_snorkel.reply.1,"Here. A reed-bank snorkel, weighted for the lake bottom. Put it in, breathe to the side, and the water will show you everything it is holding.","Toma. Un esnórquel del banco de juncos, lastrado para el fondo del lago. Ponlo, respira hacia un lado, y el agua te enseñará todo lo que está guardando."
+res.res_tamsin.step.give_snorkel.reply.2,"Swim until your lungs agree, not until they object. The lake has been around and is in no hurry to hurry.","Nada hasta que tus pulmones estén de acuerdo, no hasta que protesten. El lago lleva mucho por aquí y no tiene prisa por apurarse."
+res.res_tamsin.step.give_snorkel.keepsake,"a heron bill from the reed bank, worn smooth by use","un pico de garza del banco de juncos, gastado liso por el uso"
+res.res_bryn.name,Bryn the Cavelamp,Bryn de la Lámpara de la Cueva
+res.res_bryn.note,Hangs a lamp in the swift cave three nights a week; passes the lantern on.,Cuelga una lámpara en la cueva de los vencejos tres noches por semana; pasa el farol adelante.
+res.res_bryn.role,"hanging a lamp in the swift cave three nights a week, and tipping the dark politely.","cuelga una lámpara en la cueva de los vencejos tres noches por semana, y le hace una cortesía a la oscuridad."
+res.res_bryn.line.1,You have been up the peak. Good. You know the west face goes dark well before the sun does.,Has subido al pico. Bien. Ya sabes que la cara oeste se oscurece mucho antes que el sol.
+res.res_bryn.line.2,"There is a cave in the cleft where the swifts nest, and the light in it goes out on its own.","Hay una cueva en la grieta donde anidan los vencejos, y la luz de adentro se apaga sola."
+res.res_bryn.line.3,I hang a lamp there three nights a week. My hands have gone bad this winter. That is the whole of it.,Yo cuelgo allí una lámpara tres noches por semana. Este invierno se me han estropeado las manos. Eso es todo.
+res.res_bryn.step.rim_lamp.ask.1,You have been up the peak. Good. You know the west face goes dark well before the sun does.,Has subido al pico. Bien. Ya sabes que la cara oeste se oscurece mucho antes que el sol.
+res.res_bryn.step.rim_lamp.ask.2,"There is a cave in the cleft where the swifts nest, and the light in it goes out on its own.","Hay una cueva en la grieta donde anidan los vencejos, y la luz de adentro se apaga sola."
+res.res_bryn.step.rim_lamp.ask.3,I hang a lamp there three nights a week. My hands have gone bad this winter. That is the whole of it.,Yo cuelgo allí una lámpara tres noches por semana. Este invierno se me han estropeado las manos. Eso es todo.
+res.res_bryn.step.rim_lamp.reply.1,"The dark up here is a good neighbor. It never takes, it only borrows. But it borrows the swifts' evening.","La oscuridad de aquí arriba es una buena vecina. Nunca toma, solo pide prestado. Pero se presta la tarde de los vencejos."
+res.res_bryn.step.rim_lamp.reply.2,"So. Keep your eyes open up there, and tell me what you find.","Así que nada: abre bien los ojos allá arriba, y cuéntame qué encuentras."
+res.res_bryn.step.swift_ledge.ask.1,"The nests are high, under the main ledge. Look for the white stone that is white from guano, and count how many roofs there are in it.","Los nidos están altos, bajo la repisa mayor. Busca la piedra blanca, blanca de guano, y cuenta cuántos techos hay en ella."
+res.res_bryn.step.swift_ledge.ask.2,The climbing will take it if you hold the rock and not the rock's opinion.,La escalada te llevará si te agarras a la roca y no a la opinión de la roca.
+res.res_bryn.step.swift_ledge.reply.1,"Eleven roofs, eleven families, none missing a corner. Good.","Once techos, once familias, ni una esquina que falte. Bien."
+res.res_bryn.step.swift_ledge.reply.2,Honest work. I have hung the lamp higher so it clears the guano. Do not wipe that away. The swifts know the shape of it.,Trabajo honesto. Colgué la lámpara más alta para que quede fuera del guano. No lo limpies. Los vencejos conocen su forma.
+res.res_bryn.step.give_lantern.ask.1,"You have been up there in weather. You know the face, and you know when the light is thin.","Has estado allí arriba con mal tiempo. Conoces la cara, y sabes cuándo la luz se pone flaca."
+res.res_bryn.step.give_lantern.ask.2,"Lamplighters pass on what they were given. I am giving it on. The fee, if you ask, is zero.","Los fareros pasan adelante lo que les dieron. Yo estoy pasando el mío. El precio, si preguntas, es cero."
+res.res_bryn.step.give_lantern.reply.1,"Here. A cave lantern. Small flame, long wick, brass over the glass. Hold it at arm's length and the cave will tell you the distance by how long your light takes to come back.","Toma. Un farol de cueva. Llama chica, mecha larga, latón sobre el vidrio. Sostenlo a brazo tendido y la cueva te dirá la distancia por lo que tarda tu luz en volver."
+res.res_bryn.step.give_lantern.reply.2,Light the nests first and the dark second. That is the entire job.,Primero enciendes los nidos y segundo la oscuridad. Ese es el trabajo entero.
+res.res_bryn.step.give_lantern.keepsake,"a spare wick from the swift cave, coiled in a tin, hooked on a bent nail","una mecha de repuesto de la cueva de los vencejos, enrollada en una lata, colgada de un clavo doblado"
+res.res_elspeth.name,Elspeth of the Blank Chart,Elspeth de la Carta en Blanco
+res.res_elspeth.note,Pins what is true to the old chart table; the new chart is mostly blank on purpose.,Fija en alfileres lo que es cierto en la vieja mesa de cartas; la carta nueva está casi en blanco a propósito.
+res.res_elspeth.role,"keeps the old chart table, and the new chart, which is mostly blank.","cuida la vieja mesa de cartas, y la carta nueva, que está casi en blanco."
+res.res_elspeth.line.1,"This table held four charts. One is on the wall, two are in a museum, and one is yours and you do not know it yet.","Esta mesa sostuvo cuatro cartas. Una está en la pared, dos en un museo, y una es tuya y todavía no lo sabes."
+res.res_elspeth.line.2,"I pin what is true and cut away what is not. A good chart, like a good fence, is mostly honest work.","Yo fijo lo que es cierto y recorto lo que no. Una buena carta, como una buena cerca, es sobre todo trabajo honesto."
+res.res_elspeth.step.chart_table.ask.1,"This table held four charts. One is on the wall, two are in a museum, and one is yours and you do not know it yet.","Esta mesa sostuvo cuatro cartas. Una está en la pared, dos en un museo, y una es tuya y todavía no lo sabes."
+res.res_elspeth.step.chart_table.ask.2,"I pin what is true and cut away what is not. A good chart, like a good fence, is mostly honest work.","Yo fijo lo que es cierto y recorto lo que no. Una buena carta, como una buena cerca, es sobre todo trabajo honesto."
+res.res_elspeth.step.chart_table.reply.1,"Mark down what you find. I will pin down what you see. Where the two disagree, that is the interesting part.","Anota lo que encuentres. Yo fijaré con alfileres lo que veas. Donde las dos discrepen, ahí está lo interesante."
+res.res_elspeth.step.chart_table.reply.2,"The old chart's pinholes are still in the wood. The island has not moved an inch, which is very rude of it.","Los agujeros de alfiler de la carta vieja siguen en la madera. La isla no se ha movido un centímetro, cosa muy descortés de su parte."
+res.res_elspeth.step.moor_pins.ask.1,"You have been walking the moor. I can smell the heather and the peat smoke, in that order.","Has caminado el páramo. Puedo oler el brezo y el humo de turba, en ese orden."
+res.res_elspeth.step.moor_pins.ask.2,"Walk me through what you have seen there, and I will pin the moor's corner to the wall where the old pinholes say it belongs.","Cuéntame paso a paso lo que viste allí, y fijaré el rincón del páramo en la pared, donde los alfileres viejos dicen que va."
+res.res_elspeth.step.moor_pins.reply.1,Everything lands where the old pins say it lands. The moor has been standing there longer than my argument.,Todo aterriza donde los alfileres viejos dicen que aterriza. El páramo lleva plantado ahí más tiempo que mi discusión.
+res.res_elspeth.step.moor_pins.reply.2,The next corner has been waiting even longer. The rain-worn one.,El siguiente rincón lleva esperando aún más. El que la lluvia gastó.
+res.res_elspeth.step.give_map_piece.ask.1,"Eight corners of Wren Hollow, and every one of them lands on a mark from a chart I did not draw.","Ocho esquinas de la Hondonada del Rascón, y cada una cae sobre una marca de una carta que no dibujé yo."
+res.res_elspeth.step.give_map_piece.ask.2,There is a piece on the table I was not sure what to do with. Now I am sure.,Hay un pedazo sobre la mesa que no sabía qué hacer con él. Ahora sí lo sé.
+res.res_elspeth.step.give_map_piece.reply.1,"Here. The hollow's corner of the old chart. The ink has gone where the rain touched it, and the margin is somebody else's pencil.","Toma. El rincón de la hondonada, de la carta vieja. La tinta se fue donde la lluvia la tocó, y el margen es el lápiz de otra persona."
+res.res_elspeth.step.give_map_piece.reply.2,Hang it under the others. They have been alone long enough.,Cuélgalo bajo las demás. Llevar solas el tiempo suficiente.
+res.res_elspeth.step.give_map_piece.keepsake,"a brass chart pin, worn soft by thumb","un alfiler de latón de carta náutica, gastado blando por el pulgar"
+res.res_moira.name,Moira of the Low Dock,Moira del Muelle Bajo
+res.res_moira.note,Mends the wherry the others gave up on; the mortise gets the old post or nothing.,Repara el wherry en que los demás se rindieron; la mortaja lleva el poste viejo o nada.
+res.res_moira.role,"mends the wherry the others gave up on, and will not cut the same corner twice.","repara el wherry en que los demás se rindieron, y no recorta la misma esquina dos veces."
+res.res_moira.line.1,"There is a wherry in the slip behind the reed bank. I have been mending it since before you were here, and I will be mending it after you are gone.","Hay un wherry en la grada detrás del banco de juncos. Llevo reparándolo desde antes de que llegaras, y lo seguiré reparando después de que te vayas."
+res.res_moira.line.2,Gone boats are not bad boats. Ours is soft in one mortise. I am looking for the old stem post. The original. I do not cut the same corner twice.,Barco hundido no es barco malo. El nuestro está blando en una mortaja. Busco el poste viejo de la roda. El original. Yo no recorto la misma esquina dos veces.
+res.res_moira.step.wherry.ask.1,"There is a wherry in the slip behind the reed bank. I have been mending it since before you were here, and I will be mending it after you are gone.","Hay un wherry en la grada detrás del banco de juncos. Llevo reparándolo desde antes de que llegaras, y lo seguiré reparando después de que te vayas."
+res.res_moira.step.wherry.ask.2,Gone boats are not bad boats. Ours is soft in one mortise. I am looking for the old stem post. The original. I do not cut the same corner twice.,Barco hundido no es barco malo. El nuestro está blando en una mortaja. Busco el poste viejo de la roda. El original. Yo no recorto la misma esquina dos veces.
+res.res_moira.step.wherry.reply.1,Do not hurry it. A wherry keeps its old parts where its new parts cannot find them.,No lo apures. Un wherry guarda sus piezas viejas donde sus piezas nuevas no las encuentran.
+res.res_moira.step.wherry.reply.2,"Walk the reed bank when the water is down. The lake gives back what it has finished with, if you wait.","Camina el banco de juncos cuando el agua baje. El lago devuelve lo que ya dio por terminado, si esperas."
+res.res_moira.step.stem_post.ask.1,"If the old post is standing in the reeds, you will know it by the dark end, the part that was always in the water. Come and get me. I am bringing the saw.","Si el poste viejo sigue plantado entre los juncos, lo reconocerás por el extremo oscuro, la parte que siempre estuvo en el agua. Ven a buscarme. Voy con la sierra."
+res.res_moira.step.stem_post.ask.2,Gone boats wait for exactly this kind of errand.,Los barcos perdidos esperan exactamente este tipo de recado.
+res.res_moira.step.stem_post.reply.1,"The original. Two hundred years of water and no knot. The lake was keeping it, and it was overdue.","El original. Doscientos años de agua y ni una nudo. El lago lo estaba guardando, y ya tocaba."
+res.res_moira.step.stem_post.reply.2,"I will cut the mortise from a square of it, and I will carve the rest, so the part you keep and the part she fits carry the same scar.","Cortaré la mortaja de un cuadrado suyo, y el resto lo tallaré, para que la parte que te guardas y la parte en que ella encaja lleven la misma cicatriz."
+res.res_moira.step.stem_post.reply.3,"Two fish, one scar. One for her hatch, one for your shelf. When the boat is finished she will know they are brothers.","Dos peces, una cicatriz. Uno para su escotilla, uno para tu repisa. Cuando el barco esté terminado, sabrá que son hermanos."
+res.res_moira.step.stem_post.keepsake,"a fish carved from the wherry's mast, knife scars and all","un pez tallado del mástil del wherry, con las marcas de la navaja y todo"
+res.res_ned.name,Ned the Peak Keeper,Ned el Guardián del Pico
+res.res_ned.note,Keeps the observatory; the stars lean into the crack and he takes notes.,Cuida el observatorio; las estrellas se asoman a la grieta y él toma nota.
+res.res_ned.role,"keeps the observatory's lamp, its glass, and the argument between them.","cuida la lámpara del observatorio, su vidrio, y la discusión entre ellas."
+res.res_ned.line.1,"The observatory is on the north shoulder, under the lean-to. The door sticks in fog. Push from the left.","El observatorio está en el hombro norte, bajo el cobertizo. La puerta se traba con niebla. Empuja desde la izquierda."
+res.res_ned.line.2,"I keep it. The lamp, the glass, and the argument the glass and I have. Mostly the glass wins.","Yo lo cuido. La lámpara, el vidrio, y la discusión que el vidrio y yo tenemos. Casi siempre gana el vidrio."
+res.res_ned.step.observatory.ask.1,"The observatory is on the north shoulder, under the lean-to. The door sticks in fog. Push from the left.","El observatorio está en el hombro norte, bajo el cobertizo. La puerta se traba con niebla. Empuja desde la izquierda."
+res.res_ned.step.observatory.ask.2,"I keep it. The lamp, the glass, and the argument the glass and I have. Mostly the glass wins.","Yo lo cuido. La lámpara, el vidrio, y la discusión que el vidrio y yo tenemos. Casi siempre gana el vidrio."
+res.res_ned.step.observatory.reply.1,"There is a crack in the glass. One thread, from the winter cold. The stars lean into it to be offended.","Hay una grieta en el vidrio. Un hilito, del frío del invierno. Las estrellas se asoman a ella para ofenderse."
+res.res_ned.step.observatory.reply.2,"Keep my ear open. Somewhere on the peak there is a second glass, ordered by the keeper before me, and I would like to know where it is sleeping.","Mantenme el oído abierto. En algún sitio del pico hay un segundo vidrio, encargado por el guardián anterior al mío, y me gustaría saber dónde está durmiendo."
+res.res_ned.step.night_watch.ask.1,Come by on a foggy night and stand at the glass. One night is enough.,Pásate una noche de niebla y quédate frente al vidrio. Con una noche basta.
+res.res_ned.step.night_watch.ask.2,"The crack catches the moon. I want another pair of eyes on what it does, so I am fair about it.","La grieta caza la luna. Quiero otro par de ojos en lo que hace, para ser justo."
+res.res_ned.step.night_watch.reply.1,"As I said. The crack takes the moonlight and lays it across the ceiling, and the stars lean into it.","Como decía. La grieta toma la luz de la luna y la tiende por el techo, y las estrellas se asoman a ella."
+res.res_ned.step.night_watch.reply.2,Good eyes. My own stopped believing my own report.,Buenos ojos. Los míos dejaron de creerle a mi propio informe.
+res.res_ned.step.old_glass.ask.1,"The keeper before me ordered a replacement glass from the mainland forty winters ago. The box is in the boulder shed, up from the west path.","El guardián anterior al mío encargó un vidrio de repuesto a tierra firme hace cuarenta inviernos. La caja está en el cobertizo de los cantos rodados, subiendo desde el camino oeste."
+res.res_ned.step.old_glass.ask.2,"If it is still corked, the glass is still whole. Knock twice inside before you open it, out of respect for the cork.","Si sigue embocada, el vidrio sigue entero. Toca dos veces adentro antes de abrirla, por respeto al corcho."
+res.res_ned.step.old_glass.reply.1,"A new glass, forty winters in a box, and no scratch on it. The cork held, which is the whole story.","Un vidrio nuevo, cuarenta inviernos en una caja, y ni un rasguño. El corcho aguantó, y esa es toda la historia."
+res.res_ned.step.old_glass.reply.2,I will hang the old crack on the outside wall. It has earned a view.,Colgaré la grieta vieja en la pared exterior. Se ha ganado una vista.
+res.res_ned.step.give_chart.ask.1,"The new glass is on the table, and the stars look better through it. The keeper before me watched through it most of his life.","El vidrio nuevo está sobre la mesa, y las estrellas se ven mejor a través de él. El guardián anterior al mío miró por él casi toda su vida."
+res.res_ned.step.give_chart.ask.2,"He drew the sky the way the island and I draw it. Piece by piece, pin by pin.","Él dibujó el cielo como lo dibujamos la isla y yo. Pedazo a pedazo, alfiler a alfiler."
+res.res_ned.step.give_chart.reply.1,"Here. The north half of it, in his hand, from the year the stars were still being named. The south half is yours by default.","Toma. Su mitad norte, de su puño y letra, del año en que las estrellas todavía se estaban nombrando. La mitad sur es tuya por defecto."
+res.res_ned.step.give_chart.reply.2,"The sky is the biggest thing on this island, and knowing which piece is which is the only honest map.","El cielo es lo más grande de esta isla, y saber qué pedazo es cuál es el único mapa honesto."
+res.res_ned.step.give_chart.keepsake,"the old keeper's brass peephole, for small important eyes","la mira de latón del guardián viejo, para ojos pequeños e importantes"
+ui.hud.journal,JOURNAL,DIARIO
+ui.hud.atlas,ATLAS,ATLAS
+ui.hud.settings,SET,AJUSTES
+ui.hud.jump,JUMP,SALTAR
+ui.hud.talk,TALK,HABLAR
+ui.hud.day,Day %d   %02d:%02d,Día %d   %02d:%02d
+ui.hud.found,Found %d / %d,Hallados %d / %d
+ui.hud.complete,Every corner of Drift Isle is on your map.,Cada rincón de Drift Isle está en tu mapa.
+ui.hint.pad,Left stick to walk. Right stick to look. %s to jump - hold it in the air to glide.,Stick izquierdo para caminar. Stick derecho para mirar. %s para saltar; mantenlo en el aire para planear.
+ui.hint.touch_lh,Drag the LEFT side to walk. Drag the RIGHT side to look around.,Arrastra el lado IZQUIERDO para caminar. Arrastra el DERECHO para mirar alrededor.
+ui.hint.touch_rh,Drag the RIGHT side to walk. Drag the LEFT side to look around.,Arrastra el lado DERECHO para caminar. Arrastra el IZQUIERDO para mirar alrededor.
+ui.hint.pad_footer,%s select   %s back   D-pad move focus,%s seleccionar   %s atrás   D-pad mover el foco
+ui.btn.next,NEXT,SEGUIR
+ui.btn.close,CLOSE,CERRAR
+ui.btn.finish,FINISH,TERMINAR
+ui.toast.welcome_back,Welcome back to Drift Isle.,Bienvenido de nuevo a Drift Isle.
+ui.toast.found,Found: %s,Hallado: %s
+ui.toast.travel,The way is short when the chart remembers it: %s.,El camino es corto cuando la carta lo recuerda: %s.
+ui.toast.aurora_1,"The lamp takes. Light comes off the water all the way round, and above it the sky begins to move.","La lámpara toma su turno. La luz se desprende del agua en todo el contorno, y sobre ella el cielo comienza a moverse."
+ui.toast.aurora_2,Keep the island: the aurora will come back on clear nights now.,Quédate la isla: la aurora volverá en las noches claras.
+ui.toast.atlas_done,The atlas is finished. The lamp is lit again.,El atlas está completo. La lámpara vuelve a estar encendida.
+ui.toast.gift,You now carry: %s.,Ahora llevas: %s.
+ui.gift.snorkel,a snorkel,un tubo de esnórquel
+ui.gift.lantern,a lit lantern,un farol encendido
+ui.toast.map_piece,"A corner of the old chart, in your pocket now.","Un rincón de la carta antigua, ya en tu bolsillo."
+ui.toast.met,Met: %s,Conociste a: %s
+ui.toast.met_all,The harbor knows your name now.,El puerto ya sabe tu nombre.
+ui.toast.region,You have come to %s.,Has llegado a %s.
+hint.swim,"Too deep to wade. Somewhere in the marsh, someone swims this channel regularly.","Demasiado profundo para vadear. En algún punto del pantano, alguien cruza este canal a nado."
+hint.lantern,Too dark to read anything here. A lit lamp would change that.,Aquí no se distingue nada. Una lámpara encendida cambiaría eso.
+hint.climb,That rock is out of reach without climbing gloves.,Esa roca está fuera de alcance sin guantes de escalada.
+hint.glide,"The gap is wider than a jump, and a lot further down.","El hueco es más ancho que un salto, y cae mucho más abajo."
+hint.night,Not in daylight. Come back when it is properly dark and look again.,No con luz de día. Vuelve cuando sea de noche cerrada y mira otra vez.
+hint.survey,"The way up is not yours yet. The atlas has to be filled in first, everywhere.","El camino de subida aún no es tuyo. Primero hay que completar el atlas, en todas partes."
+hint.wade_deep,Too deep to wade from here. You would need a way to swim.,Demasiado profundo para vadear desde aquí. Haría falta una forma de nadar.
+hint.unknown,Not yet.,Todavía no.
+journal.title,Field Journal,Diario de campo
+journal.region_header,%s  -  %d / %d found,%s  -  %d / %d hallados
+journal.cat.places,Places,Lugares
+journal.cat.views,Views,Panorámicas
+journal.cat.curios,Curios,Curiosidades
+journal.cat.creatures,Creatures,Criaturas
+journal.not_found,???  -  not found yet,???  -  aún sin hallar
+journal.residents_met,RESIDENTS MET,VECINOS CONOCIDOS
+journal.not_met,???  -  not met yet,???  -  aún sin conocer
+atlas.title,Atlas of Drift Isle,Atlas de Drift Isle
+atlas.tap_hint,Tap a stamped mark to read it.,Toca una marca estampada para leerla.
+atlas.inspect,%s  -  %s,%s  -  %s
+atlas.travel_refused,The chart only carries you between places you have found yourself.,La carta solo te lleva entre lugares que hayas encontrado tú.
+atlas.travel_find_post,Find a survey post and the chart will learn to carry you.,Encuentra un poste topográfico y la carta aprenderá a llevarte.
+atlas.travel_stand_table,Stand at a chart table to travel.,Párate frente a una mesa de cartas para viajar.
+atlas.travel_go,TRAVEL,VIAJAR
+atlas.footer,%s  -  %d of %d found.  %s,%s  -  %d de %d hallados.  %s
+settings.title,SETTINGS,AJUSTES
+settings.text_size,Text size,Tamaño de letra
+settings.joy_size,Joystick size,Tamaño de joystick
+settings.move_with,Move with,Mover con
+settings.motion,Motion,Movimiento
+settings.frame_rate,Frame rate,Fotogramas
+settings.opt.small,SMALL,MENOR
+settings.opt.normal,NORMAL,NORMAL
+settings.opt.large,LARGE,MAYOR
+settings.opt.left_thumb,LEFT THUMB,PULGAR IZQ.
+settings.opt.right_thumb,RIGHT THUMB,PULGAR DER.
+settings.opt.full,FULL,COMPLETO
+settings.opt.reduced,REDUCED,REDUCIDO
+settings.opt.smooth60,SMOOTH 60,SUAVE 60
+settings.opt.gentle30,GENTLE 30,SERENO 30
+settings.save_note,"Saved right away, and back next time you open the game. Reduced motion stills the bobbing markers, the birds, the lighthouse beam and the camera's drift back to level.","Se guarda en el momento y estará ahí la próxima vez que abras el juego. El movimiento reducido calma los marcadores que flotan, las aves, el haz del faro y la deriva de la cámara al nivelarse."
+region.unknown.name,Nowhere,Ninguna parte
+settings.language,Language,Idioma
+settings.opt.lang_en,ENGLISH,ENGLISH
+settings.opt.lang_es,ESPAÑOL,ESPAÑOL
+settings.opt.lang_system,SYSTEM,SISTEMA

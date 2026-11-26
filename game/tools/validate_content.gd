@@ -98,8 +98,8 @@ func _catalog() -> Dictionary:
 		printerr("FAIL string guard: cannot open %s" % CATALOG)
 		return out
 	var head := f.get_csv_line()
-	if head.size() != 2 or String(head[0]) != "keys" or String(head[1]) != "en":
-		printerr("FAIL string guard: catalog header is %s, want keys,en" % str(head))
+	if head.size() != 3 or String(head[0]) != "keys" or String(head[1]) != "en" or String(head[2]) != "es":
+		printerr("FAIL string guard: catalog header is %s, want keys,en,es" % str(head))
 		catalog_errors += 1
 	f.close()
 	f = FileAccess.open(CATALOG, FileAccess.READ)
@@ -112,7 +112,8 @@ func _catalog() -> Dictionary:
 			continue
 		var key := String(row[0]) if row.size() > 0 else ""
 		var val := String(row[1]) if row.size() > 1 else ""
-		if row.size() != 2 or key.is_empty():
+		var esval := String(row[2]) if row.size() > 2 else ""
+		if row.size() != 3 or key.is_empty():
 			printerr("FAIL string guard: catalog line %d is malformed: %s" % [line, str(row)])
 			catalog_errors += 1
 			continue
@@ -122,6 +123,10 @@ func _catalog() -> Dictionary:
 			continue
 		if val.strip_edges().is_empty():
 			printerr("FAIL string guard: blank en value for %s at line %d" % [key, line])
+			catalog_errors += 1
+			continue
+		if esval.strip_edges().is_empty():
+			printerr("FAIL string guard: blank es value for %s at line %d" % [key, line])
 			catalog_errors += 1
 			continue
 		var known := false

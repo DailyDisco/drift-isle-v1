@@ -56,6 +56,7 @@ var settings := {
 	"right_hand": false,     # move with the right thumb, look with the left
 	"reduced_motion": false,
 	"fps30": false,          # half rate: cooler, quieter, longer battery
+	"language": "system",    # M3: system|en|es, resolved to a locale by Strings (docs/LOCALIZATION.md)
 }
 # Progression that is neither a discovery nor a setting: which traversal gear is carried,
 # how far each resident's story has got, and world flags (the summit ending being the important
@@ -105,29 +106,49 @@ func set_setting(key: String, value) -> void:
 		return
 	settings[key] = value
 	apply_engine_settings()
+	if key == "language":
+		# The visible UI repaints itself on this signal (M3, work item 2); the locale
+		# itself was switched inside apply_engine_settings -> Strings.apply_language.
+		# Dynamic reference on purpose: save_service.gd must stay compilable outside
+		# autoload scope (the M1 save-test harness loads it standalone).
+		var eb := get_node_or_null("/root/EventBus")
+		if eb != null:
+			eb.emit_signal("locale_changed")
 	report_settings("set " + key)
 	request_save(0.5)
 
 
 func reset_settings() -> void:
 	settings = {"text": 1.0, "joy": 1.0, "right_hand": false,
-		"reduced_motion": false, "fps30": false}
+		"reduced_motion": false, "fps30": false, "language": "system"}
 	apply_engine_settings()
+	var eb := get_node_or_null("/root/EventBus")
+	if eb != null:
+		eb.emit_signal("locale_changed")
 	report_settings("reset")
 	request_save(0.5)
 
 
 func apply_engine_settings() -> void:
 	Engine.max_fps = 30 if bool(settings.get("fps30", false)) else 60
+	# The locale is an engine-side effect of a setting too: this runs from load_game,
+	# set_setting and reset_settings, so the save's `language` is honoured on every path,
+	# including boot (the lane is loaded after the Strings autoload has first painted the
+	# default locale). apply_language is idempotent, so re-running it for a text change
+	# costs one dictionary lookup.
+	var st := get_node_or_null("/root/Strings")
+	if st != null:
+		st.apply_language()
 
 
-## The device gate reads this line: it is the only place all five settings are named together,
+## The device gate reads this line: it is the only place all six settings are named together,
 ## so a setting that fails to persist shows up as a failed check rather than a silent default.
 func report_settings(why: String) -> void:
-	print("SETTINGS %s text=%.2f joy=%.2f right_hand=%s motion=%s fps=%d" % [
+	print("SETTINGS %s text=%.2f joy=%.2f right_hand=%s motion=%s fps=%d language=%s" % [
 		why, float(settings.get("text", 1.0)), float(settings.get("joy", 1.0)),
 		str(bool(settings.get("right_hand", false))),
-		str(bool(settings.get("reduced_motion", false))), Engine.max_fps])
+		str(bool(settings.get("reduced_motion", false))), Engine.max_fps,
+		str(settings.get("language", "system"))])
 
 
 func mark_met(id: String) -> bool:
@@ -350,6 +371,13 @@ func _apply(data: Dictionary) -> void:
 	flags = _strdict(data.get("flags", {}))
 	print("PROGRESS loaded abil=%d quest=%d flags=%d" % [abil.size(), quest.size(), flags.size()])
 	apply_engine_settings()
+	# apply_engine_settings switched the locale to the save's `language`; tell the UI so a
+	# panel opened before the load (none at boot, but the atlas boot probe opens one later)
+	# can never hold stale text. Harmless when the locale did not change. Dynamic
+	# reference: this file must compile outside autoload scope (M1 save-test harness).
+	var eb := get_node_or_null("/root/EventBus")
+	if eb != null:
+		eb.emit_signal("locale_changed")
 	report_settings("loaded")
 	# A fog that is not a string (hand-edited, or a field collision from a future format)
 	# is dropped, not cast: String(42) is a hard constructor error, and one bad field in a

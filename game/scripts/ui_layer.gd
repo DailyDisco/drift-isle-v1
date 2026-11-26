@@ -80,6 +80,14 @@ const MAP_ZMAX := 4.0
 var _spot_rows := {}
 var _row_buttons := {}
 var _row_values := {}
+var _row_heads := {}          # M3: row title labels, repainted on a live locale switch
+var _row_titles := {}         # M3: the tr() key behind each row title
+var _row_names := {}          # M3: the tr() keys behind each row's button labels
+var _journal_head: Label      # M3: panel titles built once, so repaint them by reference
+var _atlas_head: Label
+var _settings_head: Label
+var _settings_note: Label
+var _legend_region := ""      # last region the atlas footer was told to name
 # Where the HUD buttons actually land on the real panel, reported once for the device gate.
 var hud_journal: Button
 var hud_atlas: Button
@@ -133,6 +141,7 @@ func setup(w) -> void:
 	_build_hud()
 	_build_fullmap()
 	_build_journal()
+	EventBus.locale_changed.connect(refresh_locale)
 	if _hud_pass:
 		_hud_pass_apply()
 
@@ -799,6 +808,7 @@ func _panel(title: String) -> VBoxContainer:
 
 func _build_fullmap() -> void:
 	var box := _panel(tr("atlas.title"))
+	_atlas_head = box.get_child(0) as Label
 	fullmap = box.get_parent().get_parent()   # the CenterContainer
 	fullmap.visible = false
 	# The map area is one Control: zoom is its scale, pan is its position, so pinch and drag
@@ -1117,6 +1127,7 @@ func _toggle_journal() -> void:
 
 func _build_journal() -> void:
 	var box := _panel(tr("journal.title"))
+	_journal_head = box.get_child(0) as Label
 	journal = box.get_parent().get_parent()
 	journal.visible = false
 	var scroll := ScrollContainer.new()
@@ -1280,8 +1291,9 @@ func toggle_settings() -> void:
 
 func _build_settings() -> void:
 	var box := _panel(tr("settings.title"))
+	_settings_head = box.get_child(0) as Label
 	settings_panel = box.get_parent().get_parent()   # the CenterContainer, like the other panels
-	# The shared panel frame is 700x600; this sheet has five rows, so it gets its own size and a
+	# The shared panel frame is 700x600; this sheet has six rows, so it gets its own size and a
 	# layout that fits inside a 800-high base viewport instead of running off the bottom.
 	box.get_parent().custom_minimum_size = Vector2(830, 600)
 	settings_panel.visible = false
@@ -1291,6 +1303,9 @@ func _build_settings() -> void:
 	_setting_row(box, "right_hand", "settings.move_with", ["settings.opt.left_thumb", "settings.opt.right_thumb"], [false, true])
 	_setting_row(box, "reduced_motion", "settings.motion", ["settings.opt.full", "settings.opt.reduced"], [false, true])
 	_setting_row(box, "fps30", "settings.frame_rate", ["settings.opt.smooth60", "settings.opt.gentle30"], [false, true])
+	# M3: language choices are named in BOTH locales (English/Español), so a player who
+	# cannot read the current language still finds the row that changes it.
+	_setting_row(box, "language", "settings.language", ["settings.opt.lang_en", "settings.opt.lang_es", "settings.opt.lang_system"], ["en", "es", "system"])
 	var close := _btn(tr("ui.btn.close"))
 	close.custom_minimum_size = Vector2(0, 50)
 	close.pressed.connect(toggle_settings)
@@ -1307,11 +1322,12 @@ func _build_settings() -> void:
 	note.add_theme_font_size_override("font_size", 18)
 	note.add_theme_color_override("font_color", Color(0.4, 0.34, 0.27))
 	box.add_child(note)
+	_settings_note = note
 	apply_settings()
 
 
 func _setting_row(box: VBoxContainer, key: String, title: String, names: Array, values: Array) -> void:
-	# Title and choices share a line: five settings have to live in one screenful.
+	# Title and choices share a line: six settings have to live in one screenful.
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
@@ -1323,6 +1339,9 @@ func _setting_row(box: VBoxContainer, key: String, title: String, names: Array, 
 	row.add_child(head)
 	_row_buttons[key] = []
 	_row_values[key] = values
+	_row_heads[key] = head
+	_row_titles[key] = title
+	_row_names[key] = names
 	for i in values.size():
 		var b := _btn(tr(String(names[i])))
 		b.custom_minimum_size = Vector2(190, 48)
@@ -1348,6 +1367,59 @@ func _refresh_settings_ui() -> void:
 			# The chosen one is tinted moss; the others keep their normal paper colour, so
 			# every label stays high contrast either way.
 			b.modulate = Color(0.62, 0.88, 0.55) if vals[i] == cur else Color(0.95, 0.93, 0.88)
+
+
+func refresh_locale() -> void:
+	## M3: a language change mid-run changes every tr() result. Repaint every text
+	## surface that can be on screen right now. Panels that are closed repaint on their
+	## next open anyway; the world re-pushes the event-driven labels it owns
+	## (counter, dialogue, region toast) from its own locale_changed handler.
+	if hud_journal != null:
+		hud_journal.text = tr("ui.hud.journal")
+		hud_atlas.text = tr("ui.hud.atlas")
+		hud_settings.text = tr("ui.hud.settings")
+		hud_jump.text = tr("ui.hud.jump")
+	if talk_btn != null:
+		talk_btn.text = tr("ui.btn.next") if _dlg_open else tr("ui.hud.talk")
+	if completion != null:
+		completion.text = tr("ui.hud.complete")
+	if hint != null:
+		hint.text = move_hint()
+	if toast != null and toast.modulate.a > 0.0:
+		# A toast's text was resolved at show time in the OLD locale; it would need the
+		# world's key to re-resolve. It fades within ~3 s: retire it instead of showing
+		# a stale sentence in a language the player just left.
+		toast.modulate.a = 0.0
+	_refresh_pad_footers()
+	if _journal_head != null:
+		_journal_head.text = tr("journal.title")
+	if _journal_close != null:
+		_journal_close.text = tr("ui.btn.close")
+	if journal_box != null:
+		_rebuild_journal()
+	if _atlas_head != null:
+		_atlas_head.text = tr("atlas.title")
+	if _atlas_close != null:
+		_atlas_close.text = tr("ui.btn.close")
+	if inspect_label != null:
+		inspect_label.text = tr("atlas.tap_hint")
+	if travel_box != null:
+		refresh_travel(true)
+	if _legend_region != "":
+		set_region_legend(_legend_region)
+	if settings_panel != null:
+		# Repaint the rows in place rather than rebuilding: the harness taps rows by
+		# reported SPOT coordinates, and a rebuild could move them mid-check.
+		_settings_head.text = tr("settings.title")
+		_settings_close.text = tr("ui.btn.close")
+		_settings_note.text = tr("settings.save_note")
+		for key in _row_buttons.keys():
+			(_row_heads[key] as Label).text = tr(String(_row_titles[key]))
+			var btns: Array = _row_buttons[key]
+			var names: Array = _row_names[key]
+			for i in btns.size():
+				(btns[i] as Button).text = tr(String(names[i]))
+	_refresh_settings_ui()
 
 
 func _report_setting_spots() -> void:
@@ -1425,6 +1497,7 @@ func set_region_legend(reg: String) -> void:
 	var txt := tr("atlas.footer") % [
 		tr(Island.region_name(reg)), region_found(reg), Island.region_count(reg),
 		tr(Island.region_blurb(reg))]
+	_legend_region = reg
 	region_legend.text = txt
 	print('ATLAS footer="%s"' % txt)
 

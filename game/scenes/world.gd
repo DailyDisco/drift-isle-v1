@@ -635,6 +635,16 @@ func _ready() -> void:
 	if ua.has("--mapopen"):
 		ui.open_atlas()
 		print("DEBUG mapopen=1")
+	var tsi := ua.find("--textscale")
+	if tsi >= 0 and tsi + 1 < ua.size():
+		# Dev capture only, the same class as --journal/--shot (not an A/B arm): prove the
+		# ES panels at a text scale beyond the shipped 1.18 maximum (M3 work item 4)
+		# without a tap dance. Self-verifying: prints applied AND stored value.
+		var tscale := float(ua[tsi + 1])
+		SaveService.set_setting("text", tscale)
+		ui.apply_settings()
+		ui.rescale_text(tscale)
+		print("DEBUG textscale=%.2f setting=%.2f" % [tscale, float(SaveService.setting("text"))])
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
 	# The shelf is furnished before the first frame, from the save, not from what happens next.
 	_restore_keepsakes()
@@ -2325,6 +2335,7 @@ func _build_ui() -> void:
 	add_child(ui)
 	ui.setup(self)
 	EventBus.toast.connect(ui.show_toast)
+	EventBus.locale_changed.connect(_on_locale_changed)
 
 
 func _build_audio() -> void:
@@ -3017,6 +3028,22 @@ func _update_residents(delta: float) -> void:
 			talk_res = null
 	if ui != null:  # see set_clock note: harness-free phase only
 		ui.set_talk(best != null, "" if best == null else tr(String(best.res.name)))
+
+
+func _on_locale_changed() -> void:
+	## M3: the language changed mid-run. ui.refresh_locale() repaints the panels it
+	## owns; the world re-pushes the surfaces whose strings it resolves here: the
+	## found-counter, the atlas region footer, and an open conversation's current line.
+	## The clock re-formats itself on the next tick (ui.set_clock runs every frame).
+	if ui == null:
+		return   # boot: load_game can emit before the HUD exists; first paint reads tr() anyway
+	ui.set_counter(SaveService.found_count(), SaveService.total_count())
+	if region_now != "":
+		ui.set_region_legend(region_now)
+	if ui.dialogue_open() and talk_res != null:
+		var r = talk_res.res
+		ui.open_dialogue(tr(String(r.name)), tr(String(talk_lines[talk_line])),
+			talk_line == talk_lines.size() - 1)
 
 
 ## One handler for the TALK/NEXT button, the panel tap and the panel's own button, so there

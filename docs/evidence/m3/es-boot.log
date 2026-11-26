@@ -1,0 +1,304 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+SETTINGS language=system
+I18N en rows=525 locale=en fallback=en
+I18N es rows=525 language=system active=en
+MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+MOOR landmarks=7 heather=281 tufts
+MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+LAKE landmarks=8 reeds=760 lily=120
+PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+HARBOURLAMP at=(113.0, 2.328227, 90.0)
+MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+TREES broad=64 fir=50 willow=5
+MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+AB hudpass=1 controls=9
+SAVE lane=m3probe
+PROGRESS loaded abil=0 quest=0 flags=0
+SETTINGS language=es
+I18N en rows=525 locale=es fallback=en
+I18N es rows=525 language=es active=es
+JOURNAL residents listed=10 met=0
+ATLAS travel near= offered= found=0 of 5 tables
+ATLAS footer="Drift Isle  -  0 de 21 hallados.  Faro, puerto y el pico que los vigila a los dos."
+SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=es
+AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+MOTION reduced=false k=1.0
+NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+STORIES residents=10 with_story=10 pending=10 keepsakes=0
+WORLD READY found=0 total=125 met=0 loaded=true hour=8.00 player=(104.0, 2.8, 88.0)
+TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+MARK near=4 of=109 r=46
+ATLAS footer="Drift Isle  -  0 de 21 hallados.  Faro, puerto y el pico que los vigila a los dos."
+REGION here=isle name=Drift Isle found=0/21
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
+MARK near=4 of=109 r=46
