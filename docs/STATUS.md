@@ -6,17 +6,29 @@ Updated: 2026-11-25, after the Phase 4 close-out attempt.
 empty lane measures 7702 ms against the 10,448 ms reference - pass. The amended session floor is
 MISSED and confirmed: under-55 share 27.0%/32.9% on the same build (clause <=12.3%), with median 59,
 primitive counts and VRAM passing. Both allowed corrections are spent (water-shader dead-arm removal
-`aa041dc`, look-identical; full phase-2-look-off session still 30.9%), so per the brief the miss
-stands logged and an owner decision is open: re-base the floor, fund the early-run investigation
-(minutes 0-1 are where the shape changed vs P1), or revert look - not recommended, it does not
-recover the floor. The final `verify_adhoc.sh` gate PASSED: EXIT 0, 73 PASS / 0 FAIL at `9f5d404`
+`aa041dc`, look-identical; full phase-2-look-off session still 30.9%). Owner decision 25 Nov: the
+under-55 clause is WITHDRAWN (with the <=5% stretch target and the fps-minimum gate) - the metric's
+observed spread on the same walk is 8.4-45.0% across look-only variants, so no session pair can pass
+or fail on it. Hard gates now: fps median >=58, primitives median <=230k, VRAM <250 MB; p5 (41-44),
+minimum (39-41) and under-55 share (27.0-36.3%) are reported numbers only, not gates, and a miss there
+is not to be called noise. The final `verify_adhoc.sh` gate PASSED: EXIT 0, 73 PASS / 0 FAIL at `9f5d404`
 (first attempt caught a real regression - see the report's journal-hook section), with the seven
 tablet jpg re-captures committed inside the gate commit and the save invariant held throughout.
 Phase 4 items 1-4 shipped
 (`e2dcd2d..904f12a`): HUD holds ~0.6 MB (the old 132.8 MB finding does not reproduce), round icon
 buttons + stamina ring priced free, parchment atlas/journal shipped, before/after board in
 `docs/style/before-after/` (desktop comparison, after side re-shot at the shipped commit `9f5d404`).
-Still open: the floor decision above - the goal is NOT met on the under-55 clause.
+What a player notices (verdict, `POLISH-REPORT.md`): median 59 fps, roughly one third of frames
+below 55 in shore-facing views, cause not yet established. The goal is closed.
+
+## Next-goal candidates (2026-11-25)
+
+- **Settle the under-55 metric.** Today's 27-36% sits far outside the 8.0-12.3% band the withdrawn
+  clause was written around, but row-4 arms read 8.4% and 30.4% on near-identical code: a real cost
+  from the shipped canopy or water shader terms is neither proven nor excluded (the phase-2-off
+  session exonerates only the switches, not the compiled shader). Method: three sessions per side on
+  a paired build, or a fixed-camera frame-time metric - the `--wade` park instrument with repeats -
+  instead of the wandering walk.
 
 **Current state in one paragraph.** Five regions on one walkable landmass - Drift Isle (21
 discoveries), Greydown Moor (22), Wren Hollow (23), the Lake (29) and the Peak (30), 125
