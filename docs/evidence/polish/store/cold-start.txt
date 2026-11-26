@@ -1,0 +1,8 @@
+cold start [fresh] launch -> WORLD READY: 7702 ms (6s of polling)
+cold start [restored] launch -> WORLD READY: 7883 ms (6s of polling)
+  11-25 16:01:23.257  5115  5170 I godot   : SAVE lane=audit
+  11-25 16:01:26.407  5115  5170 I godot   : SCALING fsr 0.78
+  11-25 16:01:26.415  5115  5170 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+installed APK on device: codePath=/data/app/~~1hFc6EoF-29qfM4nnpu5Gg==/com.craftdigital.driftisle-Jb6387e8fHvHnrQLt6xf_g==
+build/game-debug.apk:  80M  (80682434 B)
+release AAB (debug-signed, see docs/PLAY-LISTING.md):  27M	build/game-release.aab
