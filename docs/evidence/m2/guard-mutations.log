@@ -1,0 +1,8 @@
+PASS mutation missing catalog key exit=1 ["FAIL string guard: disc.lighthouse.name has unknown key 'disc.lighthouse.name'", "FAIL string guard: res://scripts/island.gd:248 references unknown key 'disc.lighthouse.name'"]
+PASS mutation raw prose in world exit=1 ["FAIL string guard: raw player text in res://scenes/world.gd:613: 'Welcome back to Drift Isle.'"]
+PASS mutation raw prose in ui exit=1 ["FAIL string guard: raw player text in res://scripts/ui_layer.gd:1231: 'RESIDENTS MET'"]
+PASS mutation raw prose in content exit=1 ["FAIL string guard: disc.lighthouse.name has unknown key 'The Old Lighthouse'", "FAIL string guard: raw player text in res://scripts/island.gd:248: 'The Old Lighthouse'"]
+PASS mutation duplicate key exit=1 ['FAIL string guard: duplicate catalog key disc.bottle.name at line 23']
+PASS mutation blank en exit=1 ['FAIL string guard: blank en value for disc.bottle.name at line 22', "FAIL string guard: disc.bottle.name has unknown key 'disc.bottle.name'"]
+restored guard exit 0 ['validate_content: 125 entries (isle 21, moor 22, hollow 23, lake 29, peak 30), 10 residents, 0 errors']
+ALL MUTATIONS CAUGHT: True

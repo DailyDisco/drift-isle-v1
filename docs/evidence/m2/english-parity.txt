@@ -1,0 +1,5 @@
+CSV rows: 521 (content 451, ui 70)
+catalog rows: 521; unique keys: 521
+content rows checked against pre-M2 island.gd: 451; mismatches: 0
+UI/hint rows checked against M0 sources: 70; not found: 0
+RESULT: ENGLISH TEXT IDENTICAL

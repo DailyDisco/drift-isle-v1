@@ -13,6 +13,11 @@ run/max_fps=60
 
 EventBus="*res://scripts/event_bus.gd"
 SaveService="*res://scripts/save_service.gd"
+Strings="*res://scripts/strings.gd"
+
+[internationalization]
+
+locale/fallback_locale="en"
 
 [display]
 

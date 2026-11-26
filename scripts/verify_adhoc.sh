@@ -168,6 +168,9 @@ devargs "--lookmoon --hour 24.0"
 devargs "--lookmoon --hour 24.0"
 adb -s "$S" logcat -d -s godot:V > "$L.5" 2>/dev/null
 grep -q 'DEVARGS' "$L.5" && note "PASS dev args reached the debug build" || { note "FAIL dev args channel dead (run-as or non-debug build?)"; fail=1; }
+# strings.csv is not an imported resource, so an export-filter slip ships an APK whose tr()
+# silently returns raw keys. The boot line is the only place that proves the catalog is in the PCK.
+grep -q 'I18N en rows=' "$L.5" && note "PASS translation catalog packaged on device ($(grep -o 'I18N en rows=[0-9]*' "$L.5" | tail -1))" || { note "FAIL I18N catalog not in APK (content/i18n/strings.csv missing from export)"; fail=1; }
 PIN=$(grep -o 'CLOCK pinned hour=[0-9.]*' "$L.5" | tail -1)
 echo "$PIN" | grep -q 'hour=24' && note "PASS clock pinned on device ($PIN)" || { note "FAIL clock not pinned ($PIN)"; fail=1; }
 SI=$(grep -o 'STARS inview=[0-9]*' "$L.5" | tail -1 | cut -d= -f2)

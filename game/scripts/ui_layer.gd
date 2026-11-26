@@ -236,21 +236,21 @@ func _build_hud() -> void:
 	cluster.position = Vector2(-620 if classic_hud else -500, -190)
 	cluster.add_theme_constant_override("separation", 18)
 	root.add_child(cluster)
-	var book_btn := _hud_btn("JOURNAL", "book")
+	var book_btn := _hud_btn(tr("ui.hud.journal"), "book")
 	book_btn.pressed.connect(_toggle_journal)
 	cluster.add_child(book_btn)
 	hud_journal = book_btn
-	var atlas_btn := _hud_btn("ATLAS", "map")
+	var atlas_btn := _hud_btn(tr("ui.hud.atlas"), "map")
 	atlas_btn.pressed.connect(_toggle_fullmap)
 	cluster.add_child(atlas_btn)
 	hud_atlas = atlas_btn
 
-	var gb := _hud_btn("SET", "gear")
+	var gb := _hud_btn(tr("ui.hud.settings"), "gear")
 	gb.pressed.connect(toggle_settings)
 	cluster.add_child(gb)
 	hud_settings = gb
 
-	var jb := _hud_btn("JUMP", "jump")
+	var jb := _hud_btn(tr("ui.hud.jump"), "jump")
 	jb.button_down.connect(_ui_jump_down)
 	jb.button_up.connect(func(): world.player.ui_jump = false)
 	cluster.add_child(jb)
@@ -291,11 +291,11 @@ func _build_hud() -> void:
 	var info := VBoxContainer.new()
 	info_panel.add_child(info)
 	clock = Label.new()
-	clock.text = "Day 1   06:00"
+	clock.text = tr("ui.hud.day") % [1, 6, 0]
 	_label_shadow(clock)
 	info.add_child(clock)
 	counter = Label.new()
-	counter.text = "Found 0 / 18"
+	counter.text = tr("ui.hud.found") % [0, 18]
 	counter.add_theme_color_override("font_color", Color(1.0, 0.93, 0.65))
 	_label_shadow(counter)
 	info.add_child(counter)
@@ -331,7 +331,7 @@ func _build_hud() -> void:
 	completion.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
 	completion.position = Vector2(-300, -240)
 	completion.custom_minimum_size = Vector2(600, 60)
-	completion.text = "Every corner of Drift Isle is on your map."
+	completion.text = tr("ui.hud.complete")
 	completion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	completion.add_theme_font_size_override("font_size", 36)
 	completion.add_theme_color_override("font_color", Color(1.0, 0.92, 0.6))
@@ -344,7 +344,7 @@ func _build_hud() -> void:
 	# Anchored in pixels above the thumb cluster rather than by viewport fraction: the HUD
 	# cluster itself is offset in pixels, so a fractional anchor lands on top of JOURNAL on a
 	# small window. The device gate taps it, so its centre is (W-560, H-270) by construction.
-	talk_btn = _hud_btn("TALK", "talk")
+	talk_btn = _hud_btn(tr("ui.hud.talk"), "talk")
 	talk_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	talk_btn.position = Vector2(-620, -330)
 	talk_btn.visible = false
@@ -405,7 +405,7 @@ func _build_dialogue() -> void:
 	dlg_line.add_theme_font_size_override("font_size", 27)
 	dlg_line.add_theme_color_override("font_color", Color(0.22, 0.18, 0.13))
 	box.add_child(dlg_line)
-	dlg_next = _btn("NEXT")
+	dlg_next = _btn(tr("ui.btn.next"))
 	dlg_next.custom_minimum_size = Vector2(0, 46)
 	dlg_next.pressed.connect(func() -> void:
 		if world != null:
@@ -450,11 +450,11 @@ func set_fog(tex: Texture2D) -> void:
 func set_clock(day: int, hour: float) -> void:
 	var hh := int(hour)
 	var mm := int(fmod(hour, 1.0) * 60.0)
-	clock.text = "Day %d   %02d:%02d" % [day, hh, mm]
+	clock.text = tr("ui.hud.day") % [day, hh, mm]
 
 
 func set_counter(found: int, total: int) -> void:
-	counter.text = "Found %d / %d" % [found, total]
+	counter.text = tr("ui.hud.found") % [found, total]
 
 
 func show_toast(text: String) -> void:
@@ -785,7 +785,7 @@ func _panel(title: String) -> VBoxContainer:
 	box.add_theme_constant_override("separation", 14)
 	pc.add_child(box)
 	var head := Label.new()
-	head.text = title
+	head.text = tr(title)
 	head.add_theme_font_size_override("font_size", 34)
 	head.add_theme_color_override("font_color", Color(0.25, 0.18, 0.10))
 	box.add_child(head)
@@ -798,7 +798,7 @@ func _panel(title: String) -> VBoxContainer:
 
 
 func _build_fullmap() -> void:
-	var box := _panel("Atlas of Drift Isle")
+	var box := _panel(tr("atlas.title"))
 	fullmap = box.get_parent().get_parent()   # the CenterContainer
 	fullmap.visible = false
 	# The map area is one Control: zoom is its scale, pan is its position, so pinch and drag
@@ -829,7 +829,7 @@ func _build_fullmap() -> void:
 	inspect_label = Label.new()
 	inspect_label.add_theme_font_size_override("font_size", 22)
 	inspect_label.add_theme_color_override("font_color", Color(0.30, 0.24, 0.16))
-	inspect_label.text = "Tap a stamped mark to read it."
+	inspect_label.text = tr("atlas.tap_hint")
 	box.add_child(inspect_label)
 	# Fast travel rows: built only while standing at a found table, one per other found table.
 	travel_hint = Label.new()
@@ -845,7 +845,7 @@ func _build_fullmap() -> void:
 	region_legend.add_theme_font_size_override("font_size", 20)
 	region_legend.add_theme_color_override("font_color", Color(0.4, 0.34, 0.27))
 	box.add_child(region_legend)
-	var close := _btn("CLOSE")
+	var close := _btn(tr("ui.btn.close"))
 	close.pressed.connect(_toggle_fullmap)
 	box.add_child(close)
 	_atlas_close = close
@@ -881,7 +881,7 @@ func atlas_travel(to_id: String) -> void:
 	if world.fast_travel(to_id):
 		refresh_travel(true)
 	else:
-		show_toast("The chart only carries you between places you have found yourself.")
+		show_toast(tr("atlas.travel_refused"))
 
 
 func refresh_travel(force: bool) -> void:
@@ -907,15 +907,15 @@ func refresh_travel(force: bool) -> void:
 		c.free()
 	travel_hint.visible = false
 	if found.is_empty():
-		travel_hint.text = "Find a survey post and the chart will learn to carry you."
+		travel_hint.text = tr("atlas.travel_find_post")
 		travel_hint.visible = true
 	elif near_id == "":
-		travel_hint.text = "Stand at a chart table to travel."
+		travel_hint.text = tr("atlas.travel_stand_table")
 		travel_hint.visible = true
 	else:
 		for id in offers:
 			var e := Island.entry_by_id(id)
-			var b := _btn("TRAVEL  " + String(e.name))
+			var b := _btn(tr("atlas.travel_go") + "  " + tr(String(e.name)))
 			b.custom_minimum_size = Vector2(0, 52)
 			b.pressed.connect(atlas_travel.bind(id))
 			travel_box.add_child(b)
@@ -1045,13 +1045,13 @@ func _map_tap_at(s: Vector2) -> void:
 	if best != "":
 		var e := Island.entry_by_id(best)
 		_inspect_name = String(e.name)
-		inspect_label.text = "%s  -  %s" % [
-			String(e.name), Island.region_name(String(e.get("region", "isle")))]
+		inspect_label.text = tr("atlas.inspect") % [
+			tr(String(e.name)), tr(Island.region_name(String(e.get("region", "isle"))))]
 		print("ATLAS inspect=\"%s\" region=%s id=%s d=%.1f" % [
 			String(e.name), String(e.get("region", "isle")), best, bestd])
 	else:
 		_inspect_name = ""
-		inspect_label.text = "Tap a stamped mark to read it."
+		inspect_label.text = tr("atlas.tap_hint")
 		print("ATLAS inspect=none")
 
 
@@ -1116,7 +1116,7 @@ func _toggle_journal() -> void:
 
 
 func _build_journal() -> void:
-	var box := _panel("Field Journal")
+	var box := _panel(tr("journal.title"))
 	journal = box.get_parent().get_parent()
 	journal.visible = false
 	var scroll := ScrollContainer.new()
@@ -1129,7 +1129,7 @@ func _build_journal() -> void:
 	journal_box.add_theme_constant_override("separation", 10)
 	scroll.add_child(journal_box)
 	_journal_scroll = scroll
-	var close := _btn("CLOSE")
+	var close := _btn(tr("ui.btn.close"))
 	close.pressed.connect(_toggle_journal)
 	box.add_child(close)
 	_journal_close = close
@@ -1144,21 +1144,21 @@ func _rebuild_journal() -> void:
 	for r in Island.REGIONS:
 		var rid := String(r.id)
 		var head := Label.new()
-		head.text = "%s  -  %d / %d found" % [
-			String(r.name).to_upper(), region_found(rid), Island.region_count(rid)]
+		head.text = tr("journal.region_header") % [
+			tr(String(r.name)).to_upper(), region_found(rid), Island.region_count(rid)]
 		head.add_theme_font_size_override("font_size", 26)
 		head.add_theme_color_override("font_color", Color(0.30, 0.20, 0.08))
 		journal_box.add_child(head)
 		var blurb := Label.new()
 		blurb.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		blurb.text = "    " + String(r.blurb)
+		blurb.text = "    " + tr(String(r.blurb))
 		blurb.add_theme_font_size_override("font_size", 20)
 		blurb.add_theme_color_override("font_color", Color(0.42, 0.36, 0.28))
 		journal_box.add_child(blurb)
 	var cats := ["Places", "Views", "Curios", "Creatures"]
 	for cat in cats:
 		var h := Label.new()
-		h.text = cat.to_upper()
+		h.text = tr("journal.cat." + cat.to_lower()).to_upper()
 		h.add_theme_font_size_override("font_size", 24)
 		h.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
 		journal_box.add_child(h)
@@ -1168,22 +1168,22 @@ func _rebuild_journal() -> void:
 			# Once there is more than one region, every entry says which one it belongs to:
 			# "Lochan Grey - Greydown Moor" is somewhere to walk to, "Lochan Grey" is not.
 			var reg := String(e.get("region", "isle"))
-			var suffix := "" if Island.REGIONS.size() < 2 else "  -  " + Island.region_name(reg)
+			var suffix := "" if Island.REGIONS.size() < 2 else "  -  " + tr(Island.region_name(reg))
 			var row := VBoxContainer.new()
 			var name_l := Label.new()
 			name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			if SaveService.is_found(e.id):
-				name_l.text = String(e.name) + suffix
+				name_l.text = tr(String(e.name)) + suffix
 				name_l.add_theme_color_override("font_color", Color(0.16, 0.12, 0.08))
 				row.add_child(name_l)
 				var body := Label.new()
-				body.text = "    " + String(e.text)
+				body.text = "    " + tr(String(e.text))
 				body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 				body.add_theme_font_size_override("font_size", 22)
 				body.add_theme_color_override("font_color", Color(0.35, 0.30, 0.24))
 				row.add_child(body)
 			else:
-				name_l.text = "???  -  not found yet"
+				name_l.text = tr("journal.not_found")
 				name_l.add_theme_color_override("font_color", Color(0.4, 0.36, 0.30))
 				row.add_child(name_l)
 			journal_box.add_child(row)
@@ -1200,9 +1200,9 @@ func set_talk(on: bool, who: String) -> void:
 		return
 	talk_btn.visible = on or _dlg_open
 	if _dlg_open:
-		talk_btn.text = "NEXT"
+		talk_btn.text = tr("ui.btn.next")
 	else:
-		talk_btn.text = "TALK"
+		talk_btn.text = tr("ui.hud.talk")
 
 
 func open_dialogue(who: String, line: String, last: bool) -> void:
@@ -1210,7 +1210,7 @@ func open_dialogue(who: String, line: String, last: bool) -> void:
 	dialogue.visible = true
 	dlg_name.text = who
 	dlg_line.text = line
-	dlg_next.text = "FINISH" if last else "NEXT"
+	dlg_next.text = tr("ui.btn.finish") if last else tr("ui.btn.next")
 	set_talk(true, who)
 
 
@@ -1228,7 +1228,7 @@ func dialogue_open() -> bool:
 ## discovery counter and the atlas are about places, and 5 of 20 would distort both.
 func _rebuild_residents() -> void:
 	var h := Label.new()
-	h.text = "RESIDENTS MET"
+	h.text = tr("journal.residents_met")
 	h.add_theme_font_size_override("font_size", 24)
 	h.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
 	journal_box.add_child(h)
@@ -1242,17 +1242,17 @@ func _rebuild_residents() -> void:
 		var name_l := Label.new()
 		name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		if SaveService.is_met(String(r.id)):
-			name_l.text = String(r.name)
+			name_l.text = tr(String(r.name))
 			name_l.add_theme_color_override("font_color", Color(0.16, 0.12, 0.08))
 			row.add_child(name_l)
 			var body := Label.new()
-			body.text = "    " + String(r.note)
+			body.text = "    " + tr(String(r.note))
 			body.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			body.add_theme_font_size_override("font_size", 22)
 			body.add_theme_color_override("font_color", Color(0.35, 0.30, 0.24))
 			row.add_child(body)
 		else:
-			name_l.text = "???  -  not met yet"
+			name_l.text = tr("journal.not_met")
 			name_l.add_theme_color_override("font_color", Color(0.4, 0.36, 0.30))
 			row.add_child(name_l)
 		journal_box.add_child(row)
@@ -1279,19 +1279,19 @@ func toggle_settings() -> void:
 
 
 func _build_settings() -> void:
-	var box := _panel("SETTINGS")
+	var box := _panel(tr("settings.title"))
 	settings_panel = box.get_parent().get_parent()   # the CenterContainer, like the other panels
 	# The shared panel frame is 700x600; this sheet has five rows, so it gets its own size and a
 	# layout that fits inside a 800-high base viewport instead of running off the bottom.
 	box.get_parent().custom_minimum_size = Vector2(830, 600)
 	settings_panel.visible = false
 	box.add_theme_constant_override("separation", 10)
-	_setting_row(box, "text", "Text size", ["SMALL", "NORMAL", "LARGE"], [0.88, 1.0, 1.18])
-	_setting_row(box, "joy", "Joystick size", ["SMALL", "NORMAL", "LARGE"], [0.85, 1.0, 1.2])
-	_setting_row(box, "right_hand", "Move with", ["LEFT THUMB", "RIGHT THUMB"], [false, true])
-	_setting_row(box, "reduced_motion", "Motion", ["FULL", "REDUCED"], [false, true])
-	_setting_row(box, "fps30", "Frame rate", ["SMOOTH 60", "GENTLE 30"], [false, true])
-	var close := _btn("CLOSE")
+	_setting_row(box, "text", "settings.text_size", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.88, 1.0, 1.18])
+	_setting_row(box, "joy", "settings.joy_size", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.85, 1.0, 1.2])
+	_setting_row(box, "right_hand", "settings.move_with", ["settings.opt.left_thumb", "settings.opt.right_thumb"], [false, true])
+	_setting_row(box, "reduced_motion", "settings.motion", ["settings.opt.full", "settings.opt.reduced"], [false, true])
+	_setting_row(box, "fps30", "settings.frame_rate", ["settings.opt.smooth60", "settings.opt.gentle30"], [false, true])
+	var close := _btn(tr("ui.btn.close"))
 	close.custom_minimum_size = Vector2(0, 50)
 	close.pressed.connect(toggle_settings)
 	box.add_child(close)
@@ -1303,7 +1303,7 @@ func _build_settings() -> void:
 	_spot_rows["close"] = close
 	var note := Label.new()
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	note.text = "Saved right away, and back next time you open the game. Reduced motion stills the bobbing markers, the birds, the lighthouse beam and the camera's drift back to level."
+	note.text = tr("settings.save_note")
 	note.add_theme_font_size_override("font_size", 18)
 	note.add_theme_color_override("font_color", Color(0.4, 0.34, 0.27))
 	box.add_child(note)
@@ -1316,7 +1316,7 @@ func _setting_row(box: VBoxContainer, key: String, title: String, names: Array, 
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
 	var head := Label.new()
-	head.text = title
+	head.text = tr(title)
 	head.custom_minimum_size = Vector2(186, 0)
 	head.add_theme_font_size_override("font_size", 22)
 	head.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
@@ -1324,7 +1324,7 @@ func _setting_row(box: VBoxContainer, key: String, title: String, names: Array, 
 	_row_buttons[key] = []
 	_row_values[key] = values
 	for i in values.size():
-		var b := _btn(String(names[i]))
+		var b := _btn(tr(String(names[i])))
 		b.custom_minimum_size = Vector2(190, 48)
 		var v = values[i]
 		b.pressed.connect(func() -> void:
@@ -1410,10 +1410,10 @@ func set_reduced_motion(on: bool) -> void:
 func move_hint() -> String:
 	if _prompt_mode == "pad":
 		# The pad layout does not mirror; left stick always walks.
-		return "Left stick to walk. Right stick to look. %s to jump - hold it in the air to glide." % _g("A")
+		return tr("ui.hint.pad") % _g("A")
 	if bool(SaveService.setting("right_hand")):
-		return "Drag the RIGHT side to walk. Drag the LEFT side to look around."
-	return "Drag the LEFT side to walk. Drag the RIGHT side to look around."
+		return tr("ui.hint.touch_rh")
+	return tr("ui.hint.touch_lh")
 
 
 ## The atlas footer names the region you are standing in and how much of it the journal knows.
@@ -1422,9 +1422,9 @@ func set_region_legend(reg: String) -> void:
 		return
 	# Printed as well as drawn: the device gate reads the footer text rather than trusting that
 	# a label it cannot see was filled in.
-	var txt := "%s  -  %d of %d found.  %s" % [
-		Island.region_name(reg), region_found(reg), Island.region_count(reg),
-		Island.region_blurb(reg)]
+	var txt := tr("atlas.footer") % [
+		tr(Island.region_name(reg)), region_found(reg), Island.region_count(reg),
+		tr(Island.region_blurb(reg))]
 	region_legend.text = txt
 	print('ATLAS footer="%s"' % txt)
 
@@ -1511,7 +1511,7 @@ func note_pad(device: int) -> void:
 func _pad_footer_text() -> String:
 	if not glyphs or _prompt_mode != "pad":
 		return ""
-	return "%s select   %s back   D-pad move focus" % [_g("A"), _g("B")]
+	return tr("ui.hint.pad_footer") % [_g("A"), _g("B")]
 
 func _refresh_pad_footers() -> void:
 	var t := _pad_footer_text()

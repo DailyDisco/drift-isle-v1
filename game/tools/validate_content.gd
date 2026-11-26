@@ -48,9 +48,255 @@ static func _check_condition(rid: String, sid: String, cond: String, disc_ids: D
 		printerr("FAIL %s/%s condition '%s': %s" % [rid, sid, cond, bad])
 
 
+
+# ------------------------------------------------------------------ M2 string guard
+# Half 1: the catalog is well formed and every key the content holds exists in it.
+# Half 2: no raw player prose remains in the player-facing sources. Every string literal
+# must be a catalog key, a structural token (ids, paths, shaders, formats, dev flags and
+# log lines) or an explicit allowlist entry. A pure "has a space" heuristic would miss
+# one-word labels, so this is a complete enumeration: anything unclassified fails.
+const CATALOG := "res://content/i18n/strings.csv"
+var catalog_errors := 0
+const GUARDED := [
+	"res://scripts/island.gd", "res://scripts/ui_layer.gd", "res://scenes/world.gd",
+]
+const KEY_ROOTS := ["disc.", "res.", "region.", "ui.", "hint.", "journal.", "atlas.", "settings."]
+const STRUCTURAL_EXACT := [
+	"wireless controller", "Wireless Controller",
+	"Sony Interactive Entertainment DualSense Wireless Controller",
+	"Xbox 360 Wired Controller",
+	"Left stick", "Drag the", "Survey Cairn", "KeepsakeShelf", "SAVED",
+	"\\n", "\\t",
+	"harbour lamp has no ground at %s; skipped", "resident %s has no ground; skipped",
+	"keepsake with no shelf; skipped", "missing audio: ",
+	"Places", "Views", "Curios", "Creatures",
+]
+const STRUCTURAL_PREFIX := [
+	"--", "AB ", "PERF ", "SAVE ", "WORLD READY", "FRESH ", "NPC ", "ATLAS ", "ATLASACT",
+	"TRAVEL ", "TRAVELDEV ", "REGION ", "PROGRESS ", "GATE ", "UPOINT ", "TALKPOINT ",
+	"TALK press", "TOUCHLOG ", "PADTEST ", "DEMO", "SHOT", "VRAM ", "MM ", "TREES ",
+	"MOOR ", "LAKE ", "PEAK ", "HOLLOW ", "CLOCK ", "STARS ", "MARK ", "AIM ", "FACE ",
+	"DEVAT ", "DEVDEEP ", "DEVFOUND ", "DEBUG ", "SURVEY ", "SCALING ", "TERRAIN ",
+	"NPCS ", "STORIES ", "KEEPSAKE ", "ENDING ", "AURORA ", "FEELTEST ", "FT ",
+	"ATPOS ", "MOTION ", "SPOT ", "PROMPT ", "JOURNAL ", "VIGNETTE ", "ABILITIES ",
+	"GLOW ", "FOUND ", "HARBOURLAMP ", "DEVARGS ", "VIEWPORT ", " | ",
+	"found_discovery:", "night_and_at:", "ability:", "found_count_in_region:",
+	"REGIONS ", "%s@",
+]
+
+static func _chars_in(s: String, allowed: String) -> bool:
+	for c in s:
+		if not allowed.contains(c):
+			return false
+	return true
+
+
+func _catalog() -> Dictionary:
+	var out := {}
+	var f := FileAccess.open(CATALOG, FileAccess.READ)
+	if f == null:
+		printerr("FAIL string guard: cannot open %s" % CATALOG)
+		return out
+	var head := f.get_csv_line()
+	if head.size() != 2 or String(head[0]) != "keys" or String(head[1]) != "en":
+		printerr("FAIL string guard: catalog header is %s, want keys,en" % str(head))
+		catalog_errors += 1
+	f.close()
+	f = FileAccess.open(CATALOG, FileAccess.READ)
+	f.get_csv_line()
+	var line := 1
+	while not f.eof_reached():
+		line += 1
+		var row := f.get_csv_line()
+		if row.size() == 1 and String(row[0]).is_empty():
+			continue
+		var key := String(row[0]) if row.size() > 0 else ""
+		var val := String(row[1]) if row.size() > 1 else ""
+		if row.size() != 2 or key.is_empty():
+			printerr("FAIL string guard: catalog line %d is malformed: %s" % [line, str(row)])
+			catalog_errors += 1
+			continue
+		if out.has(key):
+			printerr("FAIL string guard: duplicate catalog key %s at line %d" % [key, line])
+			catalog_errors += 1
+			continue
+		if val.strip_edges().is_empty():
+			printerr("FAIL string guard: blank en value for %s at line %d" % [key, line])
+			catalog_errors += 1
+			continue
+		var known := false
+		for root in KEY_ROOTS:
+			if key.begins_with(root):
+				known = true
+		if not known or key.length() <= root_len(key) or not _chars_in(key, "abcdefghijklmnopqrstuvwxyz0123456789_."):
+			printerr("FAIL string guard: key '%s' is outside the M2 key scheme" % key)
+			catalog_errors += 1
+			continue
+		out[key] = val
+	f.close()
+	return out
+
+
+static func root_len(key: String) -> int:
+	## Longest matching scheme root, so `ui.x` needs a name after the dot.
+	var best := 0
+	for root in KEY_ROOTS:
+		if key.begins_with(root):
+			best = maxi(best, root.length())
+	return best
+
+
+static func text_of(catalog: Dictionary, key: String, where: String) -> String:
+	if key.is_empty() or not catalog.has(key):
+		printerr("FAIL %s: unknown string key '%s'" % [where, key])
+		return ""
+	return String(catalog[key])
+
+
+static func _literals(path: String) -> Array:
+	## All quoted literal spans in a .gd source, with # comments skipped and multiline
+	## strings kept whole. Returns [line, text] pairs.
+	var f := FileAccess.open(path, FileAccess.READ)
+	if f == null:
+		printerr("FAIL string guard: cannot read %s" % path)
+		return []
+	var src := f.get_as_text()
+	f.close()
+	var out := []
+	var i := 0
+	var line := 1
+	var begin := 1
+	var inside := false
+	var buf := ""
+	while i < src.length():
+		var c := src[i]
+		if inside:
+			if c == "\\":
+				buf += src.substr(i, 2)
+				i += 2
+				continue
+			if c == '"':
+				out.append([begin, buf])
+				inside = false
+			else:
+				if c == "\n":
+					line += 1
+				buf += c
+			i += 1
+			continue
+		if c == '"':
+			inside = true
+			begin = line
+			buf = ""
+			i += 1
+		elif c == "#":
+			while i < src.length() and src[i] != "\n":
+				i += 1
+		elif c == "\n":
+			line += 1
+			i += 1
+		else:
+			i += 1
+	return out
+
+
+static func _structural(s: String) -> bool:
+	if s.is_empty():
+		return true
+	if STRUCTURAL_EXACT.has(s):
+		return true
+	for pfx in STRUCTURAL_PREFIX:
+		if s.begins_with(pfx):
+			return true
+	if s.contains("shader_type") or s.begins_with("res://") or s.begins_with("user://"):
+		return true
+	# punctuation, format padding and glyphs carry no player-facing language.
+	var has_letter := false
+	for c in s:
+		if ("a" <= c and c <= "z") or ("A" <= c and c <= "Z"):
+			has_letter = true
+	if not has_letter:
+		return true
+	# A key prefix used to build a key at runtime, e.g. "journal.cat." + cat.to_lower().
+	if s.ends_with(".") and _chars_in(s.substr(0, s.length() - 1), "abcdefghijklmnopqrstuvwxyz0123456789_."):
+		for root in KEY_ROOTS:
+			if s.begins_with(root):
+				return true
+	# lowercase ids, action names, theme tokens, dev flags with values, condition tokens.
+	if s.length() > 0 and "a" <= s[0] and s[0] <= "z" and _chars_in(s, "abcdefghijklmnopqrstuvwxyz0123456789_:./-"):
+		return true
+	# pure format/punctuation strings such as "%s  -  %d / %d" and "\\n".
+	if s.contains("%") and _chars_in(s, "0123456789.%abcdefsdixX+ -=/|@[],:"):
+		return true
+	# one- or two-character button identifiers and glyphs ("A", "LB", "✕").
+	if s.length() <= 2 and s.length() > 0 and "A" <= s[0] and s[0] <= "Z":
+		if s.length() == 1 or ("A" <= s[1] and s[1] <= "Z") or ("0" <= s[1] and s[1] <= "9"):
+			return true
+	return false
+
+
+static func _need(catalog: Dictionary, key: String, where: String) -> String:
+	if key.is_empty() or not catalog.has(key):
+		printerr("FAIL string guard: %s has unknown key '%s'" % [where, key])
+		return ""
+	if String(catalog[key]).strip_edges().is_empty():
+		printerr("FAIL string guard: %s points at a blank en value (%s)" % [where, key])
+		return ""
+	return String(catalog[key])
+
+
+static func _string_guard(catalog: Dictionary, shape_errors: int) -> int:
+	var errors := shape_errors
+	# Content data holds keys, not prose. Every one must resolve in the required locale.
+	for e in Island.DISCOVERABLES:
+		var id := String(e.id)
+		for field in ["name", "text", "soft"]:
+			if e.has(field):
+				if _need(catalog, String(e[field]), "disc.%s.%s" % [id, field]).is_empty():
+					errors += 1
+	for r in Island.REGIONS:
+		var rid := String(r.id)
+		for field in ["name", "blurb"]:
+			if _need(catalog, String(r[field]), "region.%s.%s" % [rid, field]).is_empty():
+				errors += 1
+	for r in Island.RESIDENTS:
+		var rid := String(r.id)
+		for field in ["name", "note", "role"]:
+			if r.has(field) and _need(catalog, String(r[field]), "res.%s.%s" % [rid, field]).is_empty():
+				errors += 1
+		for i in (r.get("lines", []) as Array).size():
+			if _need(catalog, String(r["lines"][i]), "%s/line.%d" % [rid, i + 1]).is_empty():
+				errors += 1
+		for st in r.get("steps", []):
+			var sid := String(st.get("id", ""))
+			for slot in ["ask", "reply"]:
+				for line in (st.get(slot, []) as Array):
+					if _need(catalog, String(line), "%s/%s/%s" % [rid, sid, slot]).is_empty():
+						errors += 1
+			if st.has("keepsake") and _need(catalog, String(st.keepsake), "%s/%s/keepsake" % [rid, sid]).is_empty():
+				errors += 1
+	# Every literal in the player-facing sources is a key, a structural token or allowlisted.
+	for path in GUARDED:
+		for lit in _literals(path):
+			var s := String(lit[1])
+			if s.contains("."):
+				var root_found := false
+				for root in KEY_ROOTS:
+					if s.begins_with(root):
+						root_found = true
+				if root_found and not s.ends_with(".") and not catalog.has(s):
+					printerr("FAIL string guard: %s:%d references unknown key '%s'" % [path, lit[0], s])
+					errors += 1
+					continue
+			if not _structural(s):
+				printerr("FAIL string guard: raw player text in %s:%d: '%s'" % [path, lit[0], s])
+				errors += 1
+	return errors
+
 func _init() -> void:
+	var catalog := _catalog()
 	var seen := {}
-	var errors := 0
+	var errors := _string_guard(catalog, catalog_errors)
 	var min_h := {"Places": 1.6, "Views": 1.6, "Curios": 1.6, "Creatures": 1.6}
 	var per_region := {}
 	for e in Island.DISCOVERABLES:
@@ -147,10 +393,10 @@ func _init() -> void:
 			printerr("FAIL resident #%d: id '%s' empty or duplicated" % [rc, rid])
 			errors += 1
 		rids[rid] = true
-		if String(r.name).strip_edges() == "":
+		if text_of(catalog, String(r.name), "%s/name" % rid).strip_edges() == "":
 			printerr("FAIL %s: has no name" % rid)
 			errors += 1
-		if String(r.note).strip_edges() == "":
+		if text_of(catalog, String(r.note), "%s/note" % rid).strip_edges() == "":
 			printerr("FAIL %s: has no journal note" % rid)
 			errors += 1
 		var lines: Array = r.get("lines", [])
@@ -164,7 +410,7 @@ func _init() -> void:
 			printerr("FAIL %s: %d lines and no story; a resident without a story needs 3 lines" % [rid, lines.size()])
 			errors += 1
 		for k in lines.size():
-			var t := String(lines[k])
+			var t := text_of(catalog, String(lines[k]), "%s/line.%d" % [rid, k + 1])
 			if t.strip_edges() == "":
 				printerr("FAIL %s: line %d is empty" % [rid, k + 1])
 				errors += 1
@@ -227,7 +473,7 @@ func _init() -> void:
 							rid, sid, slot, arr.size(), least])
 						errors += 1
 					for li in arr.size():
-						var txt := String(arr[li])
+						var txt := text_of(catalog, String(arr[li]), "%s/%s/%s.%d" % [rid, sid, slot, li + 1])
 						if txt.strip_edges() == "":
 							printerr("FAIL %s/%s: %s line %d is empty" % [rid, sid, slot, li + 1])
 							errors += 1

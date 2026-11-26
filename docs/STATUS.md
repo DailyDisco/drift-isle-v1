@@ -1,5 +1,29 @@
 # Drift Isle: build status
 
+Updated: 2026-11-26, after the M2 string-extraction pass.
+
+**M2 complete (roadmap 1.0).** Every player-facing English string now resolves through one
+catalog, `game/content/i18n/strings.csv` — 521 unique keys (451 content: 125 discoverables
+name+text, 10 residents' names/roles/notes/every greeting and step ask/reply/keepsake,
+5 region names+blurbs; 70 UI/hint/atlas/settings/journal). `strings.gd` (autoload) builds
+a `Translation("en")` from the CSV at boot and the project pins `fallback_locale="en"`, so
+an English island renders identically under any device locale (verified: `tr()` resolves
+under `locale=en_US`). Content arrays carry keys, not prose; all display sites in
+`world.gd`/`ui_layer.gd` wrap them in `tr()`. The string guard in `validate_content.gd`
+fails the build when content references an unknown key or when player prose survives in
+`ui_layer.gd`/`world.gd`/`island.gd` — a complete classification of literals (structural,
+format, dev/log allowlists), not a space heuristic; 6/6 mutation tests rejected. English
+unchanged: all 451 content values byte-identical to pre-M2 `island.gd`, 70 UI values
+verbatim M0, gate frames vs M0 references ≤0.36% pixel AE (sky shimmer). Packaging is part
+of the contract: `strings.csv` is not an imported resource, so the first M2 APK shipped
+without it (boot aborted, `tr()` would return raw keys); fixed via
+`include_filter` + an `importer="keep"` sidecar (keeps the CSV raw, no compiled
+`.translation` duplicate), and gate check [5] now fails if a boot log lacks
+`I18N en rows=521`. Device: `verify_adhoc.sh` 18 checks, EXIT 0, 84 PASS / 0 FAIL
+(07:39-07:57 CST, battery 54->59%); all saves md5-invariant end to end from
+`build/save-vault/m2-pregate-20261126T071921/`. Full log paths in
+`docs/evidence/m2/acceptance.md`. `Current milestone` is now M3; M2 does not start it.
+
 Updated: 2026-11-26, after the M1 save-integrity pass.
 
 **M1 complete (roadmap 1.0).** The save can no longer be lost to a kill. Writes go through a

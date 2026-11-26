@@ -372,12 +372,12 @@ void sky() {
 # Which finds need which ability, and what to say when the player is not ready. The hint is the
 # teaching: it names the missing thing in the island's language, not in mechanics.
 const NEEDED_HINTS := {
-	"swim": "Too deep to wade. Somewhere in the marsh, someone swims this channel regularly.",
-	"lantern": "Too dark to read anything here. A lit lamp would change that.",
-	"climb": "That rock is out of reach without climbing gloves.",
-	"glide": "The gap is wider than a jump, and a lot further down.",
-	"night": "Not in daylight. Come back when it is properly dark and look again.",
-	"survey": "The way up is not yours yet. The atlas has to be filled in first, everywhere.",
+	"swim": "hint.swim",
+	"lantern": "hint.lantern",
+	"climb": "hint.climb",
+	"glide": "hint.glide",
+	"night": "hint.night",
+	"survey": "hint.survey",
 }
 const GEAR_IDS := ["gloves", "cloak", "snorkel", "lantern"]
 const SUMMIT_SURVEY := 0.6     # every region's atlas must pass this line before the peak opens
@@ -610,7 +610,7 @@ func _ready() -> void:
 		for id in SaveService.abil:
 			player.grant(String(id))
 		if SaveService.found_count() > 0:
-			ui.show_toast("Welcome back to Drift Isle.")
+			ui.show_toast(tr("ui.toast.welcome_back"))
 	ui.set_base_map(_make_base_map())
 	ui.set_fog(Atlas.texture)
 	# Test-only view hooks for the item 3 evidence shots (atlas ink, player dot, journal page).
@@ -1426,7 +1426,7 @@ func _on_content_body(body: Node3D, id: String) -> void:
 	for e in Island.DISCOVERABLES:
 		if e.id == id:
 			var soft := String(e.get("soft", ""))
-			ui.show_toast("Found: " + String(e.name) + ("\n" + soft if soft != "" else ""))
+			ui.show_toast(tr("ui.toast.found") % [tr(String(e.name)) + ("\n" + tr(soft) if soft != "" else "")])
 	if chime_player != null:
 		chime_player.play()
 		ui.set_counter(SaveService.found_count(), SaveService.total_count())
@@ -1504,7 +1504,7 @@ func fast_travel(to_id: String) -> bool:
 	var e := Island.entry_by_id(to_id)
 	print("TRAVEL from=%s to=%s" % [from_id, to_id])
 	print("ATPOS player=%s" % str(player.global_position))
-	ui.show_toast("The way is short when the chart remembers it: " + String(e.name) + ".")
+	ui.show_toast(tr("ui.toast.travel") % [tr(String(e.name))])
 	# The road to the table is counted as walked, but only the small circle around the
 	# arrival - the path between the two still belongs to whoever walks it.
 	Atlas.reveal_world(tp.x, tp.z, 14.0)
@@ -1589,8 +1589,8 @@ func _ending() -> void:
 	if SaveService.set_flag("ending_seen"):
 		print("ENDING seen=1 survey=%d%% lantern=%d hour=%s" % [
 			int(_survey_min() * 100.0), int(player.has_lantern), str(_hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS))])
-		ui.show_toast("The lamp takes. Light comes off the water all the way round, and above it the sky begins to move.")
-		ui.show_toast("Keep the island: the aurora will come back on clear nights now.")
+		ui.show_toast(tr("ui.toast.aurora_1"))
+		ui.show_toast(tr("ui.toast.aurora_2"))
 	_aurora_target = 1.0
 	_aurora_shot = 3.0
 	# Stage the view once, from the North Bench - the one spot on the plateau that was built
@@ -1625,7 +1625,7 @@ func _check_done() -> void:
 	_done = true
 	beam.light_energy = 6.0
 	ui.show_completion()
-	ui.show_toast("The atlas is finished. The lamp is lit again.")
+	ui.show_toast(tr("ui.toast.atlas_done"))
 
 
 # ---------------------------------------------------------------- structures
@@ -2511,7 +2511,7 @@ func _process(delta: float) -> void:
 	player.set_lantern_lit(_lantern_wanted())
 	if player.blocked_deep and _deep_hint <= 0.0:
 		_deep_hint = 14.0
-		ui.show_toast("Too deep to wade from here. You would need a way to swim.")
+		ui.show_toast(tr("hint.wade_deep"))
 	_deep_hint = maxf(0.0, _deep_hint - delta)
 	for k in _need_hint.keys():
 		_need_hint[k] = maxf(0.0, float(_need_hint[k]) - delta)
@@ -3016,7 +3016,7 @@ func _update_residents(delta: float) -> void:
 		else:
 			talk_res = null
 	if ui != null:  # see set_clock note: harness-free phase only
-		ui.set_talk(best != null, "" if best == null else String(best.res.name))
+		ui.set_talk(best != null, "" if best == null else tr(String(best.res.name)))
 
 
 ## One handler for the TALK/NEXT button, the panel tap and the panel's own button, so there
@@ -3039,7 +3039,7 @@ func on_talk_pressed() -> void:
 		if talk_line >= lines.size():
 			_finish_talk()
 			return
-		ui.open_dialogue(String(r.name), String(lines[talk_line]), talk_line == lines.size() - 1)
+		ui.open_dialogue(tr(String(r.name)), tr(String(lines[talk_line])), talk_line == lines.size() - 1)
 		print("NPC line %s %d/%d" % [String(r.id), talk_line + 1, lines.size()])
 		return
 	if talk_res == null:
@@ -3056,7 +3056,7 @@ func on_talk_pressed() -> void:
 		talk_finish = true
 	else:
 		talk_finish = false
-	ui.open_dialogue(String(rr.name), String(talk_lines[0]), talk_lines.size() == 1)
+	ui.open_dialogue(tr(String(rr.name)), tr(String(talk_lines[0])), talk_lines.size() == 1)
 	print("NPC open %s lines=%d step=%s ready=%d" % [
 		String(rr.id), talk_lines.size(), talk_key, 1 if talk_finish else 0])
 
@@ -3098,7 +3098,7 @@ func _add_keepsake(text: String, restored := false) -> void:
 		_:
 			Art.mesh_node(Art.cone(0.13, 0.26, 8), warm, Art.xform(slot), hut_shelf)
 	_keepsakes += 1
-	print("KEEPSAKE %s n=%d text=%s" % ["restore" if restored else "add", _keepsakes, text])
+	print("KEEPSAKE %s n=%d text=%s" % ["restore" if restored else "add", _keepsakes, tr(text)])
 
 
 ## Everything the save says was given goes back on the shelf before the first frame, so a
@@ -3170,9 +3170,9 @@ func _complete_step(key: String, st: Dictionary) -> void:
 	if gift == "snorkel" or gift == "lantern":
 		player.grant(gift)
 		SaveService.grant_ability(gift)
-		ui.show_toast("You now carry: %s." % ("a snorkel" if gift == "snorkel" else "a lit lantern"))
+		ui.show_toast(tr("ui.toast.gift") % [tr("ui.gift.snorkel") if gift == "snorkel" else tr("ui.gift.lantern")])
 	elif gift == "map_piece":
-		ui.show_toast("A corner of the old chart, in your pocket now.")
+		ui.show_toast(tr("ui.toast.map_piece"))
 	var keeps := String(st.get("keepsake", ""))
 	if keeps.strip_edges() != "" and SaveService.set_flag("keepsake:" + key):
 		_add_keepsake(keeps)
@@ -3191,9 +3191,9 @@ func _finish_talk() -> void:
 		talk_res.mark.visible = false
 		talk_res.met = true
 		print("NPC met %s total=%d/%d" % [id, SaveService.met_count(), Island.RESIDENTS.size()])
-		ui.show_toast("Met: " + String(r.name))
+		ui.show_toast(tr("ui.toast.met") % [tr(String(r.name))])
 		if SaveService.met_count() == Island.RESIDENTS.size():
-			ui.show_toast("The harbor knows your name now.")
+			ui.show_toast(tr("ui.toast.met_all"))
 	else:
 		print("NPC met %s again total=%d" % [id, SaveService.met_count()])
 	near_id = ""
@@ -3734,7 +3734,7 @@ func _hint_need(need: String) -> void:
 	if float(_need_hint.get(need, 0.0)) > 0.0:
 		return
 	_need_hint[need] = 14.0
-	ui.show_toast(NEEDED_HINTS.get(need, "Not yet."))
+	ui.show_toast(tr(NEEDED_HINTS.get(need, "hint.unknown")))
 	if need == "survey":
 		# Say which country is short, in the atlas's own language: a locked door with no reason on
 		# it is a bug the player cannot tell apart from a wall.
@@ -3777,10 +3777,10 @@ func _update_region() -> void:
 	region_now = reg
 	var nm := Island.region_name(reg)
 	if world_time > 1.0:
-		ui.show_toast("You have come to " + nm + ".")
+		ui.show_toast(tr("ui.toast.region") % [tr(nm)])
 	ui.set_region_legend(reg)
 	print("REGION here=%s name=%s found=%d/%d" % [
-		reg, nm, region_found(reg), Island.region_count(reg)])
+		reg, tr(nm), region_found(reg), Island.region_count(reg)])
 
 
 func region_found(region: String) -> int:
