@@ -2051,6 +2051,6 @@ sessions per side on a paired build, or repeated fixed-camera `--wade`-park fram
 instead of the wandering walk).
 
 **Against the amended Acceptance, this goal closes:** fps median 59 >=58 pass (all four sessions),
-primaries pass (139k-163k <=230k), VRAM pass (199.3 <250 MB), cold start 7702 ms vs 10,448 ms pass,
+primitive medians pass (139k-163k <=230k), VRAM pass (199.3 <250 MB), cold start 7702 ms vs 10,448 ms pass,
 `verify_adhoc.sh` EXIT 0 (73/0) pass, board in place, tree clean, no further device sessions spent.
 Reported-only numbers across the four sessions: fps p5 41-44, minimum 39-41, under-55 27.0-36.3%.
