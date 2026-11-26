@@ -2029,3 +2029,28 @@ headless now prints `listed=10 met=10`, `--journal` alone still opens for stills
 6ea909bd... matched before/after/25 s post-restore). The board's after side was re-shot at that
 commit; see `docs/style/before-after/README.md` for the capture and recompose method. Lesson recorded: dev snapshot hooks that touch state the
 gate greps must run at the gate's expected point in `_ready`, not at parse position.
+
+## Owner floor decision, 2026-11-25 (supersedes "floor MISS" framing in the section above)
+
+The owner withdrew the under-55 `<=12.3%` clause, the `<=5%` stretch target, and the fps-minimum gate.
+The hard gates are now **fps median >=58, primitives median <=230k, VRAM <250 MB**; fps p5, minimum and
+under-55 share are reported with their range, as reported numbers only - **not gates, and a miss on the
+under-55 metric is not to be described as noise.** Rationale with numbers: the same scripted walk
+measures under-55 anywhere from **8.4% to 45.0%** across builds differing only in look terms - including
+**18.4% vs 30.4%** on one shipped arm and **8.4% vs 30.9%** on a near-identical switch set. No single or
+paired session can establish a pass or a regression on it. Full text: `POLISH-BRIEF.md`, amendment of
+25 Nov.
+
+**Verdict, in plain player terms:** the game holds a **median 59 fps**, with **roughly one third of
+frames below 55 in shore-facing views**, and **the cause is not yet established**. The close-out's
+27-36% under-55 sits far outside the 8.0-12.3% band the old clause was written around; the row-4 arms'
+8.4% and 30.4% readings on near-identical code keep the question open - a real cost from the shipped
+canopy or water shader terms is neither proven nor excluded, and the phase-2-off session exonerates
+only the switches, not the compiled shader. Settling it is a next-goal candidate (method: three
+sessions per side on a paired build, or repeated fixed-camera `--wade`-park frame-time measures
+instead of the wandering walk).
+
+**Against the amended Acceptance, this goal closes:** fps median 59 >=58 pass (all four sessions),
+primaries pass (139k-163k <=230k), VRAM pass (199.3 <250 MB), cold start 7702 ms vs 10,448 ms pass,
+`verify_adhoc.sh` EXIT 0 (73/0) pass, board in place, tree clean, no further device sessions spent.
+Reported-only numbers across the four sessions: fps p5 41-44, minimum 39-41, under-55 27.0-36.3%.

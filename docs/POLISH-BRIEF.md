@@ -146,6 +146,27 @@ Gamepad (new, Bluetooth controllers on Android and desktop):
    measured against the floor in (2); a confirmed miss that two corrections do not recover is reverted
    and recorded with its numbers.
 
+### Amendment - owner decision, 2026-11-25 (supersedes clause 2 above; this governs the floor)
+
+1. **Withdrawn:** the under-55 `<= 12.3%` clause, the `<= 5%` stretch target, and the fps-minimum gate.
+   Rationale, with the numbers: the observed spread of under-55 share on the same scripted walk runs
+   **8.4% to 45.0%** across builds that differ only in look terms - including **18.4% against 30.4%** on
+   one shipped arm and **8.4% against 30.9%** on a near-identical switch set. No single or paired session
+   can establish a pass or a regression on this metric. **Hard gates are now:** fps median `>= 58`,
+   primitives median `<= 230k`, VRAM `< 250 MB`. The fps 5th percentile, minimum and under-55 share are
+   reported with their range - **reported numbers only, never gates.** A miss on the under-55 metric is
+   not to be described as noise.
+2. **Open question, recorded honestly with evidence on both sides:** the 25 Nov close-out sessions sit at
+   27-36% under-55, far outside the 8.0-12.3% band the old clause was written around - but the row-4 arms
+   read 8.4% and 30.4% on near-identical code, so a real cost from the shipped canopy or water shader
+   terms is **neither proven nor excluded**. The phase-2-off session exonerates only the switches, not
+   the compiled shader. Candidate for the next goal ("settle the under-55 metric", see `STATUS.md`):
+   three sessions per side on a paired build, or a fixed-camera frame-time metric such as the `--wade`
+   park instrument with repeats, instead of the wandering walk.
+3. **Close-out of this goal stands as delivered:** no further device sessions; tree clean, board in
+   place, `verify_adhoc.sh` EXIT 0 (73 PASS / 0 FAIL), cold start 7702 ms, and every amended Acceptance
+   item marked pass or reported with evidence in `POLISH-REPORT.md`.
+
 Done when this file's amended Acceptance items are each met with evidence in `docs/POLISH-REPORT.md`,
 `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` exits 0, and the player save md5 is unchanged. Approved
 without asking again: `./scripts/validate.sh`, the brief's device scripts on `TABLET_SERIAL`, local commits.
