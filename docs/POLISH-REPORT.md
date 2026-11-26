@@ -1967,3 +1967,52 @@ Recorded verbatim in substance; this governs Phase 3 and supersedes nothing in r
    2-4) were not started - the pass-status line, the Phase 2 opener, the five-row status paragraph, and
    the "Where this stopped" bullet - now state the closed row statuses recorded in the row 4 and row 5
    sections above.
+
+## Phase 4 item 5: close-out (25 Nov 2026, evening) — floor MISSES, two corrections logged
+
+**Cold start: PASS.** Empty (fresh) lane into the current build: launch → WORLD READY **7702 ms**
+against the brief's 10,448 ms reference (-26%); restored lane 7883 ms. Evidence
+`docs/evidence/polish/store/cold-start.txt`, save md5 unchanged through the run.
+
+**Final 15-minute session: floor MISS, confirmed under the amended rule.**
+
+| session (same build unless noted) | n | fps median | under-55 | prim med | vram max |
+| --- | --- | --- | --- | --- | --- |
+| miss #1 (as shipped) | 455 | 59 | 27.0% | 139k | 199.3 |
+| confirm (same build — the rule's pair) | 456 | 59 | 32.9% | 163k | 199.3 |
+| after correction 1 | 457 | 59 | 36.3% | 142k | 199.3 |
+| after correction 2 (phase-2 look OFF) | 456 | 59 | 30.9% | 155k | 199.3 |
+
+Median (≥58), primitives (≤230k) and VRAM (<250) pass every run; the under-55 ≤12.3% clause fails
+every run. Battery was NOT the confound: P1-final passed at 34% charge (lower than today's 40-51%).
+
+**Corrections spent (the brief allows two):**
+1. `aa041dc` — water shader dead-arm removal (`mix()` evaluated the screen-dither hash and the
+   smooth-beat trig that shipped `foam_k=0` never selects). Look-identical at any `foam_k`; a
+   `dist>=110` skip for `n1/n2` was tried and reverted (distant shore foam past the detail cutoff
+   still consumes `n2`). Result: no recovery.
+2. Whole phase-2 look bundle off for a full session (`--noadjust --norim --noseamerge --nowrap
+   --nofolgrad --nofoljit --notergrad`). Result: still 30.9% under-55 — the miss is not phase-2 look.
+
+**What the data now says (measured, labelled as findings):**
+* P1-final passed the same scripted walk at LOWER battery with ~50% MORE in-frame primitives
+  (prim_med 213k vs 142-163k). Whatever regressed is not primitive-bound and not device state.
+* The scripted touch-walk is not bit-deterministic (the correction-1 session never entered the
+  wading band), so session under-55 carries real run-to-run variance; 60 s parks are ±5 fps noise.
+* The new signature is EARLY-RUN: minutes 0-1 dip 15-20/30 samples where P1 dipped 1/30, and dips
+  concentrate in shore-adjacent zones — worst this run the west coast cell (-150,0) with 36.
+* The wade-parked instrument (`317388a`, `--wade` + `ROUTE=wade`) proved park views dominate the
+  reading (ocean-facing 60 fps vs shore-facing 50 at the same spot) — good for billing a VIEW,
+  too noisy at 60 s to bill a shader delta of a few fps.
+
+**Evidence:** `session-first/` + `session/` (miss pair), `session-fix1b/`, `session-p2off/`,
+`wadeab/`–`wadeab4/` tables, `store/` (cold start). Raw fix1b engine.log was overwritten by the
+next session before archival — its numbers were computed live from it and are recorded above; gap
+noted honestly, archival rule now: copy `session/engine.log` to a versioned path before the next run.
+
+**Owner decision requested (budget spent per the brief):** the ≤12.3% clause is not met on any
+current-build session and neither correction moved it. Options, with the measured cost of each:
+(a) accept a re-based floor for the amended look (current honest spread: 27-36% under-55, median
+59, min 39-41); (b) fund an early-run investigation (m0-m1 is where the shape changed); (c) revert
+phase-2 look to P1 (measured: even OFF it still misses, so this likely does NOT restore 12.3% —
+NOT recommended on current evidence).
