@@ -2016,3 +2016,13 @@ current-build session and neither correction moved it. Options, with the measure
 59, min 39-41); (b) fund an early-run investigation (m0-m1 is where the shape changed); (c) revert
 phase-2 look to P1 (measured: even OFF it still misses, so this likely does NOT restore 12.3% —
 NOT recommended on current evidence).
+
+**Final gate, first attempt: FAIL at the journal step — root cause found and fixed (`fix commit`, 25 Nov).**
+The item-3 debug hook `--journal` toggled the panel at snapshot position, which (a) printed the
+gate's met-count report before `--meetall` applied (met=0/1 instead of 10/10) and (b) pre-opened
+the panel so the real post-meets `open_journal()` no-oped. The check had not re-run since item 3
+shipped — the Phase 3 exit gate predates the hook. Headless repro (`--meetall --journal` prints
+met=0 before the met lines), fix routes both spellings through one flag that opens after meets;
+headless now prints `listed=10 met=10`, `--journal` alone still opens for stills. `validate.sh` 0.
+Full gate re-running on the rebuilt APK. Lesson recorded: dev snapshot hooks that touch state the
+gate greps must run at the gate's expected point in `_ready`, not at parse position.
