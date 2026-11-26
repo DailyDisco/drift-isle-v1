@@ -39,8 +39,8 @@ Drift Isle's day is 480 seconds (8 real minutes), already implemented.
 - **Morning.** Wake at the hut. The journal's "today" page says who is where and what is
   ready. No notification badges, no list of chores.
 - **Day.** Pick a direction. Walk, climb, glide, swim, find, meet, help. One region at a time.
-- **Dusk.** One ritual is available. It takes 60 to 90 seconds. It is the reason to be
-  somewhere at a particular hour.
+- **Dusk.** A dusk-specific ritual gives a reason to notice the hour. The harbour soup
+  ritual is available on the first visit and is never gated behind dusk.
 - **Night.** Return to the hut. The keepsake shelf has something new, or it does not. The
   journal writes the day down.
 - **Tomorrow.** One thing is different: a line, a position, a bowl, a lamp, a note.
@@ -111,7 +111,7 @@ currency, timers, streaks and fail states.
 | Wanderstop | A tea ritual; rest as the theme; a fighter who is forced to stop | The ritual is the rest. The game never rewards doing it faster, and never turns it into a grind |
 | Animal Crossing | Real-time clock, villager routines, seasons, festivals; "trigger of play" and "imagination gap" in the art | Two to three daily positions per resident; a weekly shared table; visual triggers in the background; no weed-style guilt |
 | Stardew Valley | Day and energy loop, relationships, festivals; cooking deliberately not profitable so it stays a pleasure | Rituals pay in lines, notes and world changes, never in money or power; the day ends at the hut |
-| A Short Hike, Alba, Lake | Small maps with many reasons to stop, not large maps with few | Density over size: no fourth region before the five have people |
+| A Short Hike, Alba, Lake | Small maps with many reasons to stop, not large maps with few | Density over size: no new region before the existing five feel inhabited |
 
 ### Six additions, ranked by cost
 
@@ -122,8 +122,8 @@ currency, timers, streaks and fail states.
    shelf is inspected. The shelf already exists; this makes it readable. (Unpacking.)
 3. **A non-human companion.** One gull that appears at the harbour and follows at a distance.
    No mechanics, no feeding meter. (Low-intensity companionship, the cozy framework.)
-4. **Letters.** One letter per resident at the end of their story, delivered to the hut door
-   and kept on the shelf. Ten letters, not thirty. (Lake.)
+4. **Letters.** A letter from each of the ten original residents after their story ends,
+   delivered to the hut door and kept on the shelf. (Lake.)
 5. **The long table.** Once every seven in-game days, three residents share a table at dusk.
    The player brings one ingredient, gets one line each, no transaction. (Animal Crossing,
    Stardew Valley.)
@@ -132,9 +132,8 @@ currency, timers, streaks and fail states.
    resident's ritual; the beam returns as the epilogue after the summit. This is the one
    ambitious addition, and it pays off Maren's story and the opening image. (Alba, Spiritfarer.)
 
-Recommended for 1.0: items 1 to 4 in M12b (the warmth pass). Item 6, the old lighthouse, is a
-post-1.0 candidate. Add 5 (the long table) only if M12 lands early. Do not add a farming,
-crafting, currency, season or shop system to pay for any of them.
+The optional M12b pass covers items 1 to 4. The long table and the old lighthouse project are
+post-1.0 candidates, not inputs to an active milestone.
 
 ### Deliberate departures
 
@@ -213,7 +212,7 @@ crafting, currency, season or shop system to pay for any of them.
 - No ads, IAP, accounts, network permission, analytics or crash SDK.
 - No procedural filler content attributed to no one.
 - No giant anime eyes, chibi proportions, neon, grimdark or photoreal.
-- No fourth region before the five that exist have people and a reason to return.
+- No new regions for 1.0.
 
 ## Definition of done (experience)
 

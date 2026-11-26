@@ -7,26 +7,24 @@ This is the entry point. The plan is two documents:
 - `docs/DESIGN-1.0.md`: the cozy slice-of-life design bar, including the ideas
   borrowed from other games.
 
-The only state is the `Current milestone` line in `docs/ROADMAP-1.0.md`. Read it,
-then run that milestone's own `Paste as /goal` block. On a fresh checkout it reads
-`M0`.
+Read `Current milestone` in `docs/ROADMAP-1.0.md`. It is the only progress marker.
+Start at [M0](docs/ROADMAP-1.0.md#m0-baseline-reconciliation-and-the-10-contract)
+if it still reads `M0`.
 
-Run it with Hermes:
+From this repository, start a fresh terminal session with your local model
+(`hermes --cli` for the classic Hermes terminal). Stop any active Hermes `/loop`
+with `/loop stop`. Paste the current milestone's entire **Paste as `/goal`** block
+as one message. Do not paste the Markdown fences. `/goal show` displays the contract.
 
+In omp, use one fresh interactive goal from this directory, with your configured
+local model selected:
+
+```sh
+omp --goal "Execute M0 only. Read PLAN.md and docs/ROADMAP-1.0.md sections 0, 2 and M0. Apply every M0 acceptance and stop rule; do not start M1."
 ```
-/goal M0 of docs/ROADMAP-1.0.md: baseline, reconciliation, and the 1.0 contract.
-```
-
-Or with omp, which takes the same text as one argument:
-
-```
-omp --goal "M0 of docs/ROADMAP-1.0.md: baseline, reconciliation, and the 1.0 contract."
-```
-
-The full contract (verify, constraints, boundaries, stop when) is in the milestone's own
-`Paste as /goal` block.
 
 Read first: `docs/AGENT-RULES.md`, `docs/STATUS.md`, and the milestone's own section.
 
-Rules: one milestone per goal, 20 continuation turns, no publishing or spending,
-the player save md5 unchanged, and update `Current milestone` in the same commit.
+M0 needs an idle USB tablet and verified save backups before the device gate, which
+clears app data. No gameplay edits, publishing or spending. Stop after 20 continuation
+turns. Advance `Current milestone` only after the acceptance evidence is complete.
