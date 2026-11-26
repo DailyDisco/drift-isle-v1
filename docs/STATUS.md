@@ -1,5 +1,29 @@
 # Drift Isle: build status
 
+Updated: 2026-11-26, after the M1 save-integrity pass.
+
+**M1 complete (roadmap 1.0).** The save can no longer be lost to a kill. Writes go through a
+same-directory temp that is flushed, closed, re-read and re-parsed before one rename replaces
+the live file; the previous known-good save rotates to `.bak` (a corrupt payload can never
+overwrite a valid backup); a truncated live file self-heals via `SAVE recovered from backup`
+and the recovered bytes are written back; a both-corrupt pair is quarantined as
+`.corrupt.<epoch>` and only then does the game start fresh; an explicit `schema` key with a
+migration table refuses a newer save outright and freezes that lane's bytes against every
+later write (all: `docs/SAVE-FORMAT.md`). Android Auto Backup is on (`user_data_backup/allow=true`,
+asserted in the built manifest by the gate; the measured save is 5,351 B against the 25 MB
+cap). Tests: `./scripts/test.sh` (new) drives the real `save_service.gd` headless in a
+throwaway user dir, 15 cases, exit 0. Device: `verify_adhoc.sh` now runs 18 checks and
+passed EXIT 0 with 81 PASS / 0 FAIL (2026-11-26 02:09 CST, battery 55%) - check 18 truncates
+a disposable lane's live file on real Android and proves the relaunch restores the actual
+found count, the exact position, and the file bytes, not just a log line. The gate's save
+rescue was rebuilt around this: it discovers every `save*` file (`.bak`, quarantines,
+recorded absence), refuses poisoned reads, restores and 25 s re-checks every one by md5, and
+sweeps test litter the run created. Player invariant held through everything
+(`save_player.json` md5 `6ea909bd…`, `save.json` `5febc100…`, `save_m0base.json` `fbad447e…`
+unchanged from M0). Two gate-script bugs were found by the runs and fixed, both narrated in
+`docs/evidence/m1/m1-notes.md`; evidence there plus `test-save.log`, `verify_m1.log` and the
+two recovery engine logs. `Current milestone` is now M2 (string extraction).
+
 Updated: 2026-11-26, after the M0 baseline pass.
 
 **M0 complete (roadmap 1.0).** `main` fast-forwarded from `gfx/harbor-first-five-minutes`,

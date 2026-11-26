@@ -22,18 +22,47 @@ if [ "$U" != "0" ]; then
 fi
 adb -s "$S" shell am force-stop "$PKG"
 # pm clear below deletes the whole app-private files/ dir, so EVERY save the game can write has
-# to leave the device first and come back at the end. The live lane on this build is
-# save_player.json (SaveService.LANE_DEFAULT); the legacy profile save is save.json. Rescuing
-# only save.json meant a verification run deleted the player's real island and left its own test
-# progress in place, with this script reporting "save restored" the whole time.
-for SV in save.json save_player.json; do
-	SB="$D/tablet-save-backup-${SV%.json}.json"
-	if adb -s "$S" exec-out "run-as $PKG cat files/$SV" > "$SB" 2>/dev/null && [ -s "$SB" ] && grep -q '"day"' "$SB"; then
+# to leave the device first and come back at the end, whatever the run did. The live lane on this
+# build is save_player.json (SaveService.LANE_DEFAULT); the legacy profile save is save.json, and
+# since M1 (docs/SAVE-FORMAT.md) each lane can also have a `.bak` (previous known-good save) and
+# `.corrupt.<epoch>` files (quarantined payloads). The rescue therefore discovers every file whose
+# name starts with "save" from the device instead of assuming a fixed list, and recorded absence
+# is itself state that gets restored. Rescuing only save.json once meant a verification run
+# deleted the player's real island and left its own test progress in place, with this script
+# reporting "save restored" the whole time; a file that exists but cannot be copied is a stop, not
+# a skip, because a rescue that quietly drops unreadable bytes is that same accident in a new hat.
+mkdir -p build/save-vault
+adb -s "$S" shell "run-as $PKG sh -c 'cd files 2>/dev/null && ls'" 2>/dev/null | tr -d '\r' \
+	| grep -E '^save' > build/save-vault/pre-gate-list.txt || true
+: > build/save-vault/pre-gate-index.txt
+while IFS= read -r SV; do
+	[ -n "$SV" ] || continue
+	SB="build/save-vault/pre-gate-$SV"
+	if adb -s "$S" exec-out "run-as $PKG cat files/$SV" > "$SB" 2>/dev/null </dev/null; then
+		# Poison check: exec-out can carry the remote stderr into the capture, and a rescue
+		# file holding "No such file or directory" would restore as a save and destroy the
+		# lane it replaced. A rescued save (or its backup) must parse; quarantined payloads
+		# and temp files are corrupt or partial BY DEFINITION and are copied verbatim.
+		case "$SV" in
+			*.corrupt.*|*.tmp) : ;;
+			*) python3 -c 'import json,sys; json.load(open(sys.argv[1]))' "$SB" 2>/dev/null </dev/null || {
+				echo "  save rescue: $SV copied but the bytes are not JSON (contaminated read?) - stopping before the gate"
+				rm -f build/save-vault/pre-gate-*
+				exit 2
+			} ;;
+		esac
 		echo "  save rescue: $SV $(wc -c < "$SB") bytes -> $SB (md5 $(md5 -q "$SB"))"
+		echo "$SV" >> build/save-vault/pre-gate-index.txt
+		# Keep the two human-facing copies docs/STATUS.md names, byte-identical.
+		case "$SV" in
+			save.json|save_player.json) cp "$SB" "$D/tablet-save-backup-$SV";;
+		esac
 	else
-		rm -f "$SB"; echo "  save rescue: no $SV in the profile (nothing to restore for it)"
+		echo "  save rescue: $SV exists on the device but could not be copied - stopping before the gate (roadmap section 2.1)"
+		rm -f build/save-vault/pre-gate-*
+		exit 2
 	fi
-done
+done < build/save-vault/pre-gate-list.txt
 L=$D/hermes-verify-driftisle.log; fail=0; note(){ echo "  $1"; }
 # One script error per frame fills the default logcat ring in seconds and the evidence from
 # the checks below scrolls out of it, so give the buffer room to keep the whole run.
@@ -51,6 +80,14 @@ awk -v r="${rate:-99}" 'BEGIN{exit !(r<6.0)}' && note "PASS glide fall rate ${ra
 grep -q 'DEMO DONE' build/run.log && note "PASS demo completed" || { note "FAIL demo hung/aborted"; fail=1; }
 echo "[3] clean APK build"
 ./scripts/build_android.sh >/dev/null 2>&1 && note "PASS build $(du -h build/game-debug.apk | cut -f1)" || { note "FAIL build"; fail=1; }
+# M1 acceptance: Android Auto Backup has to be true in the BUILT artifact, not just in
+# export_presets.cfg - the preset is intent, the manifest is the promise the OS keeps when a
+# reinstall brings the island back (docs/SAVE-FORMAT.md).
+ABK=$("$HOME/Library/Android/sdk/build-tools/36.1.0/aapt2" dump xmltree build/game-debug.apk --file AndroidManifest.xml 2>/dev/null | grep -m1 'android:allowBackup')
+# aapt2 renders this boolean either as "=true" or as the raw flag "0xffffffff" depending on
+# version; anything else - including the empty string from a manifest without the attribute -
+# is a fail.
+echo "$ABK" | grep -qE '=true|0xffffffff' && note "PASS Android Auto Backup enabled in the built manifest" || { note "FAIL allowBackup not true in the built manifest ($ABK)"; fail=1; }
 echo "[4] 16 KB page alignment"
 "$HOME/Library/Android/sdk/build-tools/36.1.0/zipalign" -c -P 16 4 build/game-debug.apk >/dev/null 2>&1 && note "PASS zipalign -P 16" || { note "FAIL zipalign"; fail=1; }
 echo "[5] install + cold launch + perf"
@@ -423,6 +460,59 @@ else
   fail=1
 fi
 
+
+echo "[18] save recovery: a truncated lane self-heals from its .bak and real progress returns"
+# The device acceptance for docs/SAVE-FORMAT.md: real writes on real Android, a kill, a
+# deliberate truncation, and assertions on RESTORED PROGRESS - the found count and position
+# that were actually on disk - not the recovery log line alone. A disposable lane, because
+# recovery writes files and a broken restore must only damage bytes this check created itself.
+wake
+adb -s "$S" shell am force-stop "$PKG"
+adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane rec18 --atmoor --hour 12.0\" > files/dev_args.txt'"
+adb -s "$S" logcat -c
+adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 26
+adb -s "$S" shell am force-stop "$PKG"; sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.29" 2>/dev/null
+# The progress that must come back is whatever the game ACTUALLY left on disk: autosave
+# debounces, so the last log line is not a trustworthy count. Read the save file itself.
+adb -s "$S" exec-out "run-as $PKG cat files/save_rec18.json" > build/rec18-before.json 2>/dev/null
+FC=$(python3 -c 'import json;d=json.load(open("build/rec18-before.json"));print(len(d["found"]))' 2>/dev/null)
+PX=$(python3 -c 'import json;d=json.load(open("build/rec18-before.json"));print(d["pos"][0])' 2>/dev/null)
+PZ=$(python3 -c 'import json;d=json.load(open("build/rec18-before.json"));print(d["pos"][2])' 2>/dev/null)
+[ "${FC:-0}" -ge 1 ] && note "PASS the recovery run left real progress on disk (found=$FC at $PX,$PZ)" || { note "FAIL rec18 lane never recorded progress; this check would be vacuous"; fail=1; }
+# Plant the known-good backup exactly where the game would leave one, then corrupt ONLY the
+# live file, in the same shape a mid-write kill leaves: valid bytes cut off halfway.
+TRUNC=$(adb -s "$S" shell "run-as $PKG sh -c 'cp files/save_rec18.json files/save_rec18.json.bak && head -c 40 files/save_rec18.json > files/save_rec18.json.t && mv files/save_rec18.json.t files/save_rec18.json && wc -c < files/save_rec18.json'" 2>/dev/null | tr -d '\r ')
+note "live lane truncated to ${TRUNC} bytes; .bak holds the full save"
+adb -s "$S" shell "run-as $PKG sh -c 'echo \"--lane rec18 --hour 12.0\" > files/dev_args.txt'"
+adb -s "$S" logcat -c
+adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+sleep 18
+adb -s "$S" logcat -d -s godot:V > "$L.30" 2>/dev/null
+grep -q 'SAVE recovered from backup' "$L.30" && note "PASS truncated save logged its recovery" || { note "FAIL no 'SAVE recovered from backup' line after truncation"; fail=1; }
+RD2=$(grep 'WORLD READY' "$L.30" | tail -1)
+echo "$RD2" | grep -q 'loaded=true' && echo "$RD2" | grep -q "found=$FC" \
+	&& note "PASS restored progress matches the saved file's own count ($RD2)" \
+	|| { note "FAIL restored progress wrong (want found=$FC loaded=true; got: $RD2)"; fail=1; }
+# Position is the second half of "progress": a counter can come from anywhere, coordinates
+# can only come from the bytes the save wrote.
+RR=$(echo "$RD2" | sed -n 's/.*player=(\([-0-9.]*\), \([-0-9.]*\), \([-0-9.]*\)).*/\1 \3/p')
+RX=${RR% *}; RZ=${RR#* }
+if awk -v ax="${RX:-9999}" -v az="${RZ:-9999}" -v bx="${PX:-0}" -v bz="${PZ:-0}" 'BEGIN{dx=ax-bx; if(dx<0)dx=-dx; dz=az-bz; if(dz<0)dz=-dz; exit (dx<2.5 && dz<2.5) ? 0 : 1}'; then
+	note "PASS restored position is where the save left it ($RX,$RZ within 2.5 m of $PX,$PZ)"
+else
+	note "FAIL restored position is not the saved one (got ${RX:-?},${RZ:-?} want $PX,$PZ)"; fail=1
+fi
+# The recovery rewrote the live file from the backup; the proof is byte equality, since the
+# game does not write anything else to this lane while standing still.
+MDL=$(adb -s "$S" shell "run-as $PKG md5sum files/save_rec18.json" 2>/dev/null | awk '{print $1}' | tr -d '\r')
+MDB=$(adb -s "$S" shell "run-as $PKG md5sum files/save_rec18.json.bak" 2>/dev/null | awk '{print $1}' | tr -d '\r')
+[ -n "$MDL" ] && [ "$MDL" = "$MDB" ] && note "PASS live file rewritten from backup byte-for-byte (md5 ${MDL:0:8}...)" || { note "FAIL live file not restored from backup (live ${MDL:-none} vs bak ${MDB:-none})"; fail=1; }
+E18=$(cat "$L.29" "$L.30" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function')
+[ "${E18:-1}" -eq 0 ] && note "PASS recovery ran without script errors" || { note "FAIL ${E18:-?} script-error lines during the recovery run"; fail=1; }
+adb -s "$S" shell am force-stop "$PKG"
+adb -s "$S" shell "run-as $PKG rm -f files/save_rec18.json files/save_rec18.json.bak" >/dev/null 2>&1
 adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'rm -f files/dev_args.txt'" >/dev/null 2>&1
 note "dev_args cleared; app left installed and pinned to normal time"
 
@@ -431,18 +521,38 @@ note "dev_args cleared; app left installed and pinned to normal time"
 # are restored, and each one is verified by md5: the legacy profile save and the live lane the
 # game actually writes. A run that leaves either one behind has damaged the player's game.
 adb -s "$S" shell am force-stop "$PKG"
-for SV in save.json save_player.json; do
-	SB="$D/tablet-save-backup-${SV%.json}.json"
+while IFS= read -r SV; do
+	[ -n "$SV" ] || continue
+	SB="build/save-vault/pre-gate-$SV"
 	[ -f "$SB" ] || continue
-	adb -s "$S" push "$SB" /data/local/tmp/sv.json >/dev/null 2>&1
-	if adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && cp /data/local/tmp/sv.json files/$SV && md5sum files/$SV'" 2>/dev/null | grep -qi "$(md5 -q "$SB" | cut -c1-8)"; then
+	# adb shell allocates a pty and forwards stdin: inside a `while read` loop it eats the
+	# loop's own input. Found the hard way in this very run - without </dev/null the first
+	# iteration swallowed the rest of the index and only save.json was restored.
+	adb -s "$S" push "$SB" /data/local/tmp/sv.json >/dev/null 2>&1 </dev/null
+	if adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && cp /data/local/tmp/sv.json files/$SV && md5sum files/$SV'" 2>/dev/null </dev/null | grep -qi "$(md5 -q "$SB" | cut -c1-8)"; then
 		note "PASS $SV restored to the profile (md5 matches $SB)"
 	else
 		note "FAIL $SV restore did not verify - the backup is at $SB, do not launch the game before putting it back"
 		fail=1
 	fi
-	adb -s "$S" shell rm /data/local/tmp/sv.json >/dev/null 2>&1
-done
+	adb -s "$S" shell rm /data/local/tmp/sv.json >/dev/null 2>&1 </dev/null
+done < build/save-vault/pre-gate-index.txt
+# ...and take back what the run created: any save-shaped file that was NOT on the device
+# before the run (a .bak the intermediate player-lane checks rotated, a .tmp from a killed
+# write, a rec18 lane the recovery check leaves nothing of) is test litter in a player's
+# profile, and "the recovery files or their absence survived unchanged" means the absence
+# too. Only files absent at the start are removed - rescued bytes were just restored above.
+sweep_litter() {
+	adb -s "$S" shell "run-as $PKG sh -c 'cd files 2>/dev/null && ls'" 2>/dev/null </dev/null | tr -d '\r' | grep -E '^save' > /tmp/save-now.txt || true
+	while IFS= read -r SV; do
+		[ -n "$SV" ] || continue
+		grep -qx "$SV" build/save-vault/pre-gate-index.txt || {
+			adb -s "$S" shell "run-as $PKG rm -f files/$SV" >/dev/null 2>&1 </dev/null
+			note "removed test-created $SV from the profile (was absent before the run)"
+		}
+	done < /tmp/save-now.txt
+}
+sweep_litter
 
 # The md5 above is true for about one second, and that is not long enough to mean "the player's game
 # is safe". This tablet gets played by hand, and Android brings the game back to the foreground after
@@ -455,20 +565,24 @@ done
 # because it is the event the first check is structurally blind to.
 sleep 25
 adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1
-for SV in save.json save_player.json; do
-	SB="$D/tablet-save-backup-${SV%.json}.json"
+while IFS= read -r SV; do
+	[ -n "$SV" ] || continue
+	SB="build/save-vault/pre-gate-$SV"
 	[ -f "$SB" ] || continue
 	WANT=$(md5 -q "$SB")
-	LIVE=$(adb -s "$S" shell "run-as $PKG md5sum files/$SV" 2>/dev/null | awk '{print $1}' | tr -d '\r')
+	LIVE=$(adb -s "$S" shell "run-as $PKG md5sum files/$SV" 2>/dev/null </dev/null | awk '{print $1}' | tr -d '\r')
 	if [ "$LIVE" = "$WANT" ]; then
 		note "PASS $SV still intact 25 s after the restore (md5 ${WANT:0:8}...)"
 	else
-		adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1; sleep 1
-		adb -s "$S" push "$SB" /data/local/tmp/sv.json >/dev/null 2>&1
-		adb -s "$S" shell "run-as $PKG sh -c 'cp /data/local/tmp/sv.json files/$SV'" >/dev/null 2>&1
-		adb -s "$S" shell rm /data/local/tmp/sv.json >/dev/null 2>&1
+		adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1 </dev/null; sleep 1
+		adb -s "$S" push "$SB" /data/local/tmp/sv.json >/dev/null 2>&1 </dev/null
+		adb -s "$S" shell "run-as $PKG sh -c 'cp /data/local/tmp/sv.json files/$SV'" >/dev/null 2>&1 </dev/null
+		adb -s "$S" shell rm /data/local/tmp/sv.json >/dev/null 2>&1 </dev/null
 		note "WARN $SV was rewritten AFTER the restore (live ${LIVE:0:8}... != ${WANT:0:8}...): something launched the game and its autosave landed on top of the restore. Force-stopped and restored again from $SB. If the tablet is being played by hand, do not run this script while it is in use."
 	fi
-done
+done < build/save-vault/pre-gate-index.txt
+# A game instance that woke during the 25 s could also have rotated a fresh .bak or left a
+# .tmp behind the first sweep; sweep again so the profile ends exactly as it started.
+sweep_litter
 
 echo; [ $fail -eq 0 ] && echo "AD-HOC VERIFICATION PASSED" || echo "AD-HOC VERIFICATION FAILED"; exit $fail

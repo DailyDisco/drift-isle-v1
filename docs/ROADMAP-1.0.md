@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M1**.
+Current milestone: **M2**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -322,13 +322,13 @@ one failure a player never forgives.
 
 **Acceptance.**
 
-- [ ] `./scripts/test.sh` exits 0 with >= 10 cases.
-- [ ] `verify_adhoc.sh` exits 0 with 18 checks, including the recovery check.
-- [ ] A deliberately truncated save recovers from `.bak` and logs it.
-- [ ] Both corrupt: the file is preserved as `.corrupt.*`, the game starts fresh, no crash.
-- [ ] Auto Backup is enabled in the built manifest; M15 tests restore on a throwaway profile.
-- [ ] Player save, legacy file and recovery files (or their absence) survive the gate unchanged.
-- [ ] `./scripts/validate.sh` still prints `VALIDATE OK`.
+- [x] `./scripts/test.sh` exits 0 with >= 10 cases.
+- [x] `verify_adhoc.sh` exits 0 with 18 checks, including the recovery check.
+- [x] A deliberately truncated save recovers from `.bak` and logs it.
+- [x] Both corrupt: the file is preserved as `.corrupt.*`, the game starts fresh, no crash.
+- [x] Auto Backup is enabled in the built manifest; M15 tests restore on a throwaway profile.
+- [x] Player save, legacy file and recovery files (or their absence) survive the gate unchanged.
+- [x] `./scripts/validate.sh` still prints `VALIDATE OK`.
 
 **Paste as `/goal`.**
 

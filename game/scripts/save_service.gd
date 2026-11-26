@@ -1,6 +1,13 @@
 extends Node
 ## Versioned JSON save in user://. Autosaves a few seconds after each discovery,
 ## and immediately on Android pause / focus loss (world handles the notification).
+##
+## Integrity contract (M1, docs/SAVE-FORMAT.md): a kill during a write costs at most the
+## autosave window, never the island. Writes go to a same-directory temp file, are flushed,
+## closed, read back and re-parsed, and only then replace the live file in one rename. The
+## previous known-good save lives beside it as `.bak`; a corrupt live self-heals from it, and
+## a payload that does not parse is never rotated over a valid backup. A save from a newer
+## schema than this build is refused outright and the lane's bytes are frozen.
 
 ## The save lane. $VAR expansion does not exist in Godot 4 user:// paths (measured, not
 ## remembered: it happily wrote a file named save_$DRIFT_SAVE.json), so the lane comes from
@@ -11,6 +18,14 @@ extends Node
 ## a test save and a player save must not be the same file.
 const LANE_DEFAULT := "player"
 const LEGACY_PATH := "user://save.json"
+const TMP_SUFFIX := ".tmp"
+const BACKUP_SUFFIX := ".bak"
+
+## The explicit schema this build writes. Legacy saves carry "v": 1 and no schema key; they
+## read as schema 0 and migrate through the table below (the v1 payload already carries every
+## schema-1 field, so today's migration is a re-stamp - the table is the rail the next
+## format change lands on, not a bare if).
+const SCHEMA := 1
 
 # Android gives an app no way to set an environment variable before Godot starts, so the
 # `DRIFT_SAVE` lane above is unreachable on a tablet: every run there is the player lane,
@@ -29,6 +44,7 @@ static func lane() -> String:
 
 static func path() -> String:
 	return "user://save_%s.json" % lane()
+
 
 var found := {}
 var met := {}                     # harbor residents you have talked to
@@ -52,6 +68,14 @@ var flags := {}                 # "ending_seen" -> true
 var game = null                 # the world scene registers itself
 var _dirty := false
 var _t := 0.0
+# True only while the file at path() is one this process verified on disk (just written, or
+# just parsed at load). Backup rotation copies the live file into `.bak`, so it is allowed
+# only when this flag is true: "previous known-good", never "whatever bytes were there".
+var _live_valid := false
+# A file whose schema is newer than this build is not ours to interpret or overwrite. The
+# lane is locked: no writes, no rotation, no quarantine - the bytes belong to a future game.
+var _locked := false
+var _lock_warned := false
 
 
 func _process(delta: float) -> void:
@@ -199,6 +223,8 @@ func total_count() -> int:
 
 
 func request_save(delay: float = 4.0) -> void:
+	if _locked:
+		return
 	if not _dirty:
 		_dirty = true
 		_t = delay
@@ -210,9 +236,15 @@ func save_now() -> void:
 	_dirty = false
 	if game == null or game.player == null:
 		return
+	if _locked:
+		if not _lock_warned:
+			_lock_warned = true
+			print("SAVE skipped: lane locked, this save belongs to a newer schema and is frozen")
+		return
 	var p: Vector3 = game.player.global_position
 	var data := {
-		"v": 1,
+		"schema": SCHEMA,
+		"v": 1,                # kept: older builds read this key and ignore unknown ones
 		"found": found,
 		"met": met,
 		"settings": settings,
@@ -224,15 +256,167 @@ func save_now() -> void:
 		"time": game.world_time,
 		"day": game.day,
 	}
-	var f := FileAccess.open(path(), FileAccess.WRITE)
+	_write_atomic(data)
+
+
+static func _rel(p: String) -> String:
+	## DirAccess.rename works relative to the open directory; the paths in this file are user://.
+	return p.trim_prefix("user://")
+
+
+func _read_text(p: String) -> String:
+	var f := FileAccess.open(p, FileAccess.READ)
+	if f == null:
+		return ""
+	var t := f.get_as_text()
+	f.close()
+	return t
+
+
+func _quarantine(p: String) -> void:
+	## A file we refuse to load is also a file we refuse to delete: it is the only evidence
+	## of what happened, so it is renamed aside and kept.
+	if not FileAccess.file_exists(p):
+		return
+	var dst := "%s.corrupt.%d" % [p, int(Time.get_unix_time_from_system())]
+	var dir := DirAccess.open("user://")
+	if dir != null and dir.rename(_rel(p), _rel(dst)) == OK:
+		print("SAVE preserved as %s" % dst.get_file())
+
+
+static func _raw_schema(text: String) -> int:
+	## Read the schema out of possibly-truncated text: even a half-written future save says
+	## which build wrote it, and that decides whether starting fresh is allowed at all.
+	var rx := RegEx.create_from_string("\"schema\"\\s*:\\s*([0-9]+)")
+	var m := rx.search(text)
+	return int(m.get_string(1)) if m != null else -1
+
+
+func _write_atomic(data: Dictionary) -> bool:
+	## The whole integrity story is here. Write a temp in the same directory, flush and close
+	## it, read it back and re-parse, and only then let one rename replace the live file.
+	## The live bytes always exist somewhere at every moment: before the rename in live and
+	## (when it was known-good) in .bak, after it in live - never only in flight.
+	var txt := JSON.stringify(data)
+	if typeof(JSON.parse_string(txt)) != TYPE_DICTIONARY:
+		push_warning("Save refused: payload did not validate in memory")
+		return false
+	var dir := DirAccess.open("user://")
+	if dir == null:
+		push_warning("Save failed: cannot open user://")
+		return false
+	var tmp := path() + TMP_SUFFIX
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
 	if f == null:
 		push_warning("Save failed: %s" % FileAccess.get_open_error())
-		return
-	f.store_string(JSON.stringify(data))
+		return false
+	f.store_string(txt)
+	f.flush()
 	f.close()
+	# Validate what actually hit the disk, not what we meant to write: a partial write that
+	# does not parse back must never reach the live name.
+	var back := _read_text(tmp)
+	if back != txt or typeof(JSON.parse_string(back)) != TYPE_DICTIONARY:
+		dir.remove(_rel(tmp))
+		push_warning("Save refused: temp file did not read back intact")
+		return false
+	# Rotate only a known-good live into .bak (M1 rule: a corrupt payload is never rotated
+	# over a valid backup). If this flag is false the old .bak stays untouched.
+	if _live_valid and FileAccess.file_exists(path()):
+		var c := dir.copy_absolute(path(), path() + BACKUP_SUFFIX)
+		if c != OK:
+			push_warning("Save warning: backup rotation failed (%s)" % error_string(c))
+	if dir.rename(_rel(tmp), _rel(path())) != OK:
+		push_warning("Save failed: rename of temp over live file")
+		return false
+	_live_valid = true
+	return true
+
+
+func _apply(data: Dictionary) -> void:
+	## Move a parsed payload into live state. Every field is type-checked: an old save missing
+	## a key gets its default, and a hand-edited one cannot push a string where a float or a
+	## bool dict belongs. Old saves are expected and are not an error.
+	found = _strdict(data.get("found", {}))
+	var m = data.get("met", {})
+	met = m if typeof(m) == TYPE_DICTIONARY else {}
+	var st = data.get("settings", {})
+	if typeof(st) == TYPE_DICTIONARY:
+		for k in settings.keys():
+			if st.has(k) and typeof(st[k]) == typeof(settings[k]):
+				settings[k] = st[k]
+	abil = _strdict(data.get("abil", {}))
+	quest = _strdict(data.get("quest", {}))
+	flags = _strdict(data.get("flags", {}))
+	print("PROGRESS loaded abil=%d quest=%d flags=%d" % [abil.size(), quest.size(), flags.size()])
+	apply_engine_settings()
+	report_settings("loaded")
+	# A fog that is not a string (hand-edited, or a field collision from a future format)
+	# is dropped, not cast: String(42) is a hard constructor error, and one bad field in a
+	# loadable save must never be fatal.
+	var fogv = data.get("fog", "")
+	Atlas.from_base64(fogv if typeof(fogv) == TYPE_STRING else "")
+	game.world_time = float(data.get("time", 0.0))
+	game.day = int(data.get("day", 1))
+	var pos = data.get("pos", [])
+	if typeof(pos) == TYPE_ARRAY and pos.size() == 3:
+		game.player.global_position = Vector3(float(pos[0]), float(pos[1]), float(pos[2]))
+
+
+func _migrate(data: Dictionary, from: int) -> Dictionary:
+	## The migration table. Each step lifts schema N to N+1; the loop applies every step
+	## between the file's schema and this build's. Today there is exactly one legacy shape
+	## (v1, no schema key) and its payload is already the schema-1 shape, so the lift is a
+	## re-stamp. A new format change adds a step here and bumps SCHEMA - the acceptance rule
+	## is that every migration path a real file can take is covered by scripts/test.sh.
+	var d := data.duplicate(true)
+	for s in range(from, SCHEMA):
+		match s:
+			_:
+				pass   # 0 -> 1: every v1 field is already a schema-1 field.
+	d["schema"] = SCHEMA
+	return d
+
+
+func _refuse_future(found_schema: int, where: String) -> bool:
+	_locked = true
+	print("SAVE refused: %s has schema %d, newer than this build's %d - all writes disabled for lane %s"
+		% [where, found_schema, SCHEMA, lane()])
+	return false
+
+
+func _recover_from_backup(why: String) -> bool:
+	## The live file is gone or unreadable and `.bak` parses: put the island back. The
+	## recovered contents are written back to the live name byte-for-byte, and `.bak` is
+	## never touched - it is the proof the recovery was faithful, and rotation is off while
+	## `_live_valid` is false anyway.
+	var bak := path() + BACKUP_SUFFIX
+	var btxt := _read_text(bak)
+	var bparsed = JSON.parse_string(btxt)
+	if typeof(bparsed) != TYPE_DICTIONARY:
+		return false
+	var bschema := _raw_schema(btxt)
+	if bschema > SCHEMA:
+		return _refuse_future(bschema, "backup %s" % bak.get_file())
+	print("SAVE recovered from backup (%s: %s)" % [why, lane()])
+	_apply(_migrate(bparsed, 0 if bschema < 0 else bschema))
+	_live_valid = false
+	var dir := DirAccess.open("user://")
+	var tmp := path() + TMP_SUFFIX
+	var f := FileAccess.open(tmp, FileAccess.WRITE)
+	if f != null:
+		f.store_string(btxt)
+		f.flush()
+		f.close()
+		if _read_text(tmp) == btxt and dir != null and dir.rename(_rel(tmp), _rel(path())) == OK:
+			_live_valid = true
+			print("SAVE restored live file from backup lane=%s" % lane())
+	return true
 
 
 func load_game() -> bool:
+	if _locked:
+		return false
 	if not FileAccess.file_exists(path()):
 		# One-time adoption of the pre-lane save, and only for the player lane: a test
 		# lane must never inherit the player's progress, but a player who has never seen
@@ -243,38 +427,38 @@ func load_game() -> bool:
 			if src != null and dst != null:
 				dst.store_string(src.get_as_text())
 			print("SAVE adopted legacy save.json lane=%s" % lane())
+		elif FileAccess.file_exists(path() + BACKUP_SUFFIX):
+			# Live deleted out from under a valid backup (a manual wipe, an OS purge):
+			# same recovery as a corrupt file.
+			return _recover_from_backup("live file missing")
 		else:
 			return false
-	var f := FileAccess.open(path(), FileAccess.READ)
-	if f == null:
-		return false
-	var data = JSON.parse_string(f.get_as_text())
-	f.close()
-	if typeof(data) != TYPE_DICTIONARY:
-		push_warning("Save file corrupt; starting fresh.")
-		return false
-	found = data.get("found", {})
-	var m = data.get("met", {})
-	met = m if typeof(m) == TYPE_DICTIONARY else {}
-	var st = data.get("settings", {})
-	if typeof(st) == TYPE_DICTIONARY:
-		for k in settings.keys():
-			# Type-checked: a hand-edited or future-version save cannot push a string into a
-			# float setting and crash the HUD at boot.
-			if st.has(k) and typeof(st[k]) == typeof(settings[k]):
-				settings[k] = st[k]
-	# Type-checked dicts, so an old save (no such keys) or a hand-edited one cannot put anything
-	# where a flag belongs. Old saves are expected and are not an error.
-	abil = _strdict(data.get("abil", {}))
-	quest = _strdict(data.get("quest", {}))
-	flags = _strdict(data.get("flags", {}))
-	print("PROGRESS loaded abil=%d quest=%d flags=%d" % [abil.size(), quest.size(), flags.size()])
-	apply_engine_settings()
-	report_settings("loaded")
-	Atlas.from_base64(String(data.get("fog", "")))
-	game.world_time = float(data.get("time", 0.0))
-	game.day = int(data.get("day", 1))
-	var pos = data.get("pos", [])
-	if pos.size() == 3:
-		game.player.global_position = Vector3(float(pos[0]), float(pos[1]), float(pos[2]))
-	return true
+	var txt := _read_text(path())
+	var data = JSON.parse_string(txt) if txt != "" else null
+	if typeof(data) == TYPE_DICTIONARY:
+		var schema := _raw_schema(txt)
+		if schema > SCHEMA:
+			# A valid file from a newer build. Its bytes are intact and not ours to judge,
+			# so it is neither quarantined nor overwritten - the lane just stops writing.
+			return _refuse_future(schema, "save file")
+		_apply(_migrate(data, maxi(schema, 0)))
+		_live_valid = true
+		return true
+	# Corrupt live. `.bak` is the previous known-good save by construction, so try it first.
+	print("SAVE corrupt lane=%s (%d bytes read, not a save)" % [lane(), txt.length()])
+	if FileAccess.file_exists(path() + BACKUP_SUFFIX):
+		if _recover_from_backup("live file corrupt"):
+			return true
+	# Neither copy works. Quarantine every bad file that exists, then start fresh - but
+	# only if none of them carries a schema newer than this build, or the fresh writes
+	# would shred a future game's island.
+	var lschema := _raw_schema(txt)
+	var btxt := _read_text(path() + BACKUP_SUFFIX)
+	var bschema := _raw_schema(btxt)
+	_quarantine(path())
+	if FileAccess.file_exists(path() + BACKUP_SUFFIX):
+		_quarantine(path() + BACKUP_SUFFIX)
+	if lschema > SCHEMA or bschema > SCHEMA:
+		return _refuse_future(maxi(lschema, bschema), "quarantined file")
+	print("SAVE quarantined both copies; starting fresh lane=%s" % lane())
+	return false

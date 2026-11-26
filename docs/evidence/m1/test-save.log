@@ -1,0 +1,114 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+
+PROGRESS loaded abil=2 quest=1 flags=1
+SETTINGS loaded text=1.18 joy=1.20 right_hand=true motion=true fps=30
+TEST case=round_trip_every_key result=PASS 
+PROGRESS loaded abil=0 quest=0 flags=0
+SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60
+TEST case=unknown_key_ignored result=PASS unknown key must not survive a re-save
+PROGRESS loaded abil=0 quest=0 flags=0
+SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60
+TEST case=missing_keys_default result=PASS missing keys must fall back to defaults, not crash
+PROGRESS loaded abil=0 quest=0 flags=0
+SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60
+TEST case=wrong_types_rejected result=PASS typed fields must be rejected field-by-field, not taken or fatal
+ERROR: Parse JSON failed. Error at line 0: Unterminated string
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_game (res://scripts/save_service.gd:437)
+       [1] _t_truncated_recovers (res://tools/test_save.gd:233)
+       [2] _init (res://tools/test_save.gd:60)
+SAVE corrupt lane=selftest (1196 bytes read, not a save)
+SAVE recovered from backup (live file corrupt: selftest)
+PROGRESS loaded abil=2 quest=1 flags=1
+SETTINGS loaded text=1.18 joy=1.20 right_hand=true motion=true fps=30
+SAVE restored live file from backup lane=selftest
+TEST case=truncated_recovers_from_backup result=PASS 
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'tru'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_game (res://scripts/save_service.gd:437)
+       [1] _t_backup_untouched (res://tools/test_save.gd:252)
+       [2] _init (res://tools/test_save.gd:60)
+SAVE corrupt lane=selftest (3 bytes read, not a save)
+SAVE recovered from backup (live file corrupt: selftest)
+PROGRESS loaded abil=2 quest=1 flags=1
+SETTINGS loaded text=1.18 joy=1.20 right_hand=true motion=true fps=30
+SAVE restored live file from backup lane=selftest
+TEST case=recovery_leaves_backup_untouched result=PASS 
+ERROR: Parse JSON failed. Error at line 0: Expected 'EOF'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_game (res://scripts/save_service.gd:437)
+       [1] _t_both_corrupt (res://tools/test_save.gd:271)
+       [2] _init (res://tools/test_save.gd:60)
+SAVE corrupt lane=selftest (17 bytes read, not a save)
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'garbage'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _recover_from_backup (res://scripts/save_service.gd:395)
+       [1] load_game (res://scripts/save_service.gd:450)
+       [2] _t_both_corrupt (res://tools/test_save.gd:271)
+       [3] _init (res://tools/test_save.gd:60)
+SAVE preserved as save_selftest.json.corrupt.1795678183
+SAVE preserved as save_selftest.json.bak.corrupt.1795678183
+SAVE quarantined both copies; starting fresh lane=selftest
+TEST case=both_corrupt_quarantine_and_fresh result=PASS both corrupt must quarantine ["save_selftest.json.bak.corrupt.1795678183", "save_selftest.json.corrupt.1795678183"]
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'half'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_game (res://scripts/save_service.gd:437)
+       [1] _t_corrupt_no_backup (res://tools/test_save.gd:289)
+       [2] _init (res://tools/test_save.gd:60)
+SAVE corrupt lane=selftest (22 bytes read, not a save)
+SAVE preserved as save_selftest.json.corrupt.1795678183
+SAVE quarantined both copies; starting fresh lane=selftest
+TEST case=corrupt_live_without_backup_quarantines result=PASS 
+SAVE refused: save file has schema 999, newer than this build's 1 - all writes disabled for lane selftest
+SAVE skipped: lane locked, this save belongs to a newer schema and is frozen
+TEST case=future_schema_refused_and_frozen result=PASS future-schema bytes must survive every write path
+ERROR: Parse JSON failed. Error at line 0: Unterminated string
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_game (res://scripts/save_service.gd:437)
+       [1] _t_future_in_corrupt_pair (res://tools/test_save.gd:315)
+       [2] _init (res://tools/test_save.gd:60)
+SAVE corrupt lane=selftest (29 bytes read, not a save)
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'complete'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] _recover_from_backup (res://scripts/save_service.gd:395)
+       [1] load_game (res://scripts/save_service.gd:450)
+       [2] _t_future_in_corrupt_pair (res://tools/test_save.gd:315)
+       [3] _init (res://tools/test_save.gd:60)
+SAVE preserved as save_selftest.json.corrupt.1795678183
+SAVE preserved as save_selftest.json.bak.corrupt.1795678183
+SAVE refused: quarantined file has schema 999, newer than this build's 1 - all writes disabled for lane selftest
+SAVE skipped: lane locked, this save belongs to a newer schema and is frozen
+TEST case=future_schema_survives_both_corrupt result=PASS quarantined future bytes must be frozen
+SAVE adopted legacy save.json lane=player
+PROGRESS loaded abil=0 quest=0 flags=0
+SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60
+TEST case=legacy_accepted_only_on_player_lane result=PASS migrated save must carry the explicit schema
+TEST case=lane_isolation result=PASS lane B's save must not touch lane A
+TEST case=fog_base64_round_trip result=PASS revealed pixel a=0.000 far pixel a=0.937
+PROGRESS loaded abil=0 quest=0 flags=0
+SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60
+TEST case=pos_time_day_round_trip result=PASS pos/time/day must round trip exactly (JSON float precision is full)
+ERROR: Parse JSON failed. Error at line 0: Expected 'true', 'false', or 'null', got 'corrupt'
+   at: parse_string (core/io/json.cpp:629)
+   GDScript backtrace (most recent call first):
+       [0] load_game (res://scripts/save_service.gd:437)
+       [1] _t_no_tmp (res://tools/test_save.gd:407)
+       [2] _init (res://tools/test_save.gd:60)
+SAVE corrupt lane=selftest (7 bytes read, not a save)
+SAVE recovered from backup (live file corrupt: selftest)
+PROGRESS loaded abil=2 quest=1 flags=1
+SETTINGS loaded text=1.18 joy=1.20 right_hand=true motion=true fps=30
+SAVE restored live file from backup lane=selftest
+TEST case=no_tmp_left_after_success result=PASS recovery left a temp file: []
+SAVE TEST n=15 pass=15 fail=0
+WARNING: 24 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 1 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)
