@@ -2024,5 +2024,8 @@ the panel so the real post-meets `open_journal()` no-oped. The check had not re-
 shipped — the Phase 3 exit gate predates the hook. Headless repro (`--meetall --journal` prints
 met=0 before the met lines), fix routes both spellings through one flag that opens after meets;
 headless now prints `listed=10 met=10`, `--journal` alone still opens for stills. `validate.sh` 0.
-Full gate re-running on the rebuilt APK. Lesson recorded: dev snapshot hooks that touch state the
+**Result: the gate passed** - `verify_adhoc.sh` EXIT 0, 73 PASS / 0 FAIL on the rebuilt APK
+(gate commit `9f5d404`, log `docs/evidence/polish/gate-final/verify_adhoc-final.log`, save md5
+6ea909bd... matched before/after/25 s post-restore). The board's after side was re-shot at that
+commit; see `docs/style/before-after/README.md` for the capture and recompose method. Lesson recorded: dev snapshot hooks that touch state the
 gate greps must run at the gate's expected point in `_ready`, not at parse position.

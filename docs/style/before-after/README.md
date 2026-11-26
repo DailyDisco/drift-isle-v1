@@ -26,7 +26,12 @@ per scene by design: harbour noon 12.0, harbour dusk 19.3, night 23.0, aerial da
 | `peak.jpg` | Old Peak below the observatory slope |
 
 `capture-before.txt` / `capture-after.txt` record the exact commit each side was
-shot at. Regenerate either side with `scripts/board_shots.sh`
+shot at. The after side was refreshed at the final close-out commit `9f5d404`
+(look-neutral commits since the first board: the after frames are re-shot, not
+carried over). The before-half frames for the refresh were cut from the previous
+composed board (the loose before pngs were not kept in the repo), and the boards
+were recomposed with `magick` (900x502 frames, flush join, 40 px black caption
+strip; left label tan `#d8c08a`, right label grey-green `#7c8a6c`, 22 pt). Regenerate either side with `scripts/board_shots.sh`
 (`SIDE=before BEFORE=756cc41` checks the baseline out and returns to the branch
 even on failure; `SIDE=after` shoots HEAD). The after side is refreshed at the
 final close-out commit so the board always names the shipped build.
