@@ -627,7 +627,10 @@ func _ready() -> void:
 					vis += 1
 		print("DEBUG revealall=1 fog_clear=%d" % vis)
 	if ua.has("--journal"):
-		ui._toggle_journal()
+		# Do NOT toggle here. The gate reads the journal's met-count report, and a toggle at
+		# snapshot position would print it before --meetall has run (and pre-open the panel so
+		# the _dev_journal hook below no-ops). One flag, one open, after meets are applied.
+		_dev_journal = true
 		print("DEBUG journal=1")
 	if ua.has("--mapopen"):
 		ui.open_atlas()
