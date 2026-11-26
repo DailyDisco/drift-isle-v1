@@ -1,5 +1,21 @@
 # Drift Isle: build status
 
+Updated: 2026-11-26, after the M0 baseline pass.
+
+**M0 complete (roadmap 1.0).** `main` fast-forwarded from `gfx/harbor-first-five-minutes`,
+`release/1.0` cut at the clean gameplay commit `0aec9c1`. Full device gate PASSED 2026-11-26
+00:22-00:32 CST (EXIT 0, 73 PASS / 0 FAIL, battery 48%->45%, both saves restored and
+md5-verified, `dev_args.txt` cleared). `audit_probe.sh store` + a 15-minute `session` walk ran on
+disposable lane `m0base`: n=457 PERF samples, median fps 60, p5 50, min 47, under-55 24.9%,
+draw 113/369, primitives 153,540/256,770, VRAM 199.3 MB; cold start fresh 7.6 s, restored-lane
+8.8 s (`WORLD READY found=34 loaded=true`); debug APK 80,682,870 B, debug-signed AAB
+28,777,195 B (nothing uploaded). All numbers with their log paths are in `docs/BASELINE-1.0.md`;
+evidence under `docs/evidence/m0/`. Harness fix shipped with the pass: `audit_probe.sh` store now
+extracts the launcher icon from `res/mipmap*/icon.webp` (the Godot 4.7 template ships no
+`ic_launcher*.png`, so the old patterns silently produced no icon evidence). Player save invariant
+held through every run (`save_player.json` md5 `6ea909bd…`, `save.json` `5febc100…`). Tag
+`m0-baseline` names this evidence commit; `Current milestone` is now M1 (save integrity).
+
 Updated: 2026-11-25, after the Phase 4 close-out attempt.
 
 **Phase 4 close-out, current facts (see `POLISH-REPORT.md` "Phase 4 item 5").** Cold start into an

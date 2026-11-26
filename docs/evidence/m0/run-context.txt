@@ -1,0 +1,4 @@
+GATE_START 2026-11-26 00:22:40 -0600
+  USB powered: true
+  level: 48
+  Capacity level: 3

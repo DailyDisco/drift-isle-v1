@@ -1,0 +1,6 @@
+M0BASE             n=457  under55=24.9%  fps 47/60/61  draw 57/113/369  worst draw step=3.27x median  prim 73708/153540/256770  vram 199.3
+    near find     cove 74%/65, windmill 43%/37, dock 38%/8, bluff 35%/66, rabbit_pip 25%/40, res_nettle 9%/11, bottle 8%/24, res_maren 8%/12
+    shaft density shafts 6-11 36%/59, shafts 12-19 33%/57, shafts 20+ 26%/68, shafts 0-5 21%/273
+    route stage   found 10+ 36%/50, found 0+ 27%/108, found 30+ 23%/133, found 20+ 22%/166
+    player height y below 0 (in water) 54%/188, y 0-2 18%/55, y 2-4 (eye height on shore) 3%/66, y 4+ (above shore) 0%/148
+M0BASE             speed: still <0.5 m/s n=183 under55=46%  walk 0.5-3 n=110 under55=19%  run 3-8 n=163 under55=5%  fast >8 n=0  |  median 0.0 m/s while dipping vs 1.1 m/s overall

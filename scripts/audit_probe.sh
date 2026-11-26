@@ -349,10 +349,15 @@ phase_store() {
 	  echo "release AAB (debug-signed, see docs/PLAY-LISTING.md): $(du -h build/*.aab 2>/dev/null | head -1)"
 	} | tee "$OUT/store/cold-start.txt"
 	# app icon as the store sees it, pulled out of the APK rather than screenshotted
+	# (2026-11-26 fix: the Godot 4.7 template ships res/mipmap-*/icon.webp, not
+	# ic_launcher*.png, so both old patterns missed and launcher-icon.png was never
+	# written; the mipmap icon.webp is now the last-resort pattern, and magick
+	# converts webp to png so the evidence stays a png either way)
 	magick "$OUT/store/launcher-icon.png" 2>/dev/null || true
 	unzip -o -j -q build/game-debug.apk 'res/mipmap-*/ic_launcher.png' -d "$W/icon" 2>/dev/null || \
-	unzip -o -j -q build/game-debug.apk '*ic_launcher*.png' -d "$W/icon" 2>/dev/null
-	ls -1 "$W/icon" 2>/dev/null | tail -1 | while read -r f; do cp "$W/icon/$f" "$OUT/store/launcher-icon.png"; echo "  icon $OUT/store/launcher-icon.png from $f"; done
+	unzip -o -j -q build/game-debug.apk '*ic_launcher*.png' -d "$W/icon" 2>/dev/null || \
+	unzip -o -j -q build/game-debug.apk '*mipmap*/icon.webp' -d "$W/icon" 2>/dev/null
+	ls -1 "$W/icon" 2>/dev/null | tail -1 | while read -r f; do magick "$W/icon/$f" "$OUT/store/launcher-icon.png" 2>/dev/null || cp "$W/icon/$f" "$OUT/store/launcher-icon.png"; echo "  icon $OUT/store/launcher-icon.png from $f"; done
 	shot store "store/first-frame"
 	save_untouched
 }

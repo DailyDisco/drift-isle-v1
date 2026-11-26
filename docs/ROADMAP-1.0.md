@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M0**.
+Current milestone: **M1**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -261,15 +261,15 @@ shipped control and HUD work.
 
 **Acceptance.**
 
-- [ ] `git status` clean; no unrelated changes touched.
-- [ ] `./scripts/validate.sh` prints `VALIDATE OK`.
-- [ ] `python3 scripts/tools_selftest.py` prints 23/23.
-- [ ] `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` exits 0 with all 17 sections run and zero failures.
-- [ ] `docs/BASELINE-1.0.md` contains every number above, each with its log path.
-- [ ] `main`, `release/1.0` and tag `m0-baseline` exist locally.
-- [ ] `docs/ROADMAP-1.0.md` and `docs/DESIGN-1.0.md` are tracked, and the roadmap's
+- [x] `git status` clean; no unrelated changes touched.
+- [x] `./scripts/validate.sh` prints `VALIDATE OK`.
+- [x] `python3 scripts/tools_selftest.py` prints 23/23.
+- [x] `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` exits 0 with all 17 sections run and zero failures.
+- [x] `docs/BASELINE-1.0.md` contains every number above, each with its log path.
+- [x] `main`, `release/1.0` and tag `m0-baseline` exist locally.
+- [x] `docs/ROADMAP-1.0.md` and `docs/DESIGN-1.0.md` are tracked, and the roadmap's
       `Current milestone` line reads `M1`.
-- [ ] Player and legacy save MD5s or recorded absence unchanged.
+- [x] Player and legacy save MD5s or recorded absence unchanged.
 
 **Stop rule.** Stop on a dirty checkout, unavailable tablet, failed save verification or
 an incomplete measurement. Report the blocker and keep `Current milestone` at M0.

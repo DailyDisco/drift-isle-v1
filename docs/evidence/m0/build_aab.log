@@ -1,0 +1,13 @@
+validate_content: 125 entries (isle 21, moor 22, hollow 23, lake 29, peak 30), 10 residents, 0 errors
+WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+BOOT OK (sky shader compiled, world assembled on lane validate)
+VALIDATE OK
+NOTE: keystore/release is empty -> the AAB is debug-signed and NOT uploadable to Play.
+preset switched to AAB for this export only
+PASS AAB written: ~/Programming_Projects/cozy-explorer-game/build/game-release.aab ( 27M)
+  has BUNDLE-METADATA: True
+  has base/manifest/AndroidManifest.xml: True
+  native libs: arm64-v8a
+  entries: 162
+AAB OK (debug-signed; see docs/PLAY-LISTING.md before any upload)
+AAB_EXIT=0
