@@ -529,6 +529,15 @@ settings.invert_y,Invert look Y,Invertir eje Y
 settings.opt.off,OFF,APAGADO
 settings.opt.on,ON,ACTIVADO
 settings.haptics,Vibration,Vibración
+settings.run,Run,Correr
+settings.opt.hold,HOLD,MANTENER
+settings.opt.toggle,TOGGLE,ALTERNAR
+settings.captions,Captions,Subtítulos
+settings.markers,Map marks,Marcas del mapa
+settings.opt.classic,CLASSIC,CLÁSICAS
+settings.opt.shapes,SHAPES,FORMAS
+ui.caption.ambience,"Sound: waves, wind and a slow tune.","Sonido: olas, viento y una melodía lenta."
+ui.caption.chime,Sound: a bright chime - a find is recorded.,Sonido: un carillón brillante - se registra un hallazgo.
 title.game,Drift Isle,Drift Isle
 title.tagline,"A quiet island to walk, find, and know.","Una isla tranquila para caminar, hallar y conocer."
 title.continue,CONTINUE,CONTINUAR

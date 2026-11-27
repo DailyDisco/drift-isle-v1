@@ -1,0 +1,26 @@
+M8 session 1     n=455  under55=47.3%  fps 42/55/61  draw 63/113/259  worst draw step=2.29x median  prim 102404/154770/256490  vram 219.9
+      player height y below 0 (in water) 94%/191, y 0-2 53%/57, y 2-4 (eye height on shore) 6%/70, y 4+ (above shore) 1%/137
+      speed: still <0.5 m/s n=208 under55=72%  walk 0.5-3 n=95 under55=44%  run 3-8 n=151 under55=15%
+M8 confirm       n=457  under55=52.3%  fps 43/53/61  draw 54/122/327  worst draw step=2.68x median  prim 75784/169998/257108  vram 219.9
+      player height y below 0 (in water) 91%/221, y 0-2 51%/61, y 2-4 (eye height on shore) 5%/63, y 4+ (above shore) 4%/112
+      speed: still <0.5 m/s n=215 under55=73%  walk 0.5-3 n=99 under55=55%  run 3-8 n=142 under55=20%
+
+M0 baseline      n=457  under55=24.9%  fps 47/60/61  draw 57/113/369  worst draw step=3.27x median  prim 73708/153540/256770  vram 199.3
+      player height y below 0 (in water) 54%/188, y 0-2 18%/55, y 2-4 (eye height on shore) 3%/66, y 4+ (above shore) 0%/148
+      speed: still <0.5 m/s n=183 under55=46%  walk 0.5-3 n=110 under55=19%  run 3-8 n=163 under55=5%
+
+fps column is p5/min/median. Hard gates from the 2026-11-25 amendment: median >= 58, prims median <= 230k,
+VRAM < 250 MB. under-55 is reported only.
+
+Where the cost is: in-water samples dip at 91-94% now against 54% at M0. The confirm run spent more time
+in water (221 samples vs 188), which explains part of its worse median, but not the dip rate inside the
+same state. Shore samples are 5-6% against 3% at M0. Stationary samples dip at 72-73% against 46%.
+Nothing in the water path changed since M0: `git log 9206fe3..HEAD -- '*.gdshader'` is empty, no material or
+shader file is modified in this worktree, and the median draw and primitive counts are the same order as M0
+(113/122 vs 113; 154,770/169,998 vs 153,540). Both sessions ran the same debug APK kind as the baseline,
+same probe, same device, charging at 33.1 C.
+
+Reproduce: `OUT=build/m8dev DUR=900 DEVICE=TABLET_SERIAL ./scripts/audit_probe.sh session` then
+`python3 scripts/session_stats.py run=build/m8dev/session/engine.log`. The probe overwrites
+build/m8dev/session/engine.log each run, so only the latest run has a raw log; the other rows above were
+taken from that run's own summary at the time it finished.

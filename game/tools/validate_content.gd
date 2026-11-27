@@ -90,6 +90,8 @@ const STRUCTURAL_PREFIX := [
 	# M7: title/pause/credits shell + haptics harness lines (no trailing space where the
 	# prefix also heads a longer tag: PAUSE covers PAUSETEST, TITLE covers TITLETEST).
 	"PAUSE", "VIBRATE", "NEW ", "TITLE", "TPOINT", "PPOINT", "CONFIRM", "CREDITS", "SETPOINT",
+	# M8: accessibility harness lines.
+	"CAPTION ", "RUNTOGGLE", "RUNNING ", "RUNWALK", "MARKERS ", "SPOTB", "SETTINGS ",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:

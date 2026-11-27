@@ -667,6 +667,45 @@ func _ready() -> void:
 		ui.apply_settings()
 		ui.rescale_text(tscale)
 		print("DEBUG textscale=%.2f setting=%.2f" % [tscale, float(SaveService.setting("text"))])
+	if ua.has("--runtoggle"):
+		# M8: arm the latch run without a settings walk. Self-verifying like --textscale:
+		# the SETTINGS set line the store prints is the proof, and the RUNTOGGLE lines a
+		# harness greps appear with the very first stick push past the run threshold.
+		SaveService.set_setting("run_mode", "toggle")
+		if ui != null:
+			ui.apply_settings()
+	if ua.has("--runwalk"):
+		# M8: the latch proof itself, scripted and desktop-portable (the tablet gate
+		# taps the row; this proves the STATE MACHINE). With run_mode=toggle armed, push
+		# the virtual stick past the run threshold, hold, pull back, push again:
+		# RUNNING lines must read run=1, run=0 across the two pushes and RUNTOGGLE
+		# latched=1/0 must appear twice. Without --runtoggle the same walk proves the
+		# shipped hold rule still holds the line (run=1 while pushed, run=0 after).
+		_runwalk_on = true
+		print("AB runwalk=1 mode=%s" % str(SaveService.setting("run_mode")))
+	if ua.has("--captions"):
+		# M8: captions on at boot, so a desktop frame or a tablet run can show the caption
+		# panel and the CAPTION lines without the eleven-row tap dance.
+		SaveService.set_setting("captions", true)
+		if ui != null:
+			ui.apply_settings()
+	if ua.has("--markershapes"):
+		# M8: shape-coded atlas marks on at boot (the Map marks row). Combine with
+		# --revealall --mapopen for a frame that shows the shapes over the red stamps.
+		SaveService.set_setting("markers", "shapes")
+		if ui != null:
+			ui.apply_settings()
+	if ua.has("--motionreduced"):
+		# M8: arm reduced motion without the settings walk (dev capture class, like
+		# --captions). Self-verifying: apply_settings prints MOTION reduced=true k=...
+		SaveService.set_setting("reduced_motion", true)
+		if ui != null:
+			ui.apply_settings()
+	var lgi := ua.find("--lang")
+	if lgi >= 0 and lgi + 1 < ua.size() and ["en", "es", "system"].has(String(ua[lgi + 1])):
+		# M8 dev capture class (same as --textscale): seed or show a locale without the
+		# settings tap dance; the SETTINGS set line the store prints is the proof.
+		SaveService.set_setting("language", String(ua[lgi + 1]))
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
 	# The shelf is furnished before the first frame, from the save, not from what happens next.
 	_restore_keepsakes()
@@ -1471,6 +1510,9 @@ func _on_content_body(body: Node3D, id: String) -> void:
 			ui.show_toast(tr("ui.toast.found") % [tr(String(e.name)) + ("\n" + tr(soft) if soft != "" else "")])
 	if chime_player != null:
 		chime_player.play()
+		# M8 captions: the chime is the meaningful "a find is recorded" cue. The caption
+		# rides the actual sound, so it never names a cue that did not play.
+		ui.show_caption("chime")
 		ui.set_counter(SaveService.found_count(), SaveService.total_count())
 	_check_done()
 
@@ -2555,6 +2597,7 @@ func _process(delta: float) -> void:
 	if _pq_t > 0.0:
 		_pq_step(delta)
 	_feeltest_step(delta)
+	_runwalk_step(delta)
 	_tt_step(delta)
 	_vramreport_step(delta)
 	if _dev_hour > 0.0:
@@ -3937,6 +3980,9 @@ func region_found(region: String) -> int:
 # Phases after the leave-floor instant tick on PHYSICS time, not _process time: headless _process
 # can run ~1800 fps and would sail through the 0.10 s coyote window between two physics ticks.
 var _ft_on := false
+var _runwalk_on := false    # M8: scripted run-latch walk (--runwalk)
+var _rw_t := 0.0
+var _rw_phase := 0
 var _ft_phase := 0
 var _ft_t := 0.0
 var _ft_vy := 0.0
@@ -4013,6 +4059,56 @@ func _feeltest_step(delta: float) -> void:
 				player.global_position += Vector3(0.0, 1.3, 0.0)
 				_ft_phase = 4
 				_ft_t = 0.0
+
+
+# ------------------------------------------------- M8: scripted run-latch walk (--runwalk)
+# Pushes the virtual stick past the run threshold, holds, pulls back, pushes again, and
+# prints the player's run state after each beat. In run_mode=toggle the log must read
+# RUNTOGGLE latched=1, RUNNING s1 run=1, RUNNING s2 run=1 (latched, stick back at walk
+# depth), RUNTOGGLE latched=0, RUNNING s3 run=0. In the shipped hold mode the same walk
+# reads RUNNING s1 run=1, RUNNING s2 run=0, RUNNING s3 run=0 with no RUNTOGGLE line at
+# all: the latch is opt-in and the default stays byte-identical.
+func _runwalk_step(delta: float) -> void:
+	if not _runwalk_on or _rw_phase >= 6:
+		return
+	_rw_t += delta
+	match _rw_phase:
+		0:
+			if _rw_t > 2.0:   # world assembled; nothing else steers the player
+				player.ui_move = Vector2(0.97, 0.0)
+				_rw_phase = 1
+				_rw_t = 0.0
+		1:
+			if _rw_t > 0.5:
+				print("RUNNING s1 v=%.2f run=%d" % [
+					Vector2(player.velocity.x, player.velocity.z).length(),
+					1 if player.running else 0])
+				player.ui_move = Vector2(0.40, 0.0)   # walk depth: past run threshold? no
+				_rw_phase = 2
+				_rw_t = 0.0
+		2:
+			if _rw_t > 0.8:
+				print("RUNNING s2 v=%.2f run=%d" % [
+					Vector2(player.velocity.x, player.velocity.z).length(),
+					1 if player.running else 0])
+				player.ui_move = Vector2(0.97, 0.0)   # second push: unlatch (toggle) / hold
+				_rw_phase = 3
+				_rw_t = 0.0
+		3:
+			if _rw_t > 0.5:
+				print("RUNNING s3 v=%.2f run=%d" % [
+					Vector2(player.velocity.x, player.velocity.z).length(),
+					1 if player.running else 0])
+				player.ui_move = Vector2.ZERO
+				_rw_phase = 4
+				_rw_t = 0.0
+		4:
+			if _rw_t > 0.8:
+				print("RUNNING s4 v=%.2f run=%d" % [
+					Vector2(player.velocity.x, player.velocity.z).length(),
+					1 if player.running else 0])
+				print("RUNWALK done mode=%s" % str(SaveService.setting("run_mode")))
+				_rw_phase = 6   # done; harness quits
 
 
 # ---------------------------------------------------------------- M5: two-pointer Talk

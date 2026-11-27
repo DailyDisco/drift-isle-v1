@@ -40,9 +40,20 @@ var inspect_label: Label      # name + region of the stamped mark under the last
 var journal: Control
 var journal_box: VBoxContainer
 var toast: Label
+var _toast_panel: Control         # M8: the pill's CenterContainer wrapper (fade + shrink)
 var clock: Label
 var counter: Label
 var hint: Label
+var caption: Label            # M8: text for meaningful sound cues (captions setting)
+var _caption_panel: Control       # M8: caption pill wrapper (CenterContainer, shrink-to-text)
+var _caption_tw: Tween
+var _captions_prev := false
+var map_marks: Control        # M8: optional shape-coded find markers on the full map
+var _marker_shapes := false
+var _marks_rev := -1
+var _settings_scroll: ScrollContainer
+var _spot_scroll_y := 0
+var _spot_settle := 0.0
 var stam: Control
 var classic_hud := false   # --hudclassic: old text pills + detached band
 var _stam_k := 1.0
@@ -74,8 +85,10 @@ var _map_mouse := {}          # left-drag anchor: {pos, pan}
 var _travel_t := 0.0
 var _travel_sig := ""
 var _inspect_name := ""
-const MAP_BASE := 560.0
-const MAP_C := Vector2(280.0, 280.0)   # centre of the map area, in map-area coordinates
+const MAP_BASE_REF := 560.0
+var MAP_BASE := MAP_BASE_REF
+var MAP_C := Vector2(MAP_BASE_REF / 2.0, MAP_BASE_REF / 2.0)   # centre of the map area
+var _atlas_box: VBoxContainer   # M8: measured against the real layout on every atlas open
 const MAP_ZMIN := 0.75
 const MAP_ZMAX := 4.0
 var _spot_rows := {}
@@ -318,14 +331,57 @@ func _build_hud() -> void:
 	info.add_child(counter)
 
 	toast = Label.new()
-	toast.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	toast.position = Vector2(0, 70)
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast.add_theme_font_size_override("font_size", 34)
 	toast.add_theme_color_override("font_color", Color(1.0, 0.97, 0.8))
 	_label_shadow(toast)
-	toast.modulate.a = 0.0
-	root.add_child(toast)
+	# M8 contrast pass: cream-on-sand measured 1.42:1 at the worst frame (toast over bright
+	# midday beach). The toast now sits on the same dark pill family as the clock and the
+	# hint, which measures 11.08:1 against that exact background.
+	# M8 layout pass: the first pill spanned the whole viewport width (PanelContainer on
+	# PRESET_TOP_WIDE) and dimmed the Found counter and the minimap behind its 0.82-alpha
+	# band (measured on the desktop capture: cream 255,237,166 -> 57,59,51 under the band).
+	# A CenterContainer shrinks the pill to the text, so it covers only its own line.
+	var toast_panel := PanelContainer.new()
+	var toast_c := CenterContainer.new()
+	toast_c.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	toast_c.position = Vector2(0, 62)
+	toast_c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toast_c.add_child(toast_panel)
+	var tsb := StyleBoxFlat.new()
+	tsb.bg_color = Color(0.05, 0.08, 0.10, 0.82)
+	tsb.set_corner_radius_all(14)
+	tsb.set_content_margin_all(10)
+	toast_panel.add_theme_stylebox_override("panel", tsb)
+	toast_panel.add_child(toast)
+	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	toast_c.modulate.a = 0.0
+	root.add_child(toast_c)
+	_toast_panel = toast_c
+
+	# M8 captions: one line naming each meaningful sound cue, on the same dark family. It
+	# sits below the toast so a discovery chime (which also toasts) reads both lines.
+	caption = Label.new()
+	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	caption.add_theme_font_size_override("font_size", 24)
+	caption.add_theme_color_override("font_color", Color(1, 1, 1))
+	_label_shadow(caption)
+	var cap_panel := PanelContainer.new()
+	var cap_c := CenterContainer.new()
+	cap_c.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	cap_c.position = Vector2(0, 150)
+	cap_c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cap_c.add_child(cap_panel)
+	var csb := StyleBoxFlat.new()
+	csb.bg_color = Color(0.05, 0.08, 0.10, 0.82)
+	csb.set_corner_radius_all(14)
+	csb.set_content_margin_all(8)
+	cap_panel.add_theme_stylebox_override("panel", csb)
+	cap_panel.add_child(caption)
+	cap_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	cap_c.visible = false
+	root.add_child(cap_c)
+	_caption_panel = cap_c
 
 	hint = Label.new()
 	hint.position = Vector2(10, -7)
@@ -479,16 +535,39 @@ func set_counter(found: int, total: int) -> void:
 
 func show_toast(text: String) -> void:
 	toast.text = text
-	toast.modulate.a = 1.0
+	# M8: the fade animates the pill, not the bare label, so the plate never lingers
+	# opaque over the world while the text fades.
+	_toast_panel.modulate.a = 1.0
 	if _toast_tw != null and _toast_tw.is_valid():
-		toast.modulate.a = 1.0
+		_toast_panel.modulate.a = 1.0
 	_toast_tw = create_tween()
 	_toast_tw.tween_interval(2.2)
 	if _reduced_motion:
 		# Same message for the same time, but it disappears instead of fading out.
-		_toast_tw.tween_callback(func() -> void: toast.modulate.a = 0.0)
+		_toast_tw.tween_callback(func() -> void: _toast_panel.modulate.a = 0.0)
 	else:
-		_toast_tw.tween_property(toast, "modulate:a", 0.0, 1.2)
+		_toast_tw.tween_property(_toast_panel, "modulate:a", 0.0, 1.2)
+
+
+func show_caption(key: String) -> void:
+	## M8 captions: name a meaningful sound cue in text. The CAPTION line is the harness
+	## contract; the panel is what a player who cannot hear the mix reads. Only the newest
+	## caption shows, and only while the captions setting is on.
+	if _caption_panel == null or not bool(SaveService.setting("captions")):
+		return
+	caption.text = tr("ui.caption." + key)
+	_caption_panel.visible = true
+	if _caption_tw != null and _caption_tw.is_valid():
+		_caption_tw.kill()
+	_caption_tw = create_tween()
+	_caption_tw.tween_interval(3.0)
+	_caption_tw.tween_callback(_hide_caption)
+	print("CAPTION %s=1" % key)
+
+
+func _hide_caption() -> void:
+	if _caption_panel != null:
+		_caption_panel.visible = false
 
 
 func show_completion() -> void:
@@ -503,6 +582,16 @@ var _talk_pt_t := 0.0
 
 
 func _process(delta: float) -> void:
+	if map_marks != null and map_marks.visible and Atlas.rev != _marks_rev:
+		# M8: the fog ImageTexture updates in place, so nothing calls set_fog per frame;
+		# the atlas revision counter is what says "a stamp was added". One int compare per
+		# frame, and only while SHAPES mode is on.
+		_marks_rev = Atlas.rev
+		map_marks.queue_redraw()
+	if _settings_open:
+		# M8: watch the settings scroll so the gate can re-read row coordinates after a
+		# scroll (SPOTB).
+		_settings_scroll_moved()
 	if stam != null and world != null and world.player != null:
 		var k := clampf(world.player.stamina / 100.0, 0.0, 1.0)
 		if stam is ColorRect:
@@ -575,12 +664,12 @@ func _on_pad_gui(ev: InputEvent) -> void:
 		return x < half if move_left else x > pad.size.x - half
 	if ev is InputEventScreenTouch:
 		if ev.pressed:
-			if in_move.call(ev.position.x) and joy_id == -1:
+			if in_move.call(ev.position.x) and joy_id == -1 and not _settings_open:
 				joy_id = ev.index
 				joy_center = ev.position
 				joy_pos = ev.position
 				pad.queue_redraw()
-			elif cam_id == -1:
+			elif not _settings_open and cam_id == -1:
 				cam_id = ev.index
 			if _touch_log:
 				print("TOUCHLOG press idx=%d x=%d y=%d joy=%d cam=%d" % [ev.index,
@@ -789,6 +878,37 @@ func _draw_stam_ring(ring: Control) -> void:
 		ring.draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * _stam_k, 64, col, 7.0, true)
 
 
+func _draw_map_marks(mc: Control) -> void:
+	# M8: shape-coded find marks, drawn over the fog when Map marks = SHAPES. The red stamp
+	# stays underneath (the save owns it); this overlay adds a category SHAPE per mark, in
+	# dark ink with a paper keyline so it reads on both parchment and open water. Shape
+	# first, colour second: a player who cannot separate the reds still reads the map.
+	var ink := Color(0.16, 0.11, 0.06, 0.95)
+	var key := Color(0.96, 0.92, 0.82, 0.95)
+	var r := 5.5
+	for id in Atlas.landmarks:
+		var l: Dictionary = Atlas.landmarks[id]
+		var m := Vector2(Island.world_to_map(float(l.x), float(l.z))) * (MAP_BASE / float(Island.MAP_SIZE))
+		var pts := PackedVector2Array()
+		match String(Island.entry_by_id(String(id)).get("cat", "")):
+			"Views":     # triangle
+				pts = PackedVector2Array([m + Vector2(0, -r - 1), m + Vector2(r + 1, r * 0.8), m + Vector2(-r - 1, r * 0.8)])
+			"Curios":    # square
+				pts = PackedVector2Array([m + Vector2(-r, -r), m + Vector2(r, -r), m + Vector2(r, r), m + Vector2(-r, r)])
+			"Creatures": # diamond
+				pts = PackedVector2Array([m + Vector2(0, -r - 1.5), m + Vector2(r + 1.5, 0), m + Vector2(0, r + 1.5), m + Vector2(-r - 1.5, 0)])
+			_:           # Places (and anything else): circle, drawn below
+				pts = PackedVector2Array()
+		if pts.is_empty():
+			mc.draw_circle(m, r + 1, key)
+			mc.draw_circle(m, r, ink)
+		else:
+			pts.append(pts[0])   # close the keyline stroke
+			mc.draw_polyline(pts, key, 3.0)
+			pts.remove_at(pts.size() - 1)
+			mc.draw_colored_polygon(pts, ink)
+
+
 func _round_btn(text: String) -> Button:
 	var b := Button.new()
 	b.text = text
@@ -842,6 +962,18 @@ func _panel(title: String) -> VBoxContainer:
 
 
 func _build_fullmap() -> void:
+	# M8 three-aspect layout fix: the atlas VBox (header, rule, map, readback line,
+	# travel line, two-line legend, CLOSE, six 14 px separations, margins and border)
+	# measures 366 px of chrome around the map area, so the authored 560 map makes the
+	# panel ~926 tall and EVERY surface clipped (720 desktop/16:9 leg, 800 tablet).
+	# The map area now sizes from the viewport: panel = viewport - 32 (a 16 px margin
+	# each side), floor 240. The map still zooms and pans, so a smaller default area
+	# costs nothing; parchment, contours and the player marker are untouched.
+	var vh: float = get_viewport().get_visible_rect().size.y
+	if vh > 0.0:
+		MAP_BASE = clampf(vh - 398.0, 240.0, MAP_BASE_REF)
+		MAP_C = Vector2(MAP_BASE / 2.0, MAP_BASE / 2.0)
+		print("ATLAS fit base_height=%.0f map=%d" % [vh, int(MAP_BASE)])
 	var box := _panel(tr("atlas.title"))
 	_atlas_head = box.get_child(0) as Label
 	fullmap = box.get_parent().get_parent()   # the CenterContainer
@@ -870,6 +1002,18 @@ func _build_fullmap() -> void:
 	player_dot.size = Vector2(20, 20)
 	player_dot.draw.connect(_draw_player_dot.bind(player_dot))
 	fullmap_view.add_child(player_dot)
+	# M8 colorblind-safe marks: a shape-coded overlay over the fog, inside fullmap_view so
+	# zoom and pan ride along for free. Hidden unless the Map marks row says SHAPES; the
+	# fog image itself is never touched, so the save and the classic atlas look identical.
+	map_marks = Control.new()
+	map_marks.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Manual-size/position instead of anchors: fullmap_view lays out nothing, and a draw
+	# callback on a zero-rect Control is not guaranteed to run every queue_redraw.
+	map_marks.position = Vector2.ZERO
+	map_marks.size = Vector2(MAP_BASE, MAP_BASE)
+	map_marks.visible = false
+	map_marks.draw.connect(_draw_map_marks.bind(map_marks))
+	fullmap_view.add_child(map_marks)
 	# Tap a stamped mark and it reads back: name and region, in small type under the map.
 	inspect_label = Label.new()
 	inspect_label.add_theme_font_size_override("font_size", 22)
@@ -896,6 +1040,11 @@ func _build_fullmap() -> void:
 	_atlas_close = close
 	_make_footer(close.get_parent())
 	set_region_legend("isle")
+	_atlas_box = box   # re-measured against the REAL layout each time the sheet opens
+	# The panel's own resized signal is the one trustworthy "layout happened" moment
+	# (first draw at boot, or a text rescale with the sheet open); the fit check runs
+	# from it and needs no waiting.
+	(box.get_parent() as Control).resized.connect(_atlas_fit_check)
 
 
 func _toggle_fullmap() -> void:
@@ -903,6 +1052,54 @@ func _toggle_fullmap() -> void:
 	journal.visible = false
 	if fullmap.visible:
 		refresh_travel(true)
+		if map_marks != null and map_marks.visible:
+			map_marks.queue_redraw()   # M8: newest finds since last open
+		_atlas_fit_check()
+
+
+func _atlas_fit_check() -> void:
+	# M8 three-aspect + large-text fit. _build_fullmap sizes the map from a fixed chrome
+	# estimate, but at ES x1.18 the wrapped legend lines grow the sheet and the estimate
+	# left it over tall (the first es-large frame measured 739 paper px on the rim row).
+	# Everything measurable BEFORE layout is a lie: the hidden panel reports a fully-
+	# wrapped-at-minimum-width fiction (2544 px for a 640 px sheet) and frame-count waits
+	# exhaust before the world's first draw when the atlas opens at boot (--mapopen). So
+	# this runs from the panel's OWN resized signal - the moment layout really happened,
+	# at first draw or after a text rescale - and synchronously from _toggle_fullmap for
+	# sheets that were already laid out. The LAST CHILD's bottom in canvas coordinates
+	# is the number the renderer cannot fake once the sheet is centred (bottom <=
+	# MAP_BASE means not centred yet, that is the pre-layout collapse); the panel bottom
+	# is 25 px below it, and the sheet being centred, one px off the map lifts the panel
+	# by half a px: over = 2 * (bottom - (vh - 41)). It feeds the map, which still zooms
+	# and pans; resized re-fires on the new layout and the next pass prints `ok`.
+	if fullmap == null or not fullmap.visible or _atlas_box == null:
+		return
+	var vh: float = get_viewport().get_visible_rect().size.y
+	if vh <= 0.0 or _atlas_box.get_child_count() == 0:
+		return
+	var last := _atlas_box.get_child(_atlas_box.get_child_count() - 1) as Control
+	if last == null:
+		return
+	var bottom: float = last.get_global_transform_with_canvas().origin.y + last.size.y
+	if bottom <= MAP_BASE:
+		return   # not centred yet; resized will call this again when it happens
+	var over: float = 2.0 * (bottom - (vh - 41.0))
+	if over <= 1.0:
+		print("ATLAS refit ok (sheet bottom=%.0f vh=%.0f map=%d)" % [bottom, vh, int(MAP_BASE)])
+		return
+	var nm: float = maxf(200.0, MAP_BASE - over)
+	if nm >= MAP_BASE:
+		print("ATLAS refit stuck at floor (bottom=%.0f vh=%.0f map=%d)" % [bottom, vh, int(MAP_BASE)])
+		return
+	MAP_BASE = nm
+	MAP_C = Vector2(MAP_BASE / 2.0, MAP_BASE / 2.0)
+	var holder_center := fullmap_holder.get_parent() as Control
+	if holder_center != null:
+		holder_center.custom_minimum_size = Vector2(0, MAP_BASE)
+	fullmap_holder.custom_minimum_size = Vector2(MAP_BASE, MAP_BASE)
+	map_marks.size = Vector2(MAP_BASE, MAP_BASE)
+	print("ATLAS refit -%.0f map=%d (sheet bottom=%.0f vh=%.0f)" % [over, int(MAP_BASE),
+			bottom, vh])
 
 
 func open_atlas() -> void:
@@ -1206,7 +1403,7 @@ func _rebuild_journal() -> void:
 		var h := Label.new()
 		h.text = tr("journal.cat." + cat.to_lower()).to_upper()
 		h.add_theme_font_size_override("font_size", 24)
-		h.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
+		h.add_theme_color_override("font_color", Color(0.45, 0.26, 0.08))
 		journal_box.add_child(h)
 		for e in Island.DISCOVERABLES:
 			if e.cat != cat:
@@ -1276,7 +1473,7 @@ func _rebuild_residents() -> void:
 	var h := Label.new()
 	h.text = tr("journal.residents_met")
 	h.add_theme_font_size_override("font_size", 24)
-	h.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
+	h.add_theme_color_override("font_color", Color(0.45, 0.26, 0.08))
 	journal_box.add_child(h)
 	var listed := 0
 	var met_shown := 0
@@ -1302,6 +1499,10 @@ func _rebuild_residents() -> void:
 			name_l.add_theme_color_override("font_color", Color(0.4, 0.36, 0.30))
 			row.add_child(name_l)
 		journal_box.add_child(row)
+	# M8: the rows are new Controls at their authored size, so the saved Text size has to be
+	# re-applied here or a LARGE player gets normal type every time the journal opens
+	# (rescale_text recomputes from each label's captured base, so this is idempotent).
+	rescale_text(float(SaveService.setting("text")))
 	# The device gate reads this: a screenshot proves the panel drew, this proves it drew the
 	# five real residents with the saved count, not an empty section.
 	print("JOURNAL residents listed=%d met=%d" % [listed, met_shown])
@@ -1321,6 +1522,9 @@ func toggle_settings() -> void:
 	journal.visible = false
 	if _settings_open:
 		_refresh_settings_ui()
+		if _settings_scroll != null:
+			_spot_scroll_y = _settings_scroll.scroll_vertical   # opening is not a scroll
+			_spot_settle = 0.0
 		_report_setting_spots()
 
 
@@ -1331,28 +1535,51 @@ func _build_settings() -> void:
 	# The shared panel frame is 700x600; this sheet has eight rows (six since M3, two since M6),
 	# so it gets its own size and a layout that fits inside a 800-high base viewport instead of
 	# running off the bottom. The VBox grows past this minimum on its own when content needs it.
-	box.get_parent().custom_minimum_size = Vector2(830, 600)
+	box.get_parent().custom_minimum_size = Vector2(850, 600)
 	settings_panel.visible = false
 	# M6: separation tightened 10 -> 4 after the camera rows landed. At LARGE text the two
 	# tail lines ran past the bottom of the 800-high tablet viewport (the note clipped
 	# mid-sentence in the M6 caret frame); the row pitch stays ~52 px, well above 48 dp.
 	box.add_theme_constant_override("separation", 4)
-	_setting_row(box, "text", "settings.text_size", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.88, 1.0, 1.18])
-	_setting_row(box, "joy", "settings.joy_size", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.85, 1.0, 1.2])
-	_setting_row(box, "right_hand", "settings.move_with", ["settings.opt.left_thumb", "settings.opt.right_thumb"], [false, true])
-	_setting_row(box, "reduced_motion", "settings.motion", ["settings.opt.full", "settings.opt.reduced"], [false, true])
-	_setting_row(box, "fps30", "settings.frame_rate", ["settings.opt.smooth60", "settings.opt.gentle30"], [false, true])
+	# M8: the sheet has eleven rows now (three accessibility rows since M7), and even the M6
+	# tail trim cannot keep eleven rows plus header, CLOSE and the note inside the shortest
+	# tablet viewport at LARGE text. The rows go into a ScrollContainer - the journal's own
+	# pattern - so every row stays a real 48 dp target and the panel keeps its frame. CLOSE
+	# and the note stay outside: a scroll can never hide the way out.
+	var scroll := ScrollContainer.new()
+	scroll.clip_contents = true     # rows must not paint over CLOSE
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.custom_minimum_size = Vector2(806, 380)
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(scroll)
+	_settings_scroll = scroll
+	var rows := VBoxContainer.new()
+	rows.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	rows.add_theme_constant_override("separation", 4)
+	scroll.add_child(rows)
+	_setting_row(rows, "text", "settings.text_size", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.88, 1.0, 1.18])
+	_setting_row(rows, "joy", "settings.joy_size", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.85, 1.0, 1.2])
+	_setting_row(rows, "right_hand", "settings.move_with", ["settings.opt.left_thumb", "settings.opt.right_thumb"], [false, true])
+	_setting_row(rows, "reduced_motion", "settings.motion", ["settings.opt.full", "settings.opt.reduced"], [false, true])
+	_setting_row(rows, "fps30", "settings.frame_rate", ["settings.opt.smooth60", "settings.opt.gentle30"], [false, true])
 	# M3: language choices are named in BOTH locales (English/Español), so a player who
 	# cannot read the current language still finds the row that changes it.
-	_setting_row(box, "language", "settings.language", ["settings.opt.lang_en", "settings.opt.lang_es", "settings.opt.lang_system"], ["en", "es", "system"])
+	_setting_row(rows, "language", "settings.language", ["settings.opt.lang_en", "settings.opt.lang_es", "settings.opt.lang_system"], ["en", "es", "system"])
 	# M6: the two camera preferences a gamepad player expects, additive like the rest.
 	# Look speed is the right-stick multiplier; invert Y flips its vertical axis. Both are
 	# read live by _pad_poll, so a choice lands under the thumb, and defaults keep the
 	# shipped feel byte-identical.
-	_setting_row(box, "cam_sens", "settings.look_speed", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.6, 1.0, 1.5])
-	_setting_row(box, "invert_y", "settings.invert_y", ["settings.opt.off", "settings.opt.on"], [false, true])
+	_setting_row(rows, "cam_sens", "settings.look_speed", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.6, 1.0, 1.5])
+	_setting_row(rows, "invert_y", "settings.invert_y", ["settings.opt.off", "settings.opt.on"], [false, true])
 	# M7: the haptics row, off/on like invert_y, read by world._vibrate at every buzz.
-	_setting_row(box, "haptics", "settings.haptics", ["settings.opt.off", "settings.opt.on"], [false, true])
+	_setting_row(rows, "haptics", "settings.haptics", ["settings.opt.off", "settings.opt.on"], [false, true])
+	# M8: the three accessibility rows. Run switches between the shipped hold rule and a
+	# latch (player.gd reads it live); captions names the sound cues in text (ui
+	# show_caption + world's chime/ambience hooks); map marks gives atlas finds shapes as
+	# well as colour. Defaults are the shipped behaviour byte-for-byte.
+	_setting_row(rows, "run_mode", "settings.run", ["settings.opt.hold", "settings.opt.toggle"], ["hold", "toggle"])
+	_setting_row(rows, "captions", "settings.captions", ["settings.opt.off", "settings.opt.on"], [false, true])
+	_setting_row(rows, "markers", "settings.markers", ["settings.opt.classic", "settings.opt.shapes"], ["classic", "shapes"])
 	var close := _btn(tr("ui.btn.close"))
 	close.custom_minimum_size = Vector2(0, 44)   # M6: 50 -> 44, part of the tail trim
 	close.pressed.connect(toggle_settings)
@@ -1382,7 +1609,7 @@ func _setting_row(box: VBoxContainer, key: String, title: String, names: Array, 
 	head.text = tr(title)
 	head.custom_minimum_size = Vector2(186, 0)
 	head.add_theme_font_size_override("font_size", 22)
-	head.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
+	head.add_theme_color_override("font_color", Color(0.45, 0.26, 0.08))
 	row.add_child(head)
 	_row_buttons[key] = []
 	_row_values[key] = values
@@ -1451,11 +1678,14 @@ func refresh_locale() -> void:
 	if hint != null:
 		hint.text = move_hint()
 		_fit_hint()
-	if toast != null and toast.modulate.a > 0.0:
+	if toast != null and _toast_panel.modulate.a > 0.0:
 		# A toast's text was resolved at show time in the OLD locale; it would need the
 		# world's key to re-resolve. It fades within ~3 s: retire it instead of showing
 		# a stale sentence in a language the player just left.
-		toast.modulate.a = 0.0
+		_toast_panel.modulate.a = 0.0
+	if _caption_panel != null and _caption_panel.visible:
+		# Same stale-locale rule as the toast: retire the caption line too.
+		_hide_caption()
 	_refresh_pad_footers()
 	if _journal_head != null:
 		_journal_head.text = tr("journal.title")
@@ -1494,6 +1724,19 @@ func refresh_locale() -> void:
 			(_pause_btns[key] as Button).text = tr(String(_pause_titles[key]))
 
 
+func _spot_hittable(ctl: Control) -> bool:
+	# A row the ScrollContainer has clipped is still laid out, so its own rect still has a
+	# centre below the viewport. Reporting that point invites a tap on whatever happens to
+	# sit there: the first M8 device run tapped the clipped camera-speed row, the tap landed
+	# on CLOSE, and every later settings check failed against a closed sheet. Only rows a
+	# finger can actually reach are reported.
+	if ctl == null:
+		return false
+	if _settings_scroll == null or not _settings_scroll.is_ancestor_of(ctl):
+		return true
+	return _settings_scroll.get_global_rect().has_point(ctl.get_global_rect().get_center())
+
+
 func _report_setting_spots() -> void:
 	# The device gate taps these rows, so their real positions come from the engine - but only
 	# after the container has laid out, otherwise every row reports the same unplaced corner.
@@ -1502,13 +1745,59 @@ func _report_setting_spots() -> void:
 	if settings_panel == null or not settings_panel.visible:
 		return
 	for key in _spot_rows.keys():
+		if not _spot_hittable(_spot_rows[key]):
+			continue
 		var p := _screen_pt(_spot_rows[key])
 		print("SPOT %s=%d,%d" % [key, int(p.x), int(p.y)])
+
+
+func _settings_scroll_moved() -> void:
+	# M8: the rows live in a ScrollContainer, so a scroll moves everything below the top
+	# row. After a scroll (finger or pad caret) a tap must use fresh coordinates: the gate
+	# reads SPOT at open and SPOTB once the scroll has settled. A drag changes
+	# scroll_vertical every frame, so the report waits for 0.25 s of stillness instead of
+	# flooding logcat; _screen_pt is honest as soon as the scroll has repositioned children.
+	if _settings_scroll == null or not _settings_open:
+		return
+	if _settings_scroll.scroll_vertical != _spot_scroll_y:
+		_spot_scroll_y = _settings_scroll.scroll_vertical
+		_spot_settle = 0.25
+		return
+	if _spot_settle <= 0.0:
+		return
+	_spot_settle -= get_process_delta_time()
+	if _spot_settle > 0.0:
+		return
+	for key in _spot_rows.keys():
+		if not _spot_hittable(_spot_rows[key]):
+			continue
+		var p := _screen_pt(_spot_rows[key])
+		print("SPOTB %s=%d,%d" % [key, int(p.x), int(p.y)])
 
 
 func apply_settings() -> void:
 	joy_r = JOY_BASE * float(SaveService.setting("joy"))
 	_right_hand = bool(SaveService.setting("right_hand"))
+	# M8 marker shapes: a Control layered over the fog inside fullmap_view, so it zooms and
+	# pans with the map for free. CLASSIC leaves it hidden and the atlas is the shipped
+	# pixels; SHAPES gives every found mark a category shape on top of its colour.
+	var shapes := String(SaveService.setting("markers")) == "shapes"
+	if shapes != _marker_shapes:
+		_marker_shapes = shapes
+		print("MARKERS shapes=%d" % (1 if shapes else 0))
+	if map_marks != null:
+		map_marks.visible = shapes
+		if shapes:
+			map_marks.queue_redraw()
+	if _caption_panel != null and not bool(SaveService.setting("captions")):
+		_hide_caption()
+	elif bool(SaveService.setting("captions")) and not _captions_prev:
+		# M8: name the ambient mix the moment captions come on (boot counts: the first
+		# apply_settings of a run is the boot one). Waves, wind and the slow tune are the
+		# island's only ambience and carry no visual tell, so "the world is alive over
+		# there" is otherwise lost on a player who cannot hear them.
+		show_caption("ambience")
+	_captions_prev = bool(SaveService.setting("captions"))
 	if cluster != null:
 		# Right-handed play puts movement under the right thumb, so the action cluster has to
 		# get out of that half and sit bottom-left instead.
@@ -1650,6 +1939,10 @@ func rescale_text(scale: float) -> void:
 		return
 	_scale_labels(root, scale)
 	_fit_hint()
+	# M8 ordering trap handled by the panel's resized signal: world.gd's --mapopen opens
+	# the atlas BEFORE --textscale applies (harness), and a player can change Text size
+	# with the sheet open. The rescale re-layouts the sheet, resized fires, and
+	# _atlas_fit_check measures the FINAL metrics - the `ATLAS refit` line is the proof.
 
 
 func _fit_hint() -> void:
@@ -1819,6 +2112,17 @@ func _make_footer(parent: Node) -> void:
 	_footers.append(l)
 
 func _input(ev: InputEvent) -> void:
+	# M8: a ScrollContainer scrolls on a wheel or its own bar, not on a finger drag, and the
+	# drag fell through to the pad's camera handler, so the sheet's lower rows were
+	# unreachable on the tablet. Handle it at the viewport, before any GUI or unhandled
+	# consumer, and consume it so the view never swings while the sheet is open.
+	if _settings_open and _settings_scroll != null and ev is InputEventScreenDrag:
+		_settings_scroll.scroll_vertical -= int(round(ev.relative.y))
+		if _touch_log:
+			print("TOUCHLOG sheet rel=%.0f v=%d max=%.0f" % [ev.relative.y, _settings_scroll.scroll_vertical,
+				_settings_scroll.get_v_scroll_bar().max_value - _settings_scroll.get_v_scroll_bar().page])
+		get_viewport().set_input_as_handled()
+		return
 	# Device detection for the prompt switch, in one place. A resting stick is not input.
 	if not glyphs:
 		return
@@ -1979,10 +2283,22 @@ func _pad_nav() -> void:
 		# other panels have one control per row, so re-anchoring is idempotent there.
 		if not _settings_open or _pad_fi != _pad_last_fi or _pad_hi == null:
 			_pad_hi_set(_pad_fi, rows)
+	var caret_moved := _pad_fi != _pad_last_fi
 	_pad_last_fi = _pad_fi
 	if Input.is_action_just_pressed("ui_accept"):
 		if _pad_hi != null and is_instance_valid(_pad_hi):
 			_pad_hi.pressed.emit()
+	if _settings_open and caret_moved and _pad_hi != null and is_instance_valid(_pad_hi):
+		# M8: the rows scroll now, so a caret that walked below the fold would fire
+		# invisible buttons. Keep the highlighted row inside the viewport - but only when the
+		# caret actually moved: running this every frame dragged the sheet back to whichever
+		# row was last highlighted, so a finger drag could not scroll it at all.
+		var br := _pad_hi.get_global_rect()
+		var sr := _settings_scroll.get_global_rect()
+		if br.end.y > sr.end.y:
+			_settings_scroll.scroll_vertical += int(br.end.y - sr.end.y) + 4
+		elif br.position.y < sr.position.y:
+			_settings_scroll.scroll_vertical -= int(sr.position.y - br.position.y) + 4
 	if journal.visible:
 		if Input.is_action_just_pressed("ui_down") and _journal_scroll != null:
 			_journal_scroll.scroll_vertical += 160

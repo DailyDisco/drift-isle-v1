@@ -50,6 +50,8 @@ var stamina_max := STAMINA_MAX
 
 var _jump_buffer := 0.0
 var _jump_prev := false
+var _run_latch := false        # M8 run_mode=toggle: one gesture latches run, the next clears it
+var _stick_run_prev := false   # so the stick reaching the run threshold is a rising edge
 var _prev_climb := false
 var _prev_glide := false
 var _prev_swim := false
@@ -207,7 +209,21 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, fwd.x, 12.0 * delta)
 		velocity.z = move_toward(velocity.z, fwd.z, 12.0 * delta)
 
-	running = (Input.is_action_pressed("run") or v.length() > (0.75 if feel else 0.92)) and stamina > 1.0
+	# M8 run_mode: "hold" is the shipped rule, byte-identical (key/button held, or the stick
+	# pushed past the run threshold). "toggle" makes any run gesture a latch instead: one push
+	# past the same threshold runs, the next push walks again; Shift and pad X latch the same
+	# way. Touch has no run key, so the stick edge is its press. This is the hold/toggle run
+	# option for one-thumb or low-grip players.
+	var stick_over := v.length() > (0.75 if feel else 0.92)
+	if String(SaveService.setting("run_mode")) == "toggle":
+		if (Input.is_action_just_pressed("run") and not ui_modal) \
+				or (stick_over and not _stick_run_prev):
+			_run_latch = not _run_latch
+			print("RUNTOGGLE latched=%d" % (1 if _run_latch else 0))
+		running = (_run_latch or Input.is_action_pressed("run")) and stamina > 1.0
+	else:
+		running = (Input.is_action_pressed("run") or stick_over) and stamina > 1.0
+	_stick_run_prev = stick_over
 	if gliding:
 		stamina = maxf(0.0, stamina - STAMINA_GLIDE * delta)
 	elif climbing:

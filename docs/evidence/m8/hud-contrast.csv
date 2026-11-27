@@ -1,0 +1,7 @@
+period,label,frame,sha256,fg_x,fg_y,bg_x,bg_y,ratio
+day,clock,docs/evidence/m8/m8_hud_day.png,a06feda4713bd1f413da3c7a1b2319568f5de8530d3c0f191f8727a39344d87c,29,32,167,102,8.738
+day,counter,docs/evidence/m8/m8_hud_day.png,a06feda4713bd1f413da3c7a1b2319568f5de8530d3c0f191f8727a39344d87c,101,71,167,102,7.455
+day,hint,docs/evidence/m8/m8_hud_day.png,a06feda4713bd1f413da3c7a1b2319568f5de8530d3c0f191f8727a39344d87c,99,672,36,654,7.240
+night,clock,docs/evidence/m8/m8_hud_night.png,be5a3720360d4b2f88a517e1479fbb25ca8b874c0f7b469647bc950004b42c82,29,32,150,15,7.447
+night,counter,docs/evidence/m8/m8_hud_night.png,be5a3720360d4b2f88a517e1479fbb25ca8b874c0f7b469647bc950004b42c82,101,71,150,15,6.354
+night,hint,docs/evidence/m8/m8_hud_night.png,be5a3720360d4b2f88a517e1479fbb25ca8b874c0f7b469647bc950004b42c82,99,672,750,683,10.978

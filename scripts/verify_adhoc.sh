@@ -296,7 +296,7 @@ TPS=$(grep -o "TALKPOINT [0-9]* [0-9]* scale=[0-9.]* size=[0-9]*x[0-9]*" "$L.11b
 TW=$(echo "$TPS" | grep -o 'size=[0-9]*' | cut -d= -f2); TH=$(echo "$TPS" | grep -oE 'x[0-9]+$' | tr -d x)
 [ "${TW:-0}" -ge 102 ] && [ "${TH:-0}" -ge 102 ] && note "PASS TALK pill clears 48 dp (${TW}x${TH} px = $(awk -v w="${TW:-0}" -v h="${TH:-0}" 'BEGIN{printf "%.1f x %.1f dp", w/2.125, h/2.125}'))" || { note "FAIL TALK pill under 48 dp (${TW:-none}x${TH:-?} px)"; fail=1; }
 
-echo "[14] settings: text, joystick size and handedness, reduced motion, 30 fps, camera look speed and invert Y; and they persist"
+echo "[14] settings: text, joystick size and handedness, reduced motion, 30 fps, camera look speed and invert Y, vibration, run mode, captions, map marks; and they persist"
 wake
 devargs "--hour 12.0"
 adb -s "$S" logcat -d -s godot:V > "$L.12" 2>/dev/null
@@ -314,16 +314,44 @@ adb -s "$S" exec-out screencap -p > build/tab_settings.png
 SP=$(magick compare -metric AE -fuzz 8% -crop "$((SW*70/100))x$((SH*70/100))+$((SW*15/100))+$((SH*10/100))" +repage build/tab_set_base.png build/tab_settings.png null: 2>&1 | awk '{printf "%d\n", $1+0} END{if (NR==0) printf "0\n"}')
 [ "${SP:-0}" -gt 40000 ] && note "PASS settings panel is on screen ($SP px differ, $SPOTS row buttons reported)" || { note "FAIL settings panel not visible ($SP px differ)"; fail=1; }
 magick build/tab_settings.png -quality 88 docs/tablet-settings.jpg
-# Tap one choice on every row. Each tap prints a SETTING line, so the panel is proven to
-# reach the state machine, not just to draw.
-for row in text2 joy2 right_hand1 reduced_motion1 fps301 cam_sens2 invert_y1; do
+# Tap one choice on every visible row. Each tap prints a SETTING line, so the panel is
+# proven to reach the state machine, not just to draw. M8: the sheet scrolls now, so the
+# rows from "camera look speed" down are clipped at open, so they are scrolled into view and
+# tapped at their re-reported spots instead of at stale open-time coordinates.
+for row in text2 joy2 right_hand1 reduced_motion1 fps301; do
   PT=$(grep -o "SPOT $row=[0-9]*,[0-9]*" "$L.13" | tail -1 | grep -oE '[0-9]+,[0-9]+$')
   if [ -z "$PT" ]; then note "FAIL no reported position for row $row"; fail=1; continue; fi
   adb -s "$S" shell input tap ${PT%,*} ${PT#*,}; sleep 1.2
 done
 adb -s "$S" logcat -d -s godot:V > "$L.14" 2>/dev/null
-for want in "set text" "set joy" "set right_hand" "set reduced_motion" "set fps30" "set cam_sens" "set invert_y"; do
+for want in "set text" "set joy" "set right_hand" "set reduced_motion" "set fps30"; do
   grep -q "SETTINGS $want" "$L.14" && note "PASS tap applied $want" || { note "FAIL tap did not apply $want"; fail=1; }
+done
+# M8: the sheet is a ScrollContainer now (twelve rows) and five rows fit, so everything from
+# "camera look speed" down is clipped at open. The engine reports only rows a finger can
+# reach, so each tail row is scrolled into view in small steps and tapped as soon as it is
+# reported, rather than assuming five clipped rows can be visible at once. The logcat file is
+# cumulative (so the SETTINGS lines below are all kept); each step greps only its own slice.
+: > "$L.14b"
+adb -s "$S" logcat -c
+for row in cam_sens2 invert_y1 run_mode1 captions1 markers1; do
+  PT=""
+  for attempt in 1 2 3 4 5 6 7 8; do
+    adb -s "$S" shell input swipe 700 950 700 800 400 >/dev/null; sleep 1.2
+    adb -s "$S" logcat -d -t 400 -s godot:V > "$L.14b.step" 2>/dev/null
+    cat "$L.14b.step" >> "$L.14b"
+    PT=$(grep -o "SPOTB $row=[0-9]*,[0-9]*" "$L.14b.step" | tail -1 | grep -oE '[0-9]+,[0-9]+$')
+    [ -n "$PT" ] && break
+  done
+  if [ -z "$PT" ]; then note "FAIL row $row never scrolled into reach"; fail=1; continue; fi
+  adb -s "$S" shell input tap ${PT%,*} ${PT#*,}; sleep 1.2
+done
+SB=$(grep -c 'SPOTB ' "$L.14b" || true)
+[ "$SB" -ge 8 ] && note "PASS the settings sheet scrolled and re-reported ${SB} row positions (SPOTB)" || { note "FAIL settings scroll never re-reported positions (SPOTB=$SB)"; fail=1; }
+adb -s "$S" logcat -d -s godot:V > "$L.14c" 2>/dev/null
+cat "$L.14b" >> "$L.14c"
+for want in "set cam_sens" "set invert_y" "set run_mode" "set captions" "set markers"; do
+  grep -q "SETTINGS $want" "$L.14c" && note "PASS tap applied $want" || { note "FAIL tap did not apply $want"; fail=1; }
 done
 SM=$(grep 'SETTINGS set fps30' "$L.14" | tail -1)
 echo "$SM" | grep -q 'fps=30' && note "PASS 30 fps mode engaged ($SM)" || { note "FAIL frame rate setting did not change Engine.max_fps ($SM)"; fail=1; }
@@ -361,13 +389,13 @@ X2=$(echo "$P2" | cut -d= -f2 | cut -d, -f1); Z2=$(echo "$P2" | cut -d= -f2 | cu
 devargs ""
 adb -s "$S" logcat -d -s godot:V > "$L.16" 2>/dev/null
 S2=$(grep 'SETTINGS loaded' "$L.16" | tail -1)
-echo "$S2" | grep -q 'text=1.18' && echo "$S2" | grep -q 'joy=1.20' && echo "$S2" | grep -q 'right_hand=true' && echo "$S2" | grep -q 'motion=true' && echo "$S2" | grep -q 'fps=30' && echo "$S2" | grep -q 'cam_sens=1.50' && echo "$S2" | grep -q 'invert_y=true' && note "PASS all seven probed settings persist across relaunch ($S2)" || { note "FAIL settings did not persist ($S2)"; fail=1; }
+echo "$S2" | grep -q 'text=1.18' && echo "$S2" | grep -q 'joy=1.20' && echo "$S2" | grep -q 'right_hand=true' && echo "$S2" | grep -q 'motion=true' && echo "$S2" | grep -q 'fps=30' && echo "$S2" | grep -q 'cam_sens=1.50' && echo "$S2" | grep -q 'invert_y=true' && echo "$S2" | grep -q 'run_mode=toggle' && echo "$S2" | grep -q 'captions=true' && echo "$S2" | grep -q 'markers=shapes' && note "PASS all ten probed settings persist across relaunch ($S2)" || { note "FAIL settings did not persist ($S2)"; fail=1; }
 
 # Put the tablet back the way a player would find it, and prove the reset works too.
 devargs "--settingsreset"
 adb -s "$S" logcat -d -s godot:V > "$L.17" 2>/dev/null
 RS=$(grep 'SETTINGS reset' "$L.17" | tail -1)
-echo "$RS" | grep -q 'text=1.00' && echo "$RS" | grep -q 'fps=60' && echo "$RS" | grep -q 'cam_sens=1.00' && echo "$RS" | grep -q 'invert_y=false' && note "PASS settings reset to defaults ($RS)" || { note "FAIL reset did not restore defaults ($RS)"; fail=1; }
+echo "$RS" | grep -q 'text=1.00' && echo "$RS" | grep -q 'fps=60' && echo "$RS" | grep -q 'cam_sens=1.00' && echo "$RS" | grep -q 'invert_y=false' && echo "$RS" | grep -q 'run_mode=hold' && echo "$RS" | grep -q 'captions=false' && echo "$RS" | grep -q 'markers=classic' && note "PASS settings reset to defaults ($RS)" || { note "FAIL reset did not restore defaults ($RS)"; fail=1; }
 
 echo "[15] second region: Greydown Moor is walkable, discoverable, journaled and mapped"
 wake

@@ -1,0 +1,91 @@
+11-27 15:54:20.775 29777 29845 I godot   : DEVARGS ["--fresh", "--lane", "m8vram", "--skip-title", "--vramreport"]
+11-27 15:54:20.775 29777 29845 I godot   : DEVARGS ["--fresh", "--lane", "m8vram", "--skip-title", "--vramreport"]
+11-27 15:54:20.775 29777 29845 I godot   : DEVARGS ["--fresh", "--lane", "m8vram", "--skip-title", "--vramreport"]
+11-27 15:54:20.776 29777 29845 I godot   : DEVARGS ["--fresh", "--lane", "m8vram", "--skip-title", "--vramreport"]
+11-27 15:54:20.776 29777 29845 I godot   : DEVARGS ["--fresh", "--lane", "m8vram", "--skip-title", "--vramreport"]
+11-27 15:54:20.776 29777 29845 I godot   : DEVARGS ["--fresh", "--lane", "m8vram", "--skip-title", "--vramreport"]
+11-27 15:54:23.103 29777 29845 I godot   : DEVARGS ["--fresh", "--lane", "m8vram", "--skip-title", "--vramreport"]
+11-27 15:54:23.104 29777 29845 I godot   : AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-27 15:54:23.104 29777 29845 I godot   : AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-27 15:54:23.104 29777 29845 I godot   : AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-27 15:54:23.104 29777 29845 I godot   : AB vramreport=1 split=this build exposes video|texture|buffer only (probed; no static/dynamic/vertex monitors exist in 4.7.2)
+11-27 15:54:23.104 29777 29845 I godot   : AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-27 15:54:23.104 29777 29845 I godot   : DEVARGS ["--fresh", "--lane", "m8vram", "--skip-title", "--vramreport"]
+11-27 15:54:23.138 29777 29845 I godot   : AB hudpass=1 controls=10
+11-27 15:54:23.141 29777 29845 I godot   : DEVARGS ["--fresh", "--lane", "m8vram", "--skip-title", "--vramreport"]
+11-27 15:54:23.141 29777 29845 I godot   : SAVE lane=m8vram
+11-27 15:54:26.187 29777 29845 I godot   : AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-27 15:54:26.310 29777 29845 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-27 15:54:28.308 29777 29845 I godot   : PERF fps=60 draw=99 prim=129764 vram=160.5 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:29.305 29777 29845 I godot   : VRAM full video=160.5MB texture=71.1MB buffer=9.5MB
+11-27 15:54:29.344 29777 29845 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@PanelContainer@1053/@Control@1054/@TextureRect@1115.texture 384x384 est=0.56MB
+11-27 15:54:29.344 29777 29845 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@PanelContainer@1053/@Control@1054/@TextureRect@1055.texture 384x384 est=0.56MB
+11-27 15:54:29.344 29777 29845 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1057.icon 64x64 est=0.02MB
+11-27 15:54:29.344 29777 29845 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1058.icon 64x64 est=0.02MB
+11-27 15:54:29.344 29777 29845 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1059.icon 64x64 est=0.02MB
+11-27 15:54:29.344 29777 29845 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1060.icon 64x64 est=0.02MB
+11-27 15:54:29.344 29777 29845 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1061.icon 64x64 est=0.02MB
+11-27 15:54:29.344 29777 29845 I godot   : VRAM tex ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@Button@1076.icon 64x64 est=0.02MB
+11-27 15:54:29.344 29777 29845 I godot   : VRAM census n=8 est_total=0.0MB (estimate = w*h*4; imported textures may be VRAM-compressed smaller)
+11-27 15:54:30.304 29777 29845 I godot   : PERF fps=59 draw=98 prim=125144 vram=160.5 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:32.321 29777 29845 I godot   : PERF fps=60 draw=74 prim=123746 vram=160.5 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:32.819 29777 29845 I godot   : VRAM nohud video=160.5MB texture=71.1MB buffer=9.5MB
+11-27 15:54:32.819 29777 29845 I godot   : VRAM hud_holds=0.0MB (video 160.5 -> 160.5)
+11-27 15:54:34.337 29777 29845 I godot   : PERF fps=60 draw=98 prim=125132 vram=160.5 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:35.336 29777 29845 I godot   : VRAM reshown video=160.5MB texture=71.1MB buffer=9.5MB
+11-27 15:54:36.352 29777 29845 I godot   : PERF fps=56 draw=109 prim=126224 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:37.350 29777 29845 I godot   : VRAM panels_open video=163.6MB texture=74.2MB buffer=9.5MB
+11-27 15:54:37.490 29777 29845 I godot   : VRAM tex4 ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@PanelContainer@1053/@Control@1054/@TextureRect@1115.texture 384x384 est=0.56MB
+11-27 15:54:37.490 29777 29845 I godot   : VRAM tex4 ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@PanelContainer@1053/@Control@1054/@TextureRect@1055.texture 384x384 est=0.56MB
+11-27 15:54:37.490 29777 29845 I godot   : VRAM tex4 ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1057.icon 64x64 est=0.02MB
+11-27 15:54:37.490 29777 29845 I godot   : VRAM tex4 ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1058.icon 64x64 est=0.02MB
+11-27 15:54:37.490 29777 29845 I godot   : VRAM tex4 ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1059.icon 64x64 est=0.02MB
+11-27 15:54:37.490 29777 29845 I godot   : VRAM tex4 ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1060.icon 64x64 est=0.02MB
+11-27 15:54:37.490 29777 29845 I godot   : VRAM tex4 ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@HBoxContainer@1056/@Button@1061.icon 64x64 est=0.02MB
+11-27 15:54:37.490 29777 29845 I godot   : VRAM tex4 ImageTexture@/root/World/@CanvasLayer@1050/@Control@1051/@Button@1076.icon 64x64 est=0.02MB
+11-27 15:54:37.490 29777 29845 I godot   : VRAM atlas_base 384x384 est=0.56MB (read from ui.base_tex, not the walk: the walk's reach depends on what has materialised when it runs)
+11-27 15:54:38.416 29777 29845 I godot   : PERF fps=49 draw=109 prim=126224 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:40.433 29777 29845 I godot   : PERF fps=60 draw=109 prim=126224 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:42.451 29777 29845 I godot   : PERF fps=60 draw=109 prim=126152 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:44.466 29777 29845 I godot   : PERF fps=60 draw=107 prim=125948 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:46.483 29777 29845 I godot   : PERF fps=60 draw=107 prim=125936 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:48.500 29777 29845 I godot   : PERF fps=60 draw=107 prim=125924 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:50.518 29777 29845 I godot   : PERF fps=60 draw=107 prim=125900 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:52.536 29777 29845 I godot   : PERF fps=61 draw=107 prim=125900 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:54.568 29777 29845 I godot   : PERF fps=59 draw=107 prim=125900 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:56.554 29777 29845 I godot   : PERF fps=60 draw=107 prim=125876 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:54:58.587 29777 29845 I godot   : PERF fps=58 draw=107 prim=125864 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:00.592 29777 29845 I godot   : PERF fps=60 draw=107 prim=125864 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:02.436 29777 29845 I godot   : VRAM t30 video=163.6MB texture=74.2MB buffer=9.5MB
+11-27 15:55:02.622 29777 29845 I godot   : PERF fps=60 draw=74 prim=123578 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:04.628 29777 29845 I godot   : PERF fps=60 draw=75 prim=123590 vram=163.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:04.961 29777 29845 I godot   : VRAM nohud_t30 video=163.6MB texture=74.2MB buffer=9.5MB
+11-27 15:55:04.961 29777 29845 I godot   : VRAM hud_holds_t30=0.0MB (video 163.6 -> 163.6)
+11-27 15:55:06.647 29777 29845 I godot   : PERF fps=59 draw=80 prim=123860 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:07.962 29777 29845 I godot   : VRAM ui_freed video=162.9MB texture=73.5MB buffer=9.4MB
+11-27 15:55:07.962 29777 29845 I godot   : VRAM ui_freed_delta=0.8MB vs panels_open baseline
+11-27 15:55:07.962 29777 29845 I godot   : VRAM done
+11-27 15:55:08.661 29777 29845 I godot   : PERF fps=60 draw=82 prim=124080 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:10.689 29777 29845 I godot   : PERF fps=60 draw=83 prim=124122 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:12.700 29777 29845 I godot   : PERF fps=60 draw=83 prim=124122 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:14.718 29777 29845 I godot   : PERF fps=61 draw=83 prim=124122 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:16.748 29777 29845 I godot   : PERF fps=61 draw=83 prim=124122 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:18.752 29777 29845 I godot   : PERF fps=60 draw=83 prim=124122 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:20.756 29777 29845 I godot   : PERF fps=59 draw=83 prim=124122 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:22.773 29777 29845 I godot   : PERF fps=60 draw=83 prim=124122 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:24.798 29777 29845 I godot   : PERF fps=60 draw=83 prim=124122 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:26.811 29777 29845 I godot   : PERF fps=60 draw=85 prim=124230 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:28.833 29777 29845 I godot   : PERF fps=60 draw=88 prim=126850 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:30.871 29777 29845 I godot   : PERF fps=60 draw=88 prim=126850 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:32.866 29777 29845 I godot   : PERF fps=60 draw=88 prim=126850 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:34.886 29777 29845 I godot   : PERF fps=60 draw=88 prim=126850 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:36.904 29777 29845 I godot   : PERF fps=59 draw=90 prim=126982 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:38.926 29777 29845 I godot   : PERF fps=60 draw=96 prim=127382 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:40.937 29777 29845 I godot   : PERF fps=59 draw=97 prim=129182 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:42.956 29777 29845 I godot   : PERF fps=60 draw=97 prim=129182 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:44.972 29777 29845 I godot   : PERF fps=61 draw=103 prim=129624 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:46.990 29777 29845 I godot   : PERF fps=59 draw=103 prim=129624 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:49.014 29777 29845 I godot   : PERF fps=60 draw=99 prim=129314 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:50.995 29777 29845 I godot   : PERF fps=59 draw=97 prim=129182 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-27 15:55:53.007 29777 29845 I godot   : PERF fps=60 draw=97 prim=129182 vram=162.9 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+SAVE INVARIANT (b8383871084d9ac97aeb4b9b58fab26f)

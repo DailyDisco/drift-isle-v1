@@ -1,0 +1,27 @@
+kind,label,frame,sha256,fg_x,fg_y,bg_x,bg_y,ratio
+journal,header,docs/evidence/m8/m8_journal.png,28369f3ed945aa94074753876dbb9727df5ba68b8f43b6b71e7b72ad45f49b1b,411,97,314,56,10.050
+journal,cat head,docs/evidence/m8/m8_journal.png,28369f3ed945aa94074753876dbb9727df5ba68b8f43b6b71e7b72ad45f49b1b,464,167,709,530,8.721
+journal,region blurb,docs/evidence/m8/m8_journal.png,28369f3ed945aa94074753876dbb9727df5ba68b8f43b6b71e7b72ad45f49b1b,582,210,709,530,4.832
+journal,CLOSE label,docs/evidence/m8/m8_journal.png,28369f3ed945aa94074753876dbb9727df5ba68b8f43b6b71e7b72ad45f49b1b,642,615,329,589,4.976
+journal,header,docs/evidence/m8/m8_journal_night.png,6bde8dc63db80b5e409006b49039c1dc2ab9defd242f8004b2177637f0622b4b,411,97,314,56,9.577
+journal,cat head,docs/evidence/m8/m8_journal_night.png,6bde8dc63db80b5e409006b49039c1dc2ab9defd242f8004b2177637f0622b4b,464,167,930,557,8.638
+journal,region blurb,docs/evidence/m8/m8_journal_night.png,6bde8dc63db80b5e409006b49039c1dc2ab9defd242f8004b2177637f0622b4b,582,210,930,557,4.787
+journal,CLOSE label,docs/evidence/m8/m8_journal_night.png,6bde8dc63db80b5e409006b49039c1dc2ab9defd242f8004b2177637f0622b4b,642,615,673,589,4.976
+atlas,header,docs/evidence/m8/m8_atlas.png,58f506640d4bcd6f8bcdecce148a17f102168de558d3765e10a90ef0dccf796e,447,58,299,48,10.045
+atlas,footer legend,docs/evidence/m8/m8_atlas.png,58f506640d4bcd6f8bcdecce148a17f102168de558d3765e10a90ef0dccf796e,453,571,680,540,5.206
+atlas,header,docs/evidence/m8/m8_atlas_night.png,4d6087b5ce42771c1ba465bcfa7e3dd0f2d63a948883fc4d68f8a2f9732c8817,447,58,299,48,9.577
+atlas,footer legend,docs/evidence/m8/m8_atlas_night.png,4d6087b5ce42771c1ba465bcfa7e3dd0f2d63a948883fc4d68f8a2f9732c8817,453,571,950,565,5.156
+dialog,speaker,docs/evidence/m8/m8_dialog.png,924a5bef1c16d86ac6a28316e8238842dddfb49aee45300ac9d14dce1865377a,386,51,203,21,9.663
+dialog,line,docs/evidence/m8/m8_dialog.png,924a5bef1c16d86ac6a28316e8238842dddfb49aee45300ac9d14dce1865377a,587,104,203,21,9.925
+dialog,NEXT label,docs/evidence/m8/m8_dialog.png,924a5bef1c16d86ac6a28316e8238842dddfb49aee45300ac9d14dce1865377a,637,214,572,208,4.976
+dialog,speaker,docs/evidence/m8/m8_dialog_night.png,fdb666e29b7857843f40f712f34a37e9033666ccb4cdf92accfdf98e85ceea28,386,51,203,21,9.577
+dialog,line,docs/evidence/m8/m8_dialog_night.png,fdb666e29b7857843f40f712f34a37e9033666ccb4cdf92accfdf98e85ceea28,587,104,203,21,9.837
+dialog,NEXT label,docs/evidence/m8/m8_dialog_night.png,fdb666e29b7857843f40f712f34a37e9033666ccb4cdf92accfdf98e85ceea28,637,214,338,205,4.976
+toast-caption,toast,docs/evidence/m8/m8_toast_caption.png,53d4f3124186f641c8f85fc38e062be185a66ecc6c12bb905c04158f0b842c1d,641,97,595,121,10.343
+toast-caption,caption,docs/evidence/m8/m8_toast_caption.png,53d4f3124186f641c8f85fc38e062be185a66ecc6c12bb905c04158f0b842c1d,635,176,744,153,10.713
+journal,header,docs/evidence/m8/m8_journal_es.png,4d5f1f2d169f0eb9747627d598adb189072ab58bea0a6c98e53412787f233ed8,408,98,314,56,10.050
+journal,cat head,docs/evidence/m8/m8_journal_es.png,4d5f1f2d169f0eb9747627d598adb189072ab58bea0a6c98e53412787f233ed8,468,167,690,534,8.721
+journal,region blurb,docs/evidence/m8/m8_journal_es.png,4d5f1f2d169f0eb9747627d598adb189072ab58bea0a6c98e53412787f233ed8,540,210,690,534,4.832
+journal,CLOSE label,docs/evidence/m8/m8_journal_es.png,4d5f1f2d169f0eb9747627d598adb189072ab58bea0a6c98e53412787f233ed8,641,615,329,589,4.976
+atlas,header,docs/evidence/m8/m8_atlas_es.png,1d1d762e3e50b22f8aca54c94c5372f30fbce9ee84dbb7a73b95ff509a2df606,446,58,299,48,10.045
+atlas,footer legend,docs/evidence/m8/m8_atlas_es.png,1d1d762e3e50b22f8aca54c94c5372f30fbce9ee84dbb7a73b95ff509a2df606,453,568,680,540,5.206

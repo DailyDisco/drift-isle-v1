@@ -43,6 +43,8 @@ var _pts := {}                      # button key -> touch point, reported as TPO
 
 # --- titletest state -------------------------------------------------------------------
 var _tt := -1
+var _shot_name := ""
+var _shot_t := 0.0
 var _t2 := 0.0
 var _tw_target := ""
 var _tw_mode := "kbd"
@@ -67,11 +69,21 @@ func _ready() -> void:
 		SaveService.lane_override = String(_ua[li + 1]).strip_edges()
 	# The save's language, read without loading the save: a Spanish player must not meet an
 	# English title first. Read-only: this must never move the save's bytes.
-	var lang := SaveService.peek_save_language()
+	var peeked := SaveService.peek_save_settings()
+	var lang := String(peeked.get("language", ""))
 	if lang != "":
 		SaveService.settings["language"] = lang
 		Strings.apply_language()
 	_build()
+	# M8: the title scales its text too. Before this the Text size row only reached the
+	# island, so a LARGE-text player met a normal-size title (the roadmap's "maximum text
+	# scale in all selected locales, including on the M7 panels" check found it). Read the
+	# same read-only peek: a scale the player chose must be on screen from the first frame
+	# without the title ever writing the save.
+	var tscale := float(peeked.get("text", 1.0))
+	if tscale != 1.0:
+		_scale_labels(self, tscale)
+		print("TITLE textscale=%.2f from save" % tscale)
 	var has := SaveService.has_save()
 	if _ua.has("--fresh"):
 		# Same contract as the world's --fresh: this run may not read the player's progress,
@@ -96,6 +108,15 @@ func _ready() -> void:
 		print("TITLE continue=1 lane=%s" % SaveService.lane())
 		_enter_world(false)
 		return
+	var tsi := _ua.find("--ttshot")
+	if tsi >= 0 and tsi + 1 < _ua.size():
+		# M8: photograph the shell screens (title, or one sheet: --ttshot credits), so the
+		# three-aspect and max-text-scale checks cover them too, not only the island HUD.
+		# Runs after the save's text scale was applied, on whatever lane the harness seeded.
+		_shot_name = String(_ua[tsi + 1])
+		_shot_t = 2.5
+		if _shot_name == "credits":
+			_open_credits()
 	_report_points()
 	if _ua.has("--titletest"):
 		_tt_loc = not _ua.has("--tt-noloc")
@@ -191,6 +212,19 @@ func _spacer(h: float) -> Control:
 	var c := Control.new()
 	c.custom_minimum_size = Vector2(0, h)
 	return c
+
+
+func _scale_labels(n: Node, scale: float) -> void:
+	# M8: same authored-base rule as the world's rescale_text: the authored size is captured
+	# once on the node and every scale recomputes from it, so repeat choices cannot drift.
+	for c in n.get_children():
+		if c is Label:
+			var l := c as Label
+			if not l.has_meta("fs0"):
+				l.set_meta("fs0", float(l.get_theme_font_size("font_size")))
+			var base := float(l.get_meta("fs0"))
+			l.add_theme_font_size_override("font_size", int(round(base * scale)))
+		_scale_labels(c, scale)
 
 
 func _mkbtn(key: String, pt: String) -> Button:
@@ -317,7 +351,7 @@ func _srow(box: VBoxContainer, key: String, title: String, names: Array, values:
 	head.text = tr(title)
 	head.custom_minimum_size = Vector2(170, 0)
 	head.add_theme_font_size_override("font_size", 22)
-	head.add_theme_color_override("font_color", Color(0.55, 0.35, 0.15))
+	head.add_theme_color_override("font_color", Color(0.45, 0.26, 0.08))
 	row.add_child(head)
 	_settings_btns[key] = []
 	_settings_vals[key] = values
@@ -332,6 +366,12 @@ func _srow(box: VBoxContainer, key: String, title: String, names: Array, values:
 			SaveService.persist_title_settings()
 			if key == "language":
 				_repaint()
+			if key == "text":
+				# M8: the Text size row has to repaint the title too, not only the island
+				# the player has not entered yet. Recomputed from the authored base every
+				# time (same meta-fs0 rule as the world's rescale_text), so SMALL→LARGE→SMALL
+				# cannot drift.
+				_scale_labels(self, float(v))
 			_refresh_rows()
 			print("TITLE locale=%s after %s" % [TranslationServer.get_locale(), key]))
 		row.add_child(b)
@@ -535,6 +575,11 @@ func _find_pt(panel: Control, pt: String) -> Control:
 # --- titletest (dev-only UI walker) --------------------------------------------------------
 
 func _process(delta: float) -> void:
+	if _shot_t > 0.0:
+		# M8: the --ttshot timer runs independently of the titletest walk machine.
+		_shot_t -= delta
+		if _shot_t <= 0.0:
+			_shot(_shot_name)
 	if _tt < 0:
 		return
 	_t2 += delta

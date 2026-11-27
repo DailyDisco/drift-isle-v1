@@ -172,6 +172,45 @@ try:
           out.strip().splitlines()[-1][:48])
     check("T19 a parked run keeps the last PERF position as proof the player stayed put",
           "pos=-60" in open(os.path.join(W, "wten", "base.park.txt")).read())
+
+    # ---- edge_scan.py: a panel touching the rim is a FAIL, world art at the rim is not --------
+    EDGE = os.path.join(REPO, "scripts/edge_scan.py")
+
+    def synth(name, top=None, bottom=None, left=None, right=None):
+        import struct
+        import zlib
+
+        w, h = 240, 160
+        cols = {id(top): (238, 226, 193), id(bottom): (48, 56, 56), id(left): (44, 92, 76), id(right): (36, 42, 44)}
+        def px(x, y):
+            for band in (top, bottom, left, right):
+                if not band:
+                    continue
+                y0, y1, x0, x1 = band
+                if y0 <= y <= y1 and x0 <= x <= x1:
+                    return cols[id(band)]
+            return (128, 168, 96)   # world green: never a UI surface
+        raw = b"".join(b"\x00" + b"".join(bytes(px(x, y)) for x in range(w)) for y in range(h))
+        def chunk(tag, data):
+            c = tag + data
+            return struct.pack(">I", len(data)) + c + struct.pack(">I", zlib.crc32(c))
+        png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0))
+               + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+        p = os.path.join(W, name)
+        open(p, "wb").write(png)
+        return p
+
+    rc = subprocess.run([sys.executable, EDGE, synth("clean.png")], capture_output=True, text=True)
+    check("T24 edge_scan passes a frame whose rim is all world art", rc.returncode == 0 and "OK " in rc.stdout,
+          rc.stdout.strip()[:60])
+    rc = subprocess.run([sys.executable, EDGE, synth("clipped.png", top=(0, 50, 10, 230))], capture_output=True, text=True)
+    check("T25 a UI-coloured blob on the top strip is a CLIP FAIL", rc.returncode == 1 and "CLIP" in rc.stdout,
+          rc.stdout.strip()[:60])
+    spec = importlib.util.spec_from_file_location("es", EDGE)
+    es = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(es)
+    check("T26 the dusk sky (255,220,174) is world-backed; panel paper (238,226,193) is a UI surface",
+          not es.ui_backdrop((255.0, 220.0, 174.0)) and es.ui_backdrop((238.0, 226.0, 193.0)))
 finally:
     shutil.rmtree(W, ignore_errors=True)
 
