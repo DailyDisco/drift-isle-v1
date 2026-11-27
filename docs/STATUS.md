@@ -1,5 +1,39 @@
 # Drift Isle: build status
 
+Updated: 2026-11-27, after M7 (UI shell: title, pause, credits, haptics).
+
+**M7 complete (roadmap 1.0).** The game boots into a title shell and pauses like
+a product. `game/scenes/title.gd` (+ `title.tscn`, `project.godot` boot change)
+brings Continue/New-Game/Settings/Credits/Quit, a New-over-save confirmation
+sheet (decline writes NOTHING — proven by save md5 before/after the whole walk
+on desktop AND on-device md5 `0507c93a...` on lane `m7gate`), a credits sheet,
+and a title settings sheet (text size, locale, haptics) that live-applies,
+repaints every meta-tagged label in the new language (device frame: `AJUSTES` /
+`CERRAR` / `ESPAÑOL` selected) and merges into the existing save atomically. The
+pause panel (`ui_layer.gd`) saves the moment it opens, mutes the `Master` bus,
+and freezes the world clock (`hour=` on PAUSE lines, 8.30 both sides of a 4 s
+real-time gap); Quit-to-title returns to the shell and CONTINUE resumes the
+exact saved position (`-115.1083,10.69639,-66.77526`). Haptics fire 25–30 ms on
+pause/discovery/talk (`VIBRATE ms= reason=`), respect the OFF setting (0 lines),
+and the new VIBRATE permission is in `export_presets.cfg`. All three input paths
+navigate the title (kbd/pad/touch asserts every =1; Godot's `ui_accept` has no
+pad buttons, so `title.gd` maps pad A→press / B→safe-exit itself). The gate grew
+device checks **[19]–[24]**; the harness now seeds `--skip-title` for world-bound
+probes (the title boot would otherwise eat them), TPOINT/SETPOINT report PHYSICAL
+pixels (`scale=2.300` on the tablet; the old `content_scale_factor` read 1.0 and
+aimed adb taps 2.3× inside), panel point reports wait for the panel to settle,
+and world.gd gained `--pausequit`/`--pauseopen`. Device gate exits 0: 123 PASS,
+0 FAIL (`build/gate-m7e.log`; M7 block copied verbatim into
+`docs/evidence/m7/acceptance.md`, frames `tablet-title.jpg`,
+`tablet-title-es.jpg`, `tablet-m7_title/credits/confirm.jpg`,
+`tablet-pause.jpg`; the seven tracked `docs/tablet-*.jpg` returned to pre-gate
+bytes). Save safety: gate run 2's `pm clear` wiped the profile; all 9 vault files
+restored + md5-verified; at close every device `save*` md5-matches
+`build/save-vault/pre-gate-*` (8 checked, 0 mismatches). Desktop: validate OK,
+selftest 23/23, titletest walk 14/14 incl. `--tt-noloc` md5-invariant +
+`--tt-essave` variants. Full proof: `docs/evidence/m7/acceptance.md`.
+`Current milestone` is now M8.
+
 Updated: 2026-11-26, after M6 (controller release checks).
 
 **M6 complete (roadmap 1.0).** The injected gamepad path is now a full release instrument, and

@@ -528,3 +528,24 @@ settings.look_speed,Look speed,Velocidad de giro
 settings.invert_y,Invert look Y,Invertir eje Y
 settings.opt.off,OFF,APAGADO
 settings.opt.on,ON,ACTIVADO
+settings.haptics,Vibration,Vibración
+title.game,Drift Isle,Drift Isle
+title.tagline,"A quiet island to walk, find, and know.","Una isla tranquila para caminar, hallar y conocer."
+title.continue,CONTINUE,CONTINUAR
+title.new,NEW GAME,NUEVA PARTIDA
+title.settings,SETTINGS,AJUSTES
+title.credits,CREDITS,CRÉDITOS
+title.quit,QUIT,SALIR
+confirm.title,START A NEW GAME?,¿EMPEZAR UNA PARTIDA NUEVA?
+confirm.body,A new game will replace your saved island as soon as it first saves.,Una partida nueva reemplazará tu isla guardada en cuanto se guarde por primera vez.
+confirm.go,REPLACE IT,REEMPLAZARLA
+confirm.keep,KEEP MY ISLAND,CONSERVAR MI ISLA
+credits.engine,Built with Godot 4.7.2 (an open engine).,Hecho con Godot 4.7.2 (un motor abierto).
+credits.world,"Every tree, shell and wave is drawn from simple shapes, placed by hand. No imported art.","Cada árbol, concha y ola se dibuja con formas simples, colocadas a mano. Sin arte importado."
+credits.sound,"The wind, the birds and the quiet music are generated inside the project. No external audio.","El viento, las aves y la música serena se generan dentro del proyecto. Sin audio externo."
+credits.type,Type: the system font (nothing licensed).,Tipografía: la fuente del sistema (nada con licencia).
+credits.thanks,Thank you for wandering slowly.,Gracias por pasear despacio.
+pause.title,PAUSED,EN PAUSA
+pause.resume,RESUME,SEGUIR
+pause.quit,QUIT TO TITLE,VOLVER AL INICIO
+ui.hud.pause,PAUSA,PAUSA

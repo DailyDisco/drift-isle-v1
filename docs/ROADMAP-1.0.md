@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M7**.
+Current milestone: **M8**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.

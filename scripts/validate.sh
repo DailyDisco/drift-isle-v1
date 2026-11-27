@@ -23,7 +23,7 @@ grep -E 'validate_content' "$log"
 # the world scene, so a broken sky shader once passed with "VALIDATE OK" and rendered a black dome on the
 # tablet. This stage boots the real scene once on a throwaway lane and fails on any shader or script error.
 blog=build/validate-boot.log
-"$G" --headless --path game --quit-after 60 -- --fresh --lane validate >"$blog" 2>&1
+"$G" --headless --path game --quit-after 60 -- --fresh --lane validate --skip-title >"$blog" 2>&1
 if grep -qE 'SHADER ERROR|SCRIPT ERROR|Parse Error' "$blog"; then
   echo "== BOOT ERRORS (scene assembled, but the engine rejected something it had to draw or run) =="
   grep -E 'SHADER ERROR|SCRIPT ERROR|Parse Error|at: ' "$blog" | head -20

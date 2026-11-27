@@ -469,6 +469,8 @@ var region_now := ""     # region the player is standing in, for entry toasts
 var bird_t := 0.0      # bird clock: frozen while reduced motion is on
 var _dev_settings := false
 var _dev_shot := false   # M6: --shot was passed; the padtest may borrow it for its own frame
+var _pq_t := -1.0        # M7: --pausequit countdown (open pause, then quit to title)
+var _pq_opened := false
 var _dev_hour := 0.0
 var _dev_clock_shown := false
 var _table_ids := PackedStringArray()
@@ -588,7 +590,13 @@ func _ready() -> void:
 	# from disk, and one parse feeding every branch is what keeps the boot report and the
 	# dev switches honest about the same launch.
 	var ua := _dev_args()
-	var fresh := ua.has("--fresh")
+	var fresh := ua.has("--fresh") or SaveService.fresh_from_title
+	if SaveService.fresh_from_title:
+		# M7: NEW was confirmed on the title screen. The old save stays on disk untouched
+		# until this run first writes, the same rule --fresh follows, which is also what
+		# keeps a declined confirm from ever touching bytes.
+		SaveService.fresh_from_title = false
+		print("NEW new game from title lane=%s (the old save stays on disk until this run first writes)" % SaveService.lane())
 	var li := ua.find("--lane")
 	if li >= 0 and li + 1 < ua.size():
 		# Android has no way to set DRIFT_SAVE before Godot starts, so on a tablet every run
@@ -636,6 +644,19 @@ func _ready() -> void:
 	if ua.has("--mapopen"):
 		ui.open_atlas()
 		print("DEBUG mapopen=1")
+	if ua.has("--savenow"):
+		# M7 harness: one full save on demand, so a title-screen test can start against a
+		# lane that really has bytes on disk without replaying a discovery.
+		SaveService.save_now()
+		print("SAVE forced=1 lane=%s" % SaveService.lane())
+	if ua.has("--pauseopen"):
+		# M7: the pause evidence frame, without a thumb on the HUD. The panel's real open
+		# path runs (save + mute included), so the frame shows the shipped pause, not a mock.
+		ui.open_pause()
+	if ua.has("--pausequit"):
+		# M7 acceptance walk: let the world settle 6 s, pause for real (which saves), then
+		# take the panel's Quit-to-title. The title's CONTINUE lane proves resume position.
+		_pq_t = 6.0
 	var tsi := ua.find("--textscale")
 	if tsi >= 0 and tsi + 1 < ua.size():
 		# Dev capture only, the same class as --journal/--shot (not an A/B arm): prove the
@@ -1433,6 +1454,7 @@ func _on_content_body(body: Node3D, id: String) -> void:
 	# same shape as "NPC met". The capture harness gates on it; on a build without it the harness
 	# falls back to the PERF found= counter rising, so the before/after pair stays comparable.
 	print("FOUND %s total=%d/%d" % [id, SaveService.found_count(), SaveService.total_count()])
+	_vibrate("discover", 30)
 	player.grant(id)
 	if GEAR_IDS.has(id) or String(id).begins_with("stamina_"):
 		SaveService.grant_ability(id)
@@ -2455,9 +2477,83 @@ func _update_aurora(delta: float) -> void:
 				print("AURORA k=%.2f px=%d" % [_aurora_k, px * step * step])
 
 
+var _paused := false        # M7: pause panel open; the world clock stops with it
+var _pause_saves := 0       # how many times the pause itself wrote the save (gate reads it)
+
+
+func _vibrate(reason: String, ms := 25) -> void:
+	# M7 haptics: one short buzz on discovery, talk and pause, clamped to the 20-40 ms the
+	# milestone names. The VIBRATE line is the contract the harness greps; the physical
+	# buzz is a human check, recorded as an M15 pairing item like the real controller.
+	if not bool(SaveService.setting("haptics")):
+		return
+	var m := clampi(ms, 20, 40)
+	Input.vibrate_handheld(m)
+	print("VIBRATE ms=%d reason=%s" % [m, reason])
+
+
+func set_paused(on: bool) -> void:
+	## The pause panel's engine half. The clock freezes in _process (this sets the flag),
+	## the audio bus goes silent, and the save happens the moment the panel opens, not when
+	## it closes - "paused" that can still lose the last minute is not pause.
+	if _paused == on:
+		return
+	_paused = on
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), on)
+	if on:
+		SaveService.save_now()
+		_pause_saves += 1
+		print("PAUSE open=1 saved=%d pos=%s hour=%.2f" % [
+			_pause_saves, str(player.global_position),
+			_hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS)])
+		_vibrate("pause", 25)
+	else:
+		print("PAUSE resumed=1 hour=%.2f" % _hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS))
+
+
+func quit_to_title() -> void:
+	## The pause panel's last row. Save first, then hand the process back to the title:
+	## CONTINUE there reads the same lane, so acceptance can prove the next WORLD READY
+	## lands on this exact position.
+	SaveService.save_now()
+	print("PAUSE quit saved=1 player=%s hour=%.2f" % [
+		str(player.global_position),
+		_hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS)])
+	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), false)
+	_paused = false
+	get_tree().change_scene_to_file("res://scenes/title.tscn")
+
+
+func _pq_step(delta: float) -> void:
+	_pq_t -= delta
+	if _pq_t > 0.0:
+		return
+	if not _pq_opened:
+		_pq_opened = true
+		_pq_t = 4.0   # long real-time gap: if the clock were NOT frozen, hour would move
+		ui.open_pause()
+	else:
+		_pq_t = -1.0
+		quit_to_title()
+
+
 func _process(delta: float) -> void:
+	if _paused:
+		# M7 pause: the world clock, the day cycle and every ambient beat stop here. The UI
+		# CanvasLayer keeps processing through its own _process, which is what makes the
+		# pause panel's buttons live while everything behind it holds still. The capture
+		# countdown stays alive so --pauseopen --shot still photographs the real pause.
+		if _shot_at > 0.0:
+			_shot_at -= delta
+			if _shot_at <= 0.0:
+				_take_shot()
+		if _pq_t > 0.0:
+			_pq_step(delta)
+		return
 	if _stam_pin >= 0.0:
 		player.stamina = _stam_pin
+	if _pq_t > 0.0:
+		_pq_step(delta)
 	_feeltest_step(delta)
 	_tt_step(delta)
 	_vramreport_step(delta)
@@ -3097,6 +3193,7 @@ func on_talk_pressed() -> void:
 	ui.open_dialogue(tr(String(rr.name)), tr(String(talk_lines[0])), talk_lines.size() == 1)
 	print("NPC open %s lines=%d step=%s ready=%d" % [
 		String(rr.id), talk_lines.size(), talk_key, 1 if talk_finish else 0])
+	_vibrate("talk", 25)
 
 
 ## The lines this conversation will speak, and which step it settles at the end. A resident with a

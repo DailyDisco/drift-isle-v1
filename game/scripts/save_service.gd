@@ -46,6 +46,66 @@ static func path() -> String:
 	return "user://save_%s.json" % lane()
 
 
+static func has_save() -> bool:
+	## Does this lane have a save a Continue would honour? A backup counts (the live file
+	## being absent is exactly what backup recovery fixes), and so does the pre-lane legacy
+	## file - but only for the player lane, the same adoption rule load_game applies.
+	## Read-only by construction: a New-over-save DECLINE must leave the md5 untouched, and
+	## the only byte question the title asks is this one.
+	if FileAccess.file_exists(path()) or FileAccess.file_exists(path() + BACKUP_SUFFIX):
+		return true
+	return lane() == LANE_DEFAULT and FileAccess.file_exists(LEGACY_PATH)
+
+
+static func peek_save_language() -> String:
+	## The title screen needs the save's language without loading the save: _apply() writes
+	## into a world that does not exist yet on this path. Returns "" when there is nothing
+	## readable, so the title keeps whatever locale the engine picked.
+	if not FileAccess.file_exists(path()):
+		return ""
+	var f := FileAccess.open(path(), FileAccess.READ)
+	if f == null:
+		return ""
+	var txt := f.get_as_text()
+	f.close()
+	var data = JSON.parse_string(txt)
+	if typeof(data) != TYPE_DICTIONARY:
+		return ""
+	var st = data.get("settings", {})
+	if typeof(st) != TYPE_DICTIONARY:
+		return ""
+	var lang = st.get("language", "")
+	return String(lang) if typeof(lang) == TYPE_STRING else ""
+
+
+var fresh_from_title := false   # M7: the title's confirmed NEW; world.gd honours it once
+
+
+func persist_title_settings() -> bool:
+	## A settings change made on the title screen still has to reach disk, but the island
+	## was never loaded here, so the in-memory dictionaries are NOT the truth about this
+	## lane. Merge only the settings key into the payload that is actually on disk, through
+	## the same atomic write; no file yet means nothing to merge into (the first world save
+	## carries the setting instead). The bytes we just re-parsed are known-good, so rotating
+	## them into .bak obeys the M1 rule.
+	if _locked:
+		print("SAVE title settings not written: lane locked")
+		return false
+	var txt := _read_text(path())
+	var data = JSON.parse_string(txt) if txt != "" else null
+	if typeof(data) != TYPE_DICTIONARY:
+		print("SAVE title settings kept in memory (no readable save file yet) lane=", lane())
+		return false
+	var schema := _raw_schema(txt)
+	if schema > SCHEMA:
+		return _refuse_future(schema, "save file")
+	data["settings"] = settings.duplicate(true)
+	_live_valid = true
+	var ok := _write_atomic(data)
+	print("SAVE title settings written=%s lane=%s" % [str(ok), lane()])
+	return ok
+
+
 var found := {}
 var met := {}                     # harbor residents you have talked to
 # Comfort and accessibility. Stored in the existing save file under a new key, so the save
@@ -59,6 +119,7 @@ var settings := {
 	"language": "system",    # M3: system|en|es, resolved to a locale by Strings (docs/LOCALIZATION.md)
 	"cam_sens": 1.0,         # M6: right-stick look speed multiplier (0.6 / 1.0 / 1.5)
 	"invert_y": false,       # M6: flip right-stick vertical look, the classic preference
+	"haptics": true,         # M7: short buzzes on discovery / talk / pause (Input.vibrate_handheld)
 }
 # Progression that is neither a discovery nor a setting: which traversal gear is carried,
 # how far each resident's story has got, and world flags (the summit ending being the important
@@ -123,7 +184,7 @@ func set_setting(key: String, value) -> void:
 func reset_settings() -> void:
 	settings = {"text": 1.0, "joy": 1.0, "right_hand": false,
 		"reduced_motion": false, "fps30": false, "language": "system",
-		"cam_sens": 1.0, "invert_y": false}
+		"cam_sens": 1.0, "invert_y": false, "haptics": true}
 	apply_engine_settings()
 	var eb := get_node_or_null("/root/EventBus")
 	if eb != null:
@@ -144,16 +205,18 @@ func apply_engine_settings() -> void:
 		st.apply_language()
 
 
-## The device gate reads this line: it is the only place all eight settings are named together,
+## The device gate reads this line: it is the only place all nine settings are named together,
 ## so a setting that fails to persist shows up as a failed check rather than a silent default.
-## The M6 gate greps keep their old prefixes: cam_sens and invert_y are appended, never inserted.
+## The M6 gate greps keep their old prefixes: cam_sens and invert_y are appended, never inserted
+## (M7 appends haptics the same way).
 func report_settings(why: String) -> void:
-	print("SETTINGS %s text=%.2f joy=%.2f right_hand=%s motion=%s fps=%d language=%s cam_sens=%.2f invert_y=%s" % [
+	print("SETTINGS %s text=%.2f joy=%.2f right_hand=%s motion=%s fps=%d language=%s cam_sens=%.2f invert_y=%s haptics=%s" % [
 		why, float(settings.get("text", 1.0)), float(settings.get("joy", 1.0)),
 		str(bool(settings.get("right_hand", false))),
 		str(bool(settings.get("reduced_motion", false))), Engine.max_fps,
 		str(settings.get("language", "system")),
-		float(settings.get("cam_sens", 1.0)), str(bool(settings.get("invert_y", false)))])
+		float(settings.get("cam_sens", 1.0)), str(bool(settings.get("invert_y", false))),
+		str(bool(settings.get("haptics", true)))])
 
 
 func mark_met(id: String) -> bool:

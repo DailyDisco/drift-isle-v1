@@ -70,7 +70,7 @@ adb -s "$S" logcat -G 16M >/dev/null 2>&1
 echo "[1] content + script parse validation"
 ./scripts/validate.sh >/dev/null 2>&1 && note "PASS validate.sh" || { note "FAIL validate.sh"; fail=1; }
 echo "[2] traversal: climb a cliff, then glide (desktop demo)"
-SNAPSHOT=1 WAIT=24 EXTRA="--demo --abilities --hour 10" ./scripts/run_desktop.sh >/dev/null 2>&1
+SNAPSHOT=1 WAIT=24 EXTRA="--skip-title --demo --abilities --hour 10" ./scripts/run_desktop.sh >/dev/null 2>&1
 CL=$(grep -o 'DEMO climb y0=[0-9.]* y1=[0-9.]*' build/run.log | tail -1)
 GR=$(grep -o 'DEMO glide y0=[0-9.]* y1=[0-9.]* rate=[0-9.]*' build/run.log | tail -1)
 gain=$(echo "$CL" | awk -F'[= ]' '{printf "%.1f", $6-$4}')
@@ -93,6 +93,10 @@ echo "[4] 16 KB page alignment"
 echo "[5] install + cold launch + perf"
 adb -s "$S" install -r --user "$U" build/game-debug.apk 2>&1 | grep -q Success && note "PASS install (user $U)" || { note "FAIL install"; fail=1; }
 adb -s "$S" shell am force-stop --user "$U" "$PKG"; adb -s "$S" shell pm clear --user "$U" "$PKG" >/dev/null; adb -s "$S" logcat -c
+# M7: pm clear wiped files/, so seed the dev-arg channel before the cold launch. These
+# checks ([5]-[9]) are world probes - joystick, stamina, counter, save-survival - and the
+# cold boot now lands on the title, which the dedicated [19] checks in its own right.
+adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--skip-title\" > files/dev_args.txt'" >/dev/null 2>&1
 adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 14
 adb -s "$S" logcat -d -s godot:V > "$L" 2>/dev/null
 grep -q 'WORLD READY' "$L" && note "PASS world assembled" || { note "FAIL no WORLD READY"; fail=1; }
@@ -159,7 +163,11 @@ display_live() {
 }
 # pm clear deletes files/, and the game only creates it on its first run, so make sure the
 # directory exists before writing the dev-arg channel into it.
-devargs() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
+# M7: devargs runs are world-side probes, and the app now boots into the title, so every
+# legacy call site gets --skip-title without each line repeating it. devargs_t() is the
+# title-bound variant (raw args, no injection) used by the M7 title checks themselves.
+devargs() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1 --skip-title\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
+devargs_t() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
 wake
 devargs "--lookmoon --hour 24.0"
 # (The liveness guard lives at the head of check [12], where the game is in normal play mode.
@@ -489,7 +497,7 @@ echo "[18] save recovery: a truncated lane self-heals from its .bak and real pro
 # recovery writes files and a broken restore must only damage bytes this check created itself.
 wake
 adb -s "$S" shell am force-stop "$PKG"
-adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane rec18 --atmoor --hour 12.0\" > files/dev_args.txt'"
+adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane rec18 --atmoor --hour 12.0 --skip-title\" > files/dev_args.txt'"
 adb -s "$S" logcat -c
 adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 26
@@ -506,7 +514,7 @@ PZ=$(python3 -c 'import json;d=json.load(open("build/rec18-before.json"));print(
 # live file, in the same shape a mid-write kill leaves: valid bytes cut off halfway.
 TRUNC=$(adb -s "$S" shell "run-as $PKG sh -c 'cp files/save_rec18.json files/save_rec18.json.bak && head -c 40 files/save_rec18.json > files/save_rec18.json.t && mv files/save_rec18.json.t files/save_rec18.json && wc -c < files/save_rec18.json'" 2>/dev/null | tr -d '\r ')
 note "live lane truncated to ${TRUNC} bytes; .bak holds the full save"
-adb -s "$S" shell "run-as $PKG sh -c 'echo \"--lane rec18 --hour 12.0\" > files/dev_args.txt'"
+adb -s "$S" shell "run-as $PKG sh -c 'echo \"--lane rec18 --hour 12.0 --skip-title\" > files/dev_args.txt'"
 adb -s "$S" logcat -c
 adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep 18
@@ -536,6 +544,117 @@ adb -s "$S" shell am force-stop "$PKG"
 adb -s "$S" shell "run-as $PKG rm -f files/save_rec18.json files/save_rec18.json.bak" >/dev/null 2>&1
 adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'rm -f files/dev_args.txt'" >/dev/null 2>&1
 note "dev_args cleared; app left installed and pinned to normal time"
+
+# ---- M7: UI shell (title, pause, credits, haptics) --------------------------------------
+# Everything above ran with --skip-title (injected in devargs). This section is the other
+# half of the milestone on the tablet: the title itself. In-engine touch injection has only
+# ever worked on desktop (M5 lesson), so the walk runs --tt-notouch and every finger tap
+# here is `adb input tap` at engine-REPORTED coordinates - the channel the player's thumb
+# actually uses. Lane m7gate is created here and swept at the end; player lanes untouched.
+mkdir -p docs/evidence/m7
+devargs_t ""
+adb -s "$S" logcat -d -s godot:V > "$L.31" 2>/dev/null
+grep -q 'TITLE boot' "$L.31" && note "PASS [19] normal boot lands on the title" || { note "FAIL [19] no TITLE boot line on a normal launch"; fail=1; }
+grep -q 'WORLD READY' "$L.31" && { note "FAIL [19] the world loaded without --skip-title"; fail=1; } || note "PASS [19] world stayed behind the title"
+CP31=$(grep -o 'TPOINT .*' "$L.31" | tail -1)
+[ -n "$CP31" ] && note "PASS [19] title reported its button spots ($CP31)" || { note "FAIL [19] no TPOINT line"; fail=1; }
+adb -s "$S" exec-out screencap -p > build/tab_title.png 2>/dev/null
+magick build/tab_title.png -quality 88 docs/evidence/m7/tablet-title.jpg
+# [20] Seed the disposable lane, then New must ask first; BACK declines; bytes unmoved.
+devargs "--fresh --lane m7gate --savenow"
+MD_A=$(adb -s "$S" shell "run-as $PKG md5sum files/save_m7gate.json" 2>/dev/null </dev/null | awk '{print $1}' | tr -d '\r')
+[ -n "$MD_A" ] && note "PASS [20] seed save written on lane m7gate" || { note "FAIL [20] seed save missing"; fail=1; }
+devargs_t "--lane m7gate --titletest --tt-noloc --tt-notouch"
+adb -s "$S" logcat -d -s godot:V > "$L.32" 2>/dev/null
+grep -q 'TITLETEST confirm=1' "$L.32" && grep -q 'TITLETEST decline=1' "$L.32" && grep -q 'TITLETEST done' "$L.32" \
+	&& note "PASS [20] New over an existing save asked first and BACK declined it" \
+	|| { note "FAIL [20] titletest walk incomplete (need confirm=1 decline=1 done)"; fail=1; }
+grep -qE 'TITLETEST (kbd_credits|kbd_close|pad_settings|pad_close|confirm)=0' "$L.32" \
+	&& { note "FAIL [20] a titletest keyboard/pad assert read 0"; fail=1; } \
+	|| note "PASS [20] keyboard and pad navigate the title (every assert 1)"
+MD_B=$(adb -s "$S" shell "run-as $PKG md5sum files/save_m7gate.json" 2>/dev/null </dev/null | awk '{print $1}' | tr -d '\r')
+[ -n "$MD_A" ] && [ "$MD_A" = "$MD_B" ] \
+	&& note "PASS [20] declining New left the save byte-identical (md5 ${MD_A:0:8}...)" \
+	|| { note "FAIL [20] decline changed the save bytes (${MD_A:-none} -> ${MD_B:-none})"; fail=1; }
+# [21] Touch through the OS at the engine's own coordinates. logcat -c (no force-stop: the
+# title from [20] is still up), tap, read the panel prints the game itself emits.
+CX=$(echo "$CP31" | sed -n 's/.*credits=\([0-9]*\),\([0-9]*\).*/\1/p'); CY=$(echo "$CP31" | sed -n 's/.*credits=\([0-9]*\),\([0-9]*\).*/\2/p')
+[ -n "${CX:-}" ] && [ "$CX" -lt "$SW" ] && [ "$CY" -lt "$SH" ] && note "PASS [21] credits point inside the screen ($CX,$CY of $SW x $SH)" || { note "FAIL [21] credits point outside the screen"; fail=1; }
+adb -s "$S" logcat -c
+adb -s "$S" shell input tap "$CX" "$CY"; sleep 2
+KP=$(adb -s "$S" logcat -d -s godot:V | grep -o 'CREDITSPOINT close=[0-9]*,[0-9]*' | tail -1 | grep -oE '[0-9]+,[0-9]+' | tail -1)
+KX=${KP%,*}; KY=${KP#*,}
+[ -n "${KX:-}" ] && adb -s "$S" shell input tap "$KX" "$KY"; sleep 2
+adb -s "$S" logcat -d -s godot:V > "$L.33" 2>/dev/null
+grep -q 'CREDITS open=1' "$L.33" && grep -q 'CREDITS open=0' "$L.33" \
+	&& note "PASS [21] a real tap opened the credits and tapped its reported close" \
+	|| { note "FAIL [21] adb taps at $CX,$CY / ${KX:-?},${KY:-?} did not open+close the credits"; fail=1; }
+# [22] Pause: saves on open, freezes the clock, Quit hands back to the title, and the
+# title's CONTINUE lands on the exact position the pause saved.
+devargs "--lane m7gate --pauseopen"
+adb -s "$S" logcat -d -s godot:V > "$L.34" 2>/dev/null
+grep -q 'PAUSE open=1 saved=1' "$L.34" && note "PASS [22] pause saves the moment it opens" || { note "FAIL [22] no PAUSE open=1 saved=1 line"; fail=1; }
+adb -s "$S" exec-out screencap -p > build/tab_pause.png 2>/dev/null
+magick build/tab_pause.png -quality 88 docs/evidence/m7/tablet-pause.jpg
+adb -s "$S" shell am force-stop "$PKG"
+devargs "--lane m7gate --demo --pausequit"
+adb -s "$S" logcat -d -s godot:V > "$L.35" 2>/dev/null
+QP=$(grep -m1 'PAUSE quit saved=1' "$L.35")
+QH=$(echo "$QP" | sed -n 's/.*hour=\([0-9.]*\).*/\1/p'); QO=$(grep -m1 'PAUSE open=1' "$L.35" | sed -n 's/.*hour=\([0-9.]*\).*/\1/p')
+[ -n "$QH" ] && [ "$QH" = "$QO" ] && note "PASS [22] the world clock froze across the whole pause (hour $QH both sides)" || { note "FAIL [22] clock moved across pause (open $QO -> quit $QH)"; fail=1; }
+grep -q 'TITLE boot' "$L.35" && note "PASS [22] quit-to-title reached the title" || { note "FAIL [22] no TITLE boot after PAUSE quit"; fail=1; }
+devargs_t "--lane m7gate --ttcontinue"
+adb -s "$S" logcat -d -s godot:V > "$L.36" 2>/dev/null
+QPPOS=$(echo "$QP" | sed -n 's/.*player=(\([-0-9.]*\), \([-0-9.]*\), \([-0-9.]*\)).*/\1,\2,\3/p')
+RDPOS=$(grep -m1 'WORLD READY' "$L.36" | sed -n 's/.*player=(\([-0-9.]*\), \([-0-9.]*\), \([-0-9.]*\)).*/\1,\2,\3/p')
+[ -n "$QPPOS" ] && [ "$QPPOS" = "$RDPOS" ] && grep -q 'loaded=true' "$L.36" \
+	&& note "PASS [22] CONTINUE resumed the exact quit position ($RDPOS)" \
+	|| { note "FAIL [22] resume mismatch (quit $QPPOS vs ready $RDPOS)"; fail=1; }
+# [23] Haptics fire on all three events in the 20-40 ms band, and the setting row is real.
+grep -q 'VIBRATE ms=2[0-9]\|VIBRATE ms=3[0-9]\|VIBRATE ms=40' "$L.34" && note "PASS [23] pause haptics inside the band" || { note "FAIL [23] no in-band VIBRATE line at pause"; fail=1; }
+devargs "--lane m7gate --at 110,91 --talk"
+adb -s "$S" logcat -d -s godot:V > "$L.37" 2>/dev/null
+grep -q 'VIBRATE ms=30 reason=discover' "$L.37" && grep -q 'VIBRATE ms=25 reason=talk' "$L.37" \
+	&& note "PASS [23] haptics fire on discovery and talk, not only pause" \
+	|| { note "FAIL [23] discover/talk VIBRATE lines missing"; fail=1; }
+# [24] Locale + haptics rows under real taps. The [23] run left the app in the world, so
+# relaunch plainly onto the title, take a FRESH TPOINT, then reopen settings via the
+# reported settings point and tap Spanish (frame must repaint), toggle the haptics row off
+# and on (persist must rewrite the lane save), tap back to English and close.
+devargs_t "--lane m7gate"
+CP39=$(adb -s "$S" logcat -d -s godot:V | grep -o 'TPOINT .*' | tail -1)
+adb -s "$S" logcat -c
+SPX=$(echo "$CP39" | sed -n 's/.*settings=\([0-9]*\),\([0-9]*\).*/\1/p'); SPY=$(echo "$CP39" | sed -n 's/.*settings=\([0-9]*\),\([0-9]*\).*/\2/p')
+adb -s "$S" shell input tap "$SPX" "$SPY"; sleep 1.5
+SP=$(adb -s "$S" logcat -d -s godot:V | grep -o 'SETPOINT .*' | tail -1)
+L1=$(echo "$SP" | sed -n 's/.*language1=\([0-9]*\),\([0-9]*\).*/\1/p'); L1Y=$(echo "$SP" | sed -n 's/.*language1=\([0-9]*\),\([0-9]*\).*/\2/p')
+L0=$(echo "$SP" | sed -n 's/.*language0=\([0-9]*\),\([0-9]*\).*/\1/p'); L0Y=$(echo "$SP" | sed -n 's/.*language0=\([0-9]*\),\([0-9]*\).*/\2/p')
+HX=$(echo "$SP" | sed -n 's/.*haptics0=\([0-9]*\),\([0-9]*\).*/\1/p'); HY=$(echo "$SP" | sed -n 's/.*haptics0=\([0-9]*\),\([0-9]*\).*/\2/p')
+H1X=$(echo "$SP" | sed -n 's/.*haptics1=\([0-9]*\),\([0-9]*\).*/\1/p'); H1Y=$(echo "$SP" | sed -n 's/.*haptics1=\([0-9]*\),\([0-9]*\).*/\2/p')
+adb -s "$S" shell input tap "$L1" "$L1Y"; sleep 1.5
+adb -s "$S" exec-out screencap -p > build/tab_title_es.png 2>/dev/null
+magick build/tab_title_es.png -quality 88 docs/evidence/m7/tablet-title-es.jpg
+adb -s "$S" shell input tap "$HX" "$HY"; sleep 1
+adb -s "$S" shell input tap "$H1X" "$H1Y"; sleep 1
+adb -s "$S" shell input tap "$L0" "$L0Y"; sleep 1
+CLX=$(echo "$SP" | sed -n 's/.*close=\([0-9]*\),\([0-9]*\).*/\1/p'); CLY=$(echo "$SP" | sed -n 's/.*close=\([0-9]*\),\([0-9]*\).*/\2/p')
+adb -s "$S" shell input tap "$CLX" "$CLY"; sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.38" 2>/dev/null
+grep -q 'TITLE settings_open=1' "$L.38" && grep -q 'locale=es after language' "$L.38" && grep -q 'locale=en after language' "$L.38" && grep -q 'TITLE settings_open=0' "$L.38" \
+	&& note "PASS [24] real taps drove the settings sheet and both locales round-tripped" \
+	|| { note "FAIL [24] locale round-trip missing under adb taps"; fail=1; }
+grep -q 'SAVE title settings written=true' "$L.38" && note "PASS [24] the haptics row persisted through the atomic title write" || { note "FAIL [24] toggling the haptics row never persisted"; fail=1; }
+# Frames the walk photographed from inside the engine (the same pixels the panel drew).
+for f in m7_title m7_credits m7_confirm; do
+	adb -s "$S" exec-out "run-as $PKG cat files/$f.png" > "build/tab_$f.png" 2>/dev/null
+	if magick "build/tab_$f.png" -quality 88 "docs/evidence/m7/tablet-$f.jpg" 2>/dev/null && [ -s "docs/evidence/m7/tablet-$f.jpg" ]; then
+		note "PASS [24] in-engine frame archived: docs/evidence/m7/tablet-$f.jpg"
+	else
+		note "FAIL [24] could not archive in-engine frame $f"; fail=1
+	fi
+	adb -s "$S" shell "run-as $PKG rm -f files/$f.png" >/dev/null 2>&1
+done
+adb -s "$S" shell "run-as $PKG rm -f files/save_m7gate.json files/save_m7gate.json.bak" >/dev/null 2>&1
 
 # Give the human their island back. pm clear wiped the profile; the saves that were in it are
 # only bytes until they are put back, so this is the half of the rescue that counts. Both lanes

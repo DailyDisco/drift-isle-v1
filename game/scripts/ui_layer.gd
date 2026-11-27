@@ -59,6 +59,7 @@ var dlg_line: Label
 var dlg_next: Button
 var _dlg_open := false
 var hud_settings: Button
+var hud_pause: Button        # M7: the pause pill in the thumb cluster
 var settings_panel: Control
 var region_legend: Label            # atlas footer: where you are, and how much of it you know
 var cluster: HBoxContainer      # thumb cluster; settings moves it for handedness
@@ -242,7 +243,9 @@ func _build_hud() -> void:
 	# on the tablet, a 1280x720 window, and a 2400x1080 phone at any stretch.
 	cluster = HBoxContainer.new()
 	cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	cluster.position = Vector2(-620 if classic_hud else -500, -190)
+	# M7: the pause button joins the cluster, so the row is one control wider - the offset
+	# keeps the same ~30 px right margin the shipped four had.
+	cluster.position = Vector2(-740 if classic_hud else -622, -190)
 	cluster.add_theme_constant_override("separation", 18)
 	root.add_child(cluster)
 	var book_btn := _hud_btn(tr("ui.hud.journal"), "book")
@@ -258,6 +261,11 @@ func _build_hud() -> void:
 	gb.pressed.connect(toggle_settings)
 	cluster.add_child(gb)
 	hud_settings = gb
+
+	var pb := _hud_btn(tr("ui.hud.pause"), "pause")
+	pb.pressed.connect(toggle_pause)
+	cluster.add_child(pb)
+	hud_pause = pb
 
 	var jb := _hud_btn(tr("ui.hud.jump"), "jump")
 	jb.button_down.connect(_ui_jump_down)
@@ -519,9 +527,12 @@ func _process(delta: float) -> void:
 			var ap := _screen_pt(hud_atlas)
 			var mp := _screen_pt(hud_jump)
 			var sp := _screen_pt(hud_settings)
-			print("UPOINT journal=%d,%d atlas=%d,%d jump=%d,%d settings=%d,%d scale=%.3f" % [
+			# M7: pause appended, never inserted - every pre-M7 grep of journal=/atlas=/
+			# settings= inside this line still matches byte-for-byte.
+			var pp := _screen_pt(hud_pause)
+			print("UPOINT journal=%d,%d atlas=%d,%d jump=%d,%d settings=%d,%d pause=%d,%d scale=%.3f" % [
 				int(jp.x), int(jp.y), int(ap.x), int(ap.y), int(mp.x), int(mp.y),
-				int(sp.x), int(sp.y), _ui_scale()])
+				int(sp.x), int(sp.y), int(pp.x), int(pp.y), _ui_scale()])
 
 	if talk_btn != null and talk_btn.visible:
 		_talk_pt_t -= delta
@@ -736,6 +747,10 @@ func _icon_tex(kind: String) -> ImageTexture:
 			img.fill_rect(Rect2i(76, 112, 26, 8), w)
 			img.fill_rect(Rect2i(76, 120, 18, 8), w)
 			img.fill_rect(Rect2i(76, 128, 10, 8), w)
+		"pause":
+			# The universal two bars, as tall as the jump chevrons' span.
+			img.fill_rect(Rect2i(62, 50, 24, 92), w)
+			img.fill_rect(Rect2i(106, 50, 24, 92), w)
 	img.resize(64, 64, Image.INTERPOLATE_LANCZOS)
 	return ImageTexture.create_from_image(img)
 
@@ -1336,6 +1351,8 @@ func _build_settings() -> void:
 	# shipped feel byte-identical.
 	_setting_row(box, "cam_sens", "settings.look_speed", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.6, 1.0, 1.5])
 	_setting_row(box, "invert_y", "settings.invert_y", ["settings.opt.off", "settings.opt.on"], [false, true])
+	# M7: the haptics row, off/on like invert_y, read by world._vibrate at every buzz.
+	_setting_row(box, "haptics", "settings.haptics", ["settings.opt.off", "settings.opt.on"], [false, true])
 	var close := _btn(tr("ui.btn.close"))
 	close.custom_minimum_size = Vector2(0, 44)   # M6: 50 -> 44, part of the tail trim
 	close.pressed.connect(toggle_settings)
@@ -1423,6 +1440,7 @@ func refresh_locale() -> void:
 		_set_hud_btn_label(hud_journal, "ui.hud.journal")
 		_set_hud_btn_label(hud_atlas, "ui.hud.atlas")
 		_set_hud_btn_label(hud_settings, "ui.hud.settings")
+		_set_hud_btn_label(hud_pause, "ui.hud.pause")
 		_set_hud_btn_label(hud_jump, "ui.hud.jump")
 	if talk_btn != null:
 		# Unlike the cluster circles, the talk button is a labeled pill in every mode
@@ -1468,6 +1486,12 @@ func refresh_locale() -> void:
 			for i in btns.size():
 				(btns[i] as Button).text = tr(String(names[i]))
 	_refresh_settings_ui()
+	if _pause_head != null:
+		# M7: same repaint-in-place rule as the settings rows; the gate taps PPOINT
+		# coordinates that a rebuild could move mid-check.
+		_pause_head.text = tr("pause.title")
+		for key in _pause_btns.keys():
+			(_pause_btns[key] as Button).text = tr(String(_pause_titles[key]))
 
 
 func _report_setting_spots() -> void:
@@ -1498,6 +1522,124 @@ func apply_settings() -> void:
 	if world != null and world.has_method("set_reduced_motion"):
 		world.set_reduced_motion(bool(SaveService.setting("reduced_motion")))
 	_refresh_settings_ui()
+
+
+# ---------------------------------------------------------------- pause (M7)
+## A paid game that cannot be paused is not shippable, and it had never been. The panel is
+## the one screen that uses Godot's NATIVE focus (the in-world panels keep their manual pad
+## caret): arrow keys and d-pad both arrive as ui_up/ui_down and move the highlight, A or
+## ENTER presses the focused button, and BACK/ui_cancel closes the panel through the same
+## _pad_close_top chain the other panels use. Touch needs no translation: the buttons are
+## buttons. Opening pauses the world clock and audio and saves on the spot (world.set_paused).
+
+var _pause_open := false
+var pause_panel: Control
+var _pause_head: Label
+var _pause_btns := {}        # key -> Button
+var _pause_titles := {}      # key -> tr key, for the locale repaint
+var _pause_pts := {}
+
+
+func toggle_pause() -> void:
+	if _pause_open:
+		close_pause()
+	else:
+		open_pause()
+
+
+func open_pause() -> void:
+	if _pause_open:
+		return
+	if pause_panel == null:
+		_build_pause()
+	_pause_open = true
+	pause_panel.visible = true
+	journal.visible = false
+	fullmap.visible = false
+	if settings_panel != null:
+		settings_panel.visible = false
+	_settings_open = false
+	_pad_unhi()
+	world.set_paused(true)
+	(_pause_btns["resume"] as Button).grab_focus.call_deferred()
+	_report_pause_spots()
+
+
+func close_pause() -> void:
+	if not _pause_open:
+		return
+	_pause_open = false
+	pause_panel.visible = false
+	world.set_paused(false)
+
+
+func _build_pause() -> void:
+	var box := _panel(tr("pause.title"))
+	_pause_head = box.get_child(0) as Label
+	pause_panel = box.get_parent().get_parent()
+	pause_panel.visible = false
+	box.add_theme_constant_override("separation", 10)
+	var mk := func(key: String, title: String) -> Button:
+		var b := _btn(tr(title))
+		# _btn ships FOCUS_NONE for finger-only HUD panels; the pause rows are navigable,
+		# so this screen opts back in and gets the theme's focus ring for free.
+		b.focus_mode = Control.FOCUS_ALL
+		b.custom_minimum_size = Vector2(340, 56)
+		b.set_meta("pt", key)
+		_pause_btns[key] = b
+		_pause_titles[key] = title
+		box.add_child(b)
+		return b
+	var resume: Button = mk.call("resume", "pause.resume")
+	var journ: Button = mk.call("journal", "ui.hud.journal")
+	var atlas: Button = mk.call("atlas", "ui.hud.atlas")
+	var sett: Button = mk.call("settings", "settings.title")
+	var quit: Button = mk.call("quit", "pause.quit")
+	resume.pressed.connect(close_pause)
+	journ.pressed.connect(func() -> void:
+		close_pause()
+		if not journal.visible:
+			_toggle_journal())
+	atlas.pressed.connect(func() -> void:
+		close_pause()
+		open_atlas())
+	sett.pressed.connect(func() -> void:
+		close_pause()
+		if not _settings_open:
+			toggle_settings())
+	quit.pressed.connect(func() -> void:
+		# close_pause first so the mute lifts before the scene switch tears this layer
+		# away; quit_to_title re-proves the save and names the position it left behind.
+		close_pause()
+		world.quit_to_title())
+
+
+func _report_pause_spots() -> void:
+	# The gate taps these, so the engine reports where the rows really land after layout -
+	# the same discipline as SPOT for the settings rows.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if pause_panel == null or not pause_panel.visible:
+		return
+	for key in _pause_btns.keys():
+		var p := _screen_pt(_pause_btns[key])
+		_pause_pts[key] = p
+		print("PPOINT %s=%d,%d" % [key, int(p.x), int(p.y)])
+
+
+# Focus-walk state for the M7 padtest rows (the native-focus twin of the caret walker).
+var _pw_n := 0
+var _pw_seen := ""
+var _pw_held := false
+var _pw_hn := 0
+var _pw_landed := false
+
+
+func _pt_focus_key() -> String:
+	var f := get_viewport().gui_get_focus_owner()
+	if f != null and f.has_meta("pt"):
+		return String(f.get_meta("pt"))
+	return ""
 
 
 ## Text size means real text size here, not a whole-UI zoom: every label keeps its own
@@ -1691,7 +1833,7 @@ func _input(ev: InputEvent) -> void:
 
 func _pad_update_modal() -> void:
 	if world != null and world.player != null:
-		world.player.ui_modal = _dlg_open or journal.visible or fullmap.visible or _settings_open
+		world.player.ui_modal = _dlg_open or journal.visible or fullmap.visible or _settings_open or _pause_open
 
 func _pad_poll(delta: float) -> void:
 	if world == null or not world.pad_enabled:
@@ -1709,15 +1851,24 @@ func _pad_poll(delta: float) -> void:
 		_toggle_fullmap()
 	if Input.is_action_just_pressed("pad_settings"):
 		toggle_settings()
-	if talk_btn != null and talk_btn.visible and Input.is_action_just_pressed("talk"):
+	if talk_btn != null and talk_btn.visible and not _pause_open and Input.is_action_just_pressed("talk"):
 		world.on_talk_pressed()  # the exact thing the TALK button's pressed signal calls
 	if Input.is_action_just_pressed("ui_cancel"):
-		_pad_close_top()
+		# M7: with nothing open, B/BACK/ESC is the pause - the convention every paid tablet
+		# game teaches, and the reason the pause button is reachable by every input path
+		# without stealing a key any existing panel already owned. A dialogue is untouched:
+		# BACK never talks you out of a line.
+		if _pause_open or journal.visible or fullmap.visible or _settings_open:
+			_pad_close_top()
+		elif not _dlg_open:
+			open_pause()
 	_pad_nav()
 
 func _pad_close_top() -> void:
 	# B closes the topmost thing, innermost first - the same order touch CLOSE buttons sit in.
-	if _settings_open:
+	if _pause_open:
+		close_pause()
+	elif _settings_open:
 		toggle_settings()
 	elif fullmap.visible:
 		_toggle_fullmap()
@@ -2259,7 +2410,7 @@ func _padtest_step(delta: float) -> void:
 				world._pt_phase = 83
 			else:
 				print("PADTEST dialogue=skip")
-				world._pt_phase = 90
+				world._pt_phase = 200
 			_pt_t = 0.0
 		83:
 			if _pt_t > 0.35:
@@ -2288,6 +2439,102 @@ func _padtest_step(delta: float) -> void:
 			if _pt_t > 0.6:
 				print("PADTEST dialogue_adv=%d" % (
 					1 if (_dlg_open and dlg_line.text != _pt_dlg0) else 0))
+				world._pt_phase = 200
+				_pt_t = 0.0
+		# --- M7 rows: the pause panel through the shipped pad path. B (BACK/ui_cancel)
+		# with nothing open opens it; the rows use Godot's NATIVE focus, so the walk below
+		# reads the real focus owner as its authority (the same serialized one-press-in-
+		# flight discipline M6 learned from the dropped-DPAD measurements).
+		200:
+			world._pt_jb(JOY_BUTTON_B, true)
+			world._pt_phase = 201
+			_pt_t = 0.0
+		201:
+			world._pt_jb(JOY_BUTTON_B, false)
+			world._pt_phase = 202
+			_pt_t = 0.0
+		202:
+			if _pt_t > 0.45:
+				print("PAUSETEST open=%d saved=%d focus=%s" % [
+					1 if _pause_open else 0, world._pause_saves, _pt_focus_key()])
+				_pw_n = 0
+				_pw_seen = _pt_focus_key()
+				_pw_held = false
+				_pw_hn = 0
+				world._pt_phase = 203
+				_pt_t = 0.0
+		203:
+			# Walk the native focus down to the JOURNAL row, caret-as-authority style.
+			if _pt_t >= 0.12:
+				_pt_t = 0.0
+				_pw_n += 1
+				var fk := _pt_focus_key()
+				if _pw_held:
+					world._pt_jb(JOY_BUTTON_DPAD_DOWN, false)
+					_pw_held = false
+					_pw_hn += 1
+				elif fk == "journal":
+					print("PAUSETEST walk=%d" % _pw_n)
+					world._pt_phase = 204
+					_pt_t = 0.0
+				elif _pw_n > 60:
+					print("PAUSETEST bail=1 focus=%s" % fk)
+					world._pt_phase = 211
+					_pt_t = 0.0
+				elif _pw_hn == 0 or fk != _pw_seen or _pw_hn >= 3:
+					_pw_seen = fk
+					world._pt_jb(JOY_BUTTON_DPAD_DOWN, true)
+					_pw_held = true
+					_pw_hn = 0
+				else:
+					_pw_hn += 1
+		204:
+			_pw_landed = _pt_focus_key() == "journal"
+			world._pt_jb(JOY_BUTTON_A, true)
+			world._pt_phase = 205
+			_pt_t = 0.0
+		205:
+			world._pt_jb(JOY_BUTTON_A, false)
+			world._pt_phase = 206
+			_pt_t = 0.0
+		206:
+			if _pt_t > 0.5:
+				print("PAUSETEST nav_journal=%d journal_open=%d paused0=%d pause_closed=%d" % [
+					1 if _pw_landed else 0, 1 if journal.visible else 0,
+					1 if not world._paused else 0, 1 if not _pause_open else 0])
+				world._pt_jb(JOY_BUTTON_B, true)
+				world._pt_phase = 207
+				_pt_t = 0.0
+		207:
+			world._pt_jb(JOY_BUTTON_B, false)
+			world._pt_phase = 208
+			_pt_t = 0.0
+		208:
+			if _pt_t > 0.3:
+				world._pt_jb(JOY_BUTTON_B, true)   # reopen: the pause is a place, not a one-way door
+				world._pt_phase = 209
+				_pt_t = 0.0
+		209:
+			world._pt_jb(JOY_BUTTON_B, false)
+			world._pt_phase = 210
+			_pt_t = 0.0
+		210:
+			if _pt_t > 0.45:
+				print("PAUSETEST journal_closed=%d reopen=%d" % [
+					1 if not journal.visible else 0, 1 if _pause_open else 0])
+				world._pt_jb(JOY_BUTTON_B, true)
+				world._pt_phase = 211
+				_pt_t = 0.0
+		211:
+			world._pt_jb(JOY_BUTTON_B, false)
+			world._pt_phase = 212
+			_pt_t = 0.0
+		212:
+			if _pt_t > 0.45:
+				print("PAUSETEST closed=%d paused0=%d quit_reported=%d" % [
+					1 if not _pause_open else 0, 1 if not world._paused else 0,
+					1 if _pause_pts.has("quit") else 0])
+				print("PAUSETEST done")
 				world._pt_phase = 90
 				_pt_t = 0.0
 		90:

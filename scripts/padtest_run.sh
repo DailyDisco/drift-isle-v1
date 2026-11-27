@@ -15,7 +15,7 @@ WAIT=${WAIT:-40}
 mkdir -p "$OUT"
 md5pre=$(adb -s "$S" exec-out run-as "$PKG" cat files/save_player.json | md5)
 adb -s "$S" shell am force-stop "$PKG"; sleep 1
-ARGS="--fresh --lane $LANE --padtest $EXTRA"
+ARGS="--fresh --lane $LANE --skip-title --padtest $EXTRA"
 adb -s "$S" shell "run-as $PKG sh -c 'echo \"$ARGS\" > files/dev_args.txt'"
 adb -s "$S" shell logcat -c
 adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1

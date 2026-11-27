@@ -59,8 +59,10 @@ const CATALOG := "res://content/i18n/strings.csv"
 var catalog_errors := 0
 const GUARDED := [
 	"res://scripts/island.gd", "res://scripts/ui_layer.gd", "res://scenes/world.gd",
+	"res://scenes/title.gd",
 ]
-const KEY_ROOTS := ["disc.", "res.", "region.", "ui.", "hint.", "journal.", "atlas.", "settings."]
+const KEY_ROOTS := ["disc.", "res.", "region.", "ui.", "hint.", "journal.", "atlas.", "settings.",
+	"title.", "pause.", "credits.", "confirm."]   # M7 adds the shell screens' roots
 const STRUCTURAL_EXACT := [
 	"wireless controller", "Wireless Controller",
 	"Sony Interactive Entertainment DualSense Wireless Controller",
@@ -69,6 +71,9 @@ const STRUCTURAL_EXACT := [
 	"\\n", "\\t",
 	"harbour lamp has no ground at %s; skipped", "resident %s has no ground; skipped",
 	"keepsake with no shelf; skipped", "missing audio: ",
+	"Master",   # M7: AudioServer's default bus name (set_bus_mute on pause), an engine token
+	"Button",   # M7: Godot class name for find_children filters, not player text
+	"CanvasItem",   # M7: same — class filter for the locale repaint sweep
 	"Places", "Views", "Curios", "Creatures",
 ]
 const STRUCTURAL_PREFIX := [
@@ -82,6 +87,9 @@ const STRUCTURAL_PREFIX := [
 	"GLOW ", "FOUND ", "HARBOURLAMP ", "DEVARGS ", "VIEWPORT ", " | ",
 	"found_discovery:", "night_and_at:", "ability:", "found_count_in_region:",
 	"REGIONS ", "%s@",
+	# M7: title/pause/credits shell + haptics harness lines (no trailing space where the
+	# prefix also heads a longer tag: PAUSE covers PAUSETEST, TITLE covers TITLETEST).
+	"PAUSE", "VIBRATE", "NEW ", "TITLE", "TPOINT", "PPOINT", "CONFIRM", "CREDITS", "SETPOINT",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:

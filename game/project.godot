@@ -4,7 +4,7 @@ config_version=5
 [application]
 
 config/name="Drift Isle"
-run/main_scene="res://scenes/main.tscn"
+run/main_scene="res://scenes/title.tscn"
 config/icon="res://icon.png"
 config/features=PackedStringArray("4.7", "Mobile")
 run/max_fps=60
