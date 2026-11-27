@@ -468,6 +468,7 @@ var motion_k := 1.0
 var region_now := ""     # region the player is standing in, for entry toasts
 var bird_t := 0.0      # bird clock: frozen while reduced motion is on
 var _dev_settings := false
+var _dev_shot := false   # M6: --shot was passed; the padtest may borrow it for its own frame
 var _dev_hour := 0.0
 var _dev_clock_shown := false
 var _table_ids := PackedStringArray()
@@ -658,6 +659,7 @@ func _ready() -> void:
 	progression_report()
 	if ua.has("--shot"):
 		_shot_at = 6.0
+		_dev_shot = true
 		var sd := ua.find("--shotdelay")
 		if sd >= 0 and sd + 1 < ua.size():
 			# The ending holds its staged view for six seconds from a moment the fixed

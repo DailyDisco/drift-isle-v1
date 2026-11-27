@@ -20,7 +20,7 @@ adb -s "$S" shell "run-as $PKG sh -c 'echo \"$ARGS\" > files/dev_args.txt'"
 adb -s "$S" shell logcat -c
 adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 sleep "$WAIT"
-adb -s "$S" logcat -d -s godot | grep -E "AB |FT |PADTEST|FEELTEST|SAVE lane|WORLD READY|DEVARGS|PERF fps|ERROR" > "$OUT/$LABEL.log"
+adb -s "$S" logcat -d -s godot | grep -E "AB |FT |PADTEST|FEELTEST|SAVE lane|WORLD READY|DEVARGS|PERF fps|ERROR|PROMPT |NPC |TALK press|SETTINGS |SHOTSAVED" > "$OUT/$LABEL.log"
 adb -s "$S" shell am force-stop "$PKG"
 adb -s "$S" shell "run-as $PKG rm -f files/dev_args.txt"
 md5post=$(adb -s "$S" exec-out run-as "$PKG" cat files/save_player.json | md5)

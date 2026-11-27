@@ -77,7 +77,7 @@ file path behind it.
 | First five minutes | Empty-lane `WORLD READY` 7,702 ms; later harbour probe met Maren, full funnel unmeasured | First frame under 3 s, `WORLD READY` under 10 s, first find under 60 s, first resident under 3 min, first daily ritual under 5 min | M13 |
 | Frame contract | Polish close-out: 59 median fps, 27.0-36.3% under 55, 139k-163k median prims, 199.3 MB max VRAM | Median >= 58, median prims <= 230k, VRAM < 250 MB, sustained in a 30-minute soak; low-fps stats report-only | M14 |
 | Save integrity | Versioned JSON, autosave 0.5 s / 4 s, type-checked; direct write, no backup, no migration table, no tests | Power loss costs at most the autosave window; a truncated or corrupt file self-heals from backup; schema migrations tested; Android Auto Backup on | M1 |
-| Input parity | Touch, keyboard and injected gamepad paths shipped; direct two-finger Talk proven on desktop and tablet (M5, gate check [13b]); physical Bluetooth walkthrough unverified | Touch, gamepad and keyboard reach every relevant action and menu; stick held plus second-finger Talk works | M5, M6, M7 |
+| Input parity | Touch, keyboard and injected gamepad paths shipped; two-finger Talk proven (M5, gate [13b]); M6 padtest covers every panel plus camera settings on desktop and tablet; physical Bluetooth walkthrough pending M15 | Touch, gamepad and keyboard reach every relevant action and menu; stick held plus second-finger Talk works | M5, M6, M7 |
 | Readability | Five settings, parchment journal and atlas, no title/pause/credits or localization | Title, pause and credits; contrast >= 4.5:1 day and night; three aspect ratios; every string keyed; EN and ES proven on device unless D3 drops ES | M2, M3, M7, M8 |
 | Slice of life | 125 finds, 10 residents (5 on the harbour, none on the moor or hollow) with multi-step stories but no schedules and no daily loop | 14 residents across five regions, 5 daily rituals with a shared grammar, dialogue that changes by day and quest step | M11, M12 |
 | Craft floor | Layered canopy and comparison board shipped; character, props and audio still need finishing | Layered trees, beveled rocks, a readable character with 7 poses, 5 audio buses, music, footsteps, volume settings | M9, M10 |
@@ -537,10 +537,14 @@ feels right.
 
 **Acceptance.**
 
-- [ ] Injected-event logs on desktop and tablet prove mapped actions and menu navigation.
-- [ ] Visible focus and glyph changes captured; keyboard and touch continue working.
-- [ ] Camera sensitivity and invert Y persist and change camera behavior.
-- [ ] Physical-controller result recorded or explicitly pending M15. Device gate exits 0.
+- [x] Injected-event logs on desktop and tablet prove mapped actions and menu navigation.
+- [x] Visible focus and glyph changes captured; keyboard and touch continue working.
+- [x] Camera sensitivity and invert Y persist and change camera behavior.
+- [x] Physical-controller result recorded or explicitly pending M15. Device gate exits 0.
+
+Evidence: `docs/evidence/m6/acceptance.md` (device gate log, desktop and tablet padtest
+logs, caret/glyph frames, persistence lines). Physical Bluetooth walkthrough: no controller
+and none reachable at milestone time; recorded as pending M15 work item 4, not passed.
 
 **Paste as `/goal`.**
 

@@ -1,0 +1,94 @@
+11-26 23:02:30.639 14972 15032 I godot   : SETTINGS language=system
+11-26 23:02:30.639 14972 15032 I godot   : DEVARGS ["--fresh", "--lane", "m6t", "--padtest"]
+11-26 23:02:30.639 14972 15032 I godot   : DEVARGS ["--fresh", "--lane", "m6t", "--padtest"]
+11-26 23:02:30.639 14972 15032 I godot   : DEVARGS ["--fresh", "--lane", "m6t", "--padtest"]
+11-26 23:02:30.639 14972 15032 I godot   : DEVARGS ["--fresh", "--lane", "m6t", "--padtest"]
+11-26 23:02:30.639 14972 15032 I godot   : DEVARGS ["--fresh", "--lane", "m6t", "--padtest"]
+11-26 23:02:30.639 14972 15032 I godot   : DEVARGS ["--fresh", "--lane", "m6t", "--padtest"]
+11-26 23:02:32.856 14972 15032 I godot   : DEVARGS ["--fresh", "--lane", "m6t", "--padtest"]
+11-26 23:02:32.856 14972 15032 I godot   : AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-26 23:02:32.856 14972 15032 I godot   : AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-26 23:02:32.856 14972 15032 I godot   : AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-26 23:02:32.856 14972 15032 I godot   : AB padtest=1
+11-26 23:02:32.856 14972 15032 I godot   : AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-26 23:02:32.856 14972 15032 I godot   : DEVARGS ["--fresh", "--lane", "m6t", "--padtest"]
+11-26 23:02:32.890 14972 15032 I godot   : AB hudpass=1 controls=9
+11-26 23:02:32.893 14972 15032 I godot   : DEVARGS ["--fresh", "--lane", "m6t", "--padtest"]
+11-26 23:02:32.893 14972 15032 I godot   : SAVE lane=m6t
+11-26 23:02:35.849 14972 15032 I godot   : AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-26 23:02:35.970 14972 15032 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-26 23:02:36.117 14972 15032 I godot   : PROMPT mode=pad family=xbox
+11-26 23:02:36.573 14972 15032 I godot   : PADTEST move=1 speed=7.40
+11-26 23:02:37.264 14972 15032 I godot   : PADTEST run=1 speed=7.40
+11-26 23:02:37.853 14972 15032 I godot   : PERF fps=58 draw=125 prim=132196 vram=160.0 found=1 pos=95,2,84 stam=97 climb=0 glide=0
+11-26 23:02:37.980 14972 15032 I godot   : PADTEST look=1 dyaw=1.34
+11-26 23:02:38.380 14972 15032 I godot   : PADTEST jump=1 vy_peak=7.0
+11-26 23:02:38.397 14972 15032 I godot   : PADTEST talk_mapped=1
+11-26 23:02:38.747 14972 15032 I godot   : PADTEST journal_open=1 rows=1
+11-26 23:02:39.080 14972 15032 I godot   : PADTEST journal_focus=1 hi=CLOSE
+11-26 23:02:39.413 14972 15032 I godot   : PADTEST back=1 closed_journal=1
+11-26 23:02:39.747 14972 15032 I godot   : PADTEST atlas_open=1 rows=1 focus=1
+11-26 23:02:39.870 14972 15032 I godot   : PERF fps=60 draw=129 prim=162854 vram=161.1 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:02:40.130 14972 15032 I godot   : PADTEST accept=1 closed_atlas=1 nojump_while_modal=1
+11-26 23:02:40.455 14972 15032 I godot   : PADTEST settings_open=1 rows=9
+11-26 23:02:40.741 14972 15032 I godot   : SETTINGS language=system
+11-26 23:02:40.742 14972 15032 I godot   : SETTINGS set text text=1.18 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false
+11-26 23:02:41.064 14972 15032 I godot   : PADTEST nav_settings=1 applied=1.18
+11-26 23:02:41.416 14972 15032 I godot   : PADTEST settings_close=1
+11-26 23:02:41.433 14972 15032 I godot   : PADTEST fam_ps=1 fam_xbox=1
+11-26 23:02:41.667 14972 15032 I godot   : PADTEST prompt_pad=1 footer=1
+11-26 23:02:41.884 14972 15032 I godot   : PROMPT mode=touch family=xbox
+11-26 23:02:41.891 14972 15032 I godot   : PERF fps=43 draw=150 prim=164692 vram=229.3 found=1 pos=95,4,84 stam=100 climb=0 glide=0
+11-26 23:02:42.202 14972 15032 I godot   : PADTEST prompt_touch=1 footer_off=1
+11-26 23:02:42.235 14972 15032 I godot   : PROMPT mode=pad family=xbox
+11-26 23:02:42.549 14972 15032 I godot   : PADTEST settings2=1 rows=9
+11-26 23:02:43.904 14972 15032 I godot   : PERF fps=56 draw=175 prim=166252 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:02:44.586 14972 15032 I godot   : PADTEST cam_row=1 fi=6 hi=NORMAL
+11-26 23:02:44.916 14972 15032 I godot   : PADTEST cam_move=1
+11-26 23:02:44.938 14972 15032 I godot   : SETTINGS language=system
+11-26 23:02:44.938 14972 15032 I godot   : SETTINGS set cam_sens text=1.18 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.50 invert_y=false
+11-26 23:02:45.349 14972 15032 I godot   : PADTEST cam_applied=1 v=1.50
+11-26 23:02:45.699 14972 15032 I godot   : PADTEST settings3=1
+11-26 23:02:45.921 14972 15032 I godot   : PERF fps=56 draw=201 prim=201962 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:02:46.400 14972 15032 I godot   : PADTEST look_sens=1 dyaw=2.01 scaled=1
+11-26 23:02:47.099 14972 15032 I godot   : PADTEST look_pitch_norm=1 dpitch=-1.255
+11-26 23:02:47.922 14972 15032 I godot   : PERF fps=60 draw=96 prim=139254 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:02:49.764 14972 15032 I godot   : PADTEST inv_row=1 on_off=1
+11-26 23:02:49.934 14972 15032 I godot   : PERF fps=58 draw=96 prim=139254 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:02:50.098 14972 15032 I godot   : PADTEST inv_move=1
+11-26 23:02:50.120 14972 15032 I godot   : SETTINGS language=system
+11-26 23:02:50.121 14972 15032 I godot   : SETTINGS set invert_y text=1.18 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.50 invert_y=true
+11-26 23:02:50.531 14972 15032 I godot   : PADTEST inv_applied=1
+11-26 23:02:50.865 14972 15032 I godot   : PADTEST settings4=1
+11-26 23:02:51.951 14972 15032 I godot   : PERF fps=58 draw=198 prim=156090 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:02:52.664 14972 15032 I godot   : PADTEST look_invert=1 dpitch=2.000
+11-26 23:02:52.680 14972 15032 I godot   : PADTEST dialogue=skip
+11-26 23:02:52.697 14972 15032 I godot   : PADTEST done
+11-26 23:02:53.967 14972 15032 I godot   : PERF fps=58 draw=155 prim=144746 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:02:55.984 14972 15032 I godot   : PERF fps=57 draw=155 prim=144734 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:02:57.984 14972 15032 I godot   : PERF fps=57 draw=155 prim=144734 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:00.019 14972 15032 I godot   : PERF fps=56 draw=164 prim=145254 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:02.025 14972 15032 I godot   : PERF fps=47 draw=171 prim=143364 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:04.045 14972 15032 I godot   : PERF fps=48 draw=170 prim=141094 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:06.025 14972 15032 I godot   : PERF fps=42 draw=167 prim=151246 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:08.053 14972 15032 I godot   : PERF fps=45 draw=187 prim=143740 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:10.059 14972 15032 I godot   : PERF fps=42 draw=265 prim=143950 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:12.074 14972 15032 I godot   : PERF fps=43 draw=279 prim=148196 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:14.084 14972 15032 I godot   : PERF fps=44 draw=291 prim=150428 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:16.100 14972 15032 I godot   : PERF fps=44 draw=304 prim=153018 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:18.091 14972 15032 I godot   : PERF fps=44 draw=309 prim=161140 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:20.118 14972 15032 I godot   : PERF fps=44 draw=314 prim=161308 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:22.131 14972 15032 I godot   : PERF fps=42 draw=312 prim=161268 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:24.132 14972 15032 I godot   : PERF fps=44 draw=311 prim=161256 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:26.166 14972 15032 I godot   : PERF fps=41 draw=313 prim=161380 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:28.170 14972 15032 I godot   : PERF fps=42 draw=318 prim=161614 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:30.179 14972 15032 I godot   : PERF fps=47 draw=314 prim=161350 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:32.194 14972 15032 I godot   : PERF fps=42 draw=314 prim=161392 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:34.177 14972 15032 I godot   : PERF fps=44 draw=318 prim=161556 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:36.195 14972 15032 I godot   : PERF fps=42 draw=318 prim=161672 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:38.226 14972 15032 I godot   : PERF fps=43 draw=318 prim=161656 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:40.210 14972 15032 I godot   : PERF fps=43 draw=317 prim=161596 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:42.225 14972 15032 I godot   : PERF fps=42 draw=305 prim=161104 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:44.248 14972 15032 I godot   : PERF fps=41 draw=301 prim=160940 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:46.270 14972 15032 I godot   : PERF fps=46 draw=303 prim=161080 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0
+11-26 23:03:48.288 14972 15032 I godot   : PERF fps=45 draw=309 prim=161268 vram=229.3 found=1 pos=95,2,84 stam=100 climb=0 glide=0

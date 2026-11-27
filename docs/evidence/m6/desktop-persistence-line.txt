@@ -1,0 +1,1 @@
+SETTINGS loaded text=1.18 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.50 invert_y=true

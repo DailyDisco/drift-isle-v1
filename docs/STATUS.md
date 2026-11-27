@@ -1,5 +1,32 @@
 # Drift Isle: build status
 
+Updated: 2026-11-26, after M6 (controller release checks).
+
+**M6 complete (roadmap 1.0).** The injected gamepad path is now a full release instrument, and
+the two camera preferences a pad player expects shipped with it. The `--padtest` harness grew
+camera-settings, invert-Y and dialogue phases on top of movement/run/look/jump/panels/families:
+it walks the eight-row settings panel by caret confirmation (the press-walker re-reads `_pad_fi`
+after every injected DPAD_DOWN — a measured ~1-in-6 macOS drop rate made fixed-rhythm injection
+a liar), proves `cam_sens=1.50` scales stick yaw (dyaw 1.34 -> 1.98/2.01, `scaled=1`) and that
+invert Y flips pitch sign (`look_invert=1 dpitch=2.000`), and stages the NPC to prove Y opens
+and A advances dialogue (`dialogue_open=1 dialogue_adv=1`; base runs print `dialogue=skip`,
+honest). The walker takes its own evidence frame at the exact caret-on-camera-row tick:
+`tablet-settings-caret.png` shows the caret, the pad footer glyph and the full eight-row panel;
+the first frame showed the two tail lines clipping the 800-high tablet viewport, so the panel
+tail was trimmed (separation 10->4, CLOSE 50->44, note 18->16; row pitch stays ~52 px > 48 dp)
+and the re-taken frame fits. A concurrent-load probe at 8 fps exposed the walker's re-press race
+(caret overshot row 6 -> 7); presses are now strictly serialized on observed caret movement and
+the same 8 fps run passes 28/28. `cam_sens`/`invert_y` are appended settings — defaults multiply
+the shipped arithmetic as IEEE-754 no-ops, old SETTINGS-line greps still match, and gate check
+[14] now taps all eight rows and proves seven values apply, persist (`cam_sens=1.50
+invert_y=true` across relaunch) and reset (`cam_sens=1.00 invert_y=false`). Device gate exits 0:
+103 PASS, 0 FAIL (`docs/evidence/m6/verify_adhoc-2026-11-26.log`, frames in `gate-frames/` with
+the seven tracked `docs/tablet-*.jpg` returned to pre-gate bytes). Save invariance held every
+run (`b8383871...`; vault `build/save-vault/m6-2026-11-26/`, both files md5-verified against the
+device before any write). Physical Bluetooth walkthrough: no controller available at milestone
+time — recorded as pending M15 work item 4, NOT passed. Full proof:
+`docs/evidence/m6/acceptance.md`. `Current milestone` is now M7.
+
 Updated: 2026-11-26, after M5 (touch verification and remaining input gaps).
 
 **M5 complete (roadmap 1.0).** The one touch path polish Phase 3 could not stage is now proven

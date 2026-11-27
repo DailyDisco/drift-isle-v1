@@ -1313,11 +1313,15 @@ func _build_settings() -> void:
 	var box := _panel(tr("settings.title"))
 	_settings_head = box.get_child(0) as Label
 	settings_panel = box.get_parent().get_parent()   # the CenterContainer, like the other panels
-	# The shared panel frame is 700x600; this sheet has six rows, so it gets its own size and a
-	# layout that fits inside a 800-high base viewport instead of running off the bottom.
+	# The shared panel frame is 700x600; this sheet has eight rows (six since M3, two since M6),
+	# so it gets its own size and a layout that fits inside a 800-high base viewport instead of
+	# running off the bottom. The VBox grows past this minimum on its own when content needs it.
 	box.get_parent().custom_minimum_size = Vector2(830, 600)
 	settings_panel.visible = false
-	box.add_theme_constant_override("separation", 10)
+	# M6: separation tightened 10 -> 4 after the camera rows landed. At LARGE text the two
+	# tail lines ran past the bottom of the 800-high tablet viewport (the note clipped
+	# mid-sentence in the M6 caret frame); the row pitch stays ~52 px, well above 48 dp.
+	box.add_theme_constant_override("separation", 4)
 	_setting_row(box, "text", "settings.text_size", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.88, 1.0, 1.18])
 	_setting_row(box, "joy", "settings.joy_size", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.85, 1.0, 1.2])
 	_setting_row(box, "right_hand", "settings.move_with", ["settings.opt.left_thumb", "settings.opt.right_thumb"], [false, true])
@@ -1326,8 +1330,14 @@ func _build_settings() -> void:
 	# M3: language choices are named in BOTH locales (English/Español), so a player who
 	# cannot read the current language still finds the row that changes it.
 	_setting_row(box, "language", "settings.language", ["settings.opt.lang_en", "settings.opt.lang_es", "settings.opt.lang_system"], ["en", "es", "system"])
+	# M6: the two camera preferences a gamepad player expects, additive like the rest.
+	# Look speed is the right-stick multiplier; invert Y flips its vertical axis. Both are
+	# read live by _pad_poll, so a choice lands under the thumb, and defaults keep the
+	# shipped feel byte-identical.
+	_setting_row(box, "cam_sens", "settings.look_speed", ["settings.opt.small", "settings.opt.normal", "settings.opt.large"], [0.6, 1.0, 1.5])
+	_setting_row(box, "invert_y", "settings.invert_y", ["settings.opt.off", "settings.opt.on"], [false, true])
 	var close := _btn(tr("ui.btn.close"))
-	close.custom_minimum_size = Vector2(0, 50)
+	close.custom_minimum_size = Vector2(0, 44)   # M6: 50 -> 44, part of the tail trim
 	close.pressed.connect(toggle_settings)
 	box.add_child(close)
 	_settings_close = close
@@ -1339,7 +1349,7 @@ func _build_settings() -> void:
 	var note := Label.new()
 	note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	note.text = tr("settings.save_note")
-	note.add_theme_font_size_override("font_size", 18)
+	note.add_theme_font_size_override("font_size", 16)   # M6: 18 -> 16, part of the tail trim
 	note.add_theme_color_override("font_color", Color(0.4, 0.34, 0.27))
 	box.add_child(note)
 	_settings_note = note
@@ -1347,7 +1357,7 @@ func _build_settings() -> void:
 
 
 func _setting_row(box: VBoxContainer, key: String, title: String, names: Array, values: Array) -> void:
-	# Title and choices share a line: six settings have to live in one screenful.
+	# Title and choices share a line: eight settings have to live in one screenful.
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
@@ -1594,6 +1604,15 @@ var _pad_hi: Button
 var _pt_t := 0.0
 var _pt_vy := 0.0
 var _pt_yaw0 := 0.0
+var _pt_dyaw_n := 0.0        # M6: default-sensitivity dyaw from row 1, the look-speed yardstick
+var _pt_nav_target := -1     # M6: press-walk destination row for the shared walker phase
+var _pt_nav_next := -1       # M6: phase the walker hands control to when the caret arrives
+var _pt_nav_n := 0           # M6: walker tick counter (bails after 60, honestly failing)
+var _pt_dn_held := false     # M6: walker DPAD_DOWN state, so release always follows press
+var _pt_nav_seen := -1       # M6: caret row observed when the in-flight press was injected
+var _pt_held_n := 0          # M6: ticks the current press has been in flight (drop retry)
+var _pt_pitch0 := 0.0        # M6: pitch before a look_up hold, so invert Y is sign-checked
+var _pt_dlg0 := ""           # M6: dialogue line text before the second Y press
 
 # --- phase 3 row 4: the prompts follow the last device used ------------------------------
 # `glyphs` is the opt-out back-arm (--noglyph): every prompt pinned to the touch wording the
@@ -1679,7 +1698,11 @@ func _pad_poll(delta: float) -> void:
 		return
 	var lv := Input.get_vector("look_left", "look_right", "look_up", "look_down")
 	if lv.length() > 0.01:
-		world.rig.drag(lv.x * PAD_LOOK_RATE * delta / 0.0032, lv.y * PAD_LOOK_RATE * delta / 0.0034)
+		# M6: the two camera settings. Multiplying by exactly 1.0/1.0 is a no-op in IEEE754,
+		# so the shipped defaults keep the drag arithmetic byte-identical to pre-M6 builds.
+		var cs := float(SaveService.setting("cam_sens"))
+		var iy := -1.0 if bool(SaveService.setting("invert_y")) else 1.0
+		world.rig.drag(lv.x * cs * PAD_LOOK_RATE * delta / 0.0032, lv.y * iy * cs * PAD_LOOK_RATE * delta / 0.0034)
 	if Input.is_action_just_pressed("journal"):
 		_toggle_journal()
 	if Input.is_action_just_pressed("atlas"):
@@ -1874,6 +1897,7 @@ func _padtest_step(delta: float) -> void:
 			if _pt_t > 0.7:
 				var dyaw := absf(wrapf(world.rig.get_yaw() - _pt_yaw0, -PI, PI))
 				print("PADTEST look=%d dyaw=%.2f" % [1 if dyaw > 0.15 else 0, dyaw])
+				_pt_dyaw_n = dyaw   # M6: the default-sensitivity look distance the cam row must scale
 				world._pt_axis(2, 0.0)
 				world._pt_phase = 5
 				_pt_t = 0.0
@@ -2054,5 +2078,267 @@ func _padtest_step(delta: float) -> void:
 					1 if hint.text.contains("Drag the") else 0,
 					1 if not _footers[0].visible else 0])
 				_toggle_journal()
-				print("PADTEST done")
-				world._padtest_on = false
+				world._pt_phase = 34
+				_pt_t = 0.0
+		# --- M6 rows: the camera settings reached BY PAD, the camera behaviour they actually
+		# change, and Talk through Y against a staged resident. Rows 0-33 above are untouched
+		# except for the `_pt_dyaw_n` capture, so an older padtest log still diff-matches its
+		# prefix; `PADTEST done` only ever printed at the true end, as before.
+		34:
+			world._pt_jb(JOY_BUTTON_START, true)   # settings, second time: the camera rows
+			world._pt_phase = 35
+			_pt_t = 0.0
+		35:
+			world._pt_jb(JOY_BUTTON_START, false)
+			world._pt_phase = 36
+			_pt_t = 0.0
+		36:
+			if _pt_t > 0.3:
+				print("PADTEST settings2=%d rows=%d" % [1 if _settings_open else 0,
+					_pad_nav_rows().size()])
+				_pt_nav_target = 6   # cam_sens row
+				_pt_nav_next = 48
+				_pt_nav_n = 0
+				_pt_dn_held = false
+				_pt_held_n = 0
+				_pt_nav_seen = -1
+				world._pt_phase = 100
+				_pt_t = 0.0
+		48:
+			if _pt_t > 0.3:
+				# Six downs from row 0 land on row 6: look speed. The caret anchors on the
+				# CURRENT value (NORMAL), where a thumb already is.
+				print("PADTEST cam_row=%d fi=%d hi=%s" % [
+					1 if _pad_fi == 6 and _pad_hi != null else 0, _pad_fi,
+					"null" if _pad_hi == null else _pad_hi.text])
+				# M6 evidence frame: with --shot this is the one moment that proves focus,
+				# the pad footer glyph and the eight-row panel fit in a single capture -
+				# the caret is proven to be HERE right now, so no timed screencap races it.
+				if world._dev_shot:
+					world._take_shot()
+				world._pt_jb(JOY_BUTTON_DPAD_RIGHT, true)
+				world._pt_phase = 49
+				_pt_t = 0.0
+		49:
+			world._pt_jb(JOY_BUTTON_DPAD_RIGHT, false)
+			world._pt_phase = 50
+			_pt_t = 0.0
+		50:
+			if _pt_t > 0.3:
+				var cam_btns2: Array = _row_buttons["cam_sens"]
+				print("PADTEST cam_move=%d" % (1 if _pad_hi == cam_btns2[2] else 0))
+				world._pt_jb(JOY_BUTTON_A, true)    # accept LARGE (1.5x)
+				world._pt_phase = 51
+				_pt_t = 0.0
+		51:
+			world._pt_jb(JOY_BUTTON_A, false)
+			world._pt_phase = 52
+			_pt_t = 0.0
+		52:
+			if _pt_t > 0.4:
+				var cv = SaveService.setting("cam_sens")
+				print("PADTEST cam_applied=%d v=%.2f" % [
+					1 if (cv is float and absf(cv - 1.5) < 0.001) else 0, cv if cv is float else -1.0])
+				world._pt_jb(JOY_BUTTON_B, true)    # back out to measure the camera, pad only
+				world._pt_phase = 53
+				_pt_t = 0.0
+		53:
+			world._pt_jb(JOY_BUTTON_B, false)
+			world._pt_phase = 54
+			_pt_t = 0.0
+		54:
+			if _pt_t > 0.3:
+				print("PADTEST settings3=%d" % (1 if not _settings_open else 0))
+				_pt_yaw0 = world.rig.get_yaw()
+				world._pt_axis(2, 1.0)              # same hold as row 1, at 1.5x now
+				world._pt_phase = 55
+				_pt_t = 0.0
+		55:
+			if _pt_t > 0.7:
+				var dyaw_big := absf(wrapf(world.rig.get_yaw() - _pt_yaw0, -PI, PI))
+				print("PADTEST look_sens=%d dyaw=%.2f scaled=%d" % [
+					1 if dyaw_big > 0.15 else 0, dyaw_big,
+					1 if dyaw_big >= _pt_dyaw_n * 1.25 else 0])
+				world._pt_axis(2, 0.0)
+				_pt_pitch0 = world.rig.pitch
+				world._pt_axis(3, -1.0)             # look_up at default (un-inverted) Y
+				world._pt_phase = 56
+				_pt_t = 0.0
+		56:
+			if _pt_t > 0.7:
+				var dpn: float = world.rig.pitch - _pt_pitch0
+				print("PADTEST look_pitch_norm=%d dpitch=%.3f" % [1 if dpn < -0.05 else 0, dpn])
+				world._pt_axis(3, 0.0)
+				world._pt_phase = 57
+				_pt_t = 0.0
+		57:
+			world._pt_jb(JOY_BUTTON_START, true)    # settings, third time: invert Y
+			world._pt_phase = 58
+			_pt_t = 0.0
+		58:
+			world._pt_jb(JOY_BUTTON_START, false)
+			world._pt_phase = 59
+			_pt_t = 0.0
+		59:
+			if _pt_t > 0.3:
+				# Fresh settings panel: the walker starts at row 0 again, seven rows down.
+				_pt_nav_target = 7   # invert_y row
+				_pt_nav_next = 73
+				_pt_nav_n = 0
+				_pt_dn_held = false
+				_pt_held_n = 0
+				_pt_nav_seen = -1
+				world._pt_phase = 100
+				_pt_t = 0.0
+		73:
+			if _pt_t > 0.3:
+				var inv_btns: Array = _row_buttons["invert_y"]
+				print("PADTEST inv_row=%d on_off=%d" % [
+					1 if _pad_fi == 7 and _pad_hi != null else 0,
+					1 if _pad_hi == inv_btns[0] else 0])
+				world._pt_jb(JOY_BUTTON_DPAD_RIGHT, true)
+				world._pt_phase = 74
+				_pt_t = 0.0
+		74:
+			world._pt_jb(JOY_BUTTON_DPAD_RIGHT, false)
+			world._pt_phase = 75
+			_pt_t = 0.0
+		75:
+			if _pt_t > 0.3:
+				var inv_btns2: Array = _row_buttons["invert_y"]
+				print("PADTEST inv_move=%d" % (1 if _pad_hi == inv_btns2[1] else 0))
+				world._pt_jb(JOY_BUTTON_A, true)    # accept ON
+				world._pt_phase = 76
+				_pt_t = 0.0
+		76:
+			world._pt_jb(JOY_BUTTON_A, false)
+			world._pt_phase = 77
+			_pt_t = 0.0
+		77:
+			if _pt_t > 0.4:
+				print("PADTEST inv_applied=%d" % (1 if bool(SaveService.setting("invert_y")) else 0))
+				world._pt_jb(JOY_BUTTON_B, true)
+				world._pt_phase = 78
+				_pt_t = 0.0
+		78:
+			world._pt_jb(JOY_BUTTON_B, false)
+			world._pt_phase = 79
+			_pt_t = 0.0
+		79:
+			if _pt_t > 0.3:
+				print("PADTEST settings4=%d" % (1 if not _settings_open else 0))
+				# The previous look_up parked pitch near its bottom clamp; pin it against a
+				# clamp FIRST (look_down with invert ON drives pitch down to the floor) so
+				# the look_up hold below can only move one way: up if invert really flipped
+				# the axis, back down if it did not.
+				world._pt_axis(3, 1.0)              # look_down hold
+				world._pt_phase = 80
+				_pt_t = 0.0
+		80:
+			if _pt_t > 0.9:
+				_pt_pitch0 = world.rig.pitch
+				world._pt_axis(3, -1.0)             # look_up again - inverted now
+				world._pt_phase = 81
+				_pt_t = 0.0
+		81:
+			if _pt_t > 0.9:
+				var dpi: float = world.rig.pitch - _pt_pitch0
+				print("PADTEST look_invert=%d dpitch=%.3f" % [1 if dpi > 0.05 else 0, dpi])
+				world._pt_axis(3, 0.0)
+				world._pt_phase = 82
+				_pt_t = 0.0
+		82:
+			# Talk through the shipped pad path: Y -> the same on_talk_pressed() a finger
+			# on the TALK pill calls. Needs the --npc staging; without it the row records a
+			# skip rather than pretending, and only --padtest --npc 0 proves the dialogue.
+			# Rows 1-2 walked the player away from the staged resident, so re-stage first:
+			# the shipped proximity gate still decides whether TALK exists at all.
+			if world._dev_npc >= 0 and world._dev_npc < world.residents.size():
+				world.player.global_position = \
+					world.residents[world._dev_npc].node.global_position + Vector3(0.0, 0.0, 2.4)
+				world._pt_phase = 83
+			else:
+				print("PADTEST dialogue=skip")
+				world._pt_phase = 90
+			_pt_t = 0.0
+		83:
+			if _pt_t > 0.35:
+				print("PADTEST dialogue_stage=%d" % (1 if talk_btn != null and talk_btn.visible else 0))
+				world._pt_jb(JOY_BUTTON_Y, true)
+				world._pt_phase = 84
+				_pt_t = 0.0
+		84:
+			if _pt_t > 0.15:
+				world._pt_jb(JOY_BUTTON_Y, false)
+				world._pt_phase = 85
+				_pt_t = 0.0
+		85:
+			if _pt_t > 0.6:
+				print("PADTEST dialogue_open=%d" % (1 if _dlg_open else 0))
+				_pt_dlg0 = dlg_line.text
+				world._pt_jb(JOY_BUTTON_Y, true)    # advance a line with the same button
+				world._pt_phase = 86
+				_pt_t = 0.0
+		86:
+			if _pt_t > 0.15:
+				world._pt_jb(JOY_BUTTON_Y, false)
+				world._pt_phase = 87
+				_pt_t = 0.0
+		87:
+			if _pt_t > 0.6:
+				print("PADTEST dialogue_adv=%d" % (
+					1 if (_dlg_open and dlg_line.text != _pt_dlg0) else 0))
+				world._pt_phase = 90
+				_pt_t = 0.0
+		90:
+			print("PADTEST done")
+			world._padtest_on = false
+		100:
+			if _pt_t > 0.12:
+				# Press-walk the focus down one row at a time until the CARET itself reports
+				# the target row (or the bail counter fires and the next print tells the truth
+				# about it). The single-frame press/release rhythm the older rows used dropped
+				# roughly one DPAD_DOWN press in six on this machine - measured, not
+				# theorised - and a harness that assumes its own events landed is a harness
+				# that can lie. The caret is the authority; the events are a request.
+				#
+				# STRICT SERIALIZATION (M6): the old loop re-checked `_pad_fi >= target` on a
+				# fixed 0.12 s tick, which is ~1 frame when the tablet/desktop is loaded (a
+				# concurrent gate run dropped this build to 9 fps and the walker walked past
+				# row 6 to row 7, failing cam_row). So a new press is only injected after the
+				# PREVIOUS one visibly moved the caret: one press in flight, never two, and
+				# the loop is framerate-independent by construction. Overshoot is impossible
+				# and a bail still reports the real caret row.
+				_pt_nav_n += 1
+				if _pt_dn_held:
+					# A press is in flight: release it, then wait for the caret to move.
+					world._pt_jb(JOY_BUTTON_DPAD_DOWN, false)
+					_pt_dn_held = false
+					_pt_held_n += 1
+					_pt_t = 0.0
+				elif _pad_fi == _pt_nav_target:
+					# Landed on the target row. Give one settle tick with no press so the
+					# input queue drains, then hand over.
+					_pt_nav_n = 0
+					_pt_held_n = 0
+					world._pt_phase = _pt_nav_next
+					_pt_t = 0.0
+				elif _pad_fi > _pt_nav_target or _pt_nav_n > 60:
+					# Overshoot (cannot happen with serialization) or bail: fail honestly.
+					_pt_nav_n = 0
+					_pt_held_n = 0
+					world._pt_phase = _pt_nav_next
+					_pt_t = 0.0
+				elif _pt_held_n == 0 or _pad_fi != _pt_nav_seen or _pt_held_n >= 3:
+					# Caret settled at a non-target row (or the last press went deaf for 3
+					# ticks - the measured ~1-in-6 drop): inject exactly one press and mark
+					# the row it was injected from. _pt_held_n==0 covers the first press.
+					_pt_nav_seen = _pad_fi
+					world._pt_jb(JOY_BUTTON_DPAD_DOWN, true)
+					_pt_dn_held = true
+					_pt_held_n = 0
+					_pt_t = 0.0
+				else:
+					# Press still being consumed by the engine: wait, do not re-press.
+					_pt_held_n += 1
+					_pt_t = 0.0

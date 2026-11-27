@@ -57,6 +57,8 @@ var settings := {
 	"reduced_motion": false,
 	"fps30": false,          # half rate: cooler, quieter, longer battery
 	"language": "system",    # M3: system|en|es, resolved to a locale by Strings (docs/LOCALIZATION.md)
+	"cam_sens": 1.0,         # M6: right-stick look speed multiplier (0.6 / 1.0 / 1.5)
+	"invert_y": false,       # M6: flip right-stick vertical look, the classic preference
 }
 # Progression that is neither a discovery nor a setting: which traversal gear is carried,
 # how far each resident's story has got, and world flags (the summit ending being the important
@@ -120,7 +122,8 @@ func set_setting(key: String, value) -> void:
 
 func reset_settings() -> void:
 	settings = {"text": 1.0, "joy": 1.0, "right_hand": false,
-		"reduced_motion": false, "fps30": false, "language": "system"}
+		"reduced_motion": false, "fps30": false, "language": "system",
+		"cam_sens": 1.0, "invert_y": false}
 	apply_engine_settings()
 	var eb := get_node_or_null("/root/EventBus")
 	if eb != null:
@@ -141,14 +144,16 @@ func apply_engine_settings() -> void:
 		st.apply_language()
 
 
-## The device gate reads this line: it is the only place all six settings are named together,
+## The device gate reads this line: it is the only place all eight settings are named together,
 ## so a setting that fails to persist shows up as a failed check rather than a silent default.
+## The M6 gate greps keep their old prefixes: cam_sens and invert_y are appended, never inserted.
 func report_settings(why: String) -> void:
-	print("SETTINGS %s text=%.2f joy=%.2f right_hand=%s motion=%s fps=%d language=%s" % [
+	print("SETTINGS %s text=%.2f joy=%.2f right_hand=%s motion=%s fps=%d language=%s cam_sens=%.2f invert_y=%s" % [
 		why, float(settings.get("text", 1.0)), float(settings.get("joy", 1.0)),
 		str(bool(settings.get("right_hand", false))),
 		str(bool(settings.get("reduced_motion", false))), Engine.max_fps,
-		str(settings.get("language", "system"))])
+		str(settings.get("language", "system")),
+		float(settings.get("cam_sens", 1.0)), str(bool(settings.get("invert_y", false)))])
 
 
 func mark_met(id: String) -> bool:
