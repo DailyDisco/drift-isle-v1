@@ -1,0 +1,125 @@
+validate_content: 125 entries (isle 21, moor 22, hollow 23, lake 29, peak 30), 10 residents, 0 errors
+WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+BOOT OK (sky shader compiled, world assembled on lane validate)
+VALIDATE OK
+== expected signer (from the keystore itself)
+  expected signer SHA-256: 516ee029e576f50cf5874ea0a4a55b08c1808a2919955e6cd208ebd2639c252b
+preset switched to AAB for this export only
+== godot --export-release (log: build/aab-release.log)
+  AAB written: ~/Programming_Projects/cozy-explorer-game/build/game-release.aab ( 26M)
+== jarsigner: sign the bundle container with the upload key, then verify
+  jar verified (warnings below are normal for AAB metadata)
+    Warning: 
+    This jar contains entries whose certificate chain is invalid. Reason: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+    This jar contains entries whose signer certificate is self-signed.
+    This jar contains signatures that do not include a timestamp. Without a timestamp, users may not be able to validate this jar after any of the signer certificates expire (as early as 2036-11-23).
+    POSIX file permission and/or symlink attributes detected. These attributes are ignored when signing and are not protected by the signature.
+    Re-run with the -verbose and -certs options for more details.
+== signer certificate embedded in the bundle vs the keystore certificate
+caution: filename not matched:  META-INF/*.DSA
+caution: filename not matched:  META-INF/*.EC
+  SIGNER SHA-256 516ee029e576f50cf5874ea0a4a55b08c1808a2919955e6cd208ebd2639c252b  (matches the keystore; recorded, nothing in git)
+== bundletool validate
+  bundle is structurally valid
+== bundle native libraries (AAB spec stores libs DEFLATEd inside the bundle; the
+16 KB question for the bundle is ELF segment alignment, which survives into the APKs -
+zip alignment of the final APKs is checked per-APK below with zipalign -P 16)
+zip alignment of the final APKs is checked per-APK below with zipalign -P 16)
+  bundle native libs: 2 (deflate in the bundle container; bundletool re-lays them into the APKs)
+  ELF p_align >= 16384: base/lib/arm64-v8a/libc++_shared.so OK
+  ELF p_align >= 16384: base/lib/arm64-v8a/libgodot_android.so OK
+== bundletool build-apks: APK set generated from this exact bundle
+== every generated APK: apksigner verify -v --print-certs + zipalign -c -P 16 -v 4 + ELF p_align
+  PASS assetPackInstallTime-master.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-af.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-am.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ar.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-arm64_v8a.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-arm64_v8a_2.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-as.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-az.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-be.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-bg.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-bn.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-bs.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ca.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-cs.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-da.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-de.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-el.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-en.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-es.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-et.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-eu.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-fa.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-fi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-fr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-gl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-gu.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-hdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-hi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-hr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-hu.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-hy.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-in.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-is.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-it.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-iw.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ja.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ka.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-kk.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-km.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-kn.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ko.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ky.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ldpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-lo.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-lt.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-lv.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-master.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-master_2.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-master_3.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-mdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-mk.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ml.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-mn.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-mr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ms.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-my.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-nb.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ne.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-nl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-or.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-pa.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-pl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-pt.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ro.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ru.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-si.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-sk.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-sl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-sq.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-sr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-sv.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-sw.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ta.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-te.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-th.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-tl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-tr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-tvdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-uk.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-ur.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-uz.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-vi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-xhdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-xxhdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-xxxhdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-zh.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+  PASS base-zu.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+
+AAB OK: ~/Programming_Projects/cozy-explorer-game/build/game-release.aab
+APK set OK: ~/Programming_Projects/cozy-explorer-game/build/game-release.apks (87 APKs verified, log: build/aab-verify.log)
+Signer SHA-256: 516ee029e576f50cf5874ea0a4a55b08c1808a2919955e6cd208ebd2639c252b
+Remember: this artifact's upload to Play Console is M15 owner work, not this script.
+AAB_EXIT=0

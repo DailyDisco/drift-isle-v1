@@ -1,0 +1,1264 @@
+== jarsigner: sign the bundle container with the upload key, then verify
+Enter Passphrase for keystore: jar signed.
+
+Warning: 
+The signer's certificate is self-signed.
+POSIX file permission and/or symlink attributes detected. These attributes are ignored when signing and are not protected by the signature.
+  jar verified (warnings below are normal for AAB metadata)
+    Warning: 
+    This jar contains entries whose certificate chain is invalid. Reason: PKIX path building failed: sun.security.provider.certpath.SunCertPathBuilderException: unable to find valid certification path to requested target
+    This jar contains entries whose signer certificate is self-signed.
+    This jar contains signatures that do not include a timestamp. Without a timestamp, users may not be able to validate this jar after any of the signer certificates expire (as early as 2036-11-23).
+    POSIX file permission and/or symlink attributes detected. These attributes are ignored when signing and are not protected by the signature.
+    Re-run with the -verbose and -certs options for more details.
+== signer certificate embedded in the bundle vs the keystore certificate
+  SIGNER SHA-256 516ee029e576f50cf5874ea0a4a55b08c1808a2919955e6cd208ebd2639c252b  (matches the keystore; recorded, nothing in git)
+== bundletool validate
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: dex/classes.dex
+		File: lib/arm64-v8a/libc++_shared.so
+		File: lib/arm64-v8a/libgodot_android.so
+		File: res/anim-v21/fragment_fast_out_extra_slow_in.xml
+		File: res/animator/fragment_close_enter.xml
+		File: res/animator/fragment_close_exit.xml
+		File: res/animator/fragment_fade_enter.xml
+		File: res/animator/fragment_fade_exit.xml
+		File: res/animator/fragment_open_enter.xml
+		File: res/animator/fragment_open_exit.xml
+		File: res/drawable-hdpi-v4/notification_bg_low_normal.9.png
+		File: res/drawable-hdpi-v4/notification_bg_low_pressed.9.png
+		File: res/drawable-hdpi-v4/notification_bg_normal.9.png
+		File: res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png
+		File: res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png
+		File: res/drawable-mdpi-v4/notification_bg_low_normal.9.png
+		File: res/drawable-mdpi-v4/notification_bg_low_pressed.9.png
+		File: res/drawable-mdpi-v4/notification_bg_normal.9.png
+		File: res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png
+		File: res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png
+		File: res/drawable-v21/notification_action_background.xml
+		File: res/drawable-v23/compat_splash_screen.xml
+		File: res/drawable-v23/compat_splash_screen_no_icon_background.xml
+		File: res/drawable-xhdpi-v4/notification_bg_low_normal.9.png
+		File: res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png
+		File: res/drawable-xhdpi-v4/notification_bg_normal.9.png
+		File: res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png
+		File: res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png
+		File: res/drawable/icon_background.xml
+		File: res/drawable/notification_bg.xml
+		File: res/drawable/notification_bg_low.xml
+		File: res/drawable/notification_icon_background.xml
+		File: res/drawable/notification_tile_bg.xml
+		File: res/drawable/splash_branding_image.webp
+		File: res/drawable/splash_icon.webp
+		File: res/layout-v21/notification_action.xml
+		File: res/layout-v21/notification_action_tombstone.xml
+		File: res/layout-v21/notification_template_custom_big.xml
+		File: res/layout-v21/notification_template_icon_group.xml
+		File: res/layout/custom_dialog.xml
+		File: res/layout/godot_app_layout.xml
+		File: res/layout/notification_template_part_chronometer.xml
+		File: res/layout/notification_template_part_time.xml
+		File: res/layout/remote_godot_fragment_layout.xml
+		File: res/layout/snackbar.xml
+		File: res/layout/splash_screen_view.xml
+		File: res/mipmap-anydpi-v26/icon.xml
+		File: res/mipmap-anydpi-v26/themed_icon.xml
+		File: res/mipmap-hdpi-v4/icon.webp
+		File: res/mipmap-hdpi-v4/icon_background.webp
+		File: res/mipmap-hdpi-v4/icon_foreground.webp
+		File: res/mipmap-hdpi-v4/icon_monochrome.webp
+		File: res/mipmap-mdpi-v4/icon.webp
+		File: res/mipmap-mdpi-v4/icon_background.webp
+		File: res/mipmap-mdpi-v4/icon_foreground.webp
+		File: res/mipmap-mdpi-v4/icon_monochrome.webp
+		File: res/mipmap-xhdpi-v4/icon.webp
+		File: res/mipmap-xhdpi-v4/icon_background.webp
+		File: res/mipmap-xhdpi-v4/icon_foreground.webp
+		File: res/mipmap-xhdpi-v4/icon_monochrome.webp
+		File: res/mipmap-xxhdpi-v4/icon.webp
+		File: res/mipmap-xxhdpi-v4/icon_background.webp
+		File: res/mipmap-xxhdpi-v4/icon_foreground.webp
+		File: res/mipmap-xxhdpi-v4/icon_monochrome.webp
+		File: res/mipmap-xxxhdpi-v4/icon.webp
+		File: res/mipmap-xxxhdpi-v4/icon_background.webp
+		File: res/mipmap-xxxhdpi-v4/icon_foreground.webp
+		File: res/mipmap-xxxhdpi-v4/icon_monochrome.webp
+		File: res/mipmap/icon.webp
+		File: res/mipmap/icon_background.webp
+		File: res/mipmap/icon_foreground.webp
+		File: res/mipmap/icon_monochrome.webp
+		File: res/xml/godot_provider_paths.xml
+		File: root/DebugProbesKt.bin
+		File: root/META-INF/androidx.activity_activity.version
+		File: root/META-INF/androidx.annotation_annotation-experimental.version
+		File: root/META-INF/androidx.arch.core_core-runtime.version
+		File: root/META-INF/androidx.core_core-ktx.version
+		File: root/META-INF/androidx.core_core-splashscreen.version
+		File: root/META-INF/androidx.core_core.version
+		File: root/META-INF/androidx.customview_customview.version
+		File: root/META-INF/androidx.documentfile_documentfile.version
+		File: root/META-INF/androidx.fragment_fragment.version
+		File: root/META-INF/androidx.lifecycle_lifecycle-livedata-core.version
+		File: root/META-INF/androidx.lifecycle_lifecycle-livedata.version
+		File: root/META-INF/androidx.lifecycle_lifecycle-runtime.version
+		File: root/META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version
+		File: root/META-INF/androidx.lifecycle_lifecycle-viewmodel.version
+		File: root/META-INF/androidx.loader_loader.version
+		File: root/META-INF/androidx.profileinstaller_profileinstaller.version
+		File: root/META-INF/androidx.savedstate_savedstate.version
+		File: root/META-INF/androidx.startup_startup-runtime.version
+		File: root/META-INF/androidx.tracing_tracing.version
+		File: root/META-INF/androidx.versionedparcelable_versionedparcelable.version
+		File: root/META-INF/androidx.viewpager_viewpager.version
+		File: root/META-INF/com/android/build/gradle/app-metadata.properties
+		File: root/META-INF/kotlinx_coroutines_android.version
+		File: root/META-INF/kotlinx_coroutines_core.version
+		File: root/META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler
+		File: root/META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory
+		File: root/META-INF/version-control-info.textproto
+		File: root/META-INF/versions/9/OSGI-INF/MANIFEST.MF
+		File: root/kotlin-tooling-metadata.json
+		File: root/kotlin/annotation/annotation.kotlin_builtins
+		File: root/kotlin/collections/collections.kotlin_builtins
+		File: root/kotlin/concurrent/atomics/atomics.kotlin_builtins
+		File: root/kotlin/coroutines/coroutines.kotlin_builtins
+		File: root/kotlin/internal/internal.kotlin_builtins
+		File: root/kotlin/kotlin.kotlin_builtins
+		File: root/kotlin/ranges/ranges.kotlin_builtins
+		File: root/kotlin/reflect/reflect.kotlin_builtins
+Asset packs:
+	Asset pack: assetPackInstallTime
+		File: assets/.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn
+		File: assets/.godot/global_script_class_cache.cfg
+		File: assets/.godot/imported/chime.wav-64b9a93845edc1f652428a0fa9a37283.sample
+		File: assets/.godot/imported/icon.png-487276ed1e3a0c39cad0279d744ee560.ctex
+		File: assets/.godot/imported/ocean.wav-2bed75c04fa7c8cc614d44cdd2963cc8.sample
+		File: assets/.godot/imported/pad.wav-9d9153eb0920fd930295352d3bace2e2.sample
+		File: assets/.godot/imported/wind.wav-ab73a76a2a5c29a7edc9864f3cea3e56.sample
+		File: assets/.godot/uid_cache.bin
+		File: assets/_cl_
+		File: assets/assets.sparsepck
+		File: assets/audio/chime.wav.import
+		File: assets/audio/ocean.wav.import
+		File: assets/audio/pad.wav.import
+		File: assets/audio/wind.wav.import
+		File: assets/content/i18n/strings.csv
+		File: assets/icon.png
+		File: assets/icon.png.import
+		File: assets/project.binary
+		File: assets/scenes/main.tscn.remap
+		File: assets/scenes/world.gd.remap
+		File: assets/scenes/world.gdc
+		File: assets/scripts/art.gd.remap
+		File: assets/scripts/art.gdc
+		File: assets/scripts/atlas.gd.remap
+		File: assets/scripts/atlas.gdc
+		File: assets/scripts/camera_rig.gd.remap
+		File: assets/scripts/camera_rig.gdc
+		File: assets/scripts/event_bus.gd.remap
+		File: assets/scripts/event_bus.gdc
+		File: assets/scripts/island.gd.remap
+		File: assets/scripts/island.gdc
+		File: assets/scripts/player.gd.remap
+		File: assets/scripts/player.gdc
+		File: assets/scripts/save_service.gd.remap
+		File: assets/scripts/save_service.gdc
+		File: assets/scripts/strings.gd.remap
+		File: assets/scripts/strings.gdc
+		File: assets/scripts/ui_layer.gd.remap
+		File: assets/scripts/ui_layer.gdc
+		File: assets/tools/dbg_island.gd.remap
+		File: assets/tools/dbg_island.gdc
+		File: assets/tools/depth_probe.gd.remap
+		File: assets/tools/depth_probe.gdc
+		File: assets/tools/region_grid.gd.remap
+		File: assets/tools/region_grid.gdc
+		File: assets/tools/test_save.gd.remap
+		File: assets/tools/test_save.gdc
+		File: assets/tools/validate_content.gd.remap
+		File: assets/tools/validate_content.gdc
+  bundle is structurally valid
+== bundle native libraries (AAB spec stores libs DEFLATEd inside the bundle; the
+16 KB question for the bundle is ELF segment alignment, which survives into the APKs -
+zip alignment of the final APKs is checked per-APK below with zipalign -P 16)
+  bundle native libs: 2 (deflate in the bundle container; bundletool re-lays them into the APKs)
+  ELF p_align >= 16384: base/lib/arm64-v8a/libc++_shared.so OK
+  ELF p_align >= 16384: base/lib/arm64-v8a/libgodot_android.so OK
+== bundletool build-apks: APK set generated from this exact bundle
+== every generated APK: apksigner verify -v --print-certs + zipalign -c -P 16 -v 4 + ELF p_align
+Verifying alignment of build/apks-verify/asset-slices/assetPackInstallTime-master.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     768 assets/.godot/exported/133200997/export-3ad5c15c4f3250da0cc7c1af1770d85f-main.scn (OK)
+    1520 assets/.godot/global_script_class_cache.cfg (OK)
+    2100 assets/.godot/imported/chime.wav-64b9a93845edc1f652428a0fa9a37283.sample (OK)
+   10632 assets/.godot/imported/icon.png-487276ed1e3a0c39cad0279d744ee560.ctex (OK)
+   18044 assets/.godot/imported/ocean.wav-2bed75c04fa7c8cc614d44cdd2963cc8.sample (OK)
+   89936 assets/.godot/imported/pad.wav-9d9153eb0920fd930295352d3bace2e2.sample (OK)
+  233204 assets/.godot/imported/wind.wav-ab73a76a2a5c29a7edc9864f3cea3e56.sample (OK)
+  331828 assets/.godot/uid_cache.bin (OK)
+  332624 assets/_cl_ (OK)
+  332772 assets/assets.sparsepck (OK)
+  336176 assets/audio/chime.wav.import (OK)
+  336388 assets/audio/ocean.wav.import (OK)
+  336600 assets/audio/pad.wav.import (OK)
+  336808 assets/audio/wind.wav.import (OK)
+  337020 assets/content/i18n/strings.csv (OK)
+  437732 assets/icon.png (OK)
+  452400 assets/icon.png.import (OK)
+  452644 assets/project.binary (OK)
+  456464 assets/scenes/main.tscn.remap (OK)
+  456620 assets/scenes/world.gd.remap (OK)
+  456712 assets/scenes/world.gdc (OK)
+  575768 assets/scripts/art.gd.remap (OK)
+  575860 assets/scripts/art.gdc (OK)
+  579176 assets/scripts/atlas.gd.remap (OK)
+  579272 assets/scripts/atlas.gdc (OK)
+  582356 assets/scripts/camera_rig.gd.remap (OK)
+  582460 assets/scripts/camera_rig.gdc (OK)
+  584812 assets/scripts/event_bus.gd.remap (OK)
+  584916 assets/scripts/event_bus.gdc (OK)
+  585204 assets/scripts/island.gd.remap (OK)
+  585300 assets/scripts/island.gdc (OK)
+  615168 assets/scripts/player.gd.remap (OK)
+  615264 assets/scripts/player.gdc (OK)
+  623520 assets/scripts/save_service.gd.remap (OK)
+  623628 assets/scripts/save_service.gdc (OK)
+  633772 assets/scripts/strings.gd.remap (OK)
+  633872 assets/scripts/strings.gdc (OK)
+  635904 assets/scripts/ui_layer.gd.remap (OK)
+  636004 assets/scripts/ui_layer.gdc (OK)
+  680684 assets/tools/dbg_island.gd.remap (OK)
+  680784 assets/tools/dbg_island.gdc (OK)
+  681400 assets/tools/depth_probe.gd.remap (OK)
+  681504 assets/tools/depth_probe.gdc (OK)
+  683136 assets/tools/region_grid.gd.remap (OK)
+  683240 assets/tools/region_grid.gdc (OK)
+  684904 assets/tools/test_save.gd.remap (OK)
+  685004 assets/tools/test_save.gdc (OK)
+  696712 assets/tools/validate_content.gd.remap (OK)
+  696824 assets/tools/validate_content.gdc (OK)
+  713091 META-INF/BNDLTOOL.SF (OK - compressed)
+  714995 META-INF/BNDLTOOL.RSA (OK - compressed)
+  716124 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS assetPackInstallTime-master.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-af.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1533 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2663 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-af.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-am.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1537 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2668 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-am.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ar.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1338 META-INF/BNDLTOOL.SF (OK - compressed)
+    1601 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2731 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ar.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-arm64_v8a.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+   16384 lib/arm64-v8a/libc++_shared.so (OK)
+ 1392640 lib/arm64-v8a/libgodot_android.so (OK)
+72507634 META-INF/BNDLTOOL.SF (OK - compressed)
+72507944 META-INF/BNDLTOOL.RSA (OK - compressed)
+72509076 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-arm64_v8a.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-arm64_v8a_2.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+   16384 lib/arm64-v8a/libc++_shared.so (OK)
+ 1392640 lib/arm64-v8a/libgodot_android.so (OK)
+72507634 META-INF/BNDLTOOL.SF (OK - compressed)
+72507944 META-INF/BNDLTOOL.RSA (OK - compressed)
+72509076 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-arm64_v8a_2.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-as.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1278 META-INF/BNDLTOOL.SF (OK - compressed)
+    1541 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2671 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-as.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-az.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1535 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2665 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-az.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-be.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1533 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2663 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-be.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-bg.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1338 META-INF/BNDLTOOL.SF (OK - compressed)
+    1600 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2730 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-bg.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-bn.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1282 META-INF/BNDLTOOL.SF (OK - compressed)
+    1542 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2672 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-bn.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-bs.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1532 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2662 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-bs.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ca.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1594 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2723 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ca.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-cs.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1598 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2728 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-cs.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-da.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1338 META-INF/BNDLTOOL.SF (OK - compressed)
+    1599 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2730 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-da.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-de.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1595 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2725 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-de.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-el.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1597 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2727 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-el.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-en.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    2342 META-INF/BNDLTOOL.SF (OK - compressed)
+    2604 META-INF/BNDLTOOL.RSA (OK - compressed)
+    3734 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-en.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-es.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1614 META-INF/BNDLTOOL.SF (OK - compressed)
+    1875 META-INF/BNDLTOOL.RSA (OK - compressed)
+    3004 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-es.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-et.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1531 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2661 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-et.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-eu.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1532 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2663 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-eu.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-fa.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2726 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-fa.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-fi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1598 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2728 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-fi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-fr.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1474 META-INF/BNDLTOOL.SF (OK - compressed)
+    1736 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2867 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-fr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-gl.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1530 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2660 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-gl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-gu.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1533 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2665 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-gu.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-hdpi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     500 res/drawable-hdpi-v4/notification_bg_low_normal.9.png (OK)
+     796 res/drawable-hdpi-v4/notification_bg_low_pressed.9.png (OK)
+    1100 res/drawable-hdpi-v4/notification_bg_normal.9.png (OK)
+    1400 res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png (OK)
+    1716 res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png (OK)
+    1868 resources.arsc (OK)
+    3170 META-INF/BNDLTOOL.SF (OK - compressed)
+    3621 META-INF/BNDLTOOL.RSA (OK - compressed)
+    4751 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-hdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-hi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2728 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-hi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-hr.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2726 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-hr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-hu.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2727 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-hu.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-hy.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1531 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2662 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-hy.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-in.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1595 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2725 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-in.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-is.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1533 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2662 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-is.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-it.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1338 META-INF/BNDLTOOL.SF (OK - compressed)
+    1599 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2729 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-it.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-iw.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1594 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2724 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-iw.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ja.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1338 META-INF/BNDLTOOL.SF (OK - compressed)
+    1602 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2730 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ja.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ka.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1537 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2666 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ka.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-kk.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1531 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2660 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-kk.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-km.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1538 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2669 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-km.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-kn.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1533 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2664 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-kn.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ko.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1595 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2726 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ko.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ky.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1539 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2668 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ky.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ldpi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     500 res/drawable-mdpi-v4/notification_bg_low_normal.9.png (OK)
+     800 res/drawable-mdpi-v4/notification_bg_low_pressed.9.png (OK)
+    1104 res/drawable-mdpi-v4/notification_bg_normal.9.png (OK)
+    1408 res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png (OK)
+    1720 res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png (OK)
+    1864 resources.arsc (OK)
+    3166 META-INF/BNDLTOOL.SF (OK - compressed)
+    3619 META-INF/BNDLTOOL.RSA (OK - compressed)
+    4749 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ldpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-lo.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1532 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2664 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-lo.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-lt.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2727 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-lt.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-lv.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1598 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2727 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-lv.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-master.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+    2501 DebugProbesKt.bin (OK - compressed)
+    3356 META-INF/androidx.activity_activity.version (OK)
+    3452 META-INF/androidx.annotation_annotation-experimental.version (OK)
+    3536 META-INF/androidx.arch.core_core-runtime.version (OK - compressed)
+    3668 META-INF/androidx.core_core-ktx.version (OK)
+    3752 META-INF/androidx.core_core-splashscreen.version (OK)
+    3824 META-INF/androidx.core_core.version (OK)
+    3908 META-INF/androidx.customview_customview.version (OK)
+    3996 META-INF/androidx.documentfile_documentfile.version (OK)
+    4076 META-INF/androidx.fragment_fragment.version (OK)
+    4171 META-INF/androidx.lifecycle_lifecycle-livedata-core.version (OK - compressed)
+    4322 META-INF/androidx.lifecycle_lifecycle-livedata.version (OK - compressed)
+    4467 META-INF/androidx.lifecycle_lifecycle-runtime.version (OK - compressed)
+    4624 META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version (OK - compressed)
+    4783 META-INF/androidx.lifecycle_lifecycle-viewmodel.version (OK - compressed)
+    4916 META-INF/androidx.loader_loader.version (OK)
+    5012 META-INF/androidx.profileinstaller_profileinstaller.version (OK)
+    5096 META-INF/androidx.savedstate_savedstate.version (OK)
+    5184 META-INF/androidx.startup_startup-runtime.version (OK)
+    5264 META-INF/androidx.tracing_tracing.version (OK)
+    5368 META-INF/androidx.versionedparcelable_versionedparcelable.version (OK)
+    5452 META-INF/androidx.viewpager_viewpager.version (OK)
+    5545 META-INF/com/android/build/gradle/app-metadata.properties (OK - compressed)
+    5672 META-INF/kotlinx_coroutines_android.version (OK)
+    5748 META-INF/kotlinx_coroutines_core.version (OK)
+    5845 META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler (OK - compressed)
+    5992 META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory (OK - compressed)
+    6112 META-INF/version-control-info.textproto (OK)
+    6228 META-INF/versions/9/OSGI-INF/MANIFEST.MF (OK - compressed)
+    6416 assets/dexopt/baseline.prof (OK)
+    7656 assets/dexopt/baseline.profm (OK)
+    7839 classes.dex (OK - compressed)
+ 1793553 kotlin/annotation/annotation.kotlin_builtins (OK - compressed)
+ 1794152 kotlin/collections/collections.kotlin_builtins (OK - compressed)
+ 1795720 kotlin/concurrent/atomics/atomics.kotlin_builtins (OK - compressed)
+ 1796814 kotlin/coroutines/coroutines.kotlin_builtins (OK - compressed)
+ 1797000 kotlin/internal/internal.kotlin_builtins (OK - compressed)
+ 1797414 kotlin/kotlin.kotlin_builtins (OK - compressed)
+ 1802609 kotlin/ranges/ranges.kotlin_builtins (OK - compressed)
+ 1803933 kotlin/reflect/reflect.kotlin_builtins (OK - compressed)
+ 1805237 kotlin-tooling-metadata.json (OK - compressed)
+ 1805599 res/anim-v21/fragment_fast_out_extra_slow_in.xml (OK - compressed)
+ 1805884 res/animator/fragment_close_enter.xml (OK - compressed)
+ 1806345 res/animator/fragment_close_exit.xml (OK - compressed)
+ 1806806 res/animator/fragment_fade_enter.xml (OK - compressed)
+ 1807136 res/animator/fragment_fade_exit.xml (OK - compressed)
+ 1807467 res/animator/fragment_open_enter.xml (OK - compressed)
+ 1807920 res/animator/fragment_open_exit.xml (OK - compressed)
+ 1808374 res/drawable/icon_background.xml (OK - compressed)
+ 1808618 res/drawable/notification_bg.xml (OK - compressed)
+ 1808936 res/drawable/notification_bg_low.xml (OK - compressed)
+ 1809262 res/drawable/notification_icon_background.xml (OK - compressed)
+ 1809513 res/drawable/notification_tile_bg.xml (OK - compressed)
+ 1809756 res/drawable/splash_branding_image.webp (OK)
+ 1809920 res/drawable/splash_icon.webp (OK)
+ 1817253 res/drawable-v21/notification_action_background.xml (OK - compressed)
+ 1817791 res/drawable-v23/compat_splash_screen.xml (OK - compressed)
+ 1818292 res/drawable-v23/compat_splash_screen_no_icon_background.xml (OK - compressed)
+ 1818744 res/layout/custom_dialog.xml (OK - compressed)
+ 1819114 res/layout/godot_app_layout.xml (OK - compressed)
+ 1819396 res/layout/notification_template_part_chronometer.xml (OK - compressed)
+ 1819731 res/layout/notification_template_part_time.xml (OK - compressed)
+ 1820064 res/layout/remote_godot_fragment_layout.xml (OK - compressed)
+ 1820358 res/layout/snackbar.xml (OK - compressed)
+ 1820948 res/layout/splash_screen_view.xml (OK - compressed)
+ 1821325 res/layout-v21/notification_action.xml (OK - compressed)
+ 1821889 res/layout-v21/notification_action_tombstone.xml (OK - compressed)
+ 1822507 res/layout-v21/notification_template_custom_big.xml (OK - compressed)
+ 1823374 res/layout-v21/notification_template_icon_group.xml (OK - compressed)
+ 1823844 res/mipmap/icon.webp (OK)
+ 1831168 res/mipmap/icon_background.webp (OK)
+ 1831276 res/mipmap/icon_foreground.webp (OK)
+ 1847460 res/mipmap/icon_monochrome.webp (OK)
+ 1848256 res/mipmap-anydpi-v26/icon.xml (OK - compressed)
+ 1848543 res/mipmap-anydpi-v26/themed_icon.xml (OK - compressed)
+ 1848844 res/mipmap-hdpi-v4/icon.webp (OK)
+ 1851728 res/mipmap-hdpi-v4/icon_background.webp (OK)
+ 1851844 res/mipmap-hdpi-v4/icon_foreground.webp (OK)
+ 1858184 res/mipmap-hdpi-v4/icon_monochrome.webp (OK)
+ 1859364 res/mipmap-mdpi-v4/icon.webp (OK)
+ 1861204 res/mipmap-mdpi-v4/icon_background.webp (OK)
+ 1861320 res/mipmap-mdpi-v4/icon_foreground.webp (OK)
+ 1865724 res/mipmap-mdpi-v4/icon_monochrome.webp (OK)
+ 1866520 res/mipmap-xhdpi-v4/icon.webp (OK)
+ 1870436 res/mipmap-xhdpi-v4/icon_background.webp (OK)
+ 1870552 res/mipmap-xhdpi-v4/icon_foreground.webp (OK)
+ 1879276 res/mipmap-xhdpi-v4/icon_monochrome.webp (OK)
+ 1880852 res/mipmap-xxhdpi-v4/icon.webp (OK)
+ 1886836 res/mipmap-xxhdpi-v4/icon_background.webp (OK)
+ 1886960 res/mipmap-xxhdpi-v4/icon_foreground.webp (OK)
+ 1899252 res/mipmap-xxhdpi-v4/icon_monochrome.webp (OK)
+ 1901556 res/mipmap-xxxhdpi-v4/icon.webp (OK)
+ 1908892 res/mipmap-xxxhdpi-v4/icon_background.webp (OK)
+ 1909016 res/mipmap-xxxhdpi-v4/icon_foreground.webp (OK)
+ 1925208 res/mipmap-xxxhdpi-v4/icon_monochrome.webp (OK)
+ 1928294 res/xml/godot_provider_paths.xml (OK - compressed)
+ 1928626 res/xml/splits0.xml (OK - compressed)
+ 1930344 resources.arsc (OK)
+Verification successful
+  PASS base-master.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-master_2.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+    2501 DebugProbesKt.bin (OK - compressed)
+    3356 META-INF/androidx.activity_activity.version (OK)
+    3452 META-INF/androidx.annotation_annotation-experimental.version (OK)
+    3536 META-INF/androidx.arch.core_core-runtime.version (OK - compressed)
+    3668 META-INF/androidx.core_core-ktx.version (OK)
+    3752 META-INF/androidx.core_core-splashscreen.version (OK)
+    3824 META-INF/androidx.core_core.version (OK)
+    3908 META-INF/androidx.customview_customview.version (OK)
+    3996 META-INF/androidx.documentfile_documentfile.version (OK)
+    4076 META-INF/androidx.fragment_fragment.version (OK)
+    4171 META-INF/androidx.lifecycle_lifecycle-livedata-core.version (OK - compressed)
+    4322 META-INF/androidx.lifecycle_lifecycle-livedata.version (OK - compressed)
+    4467 META-INF/androidx.lifecycle_lifecycle-runtime.version (OK - compressed)
+    4624 META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version (OK - compressed)
+    4783 META-INF/androidx.lifecycle_lifecycle-viewmodel.version (OK - compressed)
+    4916 META-INF/androidx.loader_loader.version (OK)
+    5012 META-INF/androidx.profileinstaller_profileinstaller.version (OK)
+    5096 META-INF/androidx.savedstate_savedstate.version (OK)
+    5184 META-INF/androidx.startup_startup-runtime.version (OK)
+    5264 META-INF/androidx.tracing_tracing.version (OK)
+    5368 META-INF/androidx.versionedparcelable_versionedparcelable.version (OK)
+    5452 META-INF/androidx.viewpager_viewpager.version (OK)
+    5545 META-INF/com/android/build/gradle/app-metadata.properties (OK - compressed)
+    5672 META-INF/kotlinx_coroutines_android.version (OK)
+    5748 META-INF/kotlinx_coroutines_core.version (OK)
+    5845 META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler (OK - compressed)
+    5992 META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory (OK - compressed)
+    6112 META-INF/version-control-info.textproto (OK)
+    6228 META-INF/versions/9/OSGI-INF/MANIFEST.MF (OK - compressed)
+    6416 assets/dexopt/baseline.prof (OK)
+    7656 assets/dexopt/baseline.profm (OK)
+    7839 classes.dex (OK - compressed)
+ 1793553 kotlin/annotation/annotation.kotlin_builtins (OK - compressed)
+ 1794152 kotlin/collections/collections.kotlin_builtins (OK - compressed)
+ 1795720 kotlin/concurrent/atomics/atomics.kotlin_builtins (OK - compressed)
+ 1796814 kotlin/coroutines/coroutines.kotlin_builtins (OK - compressed)
+ 1797000 kotlin/internal/internal.kotlin_builtins (OK - compressed)
+ 1797414 kotlin/kotlin.kotlin_builtins (OK - compressed)
+ 1802609 kotlin/ranges/ranges.kotlin_builtins (OK - compressed)
+ 1803933 kotlin/reflect/reflect.kotlin_builtins (OK - compressed)
+ 1805237 kotlin-tooling-metadata.json (OK - compressed)
+ 1805599 res/anim-v21/fragment_fast_out_extra_slow_in.xml (OK - compressed)
+ 1805884 res/animator/fragment_close_enter.xml (OK - compressed)
+ 1806345 res/animator/fragment_close_exit.xml (OK - compressed)
+ 1806806 res/animator/fragment_fade_enter.xml (OK - compressed)
+ 1807136 res/animator/fragment_fade_exit.xml (OK - compressed)
+ 1807467 res/animator/fragment_open_enter.xml (OK - compressed)
+ 1807920 res/animator/fragment_open_exit.xml (OK - compressed)
+ 1808374 res/drawable/icon_background.xml (OK - compressed)
+ 1808618 res/drawable/notification_bg.xml (OK - compressed)
+ 1808936 res/drawable/notification_bg_low.xml (OK - compressed)
+ 1809262 res/drawable/notification_icon_background.xml (OK - compressed)
+ 1809513 res/drawable/notification_tile_bg.xml (OK - compressed)
+ 1809756 res/drawable/splash_branding_image.webp (OK)
+ 1809920 res/drawable/splash_icon.webp (OK)
+ 1817253 res/drawable-v21/notification_action_background.xml (OK - compressed)
+ 1817791 res/drawable-v23/compat_splash_screen.xml (OK - compressed)
+ 1818292 res/drawable-v23/compat_splash_screen_no_icon_background.xml (OK - compressed)
+ 1818744 res/layout/custom_dialog.xml (OK - compressed)
+ 1819114 res/layout/godot_app_layout.xml (OK - compressed)
+ 1819396 res/layout/notification_template_part_chronometer.xml (OK - compressed)
+ 1819731 res/layout/notification_template_part_time.xml (OK - compressed)
+ 1820064 res/layout/remote_godot_fragment_layout.xml (OK - compressed)
+ 1820358 res/layout/snackbar.xml (OK - compressed)
+ 1820948 res/layout/splash_screen_view.xml (OK - compressed)
+ 1821325 res/layout-v21/notification_action.xml (OK - compressed)
+ 1821889 res/layout-v21/notification_action_tombstone.xml (OK - compressed)
+ 1822507 res/layout-v21/notification_template_custom_big.xml (OK - compressed)
+ 1823374 res/layout-v21/notification_template_icon_group.xml (OK - compressed)
+ 1823844 res/mipmap/icon.webp (OK)
+ 1831168 res/mipmap/icon_background.webp (OK)
+ 1831276 res/mipmap/icon_foreground.webp (OK)
+ 1847460 res/mipmap/icon_monochrome.webp (OK)
+ 1848256 res/mipmap-anydpi-v26/icon.xml (OK - compressed)
+ 1848543 res/mipmap-anydpi-v26/themed_icon.xml (OK - compressed)
+ 1848844 res/mipmap-hdpi-v4/icon.webp (OK)
+ 1851728 res/mipmap-hdpi-v4/icon_background.webp (OK)
+ 1851844 res/mipmap-hdpi-v4/icon_foreground.webp (OK)
+ 1858184 res/mipmap-hdpi-v4/icon_monochrome.webp (OK)
+ 1859364 res/mipmap-mdpi-v4/icon.webp (OK)
+ 1861204 res/mipmap-mdpi-v4/icon_background.webp (OK)
+ 1861320 res/mipmap-mdpi-v4/icon_foreground.webp (OK)
+ 1865724 res/mipmap-mdpi-v4/icon_monochrome.webp (OK)
+ 1866520 res/mipmap-xhdpi-v4/icon.webp (OK)
+ 1870436 res/mipmap-xhdpi-v4/icon_background.webp (OK)
+ 1870552 res/mipmap-xhdpi-v4/icon_foreground.webp (OK)
+ 1879276 res/mipmap-xhdpi-v4/icon_monochrome.webp (OK)
+ 1880852 res/mipmap-xxhdpi-v4/icon.webp (OK)
+ 1886836 res/mipmap-xxhdpi-v4/icon_background.webp (OK)
+ 1886960 res/mipmap-xxhdpi-v4/icon_foreground.webp (OK)
+ 1899252 res/mipmap-xxhdpi-v4/icon_monochrome.webp (OK)
+ 1901556 res/mipmap-xxxhdpi-v4/icon.webp (OK)
+ 1908892 res/mipmap-xxxhdpi-v4/icon_background.webp (OK)
+ 1909016 res/mipmap-xxxhdpi-v4/icon_foreground.webp (OK)
+ 1925208 res/mipmap-xxxhdpi-v4/icon_monochrome.webp (OK)
+ 1928294 res/xml/godot_provider_paths.xml (OK - compressed)
+ 1928626 res/xml/splits0.xml (OK - compressed)
+ 1930344 resources.arsc (OK)
+Verification successful
+  PASS base-master_2.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-master_3.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+    2501 DebugProbesKt.bin (OK - compressed)
+    3356 META-INF/androidx.activity_activity.version (OK)
+    3452 META-INF/androidx.annotation_annotation-experimental.version (OK)
+    3536 META-INF/androidx.arch.core_core-runtime.version (OK - compressed)
+    3668 META-INF/androidx.core_core-ktx.version (OK)
+    3752 META-INF/androidx.core_core-splashscreen.version (OK)
+    3824 META-INF/androidx.core_core.version (OK)
+    3908 META-INF/androidx.customview_customview.version (OK)
+    3996 META-INF/androidx.documentfile_documentfile.version (OK)
+    4076 META-INF/androidx.fragment_fragment.version (OK)
+    4171 META-INF/androidx.lifecycle_lifecycle-livedata-core.version (OK - compressed)
+    4322 META-INF/androidx.lifecycle_lifecycle-livedata.version (OK - compressed)
+    4467 META-INF/androidx.lifecycle_lifecycle-runtime.version (OK - compressed)
+    4624 META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version (OK - compressed)
+    4783 META-INF/androidx.lifecycle_lifecycle-viewmodel.version (OK - compressed)
+    4916 META-INF/androidx.loader_loader.version (OK)
+    5012 META-INF/androidx.profileinstaller_profileinstaller.version (OK)
+    5096 META-INF/androidx.savedstate_savedstate.version (OK)
+    5184 META-INF/androidx.startup_startup-runtime.version (OK)
+    5264 META-INF/androidx.tracing_tracing.version (OK)
+    5368 META-INF/androidx.versionedparcelable_versionedparcelable.version (OK)
+    5452 META-INF/androidx.viewpager_viewpager.version (OK)
+    5545 META-INF/com/android/build/gradle/app-metadata.properties (OK - compressed)
+    5672 META-INF/kotlinx_coroutines_android.version (OK)
+    5748 META-INF/kotlinx_coroutines_core.version (OK)
+    5845 META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler (OK - compressed)
+    5992 META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory (OK - compressed)
+    6112 META-INF/version-control-info.textproto (OK)
+    6228 META-INF/versions/9/OSGI-INF/MANIFEST.MF (OK - compressed)
+    6416 assets/dexopt/baseline.prof (OK)
+    7656 assets/dexopt/baseline.profm (OK)
+    7840 classes.dex (OK)
+ 5143958 kotlin/annotation/annotation.kotlin_builtins (OK - compressed)
+ 5144557 kotlin/collections/collections.kotlin_builtins (OK - compressed)
+ 5146125 kotlin/concurrent/atomics/atomics.kotlin_builtins (OK - compressed)
+ 5147219 kotlin/coroutines/coroutines.kotlin_builtins (OK - compressed)
+ 5147405 kotlin/internal/internal.kotlin_builtins (OK - compressed)
+ 5147819 kotlin/kotlin.kotlin_builtins (OK - compressed)
+ 5153014 kotlin/ranges/ranges.kotlin_builtins (OK - compressed)
+ 5154338 kotlin/reflect/reflect.kotlin_builtins (OK - compressed)
+ 5155642 kotlin-tooling-metadata.json (OK - compressed)
+ 5156004 res/anim-v21/fragment_fast_out_extra_slow_in.xml (OK - compressed)
+ 5156289 res/animator/fragment_close_enter.xml (OK - compressed)
+ 5156750 res/animator/fragment_close_exit.xml (OK - compressed)
+ 5157211 res/animator/fragment_fade_enter.xml (OK - compressed)
+ 5157541 res/animator/fragment_fade_exit.xml (OK - compressed)
+ 5157872 res/animator/fragment_open_enter.xml (OK - compressed)
+ 5158325 res/animator/fragment_open_exit.xml (OK - compressed)
+ 5158779 res/drawable/icon_background.xml (OK - compressed)
+ 5159023 res/drawable/notification_bg.xml (OK - compressed)
+ 5159341 res/drawable/notification_bg_low.xml (OK - compressed)
+ 5159667 res/drawable/notification_icon_background.xml (OK - compressed)
+ 5159918 res/drawable/notification_tile_bg.xml (OK - compressed)
+ 5160160 res/drawable/splash_branding_image.webp (OK)
+ 5160324 res/drawable/splash_icon.webp (OK)
+ 5167657 res/drawable-v21/notification_action_background.xml (OK - compressed)
+ 5168195 res/drawable-v23/compat_splash_screen.xml (OK - compressed)
+ 5168696 res/drawable-v23/compat_splash_screen_no_icon_background.xml (OK - compressed)
+ 5169148 res/layout/custom_dialog.xml (OK - compressed)
+ 5169518 res/layout/godot_app_layout.xml (OK - compressed)
+ 5169800 res/layout/notification_template_part_chronometer.xml (OK - compressed)
+ 5170135 res/layout/notification_template_part_time.xml (OK - compressed)
+ 5170468 res/layout/remote_godot_fragment_layout.xml (OK - compressed)
+ 5170762 res/layout/snackbar.xml (OK - compressed)
+ 5171352 res/layout/splash_screen_view.xml (OK - compressed)
+ 5171729 res/layout-v21/notification_action.xml (OK - compressed)
+ 5172293 res/layout-v21/notification_action_tombstone.xml (OK - compressed)
+ 5172911 res/layout-v21/notification_template_custom_big.xml (OK - compressed)
+ 5173778 res/layout-v21/notification_template_icon_group.xml (OK - compressed)
+ 5174248 res/mipmap/icon.webp (OK)
+ 5181572 res/mipmap/icon_background.webp (OK)
+ 5181680 res/mipmap/icon_foreground.webp (OK)
+ 5197864 res/mipmap/icon_monochrome.webp (OK)
+ 5198660 res/mipmap-anydpi-v26/icon.xml (OK - compressed)
+ 5198947 res/mipmap-anydpi-v26/themed_icon.xml (OK - compressed)
+ 5199248 res/mipmap-hdpi-v4/icon.webp (OK)
+ 5202132 res/mipmap-hdpi-v4/icon_background.webp (OK)
+ 5202248 res/mipmap-hdpi-v4/icon_foreground.webp (OK)
+ 5208588 res/mipmap-hdpi-v4/icon_monochrome.webp (OK)
+ 5209768 res/mipmap-mdpi-v4/icon.webp (OK)
+ 5211608 res/mipmap-mdpi-v4/icon_background.webp (OK)
+ 5211724 res/mipmap-mdpi-v4/icon_foreground.webp (OK)
+ 5216128 res/mipmap-mdpi-v4/icon_monochrome.webp (OK)
+ 5216924 res/mipmap-xhdpi-v4/icon.webp (OK)
+ 5220840 res/mipmap-xhdpi-v4/icon_background.webp (OK)
+ 5220956 res/mipmap-xhdpi-v4/icon_foreground.webp (OK)
+ 5229680 res/mipmap-xhdpi-v4/icon_monochrome.webp (OK)
+ 5231256 res/mipmap-xxhdpi-v4/icon.webp (OK)
+ 5237240 res/mipmap-xxhdpi-v4/icon_background.webp (OK)
+ 5237364 res/mipmap-xxhdpi-v4/icon_foreground.webp (OK)
+ 5249656 res/mipmap-xxhdpi-v4/icon_monochrome.webp (OK)
+ 5251960 res/mipmap-xxxhdpi-v4/icon.webp (OK)
+ 5259296 res/mipmap-xxxhdpi-v4/icon_background.webp (OK)
+ 5259420 res/mipmap-xxxhdpi-v4/icon_foreground.webp (OK)
+ 5275612 res/mipmap-xxxhdpi-v4/icon_monochrome.webp (OK)
+ 5278698 res/xml/godot_provider_paths.xml (OK - compressed)
+ 5279030 res/xml/splits0.xml (OK - compressed)
+ 5280748 resources.arsc (OK)
+Verification successful
+  PASS base-master_3.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-mdpi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     500 res/drawable-mdpi-v4/notification_bg_low_normal.9.png (OK)
+     800 res/drawable-mdpi-v4/notification_bg_low_pressed.9.png (OK)
+    1104 res/drawable-mdpi-v4/notification_bg_normal.9.png (OK)
+    1408 res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png (OK)
+    1720 res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png (OK)
+    1864 resources.arsc (OK)
+    3166 META-INF/BNDLTOOL.SF (OK - compressed)
+    3620 META-INF/BNDLTOOL.RSA (OK - compressed)
+    4748 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-mdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-mk.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1536 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2666 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-mk.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ml.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1536 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2666 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ml.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-mn.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1530 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2661 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-mn.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-mr.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1282 META-INF/BNDLTOOL.SF (OK - compressed)
+    1543 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2673 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-mr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ms.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1533 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2662 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ms.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-my.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1282 META-INF/BNDLTOOL.SF (OK - compressed)
+    1546 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2675 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-my.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-nb.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2726 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-nb.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ne.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1278 META-INF/BNDLTOOL.SF (OK - compressed)
+    1541 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2670 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ne.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-nl.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2726 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-nl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-or.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1534 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2664 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-or.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-pa.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1535 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2665 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-pa.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-pl.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2727 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-pl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-pt.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1618 META-INF/BNDLTOOL.SF (OK - compressed)
+    1879 META-INF/BNDLTOOL.RSA (OK - compressed)
+    3009 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-pt.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ro.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1595 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2724 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ro.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ru.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1338 META-INF/BNDLTOOL.SF (OK - compressed)
+    1603 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2733 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ru.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-si.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1531 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2660 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-si.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-sk.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1595 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2725 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-sk.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-sl.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2727 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-sl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-sq.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1532 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2664 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-sq.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-sr.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1474 META-INF/BNDLTOOL.SF (OK - compressed)
+    1737 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2867 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-sr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-sv.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1597 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2728 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-sv.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-sw.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1533 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2662 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-sw.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ta.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1538 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2669 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ta.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-te.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1270 META-INF/BNDLTOOL.SF (OK - compressed)
+    1531 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2662 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-te.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-th.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1597 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2726 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-th.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-tl.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1598 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2727 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-tl.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-tr.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     440 resources.arsc (OK)
+    1334 META-INF/BNDLTOOL.SF (OK - compressed)
+    1596 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2727 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-tr.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-tvdpi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     500 res/drawable-hdpi-v4/notification_bg_low_normal.9.png (OK)
+     796 res/drawable-hdpi-v4/notification_bg_low_pressed.9.png (OK)
+    1100 res/drawable-hdpi-v4/notification_bg_normal.9.png (OK)
+    1400 res/drawable-hdpi-v4/notification_bg_normal_pressed.9.png (OK)
+    1716 res/drawable-hdpi-v4/notify_panel_notification_icon_bg.png (OK)
+    1908 res/drawable-mdpi-v4/notification_bg_low_normal.9.png (OK)
+    2208 res/drawable-mdpi-v4/notification_bg_low_pressed.9.png (OK)
+    2512 res/drawable-mdpi-v4/notification_bg_normal.9.png (OK)
+    2816 res/drawable-mdpi-v4/notification_bg_normal_pressed.9.png (OK)
+    3128 res/drawable-mdpi-v4/notify_panel_notification_icon_bg.png (OK)
+    3272 resources.arsc (OK)
+    5102 META-INF/BNDLTOOL.SF (OK - compressed)
+    5688 META-INF/BNDLTOOL.RSA (OK - compressed)
+    6819 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-tvdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-uk.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1338 META-INF/BNDLTOOL.SF (OK - compressed)
+    1600 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2730 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-uk.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-ur.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1533 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2664 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-ur.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-uz.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1537 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2668 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-uz.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-vi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1338 META-INF/BNDLTOOL.SF (OK - compressed)
+    1599 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2729 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-vi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-xhdpi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     500 res/drawable-xhdpi-v4/notification_bg_low_normal.9.png (OK)
+     808 res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png (OK)
+    1140 res/drawable-xhdpi-v4/notification_bg_normal.9.png (OK)
+    1452 res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png (OK)
+    1788 res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png (OK)
+    1972 resources.arsc (OK)
+    3278 META-INF/BNDLTOOL.SF (OK - compressed)
+    3734 META-INF/BNDLTOOL.RSA (OK - compressed)
+    4865 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-xhdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-xxhdpi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     504 res/drawable-xhdpi-v4/notification_bg_low_normal.9.png (OK)
+     812 res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png (OK)
+    1144 res/drawable-xhdpi-v4/notification_bg_normal.9.png (OK)
+    1456 res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png (OK)
+    1792 res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png (OK)
+    1976 resources.arsc (OK)
+    3282 META-INF/BNDLTOOL.SF (OK - compressed)
+    3737 META-INF/BNDLTOOL.RSA (OK - compressed)
+    4867 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-xxhdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-xxxhdpi.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     504 res/drawable-xhdpi-v4/notification_bg_low_normal.9.png (OK)
+     812 res/drawable-xhdpi-v4/notification_bg_low_pressed.9.png (OK)
+    1144 res/drawable-xhdpi-v4/notification_bg_normal.9.png (OK)
+    1456 res/drawable-xhdpi-v4/notification_bg_normal_pressed.9.png (OK)
+    1792 res/drawable-xhdpi-v4/notify_panel_notification_icon_bg.png (OK)
+    1976 resources.arsc (OK)
+    3282 META-INF/BNDLTOOL.SF (OK - compressed)
+    3738 META-INF/BNDLTOOL.RSA (OK - compressed)
+    4868 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-xxxhdpi.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-zh.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1774 META-INF/BNDLTOOL.SF (OK - compressed)
+    2037 META-INF/BNDLTOOL.RSA (OK - compressed)
+    3167 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-zh.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+Verifying alignment of build/apks-verify/splits/base-zu.apk (4)...
+      49 AndroidManifest.xml (OK - compressed)
+     444 resources.arsc (OK)
+    1274 META-INF/BNDLTOOL.SF (OK - compressed)
+    1536 META-INF/BNDLTOOL.RSA (OK - compressed)
+    2668 META-INF/MANIFEST.MF (OK - compressed)
+Verification successful
+  PASS base-zu.apk (apksigner v2+ OK, zipalign 16 KB OK, ELF p_align OK, signer matches)
+
+AAB OK: ~/Programming_Projects/cozy-explorer-game/build/game-release.aab
+APK set OK: ~/Programming_Projects/cozy-explorer-game/build/game-release.apks (87 APKs verified, log: build/aab-verify.log)
+Signer SHA-256: 516ee029e576f50cf5874ea0a4a55b08c1808a2919955e6cd208ebd2639c252b
+Remember: this artifact's upload to Play Console is M15 owner work, not this script.

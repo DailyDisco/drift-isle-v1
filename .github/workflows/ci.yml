@@ -1,0 +1,33 @@
+# Device-free CI (docs/ROADMAP-1.0.md M4).
+# TRUTH NOTE: this repository has no remote, so this workflow has NEVER RUN. It is the
+# definition of what CI will do the moment a remote exists; until then, ./scripts/ci.sh
+# locally is the real gate. Do not describe this file as "running" anywhere.
+# Security: no ${{ github.event.* }} value is ever interpolated into a run: step, so the
+# classic Actions command-injection class does not apply to this file.
+name: ci
+on:
+  push:
+  pull_request:
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Godot 4.7.2 (headless)
+        run: |
+          set -euo pipefail
+          curl -sSL -o godot.zip https://github.com/godotengine/godot/releases/download/4.7.2-stable/Godot_v4.7.2-stable_linux.x86_64.zip
+          unzip -q godot.zip
+          echo "GODOT_BIN=$PWD/Godot_v4.7.2-stable_linux.x86_64" >>"$GITHUB_ENV"
+      - name: Install ImageMagick (check_frame.sh)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends imagemagick
+      - name: CI (validate + string guard, tool self-tests, save tests, sky frames)
+        run: |
+          chmod +x scripts/*.sh
+          ./scripts/ci.sh
+      - name: Upload CI log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-log
+          path: build/ci.log

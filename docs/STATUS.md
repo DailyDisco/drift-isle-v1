@@ -1,5 +1,31 @@
 # Drift Isle: build status
 
+Updated: 2026-11-26, after M4 (release engineering and CI).
+
+**M4 complete (roadmap 1.0).** The release path is now reproducible and the checks are
+device-free. `scripts/ci.sh` is the one-command gate: validate (content + M2 string guard +
+headless boot), `tools_selftest.py`, the M1 save suite, and `check_frame.sh night/moon/day`
+on the committed frames `docs/tablet-night-after.png` + `docs/tablet-gameplay.png`; it exits
+0 on a clean tree (`ci-clean.log`) and 1 on a deliberately broken script
+(`ci-broken-script.log`, reverted clean). `scripts/build_aab.sh` was replaced: debug-only
+packaging is gone, and it now requires `GODOT_ANDROID_KEYSTORE_RELEASE_PATH/_USER/_PASSWORD`
+(missing -> exit 2 with the owner commands, `no-credentials.txt`), exports with
+`--export-release`, signs the bundle container with the upload key, and verifies:
+`jarsigner` jar-verified, signer SHA-256 == keystore certificate, `bundletool validate`,
+ELF `PT_LOAD p_align` >= 16384 on every native lib (Godot 4.7.2 templates are 16 KB-page
+aligned; libs are deflate-stored inside the AAB per spec), and all 87 APKs generated from
+that exact bundle pass `apksigner verify -v` (v1+v2+v3 true, signer matches),
+`zipalign -c -P 16 -v 4`, and the in-APK ELF check. Proven end to end with a throwaway
+keystore in gitignored `build/` (`throwaway-build-run.log`, `aab-verify.log`,
+`artifact-hashes.txt`; AAB sha256 `b4777801...f1b0`); no password or key ever entered git
+(worktree + tracked scans clean). `scripts/version.sh bump patch|minor|major` updates
+`version/code` + `version/name` and prepends `CHANGELOG.md`; the M4 commit carries the real
+bump (0.2/2 -> 0.2.1/3). `.github/workflows/ci.yml` exists for the day a remote exists and
+says plainly that it has never run; `docs/RELEASE.md` is the owner's sign-and-upload
+checklist (upload itself stays M15 work). No tablet was touched; no remote, account,
+spending or publishing. Full item-by-item proof: `docs/evidence/m4/acceptance.md`.
+`Current milestone` is now M5.
+
 Updated: 2026-11-26, after the M3 device gate (owner-released tablet).
 
 **M3 complete (roadmap 1.0).** Spanish ships: `strings.csv` is `keys,en,es` (525 rows,

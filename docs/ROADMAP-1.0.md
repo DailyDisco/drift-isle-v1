@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M4**.
+Current milestone: **M5**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -462,14 +462,14 @@ device-free, so a broken tree cannot look green.
 
 **Acceptance.**
 
-- [ ] `./scripts/ci.sh` exits 0 on a clean tree and exits nonzero on a deliberately broken
+- [x] `./scripts/ci.sh` exits 0 on a clean tree and exits nonzero on a deliberately broken
       script.
-- [ ] `./scripts/build_aab.sh` with no keystore exits 2 and prints the owner command.
-- [ ] Throwaway key produces a validated AAB with matching certificate and SHA-256; its
+- [x] `./scripts/build_aab.sh` with no keystore exits 2 and prints the owner command.
+- [x] Throwaway key produces a validated AAB with matching certificate and SHA-256; its
       generated APKs pass signature and alignment verification.
-- [ ] `CHANGELOG.md` exists and `version.sh bump` updates code and name.
-- [ ] `docs/RELEASE.md` is complete enough for the owner to sign and upload.
-- [ ] No keystore or password in git.
+- [x] `CHANGELOG.md` exists and `version.sh bump` updates code and name.
+- [x] `docs/RELEASE.md` is complete enough for the owner to sign and upload.
+- [x] No keystore or password in git.
 
 **Paste as `/goal`.**
 

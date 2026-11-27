@@ -10,6 +10,9 @@ assembled procedurally at load from a fixed seed in `game/scenes/world.gd`.
 | What | Command |
 |---|---|
 | Validate content + parse all scripts | `./scripts/validate.sh` |
+| Device-free CI: validate + string guard, tool self-tests, save tests, sky frames | `./scripts/ci.sh` |
+| Version bump + changelog entry (M4) | `NOTE="..." ./scripts/version.sh bump patch\|minor\|major` |
+| Release-signed AAB + full verification (needs keystore env; `docs/RELEASE.md`) | `./scripts/build_aab.sh` |
 | Self-test the frame-budget tools (no tablet needed) | `python3 scripts/tools_selftest.py` |
 | Watch the game's paging while a run is in flight | `DEVICE=TABLET_SERIAL SECONDS=600 scripts/mem_watch.sh out.tsv` |
 | Build debug APK | `./scripts/build_android.sh` |

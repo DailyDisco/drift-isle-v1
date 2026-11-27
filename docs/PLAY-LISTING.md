@@ -81,11 +81,16 @@ The export preset has **no release keystore**: `game/export_presets.cfg` lines 5
 (`keystore/release=""`), and only the local debug keystore exists
 (`~/.android/debug.keystore`). Consequences, and what is deliberately *not* done here:
 
-- An upload-ready AAB cannot be signed, so no artifact exists that Play would accept.
+- A real upload key does not exist, so no artifact in this repo is Play-uploadable.
 - No Play Console account was created and nothing was submitted (also out of scope by instruction).
-- `scripts/build_aab.sh` builds the AAB **debug-signed** to prove the packaging path works, prints
-  where it lands, and refuses to pretend it is upload-ready.
+- `scripts/build_aab.sh` now requires the release keystore through
+  `GODOT_ANDROID_KEYSTORE_RELEASE_PATH/_USER/_PASSWORD`: without them it exits 2 with the owner
+  commands, and with them it produces a release-signed AAB plus full signature, alignment and
+  16 KB verification. The signing path itself was proven end to end with a throwaway keystore
+  (M4; see `docs/evidence/m4/acceptance.md`). It still refuses to pretend an artifact is
+  upload-ready until a real key backs it.
 
-To finish shipping, a human needs to: create and back up a release keystore outside the repo, fill
-in `keystore/release`, `keystore/release_user`, `keystore/release_password` (preferably injected at
-CI time rather than committed), bump `version/code`, then create the Console listing and upload.
+To finish shipping, a human needs to: create and back up a release keystore outside the repo,
+export the three `GODOT_ANDROID_KEYSTORE_RELEASE_*` variables (injected at build time, never
+committed), bump `version/code` with `scripts/version.sh`, then create the Console listing and
+upload. `docs/RELEASE.md` is the step-by-step checklist.

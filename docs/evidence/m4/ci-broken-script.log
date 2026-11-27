@@ -1,0 +1,19 @@
+FAIL validate  (full log: build/ci.log)
+    ---- validate: ./scripts/validate.sh
+    == IMPORT SCRIPT ERRORS ==
+    SCRIPT ERROR: Parse Error: Could not preload resource script "res://scripts/ui_layer.gd".
+              at: GDScript::reload (res://scenes/world.gd:2331)
+    SCRIPT ERROR: Parse Error: Could not resolve script "res://scripts/ui_layer.gd".
+              at: GDScript::reload (res://scenes/world.gd:2331)
+    ERROR: Failed to load script "res://scenes/world.gd" with error "Parse error".
+       at: load (modules/gdscript/gdscript_resource_format.cpp:46)
+PASS selftest
+PASS save-tests
+PASS frame-night
+PASS frame-moon
+PASS frame-day
+  FRAMECHECK night stars=798 moon_area=484619 zenith=0.626062 horizon=0.532106 glow_k=0.85 clip=0.00276691 aur_px=-1 aur_share=-1 OK
+  FRAMECHECK moon stars=798 moon_area=484619 zenith=0.626062 horizon=0.532106 glow_k=0.85 clip=0.00276691 aur_px=-1 aur_share=-1 OK
+  FRAMECHECK day stars=0 sky_high=0.956677 sky_low=0.957569 surface=0.908321 dome_ramp=1.00 surf_over_sky=0.95 clip=0.0836888 horizon_px=92 horizon_pct=5.0 fallback=0 OK
+== CI FAILED (device-free checks; log: build/ci.log)
+CI_BROKEN_EXIT=1
