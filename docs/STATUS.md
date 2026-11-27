@@ -1,5 +1,26 @@
 # Drift Isle: build status
 
+Updated: 2026-11-26, after M5 (touch verification and remaining input gaps).
+
+**M5 complete (roadmap 1.0).** The one touch path polish Phase 3 could not stage is now proven
+twice, with the conversation itself as the verdict. `--twotalk` (the `--feeltest` pattern, staged
+with `--npc 0`) holds the stick on pointer 0 at the scripted `ui_move=0.78` while pointer 1
+taps the live TALK Button: the dialogue opens and a line advances past the 300 ms guard, on
+desktop headless and on the tablet (`TWOTALK done pass=1`), and the same case ships as device
+gate check **[13b]**. Real OS injection closed the Phase-3 gap directly
+(`touch2_p3_run.sh` `talk` target aimed at the engine's own `TALKPOINT`, `--npc 0` staging):
+`NPC open res_maren lines=5` then `2/5`, `3/5`, under a held walk finger
+(`docs/evidence/m5/touch2/`). Regressions held: walk+look `INPUT WORKS` (yaw 4.2383->4.0714),
+second-finger jump `TOUCHLOG tap jump` 3/3. The TALK pill measures **144.9 x 112.5 dp** (new
+`size=` field on `TALKPOINT`); cluster tuning and the gamepad path are byte-identical (no
+shipped input change, so the 15-min perf floor clause is not triggered). Device gate exits 0:
+94 PASS, 0 FAIL, gate stdout archived at `docs/evidence/m5/verify_adhoc-2026-11-26.log`, its
+frames under `docs/evidence/m5/gate-frames/` with the seven tracked `docs/tablet-*.jpg` returned
+to pre-gate bytes. Save invariance held throughout: `save_player.json` md5 `b8383871...` before,
+after, and across all six probe runs; every save rescued md5-verified before any device write.
+The gate is now a 19-label check suite. Full proof: `docs/evidence/m5/acceptance.md`.
+`Current milestone` is now M6.
+
 Updated: 2026-11-26, after M4 (release engineering and CI).
 
 **M4 complete (roadmap 1.0).** The release path is now reproducible and the checks are

@@ -528,7 +528,12 @@ func _process(delta: float) -> void:
 		if _talk_pt_t <= 0.0:
 			_talk_pt_t = 1.0
 			var pt := _screen_pt(talk_btn)
-			print("TALKPOINT %d %d scale=%.3f" % [int(pt.x), int(pt.y), _ui_scale()])
+			var sc := _ui_scale()
+			# size= is in the same panel-px space as the point: the gate divides by the
+			# panel's 2.125 px/dp to prove the 48 dp floor on the one contextual button that
+			# only exists near an NPC (the thumb cluster was measured in the polish hud pass).
+			print("TALKPOINT %d %d scale=%.3f size=%dx%d" % [int(pt.x), int(pt.y), sc,
+				int(talk_btn.size.x * sc), int(talk_btn.size.y * sc)])
 
 	if _hint_timer > 0.0:
 		_hint_timer -= delta
@@ -624,9 +629,21 @@ func _set_joy(p: Vector2) -> void:
 	pad.queue_redraw()
 
 
+func stick_rest() -> Vector2:
+	# The resting joystick's centre in the pad's own canvas space: one definition for the
+	# draw and for the two-pointer probes, so a probe can never chase a moved constant.
+	return Vector2(150.0 if not _right_hand else pad.size.x - 150.0, pad.size.y - 170.0)
+
+
+func stick_rest_ev() -> Vector2:
+	# stick_rest() in the space the game's real touch events arrive in (panel px on the
+	# tablet, base px on desktop) - the same mapping _screen_pt does for every button.
+	return stick_rest() * _ui_scale()
+
+
 func _on_pad_draw() -> void:
 	# The resting joystick belongs on the move side, wherever the player put it.
-	var rest := Vector2(150.0 if not _right_hand else pad.size.x - 150.0, pad.size.y - 170.0)
+	var rest := stick_rest()
 	pad.draw_circle(rest, joy_r, Color(1, 1, 1, 0.13))
 	pad.draw_circle(rest, joy_r, Color(1, 1, 1, 0.30), false, 3.0)
 	pad.draw_circle(rest, 30.0, Color(1, 1, 1, 0.22))

@@ -1010,6 +1010,14 @@ func _ready() -> void:
 		# by walking to someone, and the gate must not depend on pathfinding.
 		_dev_npc = int(ua[ni + 1])
 		_dev_tp = 0.8
+	if ua.has("--twotalk"):
+		# M5: the two-pointer Talk case (roadmap 1.0). Same staging as --npc 0, then two
+		# synthesized fingers drive the SHIPPED routing: stick held on pointer 0, press and
+		# release on pointer 1 over the real TALK Button. See _tt_step for the verdict lines.
+		_dev_npc = 0
+		_dev_tp = 0.8
+		_tt_on = true
+		print("AB twotalk=1 stage=npc0 pointers=0=stick 1=talk verdict=dialogue_state")
 	if ua.has("--lookmoon"):
 		# Aim the real gameplay camera at the moon: the night check needs a device frame
 		# that actually contains it, and on device the only camera is this rig.
@@ -2449,6 +2457,7 @@ func _process(delta: float) -> void:
 	if _stam_pin >= 0.0:
 		player.stamina = _stam_pin
 	_feeltest_step(delta)
+	_tt_step(delta)
 	_vramreport_step(delta)
 	if _dev_hour > 0.0:
 		# Pin, do not just seed. The clock reaches the frame through more than one path, so
@@ -3905,6 +3914,140 @@ func _feeltest_step(delta: float) -> void:
 				player.global_position += Vector3(0.0, 1.3, 0.0)
 				_ft_phase = 4
 				_ft_t = 0.0
+
+
+# ---------------------------------------------------------------- M5: two-pointer Talk
+# The Phase-3 injector proved a jump tap fires under a held walk finger, but it could never
+# stage an NPC in earshot, so the TALK half of that path stayed "same Button class, unmeasured"
+# (POLISH-REPORT row-1 close). --npc closes the staging gap; --twotalk turns it into a
+# deterministic case that runs anywhere: the player is dropped beside resident 0, then two
+# synthesized fingers press the SHIPPED routing - stick DOWN+drag on pointer 0 (walk held),
+# press+release over the live TALK Button on pointer 1, twice. The verdict is the conversation
+# state (opened, then one line advanced past the 300 ms double-arrival guard), never an input
+# event. Headless desktop and the tablet run the same phases; quits on done like every other
+# scripted dev mode.
+var _tt_on := false
+var _tt_phase := 0
+var _tt_t := 0.0
+var _tt_walk := 0.0
+var _tt_lines := 0
+var _tt_press := Vector2.ZERO
+var _tt_rest := Vector2.ZERO
+
+
+func _tt_touch(idx: int, pos: Vector2, down: bool) -> void:
+	var e := InputEventScreenTouch.new()
+	e.index = idx
+	e.position = pos
+	e.pressed = down
+	Input.parse_input_event(e)
+
+
+func _tt_drag(idx: int, pos: Vector2, from: Vector2) -> void:
+	var e := InputEventScreenDrag.new()
+	e.index = idx
+	e.position = pos
+	e.relative = pos - from
+	Input.parse_input_event(e)
+
+
+func _tt_fail(why: String) -> void:
+	print("TWOTALK done pass=0 fail=%s phase=%d walk=%.2f target=%s" % [
+		why, _tt_phase, _tt_walk, "none" if talk_res == null else String(talk_res.res.id)])
+	_tt_on = false
+	get_tree().quit()
+
+
+func _tt_step(delta: float) -> void:
+	if not _tt_on:
+		return
+	_tt_t += delta
+	match _tt_phase:
+		0:
+			# Stage first: --npc drops the player beside resident 0, and the Button only
+			# exists once it is in earshot. 10 s of grace covers a slow tablet boot.
+			if ui != null and ui.talk_btn != null and ui.talk_btn.visible and talk_res != null:
+				_tt_press = ui._screen_pt(ui.talk_btn)   # the space real touches arrive in
+				_tt_rest = ui.stick_rest_ev()
+				print("TWOTALK geom rest=%d,%d press=%d,%d scale=%.3f joy_r=%.0f" % [
+					int(_tt_rest.x), int(_tt_rest.y), int(_tt_press.x), int(_tt_press.y),
+					ui._ui_scale(), ui.joy_r])
+				_tt_phase = 1
+				_tt_t = 0.0
+			elif _tt_t > 10.0:
+				_tt_fail("never_in_earshot")
+		1:
+			if _tt_t > 0.1:
+				_tt_touch(0, _tt_rest, true)
+				_tt_phase = 2
+				_tt_t = 0.0
+		2:
+			if _tt_t > 0.05:
+				# Push the stick to the injector's scripted walk: ui_move 0.78, rescaled to
+				# exactly the 0.75 run threshold, so the held finger walks and never runs.
+				# joy_r is authored px; parse_input_event positions are window px, so the
+				# offset joins the rest point in the SAME space the events travel in
+				# (measured: Controls receive ev.position / _ui_scale, headless and tablet).
+				var p: Vector2 = _tt_rest + Vector2(0.78 * ui.joy_r, 0.0) * ui._ui_scale()
+				_tt_drag(0, p, _tt_rest)
+				_tt_rest = p
+				_tt_phase = 3
+				_tt_t = 0.0
+		3:
+			# "Stick held" only counts if the game is actually walking on it.
+			_tt_walk = player.ui_move.length()
+			if _tt_walk > 0.5:
+				_tt_phase = 4
+				_tt_t = 0.0
+			elif _tt_t > 1.0:
+				_tt_fail("stick_never_walked")
+		4:
+			# One short step of the scripted walk: the finger-B target was captured standing
+			# still, and a strafe of ~0.3 s keeps the resident well inside the 4.2 m earshot.
+			if _tt_t > 0.15:
+				_tt_touch(1, _tt_press, true)
+				_tt_phase = 5
+				_tt_t = 0.0
+		5:
+			# Two frames of held press, then release inside the Button - what a thumb does.
+			_tt_touch(1, _tt_press, false)
+			_tt_phase = 6
+			_tt_t = 0.0
+		6:
+			if ui.dialogue_open():
+				print("TWOTALK open=1 target=%s walk=%.2f" % [
+					String(talk_res.res.id), _tt_walk])
+				_tt_lines = talk_lines.size()
+				_tt_phase = 7
+				_tt_t = 0.0
+			elif _tt_t > 1.0:
+				_tt_fail("press1_no_dialogue")
+		7:
+			# Past the 300 ms double-arrival guard, tap again: the verdict is a conversation
+			# that advances, not a panel that opened and froze.
+			if _tt_t > 0.5:
+				_tt_touch(1, _tt_press, true)
+				_tt_phase = 8
+				_tt_t = 0.0
+		8:
+			_tt_touch(1, _tt_press, false)
+			_tt_phase = 9
+			_tt_t = 0.0
+		9:
+			if _tt_t > 0.3:
+				var adv := 1 if talk_line == 1 else 0
+				print("TWOTALK advance=%d line=%d/%d" % [adv, talk_line + 1, _tt_lines])
+				_tt_touch(0, _tt_rest, false)  # release the walk last: the stick held throughout
+				if adv == 1:
+					print("TWOTALK done pass=1 pointers=2 walk=%.2f lines=%d (stick on 0, TALK taps on 1)" % [
+						_tt_walk, _tt_lines])
+					_tt_on = false
+					get_tree().quit()
+				else:
+					_tt_fail("press2_no_advance")
+		_:
+			if _tt_t > 5.0:
+				_tt_fail("stalled")
 
 
 # ---------------------------------------------------------------- phase 3 row 3: gamepad

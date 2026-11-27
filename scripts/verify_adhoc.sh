@@ -270,6 +270,24 @@ devargs ""
 adb -s "$S" logcat -d -s godot:V > "$L.11" 2>/dev/null
 grep -q "WORLD READY .*met=$NPCN" "$L.11" && note "PASS residents survive a relaunch (save has met=$NPCN)" || { note "FAIL met count not restored ($(grep -o 'WORLD READY [a-z=0-9 /]*' "$L.11" | tail -1))"; fail=1; }
 
+echo "[13b] two-pointer Talk (M5): the walk stick held on pointer 0 while TALK is tapped on pointer 1"
+# The gap the Phase-3 injector could not close (POLISH-REPORT row-1 close): TALK only exists
+# near a resident, and the injector could not stage one. --twotalk does, on the shipped
+# routing, and its verdict is the conversation itself: opened, then a line advanced.
+devargs "--twotalk --fresh --lane twtt --hour 12.0 --touchlog"
+adb -s "$S" logcat -d -s godot:V > "$L.11b" 2>/dev/null
+grep -q "AB twotalk=1" "$L.11b" && note "PASS two-pointer mode armed" || { note "FAIL two-pointer mode not armed"; fail=1; }
+TTW=$(grep -o "TOUCHLOG walk ui_move=[0-9.]*" "$L.11b" | tail -1 | cut -d= -f2)
+[ -n "$TTW" ] && note "PASS the stick pointer walked on its own finger (ui_move=$TTW)" || { note "FAIL stick pointer never walked"; fail=1; }
+grep -q "TWOTALK open=1" "$L.11b" && note "PASS second finger opened a conversation under the held stick ($(grep -o 'TWOTALK open=1 target=[a-z_]*' "$L.11b" | tail -1))" || { note "FAIL second-finger tap never opened a conversation"; fail=1; }
+grep -q "TWOTALK advance=1" "$L.11b" && note "PASS the conversation advanced on a second tap past the 300 ms guard ($(grep -o 'TWOTALK advance=1 line=[0-9]*/[0-9]*' "$L.11b" | tail -1))" || { note "FAIL conversation did not advance"; fail=1; }
+grep -q "TWOTALK done pass=1" "$L.11b" && note "PASS two-pointer Talk verdict line present" || { note "FAIL two-pointer Talk: $(grep -o 'TWOTALK done.*' "$L.11b" | tail -1 || echo no-verdict-line)"; fail=1; }
+# 48 dp floor on the one contextual button (the thumb cluster was measured in the polish hud
+# pass; panel is 340 dpi, 2.125 px/dp, so the floor is 102 panel px on both axes).
+TPS=$(grep -o "TALKPOINT [0-9]* [0-9]* scale=[0-9.]* size=[0-9]*x[0-9]*" "$L.11b" | tail -1)
+TW=$(echo "$TPS" | grep -o 'size=[0-9]*' | cut -d= -f2); TH=$(echo "$TPS" | grep -oE 'x[0-9]+$' | tr -d x)
+[ "${TW:-0}" -ge 102 ] && [ "${TH:-0}" -ge 102 ] && note "PASS TALK pill clears 48 dp (${TW}x${TH} px = $(awk -v w="${TW:-0}" -v h="${TH:-0}" 'BEGIN{printf "%.1f x %.1f dp", w/2.125, h/2.125}'))" || { note "FAIL TALK pill under 48 dp (${TW:-none}x${TH:-?} px)"; fail=1; }
+
 echo "[14] settings: text, joystick size and handedness, reduced motion, 30 fps; and they persist"
 wake
 devargs "--hour 12.0"

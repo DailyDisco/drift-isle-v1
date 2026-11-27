@@ -77,7 +77,7 @@ const STRUCTURAL_PREFIX := [
 	"TALK press", "TOUCHLOG ", "PADTEST ", "DEMO", "SHOT", "VRAM ", "MM ", "TREES ",
 	"MOOR ", "LAKE ", "PEAK ", "HOLLOW ", "CLOCK ", "STARS ", "MARK ", "AIM ", "FACE ",
 	"DEVAT ", "DEVDEEP ", "DEVFOUND ", "DEBUG ", "SURVEY ", "SCALING ", "TERRAIN ",
-	"NPCS ", "STORIES ", "KEEPSAKE ", "ENDING ", "AURORA ", "FEELTEST ", "FT ",
+	"NPCS ", "STORIES ", "KEEPSAKE ", "ENDING ", "AURORA ", "FEELTEST ", "FT ", "TWOTALK ",
 	"ATPOS ", "MOTION ", "SPOT ", "PROMPT ", "JOURNAL ", "VIGNETTE ", "ABILITIES ",
 	"GLOW ", "FOUND ", "HARBOURLAMP ", "DEVARGS ", "VIEWPORT ", " | ",
 	"found_discovery:", "night_and_at:", "ability:", "found_count_in_region:",

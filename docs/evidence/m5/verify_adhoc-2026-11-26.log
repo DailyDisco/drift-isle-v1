@@ -1,0 +1,129 @@
+  save rescue: save.json     4015 bytes -> build/save-vault/pre-gate-save.json (md5 5febc100f7c06e16db69b2b8045379ec)
+  save rescue: save_m0base.json     5626 bytes -> build/save-vault/pre-gate-save_m0base.json (md5 fbad447eff770b1f20da86d4ca2a54ee)
+  save rescue: save_m3es1.json     2647 bytes -> build/save-vault/pre-gate-save_m3es1.json (md5 afd5e7d63f53dfa7ef2375f58ea8882f)
+  save rescue: save_m3es1.json.bak     2647 bytes -> build/save-vault/pre-gate-save_m3es1.json.bak (md5 df9cf09f5facbc0b72c34744c8cdc254)
+  save rescue: save_player.json     6025 bytes -> build/save-vault/pre-gate-save_player.json (md5 b8383871084d9ac97aeb4b9b58fab26f)
+  save rescue: save_player.json.bak     6025 bytes -> build/save-vault/pre-gate-save_player.json.bak (md5 b8383871084d9ac97aeb4b9b58fab26f)
+[1] content + script parse validation
+  PASS validate.sh
+[2] traversal: climb a cliff, then glide (desktop demo)
+  PASS climb gained 14.1 m (DEMO climb y0=10.2 y1=24.3)
+  PASS glide fall rate 2.40 m/s (free fall would be ~45)
+  PASS demo completed
+[3] clean APK build
+  PASS build  80M
+  PASS Android Auto Backup enabled in the built manifest
+[4] 16 KB page alignment
+  PASS zipalign -P 16
+[5] install + cold launch + perf
+  PASS install (user 0)
+  PASS world assembled
+  PASS mobile 3D scaling active
+  PASS fps=60
+[6] touch joystick moves the player
+  PASS moved 104,2,88 -> 93,2,106
+[7] stamina drains while running and refills at rest
+  PASS stamina drained to 75 while running, recovered to 100
+[8] discovery counter advances
+  PASS found=1
+[9] save survives force-stop (position + discovery)
+  11-26 21:30:18.383 21793 21836 I godot   : WORLD READY found=1 total=125 met=0 loaded=true hour=8.33 player=(94.29282, 2.395235, 103.1012)
+  PASS save restored
+[10] frame capture on device
+  PASS screenshot 1470740B
+[11] night sky on device: pinned clock, 100+ stars, moon in a cleared lane
+  PASS dev args reached the debug build
+  PASS translation catalog packaged on device (I18N en rows=525)
+  PASS clock pinned on device (CLOCK pinned hour=24.00)
+  PASS stars in view 584 of 2200 (engine count)
+  FRAMECHECK night stars=521 moon_area=725331 zenith=0.568558 horizon=0.501868 glow_k=0.88 clip=0.00296298 aur_px=-1 aur_share=-1 OK (night ramp + star blobs)
+  FRAMECHECK moon stars=521 moon_area=725331 zenith=0.568558 horizon=0.501868 glow_k=0.88 clip=0.00296298 aur_px=-1 aur_share=-1 OK (moon blob)
+[12] daytime no-regression: no star leakage, sky still brightens to the horizon
+  PASS day fps=60 with the new sky
+  FRAMECHECK day stars=2 sky_high=0.92101 sky_low=0.93319 surface=0.945264 dome_ramp=1.01 surf_over_sky=1.01 clip=0.0271576 horizon_px=674 horizon_pct=36.7 fallback=0 OK (ramp + stars off)
+  PASS tablet panel is live (a drag moved the frame)
+[13] harbor residents: talk by touch, lines advance, journal lists them, save keeps them
+  PASS residents placed (NPCS built=10)
+  PASS resident detected in earshot (NPC near res_maren dist=2.4)
+  PASS talk point inside the panel (1668,1200 of 2944 x 1840)
+  PASS tap opened a conversation
+  PASS dialogue panel drew over the world (900684 px changed)
+  PASS the conversation finished and met the resident (NPC met res_maren total=1/10)
+  PASS journal button reported by the engine at 1913,1522
+  PASS journal lists the resident you met (JOURNAL residents listed=10 met=1)
+  PASS all 10 residents have working dialogue (10 distinct conversations)
+  PASS met count reached 10 of 10
+  PASS journal shows 10 of 10 met
+  PASS journal panel is on screen with the resident list (474231 px differ)
+  PASS residents survive a relaunch (save has met=10)
+[13b] two-pointer Talk (M5): the walk stick held on pointer 0 while TALK is tapped on pointer 1
+  PASS two-pointer mode armed
+  PASS the stick pointer walked on its own finger (ui_move=0.78)
+  PASS second finger opened a conversation under the held stick (TWOTALK open=1 target=res_maren)
+  PASS the conversation advanced on a second tap past the 300 ms guard (TWOTALK advance=1 line=2/5)
+  PASS two-pointer Talk verdict line present
+  PASS TALK pill clears 48 dp (308x239 px = 144.9 x 112.5 dp)
+[14] settings: text, joystick size and handedness, reduced motion, 30 fps; and they persist
+  PASS settings read at boot (11-26 21:33:52.225 23539 23600 I godot   : SETTINGS loaded text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system)
+  PASS SETTINGS button reported at 2474,1522
+  PASS settings panel is on screen (1262940 px differ, 16 row buttons reported)
+  PASS tap applied set text
+  PASS tap applied set joy
+  PASS tap applied set right_hand
+  PASS tap applied set reduced_motion
+  PASS tap applied set fps30
+  PASS 30 fps mode engaged (11-26 21:34:19.838 23539 23600 I godot   : SETTINGS set fps30 text=1.18 joy=1.20 right_hand=true motion=true fps=30 language=system)
+  PASS the chosen row visibly changed state (384302 px differ)
+  PASS settings panel closed by touch
+  PASS right-thumb mode moves the player from the right side (pos=110,2,93 -> pos=108,1,110)
+  PASS left half no longer moves the player (pos=108,1,110 -> pos=108,1,110)
+  PASS all five settings persist across relaunch (11-26 21:34:45.835 23888 23972 I godot   : SETTINGS loaded text=1.18 joy=1.20 right_hand=true motion=true fps=30 language=system)
+  PASS settings reset to defaults (11-26 21:35:10.027 24128 24196 I godot   : SETTINGS reset text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system)
+[15] second region: Greydown Moor is walkable, discoverable, journaled and mapped
+  PASS all five regions carry their content (11-26 21:35:30.156 24345 24416 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30)
+  PASS the moor's landmarks are in the scene (11-26 21:35:30.005 24345 24416 I godot   : MOOR landmarks=7 heather=281 tufts)
+  PASS the game knows the player is standing on the moor (11-26 21:35:34.051 24345 24416 I godot   : REGION here=moor name=Greydown Moor found=0/22)
+  PASS the moor had nothing recorded before this walk (11-26 21:35:34.051 24345 24416 I godot   : REGION here=moor name=Greydown Moor found=0/22)
+  PASS a moor discovery actually landed (3 -> 4 found)
+  PASS the moor looks like somewhere else (2307200 px differ from the harbour at the same hour)
+  PASS the Field Journal lists the moor and its progress (11-26 21:35:54.992 24345 24416 I godot   : JOURNAL regions isle=3/21 moor=1/22 hollow=0/23 lake=0/29 peak=0/30 rows=125)
+  PASS the atlas names the region you are in and how much you know (11-26 21:36:05.966 24581 24655 I godot   : ATLAS footer="Greydown Moor  -  1 of 22 found.  Heather upland behind a single pass. Colder, quieter, older.")
+  PASS the moor footer carries the moor's own description
+[16] third region: Wren Hollow is walkable, discoverable, journaled and mapped
+  PASS all five regions carry their content (11-26 21:36:49.008 25089 25155 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30)
+  PASS the hollow's landmarks are in the scene (11-26 21:36:48.944 25089 25155 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns)
+  PASS the game knows the player is standing in the hollow (11-26 21:36:52.870 25089 25155 I godot   : REGION here=hollow name=Wren Hollow found=0/23)
+  PASS the hollow had nothing recorded before this walk (11-26 21:36:52.870 25089 25155 I godot   : REGION here=hollow name=Wren Hollow found=0/23)
+  PASS a hollow discovery actually landed (4 -> 7 found)
+  PASS the hollow looks like somewhere else (3832720 px differ from tab_set_base.png)
+  PASS the hollow looks like somewhere else (3381360 px differ from tab_moor.png)
+  PASS the Field Journal lists the hollow and its progress (11-26 21:37:36.028 25306 25370 I godot   : JOURNAL regions isle=3/21 moor=1/22 hollow=3/23 lake=0/29 peak=0/30 rows=125)
+  PASS the atlas names the hollow you are standing in (11-26 21:37:47.918 25626 25708 I godot   : ATLAS footer="Wren Hollow  -  3 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains.")
+  PASS the hollow footer carries the hollow's own description
+[17] no script errors anywhere in the captured device logs
+  PASS device logs are free of script errors
+[18] save recovery: a truncated lane self-heals from its .bak and real progress returns
+  PASS the recovery run left real progress on disk (found=1 at 95.0,-88.0)
+  live lane truncated to 40 bytes; .bak holds the full save
+  PASS truncated save logged its recovery
+  PASS restored progress matches the saved file's own count (11-26 21:39:03.393 26273 26331 I godot   : WORLD READY found=1 total=125 met=0 loaded=true hour=12.00 player=(95.0, 7.289268, -88.0))
+  PASS restored position is where the save left it (95.0,-88.0 within 2.5 m of 95.0,-88.0)
+  PASS live file rewritten from backup byte-for-byte (md5 8a68acce...)
+  PASS recovery ran without script errors
+  dev_args cleared; app left installed and pinned to normal time
+  PASS save.json restored to the profile (md5 matches build/save-vault/pre-gate-save.json)
+  PASS save_m0base.json restored to the profile (md5 matches build/save-vault/pre-gate-save_m0base.json)
+  PASS save_m3es1.json restored to the profile (md5 matches build/save-vault/pre-gate-save_m3es1.json)
+  PASS save_m3es1.json.bak restored to the profile (md5 matches build/save-vault/pre-gate-save_m3es1.json.bak)
+  PASS save_player.json restored to the profile (md5 matches build/save-vault/pre-gate-save_player.json)
+  PASS save_player.json.bak restored to the profile (md5 matches build/save-vault/pre-gate-save_player.json.bak)
+  removed test-created save_twtt.json from the profile (was absent before the run)
+  PASS save.json still intact 25 s after the restore (md5 5febc100...)
+  PASS save_m0base.json still intact 25 s after the restore (md5 fbad447e...)
+  PASS save_m3es1.json still intact 25 s after the restore (md5 afd5e7d6...)
+  PASS save_m3es1.json.bak still intact 25 s after the restore (md5 df9cf09f...)
+  PASS save_player.json still intact 25 s after the restore (md5 b8383871...)
+  PASS save_player.json.bak still intact 25 s after the restore (md5 b8383871...)
+
+AD-HOC VERIFICATION PASSED
+GATE EXIT=0

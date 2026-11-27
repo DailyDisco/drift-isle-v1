@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M5**.
+Current milestone: **M6**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -13,7 +13,7 @@ the same commit as the milestone. That line is the handoff; do not keep state an
 
 Drift Isle is already a working cozy exploration game: five regions, 125 hand-written
 discoverables, 10 residents (five of them on the harbour), four traversal abilities, a day
-cycle, a fog-of-war atlas, a versioned save, and a 17-check device gate (last recorded 73 PASS). The gap
+cycle, a fog-of-war atlas, a versioned save, and a 19-check device gate (last recorded 94 PASS). The gap
 to a professional release is no longer "more island". It is:
 
 - **Ship engineering**: no release keystore, no CI, no save recovery, and no game-code tests
@@ -77,7 +77,7 @@ file path behind it.
 | First five minutes | Empty-lane `WORLD READY` 7,702 ms; later harbour probe met Maren, full funnel unmeasured | First frame under 3 s, `WORLD READY` under 10 s, first find under 60 s, first resident under 3 min, first daily ritual under 5 min | M13 |
 | Frame contract | Polish close-out: 59 median fps, 27.0-36.3% under 55, 139k-163k median prims, 199.3 MB max VRAM | Median >= 58, median prims <= 230k, VRAM < 250 MB, sustained in a 30-minute soak; low-fps stats report-only | M14 |
 | Save integrity | Versioned JSON, autosave 0.5 s / 4 s, type-checked; direct write, no backup, no migration table, no tests | Power loss costs at most the autosave window; a truncated or corrupt file self-heals from backup; schema migrations tested; Android Auto Backup on | M1 |
-| Input parity | Touch, keyboard and injected gamepad paths shipped; direct two-finger Talk and physical Bluetooth walkthrough unverified | Touch, gamepad and keyboard reach every relevant action and menu; stick held plus second-finger Talk works | M5, M6, M7 |
+| Input parity | Touch, keyboard and injected gamepad paths shipped; direct two-finger Talk proven on desktop and tablet (M5, gate check [13b]); physical Bluetooth walkthrough unverified | Touch, gamepad and keyboard reach every relevant action and menu; stick held plus second-finger Talk works | M5, M6, M7 |
 | Readability | Five settings, parchment journal and atlas, no title/pause/credits or localization | Title, pause and credits; contrast >= 4.5:1 day and night; three aspect ratios; every string keyed; EN and ES proven on device unless D3 drops ES | M2, M3, M7, M8 |
 | Slice of life | 125 finds, 10 residents (5 on the harbour, none on the moor or hollow) with multi-step stories but no schedules and no daily loop | 14 residents across five regions, 5 daily rituals with a shared grammar, dialogue that changes by day and quest step | M11, M12 |
 | Craft floor | Layered canopy and comparison board shipped; character, props and audio still need finishing | Layered trees, beveled rocks, a readable character with 7 poses, 5 audio buses, music, footsteps, volume settings | M9, M10 |
