@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M8**.
+Current milestone: **M9**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -907,9 +907,12 @@ stop when: two failed corrections, tablet unavailable, or turn 20.
 
 ## M14: Performance, thermal, and the shipping frame contract
 
-**Why.** Close-out met the three hard gates. Low-fps samples occur frequently in
-shore-facing views, but their cause is not established. Measure sustained performance
-and investigate against repeatable evidence.
+**Why.** M8 measured two 15-minute sessions on the same route and missed the fps median gate
+both times (55 and 53 against `>= 58`, M0 was 60) while primitives and VRAM passed. The dip
+concentrates in water (91-94% of in-water samples under 55, against 54% at M0) and while
+stationary, with the water path byte-identical to M0, so the cause is not established and was
+carried here by the owner rather than fixed inside M8 (`docs/evidence/m8/acceptance.md`).
+Measure sustained performance and investigate against repeatable evidence.
 
 **Work.**
 

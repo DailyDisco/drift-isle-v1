@@ -62,8 +62,8 @@ The miss is not this milestone's code: the water path is byte-identical to M0 (n
 line changed in `git log 9206fe3..HEAD` or in this worktree), and draws and primitives are unchanged in
 order. The dip concentrates in water (91-94% of in-water samples under 55 vs 54% at M0) and while stationary
 (72-73% vs 46%), which is the open water-cost question the 2026-11-25 amendment already records as "neither
-proven nor excluded". Owner decision pending on whether M8 advances with this item open against M14
-(performance, thermal, shipping frame contract) or holds here.
+proven nor excluded". Owner decision 2026-11-27: M8 advances with this item open, carried into M14 and
+recorded in that milestone's Why; the floor is not waived for 1.0.
 
 ## Limitations recorded
 

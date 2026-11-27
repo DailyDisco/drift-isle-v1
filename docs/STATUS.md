@@ -1,6 +1,25 @@
 # Drift Isle: build status
 
-Updated: 2026-11-27, after M7 (UI shell: title, pause, credits, haptics).
+Updated: 2026-11-27, after M8 (accessibility, layout, contrast; perf item carried into M14).
+
+**M8 complete (roadmap 1.0), one item carried.** The device gate found the settings sheet
+could not be scrolled by finger at all: a `ScrollContainer` does not drag-scroll on touch, so
+the drag fell through to the view rig and the seven clipped rows (camera speed down to map
+marks) were unreachable on the tablet. A second defect hid the first: a caret keep-in-view
+loop re-scrolled the sheet to the top every frame. `ui_layer.gd` now scrolls the sheet from
+`_input` and consumes the drag, the caret correction runs only when the caret changed rows,
+and only rows a finger can reach report tap positions (`_spot_hittable`), so a gate tap can no
+longer land on CLOSE. Gate: **134 PASS / 0 FAIL**, including `SPOTB` re-reporting 89 row
+positions and all five clipped rows applying by touch and persisting. HUD holds **0.0 MB** of
+video memory (panels 0.8 MB, total 219.9 MB), contrast is **4.787:1** at its lowest panel
+sample and **6.354:1** at its lowest HUD sample, and the three-aspect device set (2944x1840,
+1280x720, 2400x1080, `wm size` restored after each) is clean on all six frames. `vramreport_run.sh`
+had been returning nothing since M7 because it still booted to the title screen; it now passes
+`--skip-title`. The perf floor **missed twice** (median 55 then 53 against `>= 58`, M0 was 60)
+with draws and primitives unchanged and the water path byte-identical to M0; dips are 91-94%
+in water against 54% at M0. The owner advanced M8 with that item open, and it is now carried in
+`docs/ROADMAP-1.0.md` M14. Evidence: `docs/evidence/m8/`.
+
 
 **M7 complete (roadmap 1.0).** The game boots into a title shell and pauses like
 a product. `game/scenes/title.gd` (+ `title.tscn`, `project.godot` boot change)
