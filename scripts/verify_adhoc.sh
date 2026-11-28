@@ -830,5 +830,14 @@ done < build/save-vault/pre-gate-index.txt
 # A game instance that woke during the 25 s could also have rotated a fresh .bak or left a
 # .tmp behind the first sweep; sweep again so the profile ends exactly as it started.
 sweep_litter
+# The [20]-onward legs write dev_args again after the [18] clear, and the file outlives the script:
+# left behind, the owner's next launch boots the swept test lane and their real save looks gone.
+adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1 </dev/null
+adb -s "$S" shell "run-as $PKG rm -f files/dev_args.txt" >/dev/null 2>&1 </dev/null
+if adb -s "$S" shell "run-as $PKG ls files/dev_args.txt" >/dev/null 2>&1 </dev/null; then
+	note "WARN dev_args.txt survived the final clear; the next normal launch will use test flags"
+else
+	note "dev_args cleared at gate end; the next normal launch is the player's own game"
+fi
 
 echo; [ $fail -eq 0 ] && echo "AD-HOC VERIFICATION PASSED" || echo "AD-HOC VERIFICATION FAILED"; exit $fail
