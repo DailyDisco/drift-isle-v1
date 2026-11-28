@@ -129,6 +129,14 @@ var settings := {
 	"run_mode": "hold",      # M8: "hold" (shipped edge/threshold run) or "toggle" (one press latches)
 	"captions": false,       # M8: captions for the meaningful sound cues (chime, ambience)
 	"markers": "classic",    # M8: atlas landmark marks stay colour-only ("classic") or gain shapes
+	# M9: one persisted level per audio bus plus a master mute, additive like the rest.
+	# 1.0 is unity gain; the settings panel offers 0 / .25 / .5 / .75 / 1 in whole percents.
+	"vol_master": 1.0,
+	"vol_music": 1.0,
+	"vol_amb": 1.0,
+	"vol_sfx": 1.0,
+	"vol_ui": 1.0,
+	"muted": false,          # silences the Master bus without touching the pause mute
 }
 # Progression that is neither a discovery nor a setting: which traversal gear is carried,
 # how far each resident's story has got, and world flags (the summit ending being the important
@@ -178,6 +186,13 @@ func set_setting(key: String, value) -> void:
 		return
 	settings[key] = value
 	apply_engine_settings()
+	# M9: the six audio keys ARE bus levels; the director reads the whole dictionary, so
+	# one call per change. Dynamic reference like the EventBus one below: this file must
+	# compile outside autoload scope (the M1 save-test harness loads it standalone).
+	if key.begins_with("vol_") or key == "muted":
+		var ad := get_node_or_null("/root/AudioDir")
+		if ad != null:
+			ad.apply_mix("setting:" + key)
 	if key == "language":
 		# The visible UI repaints itself on this signal (M3, work item 2); the locale
 		# itself was switched inside apply_engine_settings -> Strings.apply_language.
@@ -194,7 +209,9 @@ func reset_settings() -> void:
 	settings = {"text": 1.0, "joy": 1.0, "right_hand": false,
 		"reduced_motion": false, "fps30": false, "language": "system",
 		"cam_sens": 1.0, "invert_y": false, "haptics": true,
-		"run_mode": "hold", "captions": false, "markers": "classic"}
+		"run_mode": "hold", "captions": false, "markers": "classic",
+		"vol_master": 1.0, "vol_music": 1.0, "vol_amb": 1.0, "vol_sfx": 1.0,
+		"vol_ui": 1.0, "muted": false}
 	apply_engine_settings()
 	var eb := get_node_or_null("/root/EventBus")
 	if eb != null:

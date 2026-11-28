@@ -14,6 +14,7 @@ run/max_fps=60
 EventBus="*res://scripts/event_bus.gd"
 SaveService="*res://scripts/save_service.gd"
 Strings="*res://scripts/strings.gd"
+AudioDir="*res://scripts/audio_dir.gd"
 
 [internationalization]
 
