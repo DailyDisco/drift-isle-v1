@@ -27,7 +27,7 @@ run_shot() {
 	# Purge the app_userdata shot here too: the run_desktop.sh at the BASELINE commit did
 	# not, so a failed baseline run would silently re-ship the previous frame.
 	rm -f "$HOME/Library/Application Support/Godot/app_userdata/Drift Isle/shot.png"
-	SNAPSHOT=1 WAIT=20 DRIFT_SAVE=boardlane EXTRA="--shot --shotdelay 10 $extra" \
+	SNAPSHOT=1 WAIT=26 DRIFT_SAVE=boardlane EXTRA="--skip-title --shot --shotdelay 10 $extra" \
 		./scripts/run_desktop.sh > "build/board_$name.log" 2>&1
 	if grep -q "SHOT=build/shot.png" "build/board_$name.log"; then
 		cp build/shot.png "$DEST/$name.$SIDE.png"
