@@ -146,6 +146,11 @@ var settings := {
 var abil := {}                  # gloves, cloak, snorkel, lantern -> true
 var quest := {}                 # "res_pell/fish_for_the_pot" -> true
 var flags := {}                 # "ending_seen" -> true
+# M11 daily rituals (docs/SLICE-OF-LIFE.md): id -> {"last_day": int, "count": int}.
+# Additive under schema 1: an older build ignores the key and drops it on its next write,
+# exactly like every other unknown key. Availability is never stored; it is derived by
+# comparing last_day with the saved clock day, so reloading cannot repeat today's ritual.
+var rituals := {}
 var game = null                 # the world scene registers itself
 var _dirty := false
 var _t := 0.0
@@ -331,6 +336,81 @@ func set_flag(name: String) -> bool:
 	return true
 
 
+func _ritdict(v) -> Dictionary:
+	## M11: rituals is a dict of {id: {"last_day": int, "count": int}}. Type-checked field by
+	## field like every other key: a hand-edited or future-shaped entry is dropped whole,
+	## never coerced. A day or count that is not an int (string, float, object) means that
+	## ritual's entry is not ours to interpret, so it starts fresh instead of poisoning the
+	## availability rule that compares last_day with the saved clock day.
+	var out := {}
+	if typeof(v) != TYPE_DICTIONARY:
+		return out
+	for k in v.keys():
+		var e = v[k]
+		if typeof(e) != TYPE_DICTIONARY:
+			continue
+		var ld = _dayint(e.get("last_day", 0))
+		var ct = _dayint(e.get("count", 0))
+		if ld < 0 or ct < 0:
+			continue
+		out[String(k)] = {"last_day": ld, "count": ct}
+	return out
+
+
+static func _dayint(x) -> int:
+	## JSON in Godot can hand back an integral number as float; accept that, reject anything
+	## that is really a different type (string, bool, object) or a fractional/ negative value.
+	if typeof(x) == TYPE_INT:
+		return int(x)
+	if typeof(x) == TYPE_FLOAT and is_equal_approx(x, float(int(x))) and x >= 0.0:
+		return int(x)
+	return -1
+
+
+func ritual_state(id: String, day: int) -> String:
+	## The three-state grammar of docs/SLICE-OF-LIFE.md, resolved against the live clock day:
+	## "done_today" (the object of today is out), "available" (never done, or the dawn
+	## rollover opened it again), "done_before" (a habit: done some other day).
+	var e = rituals.get(id, null)
+	if e == null:
+		return "available"
+	if int(e["last_day"]) == day:
+		return "done_today"
+	return "done_before" if int(e["count"]) > 0 else "available"
+
+
+func ritual_available(id: String, day: int) -> bool:
+	## The one availability rule. Day is passed IN by the caller (the world's clock), never
+	## read from a wall clock, and never stored: a relaunch on the same saved day reloads
+	## the same day, so today's ritual cannot be done twice, and tomorrow it reopens.
+	## "done_before" (habit) is still available on a new day: the count changes the prompt
+	## (it offers skip), not the gate.
+	return ritual_state(id, day) != "done_today"
+
+
+func can_do(id: String, day: int) -> bool:
+	return ritual_available(id, day)
+
+
+func do_ritual(id: String, day: int) -> bool:
+	## Complete today's ritual. False (and no state written) if it is not available: the
+	## check and the write are one call so no UI path can double-spend a day.
+	if not ritual_available(id, day):
+		print("RITUAL refused id=%s state=%s day=%d" % [id, ritual_state(id, day), day])
+		return false
+	var e = rituals.get(id, {"last_day": 0, "count": 0})
+	var count := int(e["count"]) + 1
+	rituals[id] = {"last_day": day, "count": count}
+	print("RITUAL done id=%s day=%d count=%d" % [id, day, count])
+	request_save(0.5)
+	return true
+
+
+func ritual_count(id: String) -> int:
+	var e = rituals.get(id, null)
+	return 0 if e == null else int(e["count"])
+
+
 func found_count() -> int:
 	return found.size()
 
@@ -368,6 +448,7 @@ func save_now() -> void:
 		"abil": abil,
 		"quest": quest,
 		"flags": flags,
+		"rituals": rituals,
 		"fog": Atlas.to_base64(),
 		"pos": [p.x, p.y, p.z],
 		"time": game.world_time,
@@ -465,7 +546,8 @@ func _apply(data: Dictionary) -> void:
 	abil = _strdict(data.get("abil", {}))
 	quest = _strdict(data.get("quest", {}))
 	flags = _strdict(data.get("flags", {}))
-	print("PROGRESS loaded abil=%d quest=%d flags=%d" % [abil.size(), quest.size(), flags.size()])
+	rituals = _ritdict(data.get("rituals", {}))
+	print("PROGRESS loaded abil=%d quest=%d flags=%d rituals=%d" % [abil.size(), quest.size(), flags.size(), rituals.size()])
 	apply_engine_settings()
 	# apply_engine_settings switched the locale to the save's `language`; tell the UI so a
 	# panel opened before the load (none at boot, but the atlas boot probe opens one later)

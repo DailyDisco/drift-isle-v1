@@ -49,6 +49,7 @@ func _init() -> void:
 		["lane_isolation", "_t_lane_isolation"],
 		["fog_base64_round_trip", "_t_fog_round_trip"],
 		["pos_time_day_round_trip", "_t_pos_time_day"],
+		["rituals_typed_and_persist", "_t_rituals"],
 		["no_tmp_left_after_success", "_t_no_tmp"],
 	]
 	for c in cases:
@@ -150,6 +151,7 @@ func _seed_rich_state() -> void:
 	svc.abil = {"swim": true, "lantern": true}
 	svc.quest = {"res_pell/fish_for_the_pot": true}
 	svc.flags = {"ending_seen": true}
+	svc.rituals = {"harbor_soup": {"last_day": 80, "count": 3}}
 	game_dict.player.global_position = Vector3(104.5, 2.25, 88.125)
 	game_dict.world_time = 4211.75
 	game_dict.day = 81
@@ -165,7 +167,7 @@ func _t_round_trip():
 	var raw = JSON.parse_string(_read(_lane_file()))
 	if typeof(raw) != TYPE_DICTIONARY:
 		return [false, "written file does not parse"]
-	for k in ["schema", "found", "met", "settings", "abil", "quest", "flags", "fog", "pos", "time", "day"]:
+	for k in ["schema", "found", "met", "settings", "abil", "quest", "flags", "rituals", "fog", "pos", "time", "day"]:
 		if not raw.has(k):
 			return [false, "missing key on disk: " + k]
 	if int(raw.schema) != SaveScript.SCHEMA:
@@ -182,7 +184,8 @@ func _t_round_trip():
 		and bool(svc.settings.right_hand) and bool(svc.settings.fps30)
 		and _deq(svc.abil, {"swim": true, "lantern": true})
 		and _deq(svc.quest, {"res_pell/fish_for_the_pot": true})
-		and _deq(svc.flags, {"ending_seen": true}))
+		and _deq(svc.flags, {"ending_seen": true})
+		and _deq(svc.rituals.get("harbor_soup", {}), {"last_day": 80, "count": 3}))
 	if not ok:
 		return [false, "state did not round trip"]
 	return [true, ""]
@@ -376,6 +379,55 @@ func _t_fog_round_trip():
 	var far := Atlas.img.get_pixel(2, 2)
 	var ok := revealed.a < 0.01 and far.a > 0.5
 	return [ok, "revealed pixel a=%.3f far pixel a=%.3f" % [revealed.a, far.a]]
+
+
+func _t_rituals():
+	## M11 (docs/SLICE-OF-LIFE.md): the rituals key is additive, typed and honest about the
+	## day boundary. The whole availability grammar lives in the service, so this is the
+	## case that proves a relaunch cannot repeat today's ritual.
+	svc.rituals = {"harbor_soup": {"last_day": 80, "count": 3}}
+	svc.save_now()
+	var raw = JSON.parse_string(_read(_lane_file()))
+	if typeof(raw) != TYPE_DICTIONARY or typeof(raw.get("rituals", null)) != TYPE_DICTIONARY:
+		return [false, "rituals key missing on disk"]
+	_reset()
+	if not svc.load_game():
+		return [false, "load failed"]
+	var ok: bool = (
+		svc.ritual_state("harbor_soup", 80) == "done_today"
+		and svc.ritual_state("harbor_soup", 81) == "done_before"
+		and svc.ritual_state("harbor_soup", 82) == "done_before"
+		and svc.ritual_state("never_done", 80) == "available"
+		and not svc.can_do("harbor_soup", 80)
+		and svc.can_do("harbor_soup", 81)
+		and svc.ritual_count("harbor_soup") == 3)
+	if not ok:
+		return [false, "availability grammar wrong after a reload"]
+	# Doing it spends the day, then refusing is a no-op that writes nothing.
+	if not svc.do_ritual("harbor_soup", 81):
+		return [false, "do_ritual refused an available day"]
+	if svc.can_do("harbor_soup", 81) or svc.ritual_count("harbor_soup") != 4:
+		return [false, "count/last_day did not advance"]
+	if svc.do_ritual("harbor_soup", 81):
+		return [false, "the same day could be done twice"]
+	svc.save_now()
+	_reset()
+	if not svc.load_game():
+		return [false, "reload after do_ritual failed"]
+	if svc.ritual_count("harbor_soup") != 4 or svc.ritual_state("harbor_soup", 81) != "done_today":
+		return [false, "count did not survive the relaunch"]
+	# A hand-edited entry of the wrong shape is dropped, never coerced.
+	var bad := {"harbor_soup": {"last_day": "81", "count": 4}, "peat_fire": {"last_day": 5, "count": 1}}
+	svc.rituals = bad
+	svc.save_now()
+	_reset()
+	if not svc.load_game():
+		return [false, "reload after a hand-edited rituals key failed"]
+	if svc.rituals.has("harbor_soup"):
+		return [false, "a string last_day was coerced instead of dropped"]
+	if svc.ritual_count("peat_fire") != 1:
+		return [false, "a well-formed sibling entry was dropped with the bad one"]
+	return [true, ""]
 
 
 func _t_pos_time_day():
