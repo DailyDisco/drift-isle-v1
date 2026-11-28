@@ -28,8 +28,34 @@ static func build(box: VBoxContainer, btn: Callable, st: Dictionary, cbs: Dictio
 		"harbor_soup":
 			_soup(box, btn, st, cbs, trc, err, status, btns)
 		_:
-			status.text = trc.call("ritual.unknown")
+			# M12: the four regional rituals share one grammar (docs/SLICE-OF-LIFE.md):
+			# a state, a label, one press callback. "peat" counts its stack; "once" and
+			# "log" ask for a single press. The world owns the machine; this only draws.
+			_press(box, btn, st, cbs, trc, err, status, btns)
 	return btns
+
+
+## The generic panel for a counted-or-single ritual: one button, one status line, and a
+## done_today sheet that says so. Button name is "press" for every one of them, so the
+## harness and the gate address them by one name across four ids.
+static func _press(box: VBoxContainer, btn: Callable, st: Dictionary, cbs: Dictionary,
+		trc: Callable, err: Callable, status: Label, btns: Dictionary) -> void:
+	var key := String(st.get("id", ""))
+	var state := String(st.get("state", "available"))
+	match state:
+		"available":
+			status.text = trc.call(Rituals.ask_key(key))
+			var n := int(st.get("press", 0)) + 1
+			var b: Button = btn.call(trc.call(Rituals.btn_key(key)) % [n])
+			b.pressed.connect(func() -> void:
+				if cbs.has("press"):
+					cbs.press.call())
+			box.add_child(b)
+			btns["press"] = b
+		"done_today":
+			status.text = trc.call(Rituals.done_key(key))
+		_:
+			err.call("RITPANEL unknown press state=%s" % state)
 
 
 ## The soup pot's three steps: choose (three buttons), stir, ladle - plus skip once the

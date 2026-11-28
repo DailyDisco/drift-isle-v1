@@ -77,6 +77,7 @@ const STRUCTURAL_EXACT := [
 	"ritual pot has no ground; the daily layer stays silent this run",
 	"_btn",   # M11: a method name handed to Callable, not a label
 	"Button",   # M7: Godot class name for find_children filters, not player text
+	"PASS", "FAIL",   # M12: schedule-harness verdict tokens, same contract as "SAVED"
 	"CanvasItem",   # M7: same — class filter for the locale repaint sweep
 	"Places", "Views", "Curios", "Creatures",
 ]
@@ -107,6 +108,8 @@ const STRUCTURAL_PREFIX := [
 	# open/pick/stir/skip/done/dawn lines; FAIL heads a gate-visible verdict print.
 	"RITUAL ", "RITPROMPT ", "RITPANEL ", "RIT ", "RITTEST ", "DAYJUMP ",
 	"JOURNALTODAY ", "RITPROP ", "FAIL ",
+	# M12: schedule harness lines (SCHEDULE covers SCHEDULE and SCHEDULEDTEST).
+	"SCHEDULE", "ATLASCENSUS",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:
@@ -471,6 +474,43 @@ func _init() -> void:
 			errors += 1
 		res_regions[rreg] = int(res_regions.get(rreg, 0)) + 1
 
+		## M12: a resident's day is content too. Every schedule slot has to be ground
+		## the resident can actually stand on, inside their own region (the same bars as
+		## the home anchor), and the dusk/night dialogue sets have to resolve to text:
+		## a bucket line that renders as its own key is worse than no bucket line.
+		var sched: Dictionary = r.get("sched", {})
+		if sched.size() < 2:
+			printerr("FAIL %s: %d schedule slots; a day needs at least 2 posts" % [rid, sched.size()])
+			errors += 1
+		for slot in sched.keys():
+			var sp2: Array = sched[slot]
+			var spt := Island.snap_to_land(float(sp2[0]), float(sp2[1]), 1.4, 22.0)
+			if is_inf(spt.x):
+				printerr("FAIL %s: schedule slot %s has no standable ground near (%.0f, %.0f)" % [
+					rid, slot, float(sp2[0]), float(sp2[1])])
+				errors += 1
+				continue
+			var sdrift := Vector2(spt.x - float(sp2[0]), spt.z - float(sp2[1])).length()
+			if sdrift > 34.0:
+				printerr("FAIL %s: schedule slot %s snapped %.0fm from anchor" % [rid, slot, sdrift])
+				errors += 1
+			if Island.region_at(spt.x, spt.z) != rreg:
+				printerr("FAIL %s: schedule slot %s stands in %s, not %s" % [
+					rid, slot, Island.region_at(spt.x, spt.z), rreg])
+				errors += 1
+		var buckets: Dictionary = r.get("bucket", {})
+		for bslot in ["dusk", "night"]:
+			var bl: Array = buckets.get(bslot, [])
+			if bl.size() < 2:
+				printerr("FAIL %s: %d lines for the %s bucket; a bucket set is 2 rotating lines" % [
+					rid, bl.size(), bslot])
+				errors += 1
+			for bi in bl.size():
+				var bt := text_of(catalog, String(bl[bi]), "%s/%s.%d" % [rid, bslot, bi + 1])
+				if bt.strip_edges() == "":
+					printerr("FAIL %s: %s line %d is empty" % [rid, bslot, bi + 1])
+					errors += 1
+
 		## Four lines of greeting is not a quest. Every resident carries a two-to-four step story
 		## whose conditions the game can actually test, opening at at_start and ending in a
 		## keepsake for the hut shelf and, usually, a gift.
@@ -524,16 +564,76 @@ func _init() -> void:
 				elif gift != "" or keeps != "":
 					printerr("FAIL %s/%s: a reward mid-story; gift and keepsake come at the end" % [rid, sid])
 					errors += 1
-	if rc < 10:
-		printerr("FAIL only %d residents; the island needs about 10" % rc)
+	if rc < 14:
+		printerr("FAIL only %d residents; the island needs 14 across five regions" % rc)
 		errors += 1
 	if int(res_regions.get("isle", 0)) < 5:
 		printerr("FAIL only %d residents in the harbour, which has been the island's town since" % int(res_regions.get("isle", 0)))
 		errors += 1
-	for must in ["lake", "peak"]:
+	for must in ["lake", "peak", "moor", "hollow"]:
 		if int(res_regions.get(must, 0)) < 1:
 			printerr("FAIL nobody lives in %s; a region with places and no people is a postcard" % must)
 			errors += 1
+	# M12: the daily layer. Five rituals, one per region, each anchored on a real
+	# discoverable IN that region, each saying every sentence its panel and journal
+	# will ask for, and at least one of them reachable without any gear - the layer
+	# has to be able to happen on day one with nothing but walking boots.
+	var rit_seen := {}
+	var ungated := 0
+	for def in Rituals.all_rituals():
+		var rid2 := String(def.id)
+		if rit_seen.has(rid2):
+			printerr("FAIL ritual %s duplicated" % rid2)
+			errors += 1
+		rit_seen[rid2] = true
+		var anch := String(def.anchor)
+		if not disc_ids.has(anch):
+			printerr("FAIL ritual %s anchors on '%s', which is no discoverable" % [rid2, anch])
+			errors += 1
+			continue
+		var areg := ""
+		var ungated_here := true
+		for de in Island.DISCOVERABLES:
+			if String(de.id) == anch:
+				areg = String(de.get("region", "isle"))
+				ungated_here = !de.has("needs")
+				break
+		if areg != String(def.region):
+			printerr("FAIL ritual %s is %s but its anchor %s is in %s" % [
+				rid2, String(def.region), anch, areg])
+			errors += 1
+		if String(def.kind) not in ["soup", "peat", "once", "log"]:
+			printerr("FAIL ritual %s kind '%s' is unknown to the panel" % [rid2, String(def.kind)])
+			errors += 1
+		if ungated_here:
+			ungated += 1
+		var slot_keys := {"title": Rituals.title_key(rid2), "note": Rituals.note_key(rid2),
+			"count": Rituals.count_key(rid2), "ask": Rituals.ask_key(rid2),
+			"done": Rituals.done_key(rid2)}
+		# btn and toast belong to the generic press panel; the soup pot's M11 panel
+		# names its own step buttons and keeps its old toast key.
+		if String(def.kind) != "soup":
+			slot_keys["btn"] = Rituals.btn_key(rid2)
+			slot_keys["toast"] = Rituals.toast_key(rid2)
+		for slot2 in slot_keys:
+			if text_of(catalog, String(slot_keys[slot2]), "ritual/%s.%s" % [rid2, slot2]).strip_edges() == "":
+				printerr("FAIL ritual %s has no %s text" % [rid2, slot2])
+				errors += 1
+		for ln in 3:
+			if text_of(catalog, "ritual.%s.line.%d" % [rid2, ln + 1],
+					"ritual/%s.line.%d" % [rid2, ln + 1]).strip_edges() == "":
+				printerr("FAIL ritual %s has no line %d" % [rid2, ln + 1])
+				errors += 1
+		var spk := Rituals.speaker_key(rid2)
+		if spk == "" or text_of(catalog, spk, "ritual/%s.speaker" % rid2).strip_edges() == "":
+			printerr("FAIL ritual %s has no speaker the island can name" % rid2)
+			errors += 1
+	if Rituals.all_ids().size() < 5:
+		printerr("FAIL %d rituals; five regions want five" % Rituals.all_ids().size())
+		errors += 1
+	if ungated < 1:
+		printerr("FAIL every ritual stands behind a gated ability; the daily layer must be livable on foot")
+		errors += 1
 	# A region has to carry its own weight: five discoveries on a patch of land is a texture,
 	# not somewhere to go looking. This is what stops "second region" meaning one more hill.
 	var parts := PackedStringArray()

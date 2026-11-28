@@ -1,0 +1,8 @@
+phase session: lane=audit save md5 b651f5892fe89351fe6f49ca29179127
+-- session segment 1 (2 min, 720p/4 Mbps)
+  clip docs/evidence/m12/session/seg1.mp4 59063721 B / 120s
+-- session segment 2 (2 min, 720p/4 Mbps)
+  clip docs/evidence/m12/session/seg2.mp4 59497550 B / 120s
+-- session segment 3 (2 min, 720p/4 Mbps)
+  clip docs/evidence/m12/session/seg3.mp4 56713516 B / 120s
+-- session: 531s more play, no recording

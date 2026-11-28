@@ -596,3 +596,159 @@ journal.today.title,TODAY ON THE ISLAND,HOY EN LA ISLA
 journal.today.available,not tended today,no atendida hoy
 journal.today.done,shared today,compartida hoy
 ui.toast.ritual,Today's soup is shared.,La sopa de hoy ya está compartida.
+res.res_maren.dusk.1,The lamp wants lighting at this hour.,A esta hora la lámpara quiere que la enciendan.
+res.res_maren.dusk.2,Dusk is the only time the wick reads right.,El crepúsculo es el único momento en que la mecha se lee bien.
+res.res_maren.night.1,The lamp is lit. The harbour can see me.,La lámpara está encendida. El puerto me ve.
+res.res_maren.night.2,A lit lamp is a conversation. The dark answers.,Una lámpara encendida es una conversación. La oscuridad responde.
+res.res_osric.dusk.1,The tide goes out and the timbers come up for air.,Baja la marea y los maderos salen a tomar aire.
+res.res_osric.dusk.2,I say good night to the dock. It earned it.,Le doy las buenas noches al muelle. Se las ganó.
+res.res_osric.night.1,The dock holds. She always holds.,El muelle aguanta. Ella siempre aguanta.
+res.res_osric.night.2,Night water sounds louder than it is.,El agua de noche suena más fuerte de lo que es.
+res.res_pell.dusk.1,Soup at dusk is for whoever is still out.,La sopa al crepúsculo es para quien todavía anda fuera.
+res.res_pell.dusk.2,The pot stays warm. That is the whole policy.,La olla se mantiene tibia. Esa es toda la política.
+res.res_pell.night.1,Still warm. I knew someone would come.,Sigue tibia. Sabía que alguien vendría.
+res.res_pell.night.2,Late walkers eat first. That is the rule of the pot.,Los caminantes tardíos comen primero. Esa es la regla de la olla.
+res.res_bram.dusk.1,Last climb of the day is the honest one.,La última subida del día es la honesta.
+res.res_bram.dusk.2,The cliff gets cold at dusk. Hands warm up fine.,El acantilado se enfría al caer la tarde. Las manos entran en calor sin problema.
+res.res_bram.night.1,Nobody climbs at night. That is what the ledge is for.,Nadie escala de noche. Para eso está la repisa.
+res.res_bram.night.2,"From the ledge at night you hear the sea, not see it.","De noche, desde la repisa, el mar se oye, no se ve."
+res.res_nettle.dusk.1,The gulls come in low at dusk. Wind off the point by morning.,Al anochecer las gaviotas vuelven bajo. Por la mañana habrá viento de la punta.
+res.res_nettle.dusk.2,Whistle down. The birds are done talking.,Silbato guardado. Las aves ya terminaron de hablar.
+res.res_nettle.night.1,The gulls are quiet at night. That means calm.,De noche las gaviotas callan. Eso significa calma.
+res.res_nettle.night.2,I read the dark the same way. It just speaks slower.,Yo leo la oscuridad igual. Solo que habla más despacio.
+res.res_tamsin.dusk.1,The reeds go loud at dusk. That is the lake exhaling.,Los juncos se ponen ruidosos al anochecer. Es el lago soltando el aire.
+res.res_tamsin.dusk.2,Last crossing of the day is for no hurry.,La última travesía del día es sin apuro.
+res.res_tamsin.night.1,The water counts itself at night. Slaps on the hull.,De noche el agua se cuenta sola. Golpecitos en el casco.
+res.res_tamsin.night.2,The lake gives back more at night. Mostly silence.,De noche el lago devuelve más. Sobre todo silencio.
+res.res_bryn.dusk.1,The swifts are in the cave by now. Lamp time.,Los vencejos ya estarán en la cueva. Hora de la lámpara.
+res.res_bryn.dusk.2,Three nights a week. Tonight is one of them.,Tres noches por semana. Esta es una de ellas.
+res.res_bryn.night.1,The lamp is hung. The cave keeps its own hours.,La lámpara está colgada. La cueva tiene su propio horario.
+res.res_bryn.night.2,I tip my hat to the dark. It has better manners than most.,Me descubro ante la oscuridad. Tiene mejores modales que mucha gente.
+res.res_elspeth.dusk.1,The chart is blank at dusk too. That is the point.,La carta también está en blanco al anochecer. De eso se trata.
+res.res_elspeth.dusk.2,Everything true today is pinned. Tomorrow can bring more.,Todo lo cierto de hoy está fijado con alfileres. Mañana traerá más.
+res.res_elspeth.night.1,The stars are the only chart that fills in.,Las estrellas son la única carta que se llena.
+res.res_elspeth.night.2,A blank chart at night is not empty. It is ready.,Una carta en blanco de noche no está vacía. Está lista.
+res.res_moira.dusk.1,"The wherry gets one more hour of light, no more.",La falúa tiene otra hora de luz y nada más.
+res.res_moira.dusk.2,Rushed joins fail. The light says stop. The light wins.,Las uniones apuradas fallan. La luz dice basta. La luz gana.
+res.res_moira.night.1,Tools down. The wood rests whether we do or not.,"Herramientas abajo. La madera descansa, nosotros o no."
+res.res_moira.night.2,She'll float by spring. The mortise gets the old post or nothing.,Flotará para la primavera. La mortaja lleva el poste viejo o nada.
+res.res_ned.dusk.1,The crack takes the first stars at dusk. Watch it.,La grieta se traga las primeras estrellas al anochecer. Míralo.
+res.res_ned.dusk.2,Dusk is when the observatory wakes up.,El anochecer es cuando el observatorio despierta.
+res.res_ned.night.1,The log has tonight's date and one true line.,El registro lleva la fecha de hoy y una línea verdadera.
+res.res_ned.night.2,The stars lean in and I write down which ones.,Las estrellas se asoman y yo anoto cuáles.
+res.res_callum.name,Callum the Moor-Shepherd,Callum el Pastor del Páramo
+res.res_callum.role,"counts the flock twice and the weather once.","cuenta el rebaño dos veces y el tiempo una."
+res.res_callum.note,"Sheep on the moor, weather in his knees; reads both every hour.","Ovejas en el páramo, tiempo en sus rodillas; lee ambos cada hora."
+res.res_callum.line.1,The flock knows the folds better than I do.,El rebaño conoce los corrales mejor que yo.
+res.res_callum.line.2,Count them with me. It settles the head.,Cuéntalos conmigo. Eso asienta la cabeza.
+res.res_callum.line.3,"Rain from the west, always. I just say so.","Siempre llueve del oeste. Yo solo lo digo."
+res.res_callum.dusk.1,Folds open. They'll find their own way in.,Corrales abiertos. Ellos solos saben entrar.
+res.res_callum.dusk.2,Twelve today. Same as yesterday. I like the record.,Doce hoy. Igual que ayer. Me gusta el registro.
+res.res_callum.night.1,The flock is down. Now my knees can rest.,El rebaño está echado. Ahora mis rodillas pueden descansar.
+res.res_callum.night.2,Weather's turned easy tonight. The sheep voted first.,El tiempo se puso tranquilo esta noche. Las ovejas votaron primero.
+res.res_callum.step.flock_day.ask.1,Walk the flock line with me once? I count better with two.,¿Caminas conmigo la fila del rebaño una vez? Cuento mejor con dos.
+res.res_callum.step.flock_day.ask.2,Every dusk I count them. Tonight be the second pair of eyes.,Cada anochecer los cuento. Que esta noche seas la segunda pareja de ojos.
+res.res_callum.step.flock_day.reply.1,Twelve. Bedded and counted. Thanks for the second pair of eyes.,Doce. Echados y contados. Gracias por la segunda pareja de ojos.
+res.res_callum.step.flock_day.reply.2,"You're a shepherd's number two now, mind. That's a binding friendship.","Ahora eres segundo del pastor, ojo. Esa amistad obliga."
+res.res_callum.step.weather_reading.ask.1,You've walked the moor enough now. What did the sky tell you?,Ya caminaste bastante el páramo. ¿Qué te dijo el cielo?
+res.res_callum.step.weather_reading.ask.2,Three finds out there and you've read nothing? Walk again and look up.,¿Tres hallazgos ahí fuera y no leíste nada? Camina otra vez y mira arriba.
+res.res_callum.step.weather_reading.reply.1,"Aye. Soft in the west, hard in the east. You read it right.",Sí. Blando al oeste y duro al este. Lo leíste bien.
+res.res_callum.step.weather_reading.reply.2,The moor teaches whoever comes enough times. Take this.,El páramo enseña a quien viene las veces suficientes. Toma esto.
+res.res_callum.step.weather_reading.keepsake,"Callum's counting stick: twelve notches, one wrong year.","El cayado de Callum: doce muescas, un año contado mal."
+res.res_rowan.name,Rowan the Peat-Cutter,Rowan el Cortador de Turba
+res.res_rowan.role,cuts the peat and banks the moor fire.,corta la turba y cubre el fuego del páramo.
+res.res_rowan.note,Cuts peat in long straight lines; keeps the moor fire banked till dawn.,Corta la turba en líneas largas y rectas; mantiene el fuego del páramo cubierto hasta el alba.
+res.res_rowan.line.1,A good cut line reads like it was drawn.,Una buena línea de corte parece trazada con regla.
+res.res_rowan.line.2,Peat is slow fuel. So is a good story.,La turba es combustible lento. Igual que una buena historia.
+res.res_rowan.line.3,The banked fire runs till dawn if you leave it kind.,El fuego cubierto arde hasta el alba si lo dejas encendido por dentro.
+res.res_rowan.dusk.1,Time to bank it. The moor will want light.,Hora de cubrir el fuego. El páramo querrá luz.
+res.res_rowan.dusk.2,"Stack three, cover one. The fire's fed for the week.","Apila tres, cubre una. Fuego para la semana."
+res.res_rowan.night.1,Fire's banked. It'll hold till dawn.,El fuego está cubierto. Aguantará hasta el alba.
+res.res_rowan.night.2,Peat smoke follows me home. I stopped apologising.,El humo de turba me sigue a casa. Dejé de disculparme.
+res.res_rowan.step.cut_line.ask.1,Hold the line straight while I work a bar? I'll be quick.,¿Sujetas la línea recta mientras saco una barrena? Tardo poco.
+res.res_rowan.step.cut_line.ask.2,One straight cut teaches more than a week of lectures.,Un corte recto enseña más que una semana de discursos.
+res.res_rowan.step.cut_line.reply.1,Look at that line. Straight as a sentence.,Mira esa línea. Recta como una frase.
+res.res_rowan.step.cut_line.reply.2,That's my signature and yours now.,Esa es mi firma y ahora también la tuya.
+res.res_rowan.step.shared_fire.ask.1,Come to the bothy fire sometime. Bring nothing.,Ven alguna vez al fuego del refugio. No traigas nada.
+res.res_rowan.step.shared_fire.ask.2,Found the bothy? Then you've found the right corner.,¿Encontraste el refugio? Entonces encontraste el rincón correcto.
+res.res_rowan.step.shared_fire.reply.1,Sit. The banked corner holds the heat. The bothy's yours too now.,"Siéntate. El rincón del fuego cubierto guarda el calor. El refugio también es tuyo, ahora."
+res.res_rowan.step.shared_fire.reply.2,Take this. It's what I carve while the pot boils.,Toma esto. Es en lo que talla uno mientras hierve la olla.
+res.res_rowan.step.shared_fire.keepsake,"Rowan's paring knife, blunt on purpose, sharp in the handle.","La navaja de Rowan, roma a propósito, afilada en el mango."
+res.res_mael.name,Mael of the Mill,Mael del Molino
+res.res_mael.role,turns the mill when the wind agrees.,mueve el molino cuando el viento lo permite.
+res.res_mael.note,Bakes the mill loaf every day the wheel turns; leaves the door on the latch.,Hornea el pan del molino cada día que gira la rueda; deja la puerta sin llave.
+res.res_mael.line.1,The wheel turns when it likes. The bread waits for nobody.,La rueda gira cuando quiere. El pan no espera a nadie.
+res.res_mael.line.2,Flour on my sleeve means a day's honest work.,Harina en la manga significa un día de trabajo honesto.
+res.res_mael.line.3,The mill door's on the latch. It always is.,La puerta del molino está sin llave. Siempre lo está.
+res.res_mael.dusk.1,The last loaf is cooling on the sill.,El último pan se enfría en la repisa.
+res.res_mael.dusk.2,Take one from the sill. That's how it works here.,Toma uno de la repisa. Así funciona esto.
+res.res_mael.night.1,The wheel's quiet. The ovens hold their heat a while.,La rueda calla. Los hornos guardan el calor un rato.
+res.res_mael.night.2,The mill sleeps like a dog by the stove.,El molino duerme como un perro junto al fogón.
+res.res_mael.step.first_loaf.ask.1,"Take the first loaf off the sill, go on. New hands eat first.","Toma el primer pan de la repisa, anda. Las manos nuevas comen primero."
+res.res_mael.step.first_loaf.ask.2,The mill feeds whoever arrives. That's the whole rule.,El molino alimenta a quien llega. Esa es toda la regla.
+res.res_mael.step.first_loaf.reply.1,Crust first. Always crust first.,Primero la costra. Siempre primero la costra.
+res.res_mael.step.first_loaf.reply.2,You've eaten at the mill now. Come and go as you like.,Ya comiste en el molino. Entra y sale cuando quieras.
+res.res_mael.step.the_swing.ask.1,Did you find the rope swing on the bridge? Sit on it; don't just look.,¿Encontraste el columpio de soga del puente? Siéntate; no lo mires nada más.
+res.res_mael.step.the_swing.ask.2,The swing over the brook is the mill's second invention.,El columpio sobre el arroyo es el segundo invento del molino.
+res.res_mael.step.the_swing.reply.1,You swung. The brook approves; I heard it from the wheel.,Te columpiaste. El arroyo aprueba; lo oí desde la rueda.
+res.res_mael.step.the_swing.reply.2,Here. A notch off the swing rope. So you'll remember to come back.,Toma. Un trozo de la soga del columpio. Para que recuerdes volver.
+res.res_mael.step.the_swing.keepsake,"A notch of Mael's swing rope, smoothed by a hundred hands.","Un trozo de la soga del columpio de Mael, pulido por cien manos."
+res.res_odla.name,Odla of the Well,Odla del Pozo
+res.res_odla.role,counts the orchard blossom and guards the well.,cuenta la flor del huerto y cuida el pozo.
+res.res_odla.note,Counts blossom every spring; draws the well's first bucket for the thirstiest.,Cuenta la flor cada primavera; saca el primer balde del pozo para la persona con más sed.
+res.res_odla.line.1,The blossom came early. The well knew.,La flor vino temprano. El pozo ya lo sabía.
+res.res_odla.line.2,Sweet water comes from a stone you respect.,El agua dulce sale de una piedra que se respeta.
+res.res_odla.line.3,Have a cup. The well gives more than it takes.,Toma una taza. El pozo da más de lo que toma.
+res.res_odla.dusk.1,"The orchard closes its flowers at dusk. Polite, the trees are.","El huerto cierra sus flores al anochecer. Educados, los árboles."
+res.res_odla.dusk.2,One last draw before dark. The well likes company.,Un último balde antes de la noche. Al pozo le gusta la compañía.
+res.res_odla.night.1,"The well sings at night. Low, like it's thinking.","El pozo canta de noche. Bajito, como pensando."
+res.res_odla.night.2,Blossom doesn't count itself. Rest anyway. Tomorrow.,La flor no se cuenta sola. Descansa igual. Mañana.
+res.res_odla.step.blossom_count.ask.1,Walk the rows and count the open flowers with me?,¿Caminas las hileras y cuentas conmigo las flores abiertas?
+res.res_odla.step.blossom_count.ask.2,"Every row, every flower. It's not busywork, it's record-keeping.","Cada hilera, cada flor. No es tarea ociosa, es llevar la cuenta."
+res.res_odla.step.blossom_count.reply.1,Forty-one trees and every one in flower. That's a year.,Cuarenta y un árboles y todos en flor. Eso es un año.
+res.res_odla.step.blossom_count.reply.2,Now the orchard is in the record twice. Thanks.,Ahora el huerto está dos veces en la cuenta. Gracias.
+res.res_odla.step.the_well.ask.1,You found the old well. Did you draw any water?,Encontraste el pozo viejo. ¿Sacaste agua?
+res.res_odla.step.the_well.ask.2,A well you never drank from is only a hole.,Un pozo del que nunca bebiste es solo un hoyo.
+res.res_odla.step.the_well.reply.1,"That's the taste, aye? Stone-cold and faintly sweet.","Ese es el sabor, ¿eh? Frío de piedra y apenas dulce."
+res.res_odla.step.the_well.reply.2,Take the old cup off the curb. It's had better owners than me.,Llévate la taza vieja del brocal. Tuvo dueños mejores que yo.
+res.res_odla.step.the_well.keepsake,"Odla's well cup, green with a hundred summers.","La taza del pozo de Odla, verdosa de cien veranos."
+ritual.moor_peat_fire.title,Rowan's Peat Fire,La turba de Rowan
+ritual.moor_peat_fire.ask,"The stack is dry and the wind is off the lochan. Three pieces, laid so they breathe.","La pila está seca y el viento viene del lochan. Tres piezas, colocadas para que respiren."
+ritual.moor_peat_fire.btn,Stack peat (%d / 3),Apilar turba (%d / 3)
+ritual.moor_peat_fire.done,The fire is already doing its work. Rowan will lay tomorrow's stack himself.,El fuego ya hace su trabajo. Rowan colocará la pila de mañana él mismo.
+ritual.moor_peat_fire.note,The peat catches and the moor smells of evening.,La turba prende y el páramo huele a tarde.
+ritual.moor_peat_fire.count,Peat fires lit: %d,Fogatas de turba encendidas: %d
+ritual.moor_peat_fire.toast,The peat fire is lit.,La fogata de turba está encendida.
+ritual.moor_peat_fire.line.1,Sit a minute. The moor is warmer than it admits.,Siéntate un minuto. El páramo es más cálido de lo que admite.
+ritual.moor_peat_fire.line.2,That smoke means somebody's home out here.,Ese humo significa que hay alguien en casa aquí fuera.
+ritual.moor_peat_fire.line.3,Good stack. It'll hold till the stars come.,Buena pila. Aguantará hasta que salgan las estrellas.
+ritual.hollow_mill_loaf.title,Mael's Mill Loaf,La hogaza del molino de Mael
+ritual.hollow_mill_loaf.ask,"The oven's hot and the door's heavy. One pull, both hands, straight out.","El horno está caliente y la puerta pesa. Un tirón, con las dos manos, recto hacia afuera."
+ritual.hollow_mill_loaf.btn,Pull the loaf,Sacar la hogaza
+ritual.hollow_mill_loaf.done,The day's loaf is already on the sill. Mael will bake again tomorrow.,La hogaza de hoy ya está en la repisa. Mael horneará otra mañana.
+ritual.hollow_mill_loaf.note,The loaf comes out warm and the mill smells of flour.,La hogaza sale tibia y el molino huele a harina.
+ritual.hollow_mill_loaf.count,Loaves pulled: %d,Hogazas sacadas: %d
+ritual.hollow_mill_loaf.toast,The mill loaf is pulled.,La hogaza del molino está fuera.
+ritual.hollow_mill_loaf.line.1,"Mind your hands. Warm bread, colder luck if you rush.","Cuida tus manos. Pan caliente, peor suerte si te apresuras."
+ritual.hollow_mill_loaf.line.2,"Aye, that's the sound. Crust like a drum.","Sí, ese es el sonido. Corteza como un tambor."
+ritual.hollow_mill_loaf.line.3,Take the heel. That's the baker's right.,Llévate la cornada. Es el derecho del panadero.
+ritual.lake_dusk_count.title,Tamsin's Dusk Count,La cuenta del anochecer de Tamsin
+ritual.lake_dusk_count.ask,"Six hulls, always six, before the light leaves the water. Count with me.","Seis cascos, siempre seis, antes de que la luz deje el agua. Cuenta conmigo."
+ritual.lake_dusk_count.btn,Count the boats,Contar las barcas
+ritual.lake_dusk_count.done,The count is made. The lake can sleep; Tamsin will count again tomorrow.,La cuenta está hecha. El lago puede dormir; Tamsin contará otra vez mañana.
+ritual.lake_dusk_count.note,The boats are counted and the lake settles for the night.,Las barcas están contadas y el lago se aquieta para la noche.
+ritual.lake_dusk_count.count,Dusk counts kept: %d,Cuentas de anochecer: %d
+ritual.lake_dusk_count.toast,The dusk count is kept.,La cuenta del anochecer está hecha.
+ritual.lake_dusk_count.line.1,"Six hulls, one heron. The heron doesn't answer to the ledger.","Seis cascos, una garza. La garza no responde al registro."
+ritual.lake_dusk_count.line.2,"You counted fast. You were watching the water, not the boats.","Contaste rápido. Mirabas el agua, no las barcas."
+ritual.lake_dusk_count.line.3,Same six as yesterday. That's the whole trick of this place.,Los mismos seis que ayer. Ese es todo el truco de este lugar.
+ritual.peak_observatory_log.title,Ned's Observatory Log,El registro del observatorio de Ned
+ritual.peak_observatory_log.ask,"The pen's under the stone. One line, whatever the sky did today, and your mark beside mine.","La pluma está bajo la piedra. Una línea, lo que hizo el cielo hoy, y tu marca junto a la mía."
+ritual.peak_observatory_log.btn,Sign the log,Firmar el registro
+ritual.peak_observatory_log.done,Today's line is already in the book. Ned keeps a spare pen for tomorrow.,La línea de hoy ya está en el libro. Ned guarda una pluma de repuesto para mañana.
+ritual.peak_observatory_log.note,The log gains a line in your hand and Ned initials it.,El registro gana una línea con tu letra y Ned pone sus iniciales.
+ritual.peak_observatory_log.count,Log lines signed: %d,Líneas firmadas: %d
+ritual.peak_observatory_log.toast,The observatory log gains your line.,El registro del observatorio gana tu línea.
+ritual.peak_observatory_log.line.1,Clear enough to read tomorrow in it.,Suficientemente despejado para leer el mañana en él.
+ritual.peak_observatory_log.line.2,Every line in this book was somebody standing out in the cold.,Cada línea de este libro fue alguien de pie en el frío.
+ritual.peak_observatory_log.line.3,"Your hand, my book, the same sky. That's a record.","Tu letra, mi libro, el mismo cielo. Eso es un registro."

@@ -1601,12 +1601,21 @@ func _map_tap_at(s: Vector2) -> void:
 			bestd = d
 			best = String(id)
 	if best != "":
+		# M12: residents and rituals are registered with the Atlas by their own ids, which
+		# are not discoverables - entry_by_id returns {} for them, so the inspect falls
+		# back to the name and region the registration carried. Discoverable taps keep
+		# taking the entry path unchanged.
 		var e := Island.entry_by_id(best)
-		_inspect_name = String(e.name)
-		inspect_label.text = tr("atlas.inspect") % [
-			tr(String(e.name)), tr(Island.region_name(String(e.get("region", "isle"))))]
+		var nk := String(e.name)
+		var rg := String(e.get("region", "isle"))
+		if nk == "":
+			var l: Dictionary = Atlas.landmarks.get(best, {})
+			nk = String(l.get("name", ""))
+			rg = String(l.get("region", rg))
+		_inspect_name = nk
+		inspect_label.text = tr("atlas.inspect") % [tr(nk), tr(Island.region_name(rg))]
 		print("ATLAS inspect=\"%s\" region=%s id=%s d=%.1f" % [
-			String(e.name), String(e.get("region", "isle")), best, bestd])
+			nk, rg, best, bestd])
 	else:
 		_inspect_name = ""
 		inspect_label.text = tr("atlas.tap_hint")
@@ -1750,8 +1759,12 @@ func _rebuild_journal() -> void:
 		var row := Label.new()
 		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		var status := tr("journal.today.done") if st == "done_today" else tr("journal.today.available")
-		row.text = "    %s  -  %s, %s" % [tr(Rituals.title_key(rid)), status,
-			tr(Rituals.count_key(rid)) % [SaveService.ritual_count(rid)]]
+		# M12: five rituals across five regions, so the row names its region (the
+		# resident rows' suffix precedent) - the book answers "what is happening
+		# where" before you have been there.
+		row.text = "    %s  -  %s, %s  -  %s" % [tr(Rituals.title_key(rid)), status,
+			tr(Rituals.count_key(rid)) % [SaveService.ritual_count(rid)],
+			tr(Island.region_name(String(d.region)))]
 		row.add_theme_font_size_override("font_size", 22)
 		row.add_theme_color_override("font_color", Color(0.35, 0.30, 0.24))
 		journal_box.add_child(row)
@@ -1764,17 +1777,40 @@ func _rebuild_journal() -> void:
 			note.add_theme_color_override("font_color", Color(0.42, 0.36, 0.28))
 			journal_box.add_child(note)
 	# Greppable verdict for the device gate: the Today page really derived its row
-	# from rituals + the clock (not just "the journal drew").
-	print("JOURNALTODAY harbor_soup=%s count=%d" % [
+	# from rituals + the clock (not just "the journal drew"). The harbor_soup pair
+	# stays the row's PREFIX (the M11 gate greps it byte-identical); M12's four new
+	# rituals append after it as " id=state:count", so the same line proves all five
+	# derive from the same day.
+	var extra := PackedStringArray()
+	for d in Rituals.all_rituals():
+		var xid := String(d.id)
+		if xid == Rituals.SOUP_ID:
+			continue
+		extra.append("%s=%s:%d" % [xid, SaveService.ritual_state(xid, today_day),
+			SaveService.ritual_count(xid)])
+	print("JOURNALTODAY harbor_soup=%s count=%d%s" % [
 		SaveService.ritual_state(Rituals.SOUP_ID, today_day),
-		SaveService.ritual_count(Rituals.SOUP_ID)])
+		SaveService.ritual_count(Rituals.SOUP_ID),
+		"" if extra.is_empty() else " " + " ".join(extra)])
 	# Region by region: the journal is a record of where you have been, not just of what the
 	# categories were. A region you have not set foot in still shows its empty columns.
 	for r in Island.REGIONS:
 		var rid := String(r.id)
 		var head := Label.new()
-		head.text = tr("journal.region_header") % [
-			tr(String(r.name)).to_upper(), region_found(rid), Island.region_count(rid)]
+		var rmet := 0
+		var rdone := 0
+		for rr in Island.RESIDENTS:
+			if String(rr.get("region", "isle")) == rid and SaveService.is_met(String(rr.id)):
+				rmet += 1
+		for d in Rituals.all_rituals():
+			if String(d.region) == rid and SaveService.ritual_count(String(d.id)) > 0:
+				rdone += 1
+		head.text = "%s  -  %s: %d / %d  -  %s: %d" % [
+			tr("journal.region_header") % [tr(String(r.name)).to_upper(),
+				region_found(rid), Island.region_count(rid)],
+			tr("journal.residents_met").to_upper(), rmet,
+			_resident_region_count(rid),
+			tr("ritual.panel.title").to_upper(), rdone]
 		head.add_theme_font_size_override("font_size", 26)
 		head.add_theme_color_override("font_color", Color(0.30, 0.20, 0.08))
 		journal_box.add_child(head)
@@ -1974,6 +2010,16 @@ func _report_ritual_row() -> void:
 
 ## Residents get their own journal section rather than a fake discoverable category: the
 ## discovery counter and the atlas are about places, and 5 of 20 would distort both.
+func _resident_region_count(rid: String) -> int:
+	# How many residents CLAIM a region: the denominator the journal's region footer
+	# prints next to the met count. Data-side, never save-side.
+	var n := 0
+	for r in Island.RESIDENTS:
+		if String(r.get("region", "isle")) == rid:
+			n += 1
+	return n
+
+
 func _rebuild_residents() -> void:
 	var h := Label.new()
 	h.text = tr("journal.residents_met")
@@ -1989,8 +2035,11 @@ func _rebuild_residents() -> void:
 		var row := VBoxContainer.new()
 		var name_l := Label.new()
 		name_l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		# M12: every resident row names its region (discoverables' suffix precedent), so
+		# the book answers "who lives where" even before anybody is met.
+		var rsuffix := "  -  " + tr(Island.region_name(String(r.get("region", "isle"))))
 		if SaveService.is_met(String(r.id)):
-			name_l.text = tr(String(r.name))
+			name_l.text = tr(String(r.name)) + rsuffix
 			name_l.add_theme_color_override("font_color", Color(0.16, 0.12, 0.08))
 			row.add_child(name_l)
 			var body := Label.new()

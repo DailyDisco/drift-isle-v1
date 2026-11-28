@@ -144,6 +144,37 @@ creep() { # creep <seconds>
 	done
 }
 
+# M12: the same forward creep, but a player who hears somebody walks up and talks.
+# The engine prints one "NPC near <id>" line per fresh approach; on each new one,
+# tap the engine-reported TALK pill and walk the conversation to its end the way a
+# thumb would. The last near-id is remembered so the same resident is not re-tapped
+# (their arc is done; re-tapping just reads the journal note again).
+creep_talky() { # creep_talky <seconds>
+	local end=$(( $(date +%s) + $1 ))
+	local last=""
+	while [ "$(date +%s)" -lt $end ]; do
+		adb -s "$S" shell input swipe 345 1450 780 1520 6000 >/dev/null 2>&1
+		adb -s "$S" shell input swipe 2000 900 1750 940 700 >/dev/null 2>&1
+		# the stick swipe is released HERE: a tap injected while it is held is swallowed
+		# as multi-touch (cost the first session probe every meeting it had a shot at)
+		local cur
+		cur=$(adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -o 'NPC near res_[a-z]*' | tail -1 | awk '{print $3}')
+		if [ -n "${cur:-}" ] && [ "$cur" != "$last" ]; then
+			# react the way a player does: stop, turn to the voice, talk now - the
+			# walk left earshot twice while an earlier version slept for 12 s
+			adb -s "$S" shell input swipe 345 1450 470 1470 400 >/dev/null 2>&1
+			local i met=0
+			for i in 1 2 3 4 5 6 7 8; do
+				tap_talk >/dev/null 2>&1; sleep 1.1
+				met=$(adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -c "NPC met $cur")
+				[ "${met:-0}" -gt 0 ] && break
+			done
+			[ "${met:-0}" -gt 0 ] && echo "  creep_talky met $cur"
+			last=$cur
+		fi
+	done
+}
+
 # tap the TALK button wherever the engine says it actually landed (the HUD is stretched, so
 # arithmetic on `wm size` misses; the game prints its own coordinates)
 tap_talk() {
@@ -256,20 +287,19 @@ phase_session() {
 		echo "-- session segment $seg (2 min, 720p/4 Mbps)"
 		rec session "session/seg$seg" 120 &
 		RECPID=$!
-		creep 118
+		creep_talky 118
 		wait $RECPID
-		# if a resident is in earshot, talk to them like a player would
-		if adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -q "NPC near res_"; then tap_talk; sleep 3; fi
 	done
 	# keep walking to reach the brief's 15 minutes of play after spawn
 	local left=$(( SESSION_MIN*60 - ($(date +%s) - t0) ))
-	[ $left -gt 0 ] && { echo "-- session: ${left}s more play, no recording"; creep $left; }
+	[ $left -gt 0 ] && { echo "-- session: ${left}s more play, no recording"; creep_talky $left; }
 	kill $LOGPID 2>/dev/null
 	sleep 1
 	{ echo "session start epoch $t0"
 	  echo "first FOUND   : $(grep -m1 'FOUND ' "$OUT/session/engine.log" || echo none)"
 	  echo "first NPC open: $(grep -m1 'NPC open' "$OUT/session/engine.log" || echo none)"
 	  echo "first NPC met : $(grep -m1 'NPC met'  "$OUT/session/engine.log" || echo none)"
+	  echo "distinct met  : $(grep -o 'NPC met res_[a-z]*' "$OUT/session/engine.log" | sort -u | wc -l | tr -d ' ') $(grep -o 'NPC met res_[a-z]*' "$OUT/session/engine.log" | sort -u | sed 's/NPC met //' | tr '\n' ' ')"
 	  echo "found total   : $(grep -o 'found=[0-9]*' "$OUT/session/engine.log" | tail -1)"
 	  echo "wall minutes  : $(( ($(date +%s) - t0) / 60 ))"
 	} | tee "$OUT/session/milestones.txt"

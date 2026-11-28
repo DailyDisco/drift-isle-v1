@@ -520,6 +520,26 @@ var _rit_test_ready := false
 var _rit_test_steps: PackedStringArray = PackedStringArray()
 var _rit_test_i := 0
 var _rit_test_t := 0.0
+# M12: the four new rituals ride a generic press path on shared data, so the soup
+# machine above stays untouched. One entry per id: {node, pos, glow, marks, today};
+# the press count for a day mid-flight lives here, never in SaveService (the service
+# still owns availability).
+var _rit5_stands := {}                       # id -> stand dictionary (no soup: it owns rit_pot)
+var _rit5_press := {}                        # id -> presses done THIS day before the write
+var _near_rit_id := ""                       # whichever of the five the player stands next to
+var _rit5_prompt_keys := {}                  # id -> "day:state" already reported (RITPROMPT)
+var _dev_rit_target := Rituals.SOUP_ID       # --ritwalk [id]: which stand to park at
+# M12 resident schedules: the live day bucket, a harness override (-1 = the real clock),
+# and the scripted --schedtest walk.
+var _bucket_cur := ""
+var _sched_force := -1
+var _sched_test := false
+var _sched_test_ready := false
+var _sched_test_steps: PackedStringArray = PackedStringArray()
+var _sched_test_i := 0
+var _sched_test_t := 0.0
+var _schedtest_home := {}                    # id -> Vector2 at the last bucket force (movement bar)
+var _schedtest_bad := 0                      # failed checks; the verdict must find none
 var near_id := ""
 # 1.0 normally, 0.0 in reduced-motion mode: every ambient loop multiplies through it, so the
 # world stops drifting without any behaviour or physics changing.
@@ -1175,7 +1195,27 @@ func _ready() -> void:
 		# _update_ritual only once the hold has landed AND the prompt is on screen
 		# (RITPROMPT then proves the button for the gate's tap); a stage that never
 		# shows prints a FAIL line the gate cannot mistake for the verdict.
+		# M12: an optional ritual id parks at any of the five stands; a bare --ritwalk
+		# keeps meaning the pot, so the M11 gate rows stay byte-identical.
 		_dev_rit_tp = 1.0
+		var rwi := ua.find("--ritwalk")
+		if rwi + 1 < ua.size() and String(ua[rwi + 1]) in Rituals.all_ids():
+			_dev_rit_target = String(ua[rwi + 1])
+	if ua.has("--schedtest"):
+		# M12: the scripted schedule walk. Forces the day bucket, measures that the
+		# residents really walked to their new posts, proves the bucket line leads a
+		# conversation at dusk/night and the story line leads by day, then reads the
+		# journal's Today page. Self-verifying: every step prints SCHEDULEDTEST, and
+		# the last line carries the combined verdict.
+		_sched_test = true
+		var sti := ua.find("--schedtest")
+		# A bare --schedtest (the device harness form) must never eat the flag that
+		# follows it: devargs appends --skip-title, and steps are comma lists, never
+		# dashed.
+		if sti + 1 < ua.size() and not String(ua[sti + 1]).begins_with("--"):
+			for s in String(ua[sti + 1]).split(","):
+				if String(s).length() > 0:
+					_sched_test_steps.append(String(s))
 	var dji := ua.find("--dayjump")
 	if dji >= 0 and dji + 1 < ua.size():
 		# Dev only: roll the clock forward N days without waiting out the day cycle.
@@ -1213,6 +1253,7 @@ func _ready() -> void:
 		SaveService.request_save()
 	_build_rituals()
 	_rit_boot_report()
+	_rit5_boot_report()
 	if not is_inf(at_x):
 		var tp := Island.snap_to_land(at_x, at_z, 1.6, 26.0)
 		if _dev_wade:
@@ -3904,11 +3945,27 @@ func _build_residents() -> void:
 		if is_inf(p.x):
 			push_warning("resident %s has no ground; skipped" % String(r.id))
 			continue
+		# M12: the schedule. Every resident owns one standable point per bucket, snapped
+		# once at build (never per frame), and each has to stand in the resident's own
+		# region - the validator repeats the same bars offline from the data.
+		var pts := {}
+		for slot in ["day", "dusk", "night"]:
+			var slot_arr: Array = (r.get("sched", {}) as Dictionary).get(slot, [r.x, r.z])
+			var sp := Island.snap_to_land(float(slot_arr[0]), float(slot_arr[1]), 1.4, 22.0)
+			pts[slot] = p if is_inf(sp.x) else sp
+		var bucket := _sched_bucket()
+		var start: Vector3 = pts.get(bucket, p)
 		var n := _make_villager(r)
-		n.position = p
+		n.position = start
 		add_child(n)
-		residents.append({node = n, res = r, y0 = p.y, phase = _rng.randf() * TAU,
-			mark = n.get_meta("mark"), met = SaveService.is_met(String(r.id))})
+		residents.append({node = n, res = r, y0 = start.y, phase = _rng.randf() * TAU,
+			mark = n.get_meta("mark"), met = SaveService.is_met(String(r.id)),
+			sched = pts, tgt = start, ty = start.y})
+		# A resident you have already met belongs on the atlas: same marks the
+		# discoverables raise, so the map answers "who lives where" after the fact.
+		if SaveService.is_met(String(r.id)):
+			Atlas.register_landmark(String(r.id), start.x, start.z, String(r.name),
+				String(r.get("region", "isle")))
 		# The mark means "there is something going on with this person": it stays lit while they
 		# are unmet and while they still have a story step outstanding.
 		if SaveService.is_met(String(r.id)) and _pending_step(String(r.id)) == "":
@@ -3957,12 +4014,37 @@ func _make_villager(r: Dictionary) -> Node3D:
 
 
 func _update_residents(delta: float) -> void:
+	# M12 schedules: one bucket per reading of the clock. When it turns, every resident
+	# gets a new post and starts walking; nobody teleports, and reduced motion stills
+	# the walk (posts are reachable on foot in a few seconds at k=1, and the schedule
+	# is ambience, never a gate).
+	var bucket := _sched_bucket()
+	if bucket != _bucket_cur:
+		var moved := 0
+		for e in residents:
+			var pt: Vector3 = (e.sched as Dictionary).get(bucket, e.tgt)
+			e.tgt = pt
+			e.ty = pt.y
+			if not is_equal_approx(e.node.position.x, pt.x) or not is_equal_approx(e.node.position.z, pt.z):
+				moved += 1
+		if _bucket_cur != "":
+			print("SCHEDULE %d bucket=%s->%s moved=%d" % [day, _bucket_cur, bucket, moved])
+		_bucket_cur = bucket
 	var best = null
 	var best_d := 4.2
 	for e in residents:
 		var node: Node3D = e.node
 		var np: Vector3 = node.position
-		np.y = float(e.y0) + 0.05 * motion_k * sin(world_time * 1.7 + float(e.phase))
+		var tgt: Vector3 = e.tgt
+		var flat := Vector2(np.x, np.z)
+		var tflat := Vector2(tgt.x, tgt.z)
+		if flat.distance_to(tflat) > 0.3:
+			var step: Vector2 = (tflat - flat).normalized() * minf(1.6 * motion_k * delta,
+				flat.distance_to(tflat))
+			np.x += step.x
+			np.z += step.y
+			node.rotation.y = lerp_angle(node.rotation.y, atan2(step.x, step.y), 6.0 * delta)
+		np.y = lerpf(np.y, float(e.ty), 4.0 * delta) + 0.05 * motion_k * sin(world_time * 1.7 + float(e.phase))
 		node.position = np
 		e.mark.position.y = 2.35 + 0.10 * motion_k * sin(world_time * 2.4 + float(e.phase))
 		var d := player.global_position.distance_to(np)
@@ -3970,7 +4052,7 @@ func _update_residents(delta: float) -> void:
 		if d < 9.0:
 			var want := atan2(player.global_position.x - np.x, player.global_position.z - np.z)
 			node.rotation.y = lerp_angle(node.rotation.y, want, 3.0 * delta)
-		else:
+		elif flat.distance_to(tflat) <= 0.3:
 			node.rotation.y = lerp_angle(node.rotation.y, sin(float(e.phase)) * 0.5, 0.6 * delta * motion_k)
 		if d < best_d and not ui.dialogue_open():
 			best = e
@@ -3985,6 +4067,151 @@ func _update_residents(delta: float) -> void:
 			talk_res = null
 	if ui != null:  # see set_clock note: harness-free phase only
 		ui.set_talk(best != null, "" if best == null else tr(String(best.res.name)))
+	_schedtest_step(delta)
+
+
+## The live day bucket for dialogue and schedules: the same clock the HUD shows, with
+## the harness override the --schedtest walk uses (-1 = the real clock). Boundaries
+## live in Rituals so the validator can test the rotation offline.
+func _sched_bucket() -> String:
+	if _sched_force >= 0:
+		return ["day", "dusk", "night"][_sched_force]
+	return Rituals.bucket_of(_hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS))
+
+
+## Nudge the clock so the bucket lands where the harness asks (0 day, 1 dusk, 2 night).
+## The day counter is untouched: this slides within the day, it never rolls it.
+func _sched_force_bucket(idx: int) -> void:
+	var target_hour: float = [10.0, 17.0, 22.0][idx]
+	var frac := fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS
+	var cur := _hour_of(frac)
+	var dh := target_hour - cur
+	if dh < 0.0:
+		dh += 24.0
+	world_time += dh / 24.0 * Island.DAY_SECONDS
+	_sched_force = idx
+	# Snapshot where everybody stands BEFORE the walk starts: the measure step counts
+	# how far they got from this frame, which is the schedule's whole claim.
+	_schedtest_home.clear()
+	for e in residents:
+		var p: Vector3 = e.node.position
+		_schedtest_home[String(e.res.id)] = Vector2(p.x, p.z)
+	print("SCHEDULEDTEST force bucket=%s hour=%.1f" % [["day", "dusk", "night"][idx],
+		_hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS)])
+
+
+## --schedtest: the scripted desktop walk (roadmap M12: "schedules and dialogue change
+## as designed"). Forces each bucket, measures that the residents really walked, opens
+## a real conversation at dusk and by day through the shipped TALK handler, and reads
+## the journal. Self-verifying: every step prints SCHEDULEDTEST, the last verdicts.
+const SCHED_TEST_BEAT := 1.3
+
+
+func _schedtest_step(delta: float) -> void:
+	if not _sched_test:
+		return
+	if not _sched_test_ready:
+		if not is_instance_valid(ui) or ui.rit_btn == null or residents.size() == 0:
+			return
+		_sched_test_ready = true
+		if _sched_test_steps.is_empty():
+			_sched_test_steps = PackedStringArray([
+				"force.dusk", "talk.dusk", "measure", "force.night", "talk.night",
+				"measure", "force.day", "talk.day", "journal", "save", "quit"])
+		_sched_test_t = SCHED_TEST_BEAT
+	_sched_test_t -= delta
+	if _sched_test_t > 0.0:
+		return
+	_sched_test_t = SCHED_TEST_BEAT
+	if _sched_test_i >= _sched_test_steps.size():
+		return
+	var step := String(_sched_test_steps[_sched_test_i])
+	_sched_test_i += 1
+	_schedtest_act(step)
+
+
+func _schedtest_act(step: String) -> void:
+	match step:
+		"force.dusk":
+			_sched_force_bucket(1)
+		"force.night":
+			_sched_force_bucket(2)
+		"force.day":
+			_sched_force_bucket(0)
+		"measure":
+			var moved := 0
+			for e in residents:
+				var p: Vector3 = e.node.position
+				var h: Vector2 = _schedtest_home.get(String(e.res.id), Vector2(INF, INF))
+				if h.distance_to(Vector2(p.x, p.z)) > 0.4:
+					moved += 1
+			var want := residents.size()
+			# Everyone leaves a post unless their two slots share a point; two of the
+			# fourteen may, so the bar is want-2, not want.
+			_schedtest_verdict("measure." + _bucket_cur, moved >= want - 2,
+				"SCHEDULEDTEST moved=%d/%d" % [moved, want])
+		"talk.dusk":
+			_schedtest_talk("dusk")
+		"talk.night":
+			_schedtest_talk("night")
+		"talk.day":
+			_schedtest_talk("day")
+		"journal":
+			ui.open_journal()
+			_schedtest_verdict("journal", ui.journal.visible, "SCHEDULEDTEST open=%d" % int(ui.journal.visible))
+		"save":
+			SaveService.save_now()
+			print("SCHEDULEDTEST step=save flushed")
+		"quit":
+			print("SCHEDULEDTEST done bad=%d verdict=%s" % [
+				_schedtest_bad, "PASS" if _schedtest_bad == 0 else "FAIL"])
+			_sched_test = false
+			get_tree().quit()
+		_:
+			_schedtest_fail("SCHEDULEDTEST unknown step=%s (known: force.dusk force.night force.day measure talk.dusk talk.night talk.day journal save quit)" % step)
+
+
+## Open a real conversation with Tamsin through the shipped TALK handler and check
+## what she says first: at dusk the bucket line leads, by day the story ask does.
+func _schedtest_talk(bucket: String) -> void:
+	var entry = null
+	for e in residents:
+		if String(e.res.id) == "res_tamsin":
+			entry = e
+	if entry == null:
+		_schedtest_fail("SCHEDULEDTEST talk.%s res_tamsin not built" % bucket)
+		return
+	talk_res = entry
+	talk_line = 0
+	on_talk_pressed()
+	var first := String(talk_lines[0]) if talk_lines.size() > 0 else ""
+	var ok := false
+	var detail := "SCHEDULEDTEST first=%s" % first
+	if bucket == "day":
+		var sts: Array = entry.res.get("steps", [])
+		var ask0: Array = (sts[0] as Dictionary).get("ask", []) if not sts.is_empty() else []
+		ok = ask0.has(first)
+	else:
+		var blines: Array = (entry.res.get("bucket", {}) as Dictionary).get(bucket, [])
+		ok = blines.has(first)
+	_schedtest_verdict("talk." + bucket, ok, detail)
+	ui.close_dialogue()
+	talk_finish = false
+	talk_key = ""
+	talk_step = {}
+	talk_res = null
+	near_id = ""
+
+
+func _schedtest_verdict(what: String, ok: bool, detail: String) -> void:
+	if not ok:
+		_schedtest_bad += 1
+	print("SCHEDULEDTEST step=%s ok=%d %s" % [what, int(ok), detail])
+
+
+func _schedtest_fail(detail: String) -> void:
+	_schedtest_bad += 1
+	print("SCHEDULEDTEST FAIL %s" % detail)
 
 
 func _on_locale_changed() -> void:
@@ -4115,6 +4342,7 @@ func _restore_keepsakes() -> void:
 
 
 func _conversation(r: Dictionary) -> Dictionary:
+	var step_conv := {}
 	for st in r.get("steps", []):
 		var key := "%s/%s" % [String(r.id), String(st.id)]
 		if SaveService.step_done(key):
@@ -4126,13 +4354,30 @@ func _conversation(r: Dictionary) -> Dictionary:
 		if ready:
 			for l in st.get("reply", []):
 				lines.append(String(l))
-		return {"lines": lines, "key": key, "step": st, "finish": ready}
+		step_conv = {"lines": lines, "key": key, "step": st, "finish": ready}
+		break
 	var greet := PackedStringArray()
-	for l in r.get("lines", []):
-		greet.append(String(l))
-	if greet.is_empty():
+	if step_conv.is_empty():
+		for l in r.get("lines", []):
+			greet.append(String(l))
+	if step_conv.is_empty() and greet.is_empty():
 		greet.append("...")
-	return {"lines": greet, "key": "", "step": {}, "finish": false}
+	# M12: the hour before the errand. At dusk and night the resident's bucket line
+	# leads the conversation (story asks follow it; a finished story is all bucket
+	# rotation), while the day bucket keeps the plain greeting and story lines. The
+	# index rotates on the day so repeat evenings do not loop one sentence. The LAST
+	# line stays whatever it was: a story reply, or the greeting the journal cites.
+	var bucket := _sched_bucket()
+	var blines: Array = (r.get("bucket", {}) as Dictionary).get(bucket, [])
+	if bucket != "day" and not blines.is_empty():
+		var lead := String(blines[posmod(day, blines.size())])
+		if step_conv.is_empty():
+			greet.insert(0, lead)
+		else:
+			var with_lead := PackedStringArray([lead])
+			with_lead.append_array(step_conv.lines as PackedStringArray)
+			step_conv.lines = with_lead
+	return step_conv if not step_conv.is_empty() else {"lines": greet, "key": "", "step": {}, "finish": false}
 
 
 ## The whole vocabulary of a story step, and it is deliberately small: the validator in
@@ -4193,6 +4438,11 @@ func _finish_talk() -> void:
 		talk_res.mark.visible = false
 		talk_res.met = true
 		print("NPC met %s total=%d/%d" % [id, SaveService.met_count(), Island.RESIDENTS.size()])
+		# M12: the atlas learns where the people live, on the same stamp the
+		# discoverables use; the boot loop in _build_residents re-learns them each run.
+		var mp: Vector3 = talk_res.node.global_position
+		Atlas.register_landmark(id, mp.x, mp.z, String(r.name),
+			String(r.get("region", "isle")))
 		ui.show_toast(tr("ui.toast.met") % [tr(String(r.name))])
 		if SaveService.met_count() == Island.RESIDENTS.size():
 			ui.show_toast(tr("ui.toast.met_all"))
@@ -4232,9 +4482,23 @@ func _meet_all() -> void:
 		talk_step = {}
 		if SaveService.mark_met(String(r.id)):
 			e.mark.visible = false
+			Atlas.register_landmark(String(r.id), float((e.tgt as Vector3).x),
+				float((e.tgt as Vector3).z), String(r.name),
+				String(e.res.get("region", "isle")))
 			print("NPC met %s total=%d/%d" % [String(r.id), SaveService.met_count(), Island.RESIDENTS.size()])
 	talk_res = saved
 	ui.close_dialogue()
+	# M12 acceptance: the atlas must answer "who lives where" after the fact. Every met
+	# resident and every kept ritual registered a landmark with its own region; count
+	# them per region so the log proves the five-region spread, not just a total.
+	var per := {}
+	for k in Atlas.landmarks:
+		var rg := String((Atlas.landmarks[k] as Dictionary).get("region", "?"))
+		per[rg] = int(per.get(rg, 0)) + 1
+	var parts := PackedStringArray()
+	for rg in ["isle", "moor", "hollow", "lake", "peak"]:
+		parts.append("%s=%d" % [rg, int(per.get(rg, 0))])
+	print("ATLASCENSUS landmarks=%d %s" % [Atlas.landmark_count(), " ".join(parts)])
 
 
 ## Reduced motion is an accessibility setting, not a quality switch: it only stills the loops
@@ -5365,6 +5629,93 @@ func _build_rituals() -> void:
 	_rit_glow.omni_range = 4.0
 	_rit_glow.visible = false
 	rit_pot.add_child(_rit_glow)
+	# M12: the four regional stands, same build pass, same prop grammar (today's
+	# object + the habit mark), built off each ritual's discoverable anchor.
+	_build_ritual_stands()
+
+
+## One small prop cluster per new ritual, each with the soup pot's two persistent
+## children: `today` (visible on a shared day) and `worn` (visible once ever done).
+## Anchors are found-table positions of the ritual's discoverable, nudged so the
+## stand never sits on the find trigger itself.
+func _build_ritual_stands() -> void:
+	for def in Rituals.all_rituals():
+		var id := String(def.id)
+		if id == Rituals.SOUP_ID:
+			continue
+		if not anchors.has(String(def.anchor)):
+			print("FAIL ritual stand %s anchor %s missing; stand skipped" % [id, String(def.anchor)])
+			continue
+		var a: Vector3 = anchors[String(def.anchor)]
+		var base := Island.snap_to_land(a.x + 2.0, a.z + 1.4, 1.2, 20.0)
+		if is_inf(base.x):
+			base = a
+		var node := Node3D.new()
+		node.position = base
+		add_child(node)
+		var kind := String(def.kind)
+		if kind == "peat":
+			for lv in 3:
+				Art.mesh_node(Art.box(0.9 - float(lv) * 0.15, 0.24, 0.7 - float(lv) * 0.1),
+					Art.mat(Color(0.30, 0.21, 0.16)),
+					Art.xform(Vector3(0, 0.14 + float(lv) * 0.25, 0), float(lv) * 0.7), node)
+		elif kind == "log":
+			Art.mesh_node(Art.box(0.7, 0.9, 0.7), Art.mat(Color(0.48, 0.47, 0.46)),
+				Art.xform(Vector3(0, 0.45, 0)), node)
+			Art.mesh_node(Art.box(0.8, 0.06, 0.55), Art.mat(Color(0.62, 0.60, 0.56)),
+				Art.xform(Vector3(0, 0.94, 0), 0.0, 1.0, Vector3(0.5, 0.0, 0.0)), node)
+		elif id == Rituals.LOAF_ID:
+			Art.mesh_node(Art.box(1.2, 1.0, 1.0), Art.mat(Color(0.52, 0.40, 0.30)),
+				Art.xform(Vector3(0, 0.5, 0)), node)
+			Art.mesh_node(Art.box(0.7, 0.6, 0.10), Art.mat(Color(0.16, 0.12, 0.10)),
+				Art.xform(Vector3(0, 0.5, 0.55)), node)
+		else:
+			Art.mesh_node(Art.cyl(0.10, 0.13, 1.5, 7), Art.mat(Color(0.40, 0.30, 0.20)),
+				Art.xform(Vector3(0, 0.75, 0)), node)
+			Art.mesh_node(Art.box(0.6, 0.07, 0.16), Art.mat(Color(0.34, 0.26, 0.18)),
+				Art.xform(Vector3(0.2, 1.35, 0)), node)
+		# Today's object: the same warm family as the pot's bowl, per kind.
+		var today := Node3D.new()
+		match kind:
+			"peat":
+				Art.mesh_node(Art.box(1.0, 0.3, 0.8), Art.mat(Color(0.95, 0.55, 0.20), 0.9,
+					Color(1.0, 0.62, 0.22)), Art.xform(Vector3(0, 0.9, 0)), today)
+			"log":
+				Art.mesh_node(Art.box(0.5, 0.03, 0.36), Art.mat(Color(0.93, 0.90, 0.80)),
+					Art.xform(Vector3(0, 1.0, 0.05), 0.0, 0.4), today)
+			_:
+				if id == Rituals.LOAF_ID:
+					Art.mesh_node(Art.sph(0.24, 8, 6), Art.mat(Color(0.80, 0.58, 0.32)),
+						Art.xform(Vector3(0, 1.08, 0.30), 0.0, 1.0, Vector3(1.5, 0.0, 0.0)), today)
+				else:
+					Art.mesh_node(Art.sph(0.15, 8, 6), Art.mat(Color(1.0, 0.82, 0.45), 0.5,
+						Color(1.0, 0.8, 0.4)), Art.xform(Vector3(0.48, 1.25, 0.0)), today)
+		today.visible = false
+		node.add_child(today)
+		# The habit mark: scuffs once the place has ever been used.
+		var worn := Node3D.new()
+		for sc in 2:
+			Art.mesh_node(Art.box(0.42, 0.02, 0.13), Art.mat(Color(0.36, 0.32, 0.28)),
+				Art.xform(Vector3(cos(sc * 2.6) * 0.9, 0.02, sin(sc * 2.6) * 0.9), sc * 2.6), worn)
+		worn.visible = false
+		node.add_child(worn)
+		# The peat fire is the only stand that gets a real light on a shared day:
+		# the design's warmth, at the price of one OmniLight in the whole pass.
+		var glow: OmniLight3D = null
+		if kind == "peat":
+			glow = OmniLight3D.new()
+			glow.position = Vector3(0, 1.2, 0.4)
+			glow.light_energy = 0.6
+			glow.light_color = Color(1.0, 0.66, 0.35)
+			glow.omni_range = 3.5
+			glow.visible = false
+			node.add_child(glow)
+		_rit5_stands[id] = {node = node, pos = base, today = today, worn = worn, glow = glow}
+		# A ritual ever kept belongs on the atlas where it is kept from; the stamp
+		# itself only lands on the day it is completed (see _rit5_finish).
+		if SaveService.ritual_count(id) > 0:
+			Atlas.register_landmark(id, base.x, base.z, Rituals.title_key(id), String(def.region))
+		_rit5_update_props(id)
 
 
 func _rit_state() -> Dictionary:
@@ -5400,9 +5751,7 @@ func _rit_boot_report() -> void:
 
 
 func _update_ritual(delta: float) -> void:
-	if rit_pot == null:
-		return
-	if _dev_rit_tp > 0.0:
+	if rit_pot != null and _dev_rit_tp > 0.0:
 		# --ritwalk: hold the player on the far side of the pot (clear of Pell's earshot,
 		# inside the pot's reach) until the prompt is provably on screen, then release.
 		_dev_rit_tp -= delta
@@ -5419,19 +5768,80 @@ func _update_ritual(delta: float) -> void:
 			_rit_walk_ab = true   # report the failure once; the gate reads it as FAIL
 			print("FAIL ritwalk prompt never appeared (near=%d dlg=%d)" % [
 				int(_rit_near), int(ui.dialogue_open())])
-	var d := player.global_position.distance_to(_rit_pot_pos)
-	var near: bool = d <= RIT_REACH and not ui.dialogue_open()
-	if near != _rit_near:
-		_rit_near = near
-		if near:
-			print("RIT near pot dist=%.1f" % d)
-	ui.set_ritual(_rit_near, String(_rit_state().state))
-	if _rit_near and not _rit_prompt_reported():
-		var pp2: Vector2 = ui.ritual_prompt_pt()
-		_rit_prompt_mark()
-		print("RITPROMPT tend=%d,%d state=%s day=%d count=%d" % [
-			int(pp2.x), int(pp2.y), String(_rit_state().state), day,
-			SaveService.ritual_count(Rituals.SOUP_ID)])
+	elif _dev_rit_tp > 0.0 and _rit5_stands.has(_dev_rit_target):
+		# M12: the same hold at any of the four new stands.
+		_dev_rit_tp -= delta
+		var sp: Vector3 = _rit5_stands[_dev_rit_target].pos
+		var raw := sp + Vector3(2.0, 0.0, 2.0)
+		var park := Island.snap_to_land(raw.x, raw.z, 1.6, 26.0)
+		if is_inf(park.x) or park.distance_to(sp) > RIT_REACH - 0.3:
+			park = raw   # the stand itself is on land; stay inside reach
+		player.global_position = park
+		rig.face_dir(sp - player.global_position)
+		if not _rit_walk_ab and ui.rit_btn.visible:
+			_rit_walk_ab = true
+			var pp5: Vector2 = ui.ritual_prompt_pt()
+			print("AB ritwalk=1 stage=%s prompt=%d,%d verdict=prompt_visible" % [
+				_dev_rit_target, int(pp5.x), int(pp5.y)])
+		elif _dev_rit_tp <= 0.0 and not _rit_walk_ab:
+			_rit_walk_ab = true
+			print("FAIL ritwalk prompt never appeared (target=%s dlg=%d)" % [
+				_dev_rit_target, int(ui.dialogue_open())])
+	# The five stands share one prompt anchor; only the nearest one within reach may
+	# raise it, so TEND never points at two places at once.
+	var near_id := ""
+	var near_d := RIT_REACH + 0.01
+	if rit_pot != null:
+		var ds := player.global_position.distance_to(_rit_pot_pos)
+		if ds <= RIT_REACH:
+			near_id = Rituals.SOUP_ID
+			near_d = ds
+	for id in _rit5_stands:
+		var d5: float = player.global_position.distance_to(_rit5_stands[id].pos)
+		if d5 < near_d:
+			near_id = String(id)
+			near_d = d5
+	if ui.dialogue_open() or ui.ritual_open():
+		near_id = ""
+	_near_rit_id = near_id
+	if near_id == Rituals.SOUP_ID:
+		var near: bool = true
+		if near != _rit_near:
+			_rit_near = near
+			print("RIT near pot dist=%.1f" % near_d)
+		ui.set_ritual(true, String(_rit_state().state))
+		if not _rit_prompt_reported():
+			var pp2: Vector2 = ui.ritual_prompt_pt()
+			_rit_prompt_mark()
+			print("RITPROMPT tend=%d,%d state=%s day=%d count=%d" % [
+				int(pp2.x), int(pp2.y), String(_rit_state().state), day,
+				SaveService.ritual_count(Rituals.SOUP_ID)])
+	elif near_id != "":
+		_rit_near = false
+		var st5 := _rit5_state(near_id)
+		ui.set_ritual(true, String(st5.state))
+		var key5 := "%d:%s" % [day, String(st5.state)]
+		if String(_rit5_prompt_keys.get(near_id, "")) != key5:
+			_rit5_prompt_keys[near_id] = key5
+			var pp3: Vector2 = ui.ritual_prompt_pt()
+			print("RITPROMPT id=%s tend=%d,%d state=%s day=%d count=%d" % [
+				near_id, int(pp3.x), int(pp3.y), String(st5.state), day, int(st5.count)])
+	else:
+		if rit_pot == null:
+			return
+		var d := player.global_position.distance_to(_rit_pot_pos)
+		var near2: bool = d <= RIT_REACH and not ui.dialogue_open()
+		if near2 != _rit_near:
+			_rit_near = near2
+			if near2:
+				print("RIT near pot dist=%.1f" % d)
+		ui.set_ritual(_rit_near, String(_rit_state().state))
+		if _rit_near and not _rit_prompt_reported():
+			var pp4: Vector2 = ui.ritual_prompt_pt()
+			_rit_prompt_mark()
+			print("RITPROMPT tend=%d,%d state=%s day=%d count=%d" % [
+				int(pp4.x), int(pp4.y), String(_rit_state().state), day,
+				SaveService.ritual_count(Rituals.SOUP_ID)])
 	_rit_test_step(delta)
 
 
@@ -5447,18 +5857,29 @@ func _rit_prompt_mark() -> void:
 
 
 func on_ritual_pressed() -> void:
-	if rit_pot == null or ui.ritual_open():
+	if ui.ritual_open() or _near_rit_id == "":
 		return
-	var st := _rit_state()
-	print("RITUAL open state=%s want=%s skip=%d day=%d count=%d" % [
-		String(st.state), String(st.want),
-		1 if int(st.count) > 0 and st.state == "available" else 0,
-		day, int(st.count)])
-	ui.open_ritual(st, {
-		pick = Callable(self, "ritual_pick"),
-		stir = Callable(self, "ritual_stir"),
-		ladle = Callable(self, "ritual_ladle"),
-		skip = Callable(self, "ritual_skip")})
+	if _near_rit_id == Rituals.SOUP_ID:
+		if rit_pot == null:
+			return
+		var st := _rit_state()
+		print("RITUAL open state=%s want=%s skip=%d day=%d count=%d" % [
+			String(st.state), String(st.want),
+			1 if int(st.count) > 0 and st.state == "available" else 0,
+			day, int(st.count)])
+		ui.open_ritual(st, {
+			pick = Callable(self, "ritual_pick"),
+			stir = Callable(self, "ritual_stir"),
+			ladle = Callable(self, "ritual_ladle"),
+			skip = Callable(self, "ritual_skip")})
+		return
+	# M12: one sheet for the four regional rituals; the open line keeps RITUAL open's
+	# prefix so any grep for the soup's line still finds a ritual opening.
+	var id := _near_rit_id
+	var st5 := _rit5_state(id)
+	print("RITUAL open id=%s state=%s kind=%s day=%d count=%d" % [
+		id, String(st5.state), String(st5.kind), day, int(st5.count)])
+	ui.open_ritual(st5, {press = Callable(self, "ritual5_press").bind(id)})
 
 
 func ritual_pick(ing: String) -> void:
@@ -5531,6 +5952,87 @@ func _ritual_dawn() -> void:
 	_rit_stir = 0
 	_rit_update_props()   # the bowl and glow go dark; availability derives from the day
 	print("RITUAL dawn day=%d available=harbor_soup" % day)
+	# M12: the same dawn reset for the four new stands - one day, one roll, one line
+	# each, appended after the soup's byte-identical row.
+	for id in _rit5_stands:
+		_rit5_press[id] = 0
+		_rit5_update_props(String(id))
+		print("RITUAL dawn day=%d available=%s" % [day, String(id)])
+
+
+# ---------------------------------------------------------------- M12: the four
+# regional rituals. The state machine is one shared press path: the panel draws, the
+# press lands here, SaveService decides (it already refuses a second same-day write for
+# any id), and the reward grammar is the soup pot's: one journal note (its rows), one
+# line of dialogue, one persistent world change, one toast, one atlas stamp.
+
+func _rit5_state(id: String) -> Dictionary:
+	var def := Rituals.def_of(id)
+	return {"id": id,
+		"state": "done_today" if SaveService.ritual_state(id, day) == "done_today" else "available",
+		"kind": String(def.get("kind", "")),
+		"press": int(_rit5_press.get(id, 0)),
+		"wants": Rituals.presses_wanted(id),
+		"count": SaveService.ritual_count(id)}
+
+
+func _rit5_update_props(id: String) -> void:
+	if not _rit5_stands.has(id):
+		return
+	var s: Dictionary = _rit5_stands[id]
+	var done_today := SaveService.ritual_state(id, day) == "done_today"
+	s.today.visible = done_today
+	s.worn.visible = SaveService.ritual_count(id) > 0
+	if s.glow != null:
+		s.glow.visible = done_today
+	print("RITPROP id=%s today=%d worn=%d day=%d" % [
+		id, int(done_today), int(s.worn.visible), day])
+
+
+func _rit5_boot_report() -> void:
+	for id in _rit5_stands:
+		print("RITUAL %s state=%s day=%d count=%d" % [String(id),
+			String(_rit5_state(String(id)).state), day, SaveService.ritual_count(String(id))])
+
+
+func ritual5_press(id: String) -> void:
+	if not _rit5_stands.has(id) or not ui.ritual_open():
+		return
+	var st := _rit5_state(id)
+	if st.state != "available":
+		return
+	var n := int(_rit5_press.get(id, 0)) + 1
+	_rit5_press[id] = n
+	print("RITUAL press id=%s n=%d wants=%d" % [id, n, int(st.wants)])
+	if n >= Rituals.presses_wanted(id):
+		_rit5_finish(id)
+		return
+	ui.refresh_ritual(_rit5_state(id))
+
+
+func _rit5_finish(id: String) -> void:
+	if not SaveService.do_ritual(id, day):
+		return   # the service refused (already done today); it logged why
+	var count := SaveService.ritual_count(id)
+	print("RITUAL done id=%s day=%d count=%d journal=1" % [id, day, count])
+	_rit5_press[id] = 0
+	ui.close_ritual()
+	_rit5_update_props(id)
+	# One line of dialogue from the resident who lives there, then the toast: the
+	# soup pot's grammar, unchanged in shape for all four new rituals. The prompt
+	# flip to LOOK waits for _update_ritual's next frame: ui.set_ritual is owned by
+	# the per-frame pass, and calling it here would fight it.
+	var who := Rituals.speaker_key(id)
+	if who != "":
+		_rit_line_open = true
+		ui.open_dialogue(tr(who), tr(Rituals.line_key(id, count)), true)
+	ui.show_toast(tr(Rituals.toast_key(id)))
+	_vibrate("talk", 25)
+	var s: Dictionary = _rit5_stands.get(id, {})
+	if not s.is_empty():
+		Atlas.register_landmark(id, float(s.pos.x), float(s.pos.z), Rituals.title_key(id),
+			String(Rituals.def_of(id).get("region", "isle")))
+		Atlas.stamp_landmark(float(s.pos.x), float(s.pos.z), Color(0.85, 0.32, 0.2, 1.0))
 
 
 # --ritualtest <mode>: the scripted desktop walk. Every action presses the REAL Button

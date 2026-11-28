@@ -219,7 +219,7 @@ wake
 devargs "--npc 0 --hour 12.0"
 adb -s "$S" exec-out screencap -p > build/tab_npc_base.png
 adb -s "$S" logcat -d -s godot:V > "$L.7" 2>/dev/null
-grep -qE 'NPCS built=(5|10)' "$L.7" && note "PASS residents placed ($(grep -o 'NPCS built=[0-9]*' "$L.7" | tail -1))" || { note "FAIL residents not placed"; fail=1; }
+grep -qE "NPCS built=(5|10|14)" "$L.7" && note "PASS residents placed ($(grep -o 'NPCS built=[0-9]*' "$L.7" | tail -1))" || { note "FAIL residents not placed"; fail=1; }
 grep -q 'NPC near res_' "$L.7" && note "PASS resident detected in earshot ($(grep -o 'NPC near res_[a-z]* dist=[0-9.]*' "$L.7" | tail -1))" || { note "FAIL no resident nearby to talk to"; fail=1; }
 # The engine reports where the button actually landed after the HUD stretch, in window
 # pixels. Deriving it from `wm size` was tried first and missed: the base HUD space is
@@ -985,6 +985,27 @@ ERR25=$(cat "$L.49" "$L.50" "$L.51" "$L.52" "$L.53" "$L.54" "$L.55" "$L.56" "$L.
 adb -s "$S" shell am force-stop "$PKG"
 adb -s "$S" shell "run-as $PKG rm -f files/save_m11r.json files/save_m11r.json.bak" >/dev/null 2>&1
 devargs ""
+
+# [26] M12 people and rituals: the scripted schedule walk on device, lane m12r. The
+# same harness the desktop run proves (--schedtest): bucket forces, a movement measure
+# after each reposition, a real-handler conversation per bucket, the journal's Today
+# page and a save flush. The verdict line is the leg; the JOURNALTODAY suffix proves
+# all five rituals derived from the same saved day on THIS build, and NPCS=14 proves
+# the moor and hollow people exist on the tablet, not just headless.
+echo "[26] M12 schedule walk: 14 residents, bucket dialogue, five-ritual journal"
+devargs "--schedtest --fresh --lane m12r --hour 12.0"
+# The walk needs ~14 s of beats after world assembly, and assembly takes 10-12 s on
+# this tablet: devargs' 20 s is not enough to catch the verdict line.
+sleep 18
+adb -s "$S" logcat -d -s godot:V > "$L.66" 2>/dev/null
+grep -q 'SAVE lane=m12r' "$L.66" && note "PASS [26] disposable lane m12r active" || { note "FAIL [26] engine is not on lane m12r"; fail=1; }
+grep -q 'NPCS built=14' "$L.66" && note "PASS [26] fourteen residents built on device" || { note "FAIL [26] not 14 residents on device ($(grep -o 'NPCS built=[0-9]*' "$L.66" | tail -1))"; fail=1; }
+grep -q 'SCHEDULEDTEST done bad=0 verdict=PASS' "$L.66" && note "PASS [26] schedule walk verdict PASS ($(grep -o 'SCHEDULEDTEST step=[a-z.]* ok=[01]' "$L.66" | wc -l | tr -d ' ') steps logged)" || { note "FAIL [26] schedule walk verdict ($(grep -o 'SCHEDULEDTEST done bad=[0-9]* verdict=[A-Z]*' "$L.66" | tail -1))"; fail=1; }
+grep -q 'JOURNALTODAY harbor_soup=.*moor_peat_fire=.*hollow_mill_loaf=.*lake_dusk_count=.*peak_observatory_log=' "$L.66" && note "PASS [26] journal Today page carries all five rituals" || { note "FAIL [26] Today page missing a ritual ($(grep -o 'JOURNALTODAY.*' "$L.66" | tail -1))"; fail=1; }
+ERR26=$(grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance' "$L.66" 2>/dev/null)
+[ "${ERR26:-1}" -eq 0 ] && note "PASS [26] no script error in the M12 leg" || { note "FAIL [26] ${ERR26} script-error lines in the M12 leg"; fail=1; }
+adb -s "$S" shell am force-stop "$PKG"
+adb -s "$S" shell "run-as $PKG rm -f files/save_m12r.json files/save_m12r.json.bak" >/dev/null 2>&1
 
 # Give the human their island back. pm clear wiped the profile; the saves that were in it are
 # only bytes until they are put back, so this is the half of the rescue that counts. Both lanes

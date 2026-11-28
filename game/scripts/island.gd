@@ -765,6 +765,11 @@ const RESIDENTS := [
 	 	"res.res_maren.line.3",
 	 	"res.res_maren.line.4",
 	 ],
+	 "sched": {"day": [110.0, 91.0], "dusk": [112.0, 94.0], "night": [108.0, 88.0]},
+	 "bucket": {
+	 	"dusk": ["res.res_maren.dusk.1", "res.res_maren.dusk.2"],
+	 	"night": ["res.res_maren.night.1", "res.res_maren.night.2"],
+	 },
 	 "note": "res.res_maren.note",
 	 "steps": [
 		 {"id": "harbor_light", "condition": "at_start",
@@ -804,6 +809,11 @@ const RESIDENTS := [
 	 	"res.res_osric.line.3",
 	 	"res.res_osric.line.4",
 	 ],
+	 "sched": {"day": [124.0, 100.0], "dusk": [126.0, 96.0], "night": [120.0, 104.0]},
+	 "bucket": {
+	 	"dusk": ["res.res_osric.dusk.1", "res.res_osric.dusk.2"],
+	 	"night": ["res.res_osric.night.1", "res.res_osric.night.2"],
+	 },
 	 "note": "res.res_osric.note",
 	 "steps": [
 		 {"id": "timber_tally", "condition": "at_start",
@@ -841,6 +851,11 @@ const RESIDENTS := [
 	 	"res.res_pell.line.3",
 	 	"res.res_pell.line.4",
 	 ],
+	 "sched": {"day": [96.0, 96.0], "dusk": [98.0, 99.0], "night": [94.0, 93.0]},
+	 "bucket": {
+	 	"dusk": ["res.res_pell.dusk.1", "res.res_pell.dusk.2"],
+	 	"night": ["res.res_pell.night.1", "res.res_pell.night.2"],
+	 },
 	 "note": "res.res_pell.note",
 	 "steps": [
 		 {"id": "pot_always_on", "condition": "at_start",
@@ -881,6 +896,11 @@ const RESIDENTS := [
 	 	"res.res_bram.line.3",
 	 	"res.res_bram.line.4",
 	 ],
+	 "sched": {"day": [84.0, 78.0], "dusk": [86.0, 81.0], "night": [82.0, 75.0]},
+	 "bucket": {
+	 	"dusk": ["res.res_bram.dusk.1", "res.res_bram.dusk.2"],
+	 	"night": ["res.res_bram.night.1", "res.res_bram.night.2"],
+	 },
 	 "note": "res.res_bram.note",
 	 "steps": [
 		 {"id": "hands_on_rock", "condition": "at_start",
@@ -920,6 +940,11 @@ const RESIDENTS := [
 	 	"res.res_nettle.line.3",
 	 	"res.res_nettle.line.4",
 	 ],
+	 "sched": {"day": [116.0, 74.0], "dusk": [118.0, 71.0], "night": [114.0, 77.0]},
+	 "bucket": {
+	 	"dusk": ["res.res_nettle.dusk.1", "res.res_nettle.dusk.2"],
+	 	"night": ["res.res_nettle.night.1", "res.res_nettle.night.2"],
+	 },
 	 "note": "res.res_nettle.note",
 	 "steps": [
 		 {"id": "reading_the_air", "condition": "at_start",
@@ -974,6 +999,11 @@ const RESIDENTS := [
 			"res.res_tamsin.line.2",
 			"res.res_tamsin.line.3",
 		],
+		"sched": {"day": [18.0, 84.0], "dusk": [10.0, 78.0], "night": [2.0, 102.0]},
+		"bucket": {
+			"dusk": ["res.res_tamsin.dusk.1", "res.res_tamsin.dusk.2"],
+			"night": ["res.res_tamsin.night.1", "res.res_tamsin.night.2"],
+		},
 		"note": "res.res_tamsin.note",
 		"steps": [
 			{"id": "dockside", "condition": "at_start",
@@ -1014,6 +1044,11 @@ const RESIDENTS := [
 			"res.res_bryn.line.2",
 			"res.res_bryn.line.3",
 		],
+		"sched": {"day": [-62.0, -67.0], "dusk": [-58.0, -72.0], "night": [-66.0, -63.0]},
+		"bucket": {
+			"dusk": ["res.res_bryn.dusk.1", "res.res_bryn.dusk.2"],
+			"night": ["res.res_bryn.night.1", "res.res_bryn.night.2"],
+		},
 		"note": "res.res_bryn.note",
 		"steps": [
 			{"id": "rim_lamp", "condition": "at_start",
@@ -1053,6 +1088,11 @@ const RESIDENTS := [
 			"res.res_elspeth.line.1",
 			"res.res_elspeth.line.2",
 		],
+		"sched": {"day": [84.0, 74.0], "dusk": [86.0, 71.0], "night": [82.0, 77.0]},
+		"bucket": {
+			"dusk": ["res.res_elspeth.dusk.1", "res.res_elspeth.dusk.2"],
+			"night": ["res.res_elspeth.night.1", "res.res_elspeth.night.2"],
+		},
 		"note": "res.res_elspeth.note",
 		"steps": [
 			{"id": "chart_table", "condition": "at_start",
@@ -1091,6 +1131,11 @@ const RESIDENTS := [
 			"res.res_moira.line.1",
 			"res.res_moira.line.2",
 		],
+		"sched": {"day": [-20.0, 106.0], "dusk": [-24.0, 110.0], "night": [-16.0, 102.0]},
+		"bucket": {
+			"dusk": ["res.res_moira.dusk.1", "res.res_moira.dusk.2"],
+			"night": ["res.res_moira.night.1", "res.res_moira.night.2"],
+		},
 		"note": "res.res_moira.note",
 		"steps": [
 			{"id": "wherry", "condition": "at_start",
@@ -1121,6 +1166,11 @@ const RESIDENTS := [
 			"res.res_ned.line.1",
 			"res.res_ned.line.2",
 		],
+		"sched": {"day": [-62.0, -69.0], "dusk": [-66.0, -72.0], "night": [-58.0, -65.0]},
+		"bucket": {
+			"dusk": ["res.res_ned.dusk.1", "res.res_ned.dusk.2"],
+			"night": ["res.res_ned.night.1", "res.res_ned.night.2"],
+		},
 		"note": "res.res_ned.note",
 		"steps": [
 			{"id": "observatory", "condition": "at_start",
@@ -1161,5 +1211,151 @@ const RESIDENTS := [
 			 	],
 			 "keepsake": "res.res_ned.step.give_chart.keepsake",
 			 "gift": "map_piece"},
+		]},
+	# M12: the two moor and two hollow residents, so all five regions have somebody who
+	# lives there. Same schema as everyone else, plus the two new bars: "sched" (2 to 3
+	# daily positions keyed by day bucket; every slot probed standable and in-region) and
+	# "bucket" dialogue lines the conversation falls back to at dusk and night. The
+	# coordinates are authored against the probe, not by eye: each slot snaps to dry land
+	# inside its own region within the validator's 34 m drift bar.
+	{"id": "res_callum", "name": "res.res_callum.name", "region": "moor", "role": "res.res_callum.role",
+		"x": 108.0, "z": -63.0, "shirt": [0.55, 0.42, 0.30], "hat": [0.34, 0.27, 0.20],
+		"lines": [
+			"res.res_callum.line.1",
+			"res.res_callum.line.2",
+			"res.res_callum.line.3",
+		],
+		"sched": {"day": [108.0, -63.0], "dusk": [116.0, -52.0], "night": [109.0, -65.0]},
+		"bucket": {
+			"dusk": ["res.res_callum.dusk.1", "res.res_callum.dusk.2"],
+			"night": ["res.res_callum.night.1", "res.res_callum.night.2"],
+		},
+		"note": "res.res_callum.note",
+		"steps": [
+			{"id": "flock_day", "condition": "at_start",
+			 "ask": [
+			 		"res.res_callum.step.flock_day.ask.1",
+			 		"res.res_callum.step.flock_day.ask.2",
+			 	],
+			 "reply": [
+			 		"res.res_callum.step.flock_day.reply.1",
+			 		"res.res_callum.step.flock_day.reply.2",
+			 	]},
+			{"id": "weather_reading", "condition": "found_count_in_region:moor>=3",
+			 "ask": [
+			 		"res.res_callum.step.weather_reading.ask.1",
+			 		"res.res_callum.step.weather_reading.ask.2",
+			 	],
+			 "reply": [
+			 		"res.res_callum.step.weather_reading.reply.1",
+			 		"res.res_callum.step.weather_reading.reply.2",
+			 	],
+			 "keepsake": "res.res_callum.step.weather_reading.keepsake",
+			 "gift": "keepsake_only"},
+		]},
+	{"id": "res_rowan", "name": "res.res_rowan.name", "region": "moor", "role": "res.res_rowan.role",
+		"x": 88.0, "z": -72.0, "shirt": [0.38, 0.30, 0.26], "hat": [0.22, 0.18, 0.16],
+		"lines": [
+			"res.res_rowan.line.1",
+			"res.res_rowan.line.2",
+			"res.res_rowan.line.3",
+		],
+		"sched": {"day": [88.0, -72.0], "dusk": [94.0, -78.0], "night": [106.0, -60.0]},
+		"bucket": {
+			"dusk": ["res.res_rowan.dusk.1", "res.res_rowan.dusk.2"],
+			"night": ["res.res_rowan.night.1", "res.res_rowan.night.2"],
+		},
+		"note": "res.res_rowan.note",
+		"steps": [
+			{"id": "cut_line", "condition": "at_start",
+			 "ask": [
+			 		"res.res_rowan.step.cut_line.ask.1",
+			 		"res.res_rowan.step.cut_line.ask.2",
+			 	],
+			 "reply": [
+			 		"res.res_rowan.step.cut_line.reply.1",
+			 		"res.res_rowan.step.cut_line.reply.2",
+			 	]},
+			{"id": "shared_fire", "condition": "found_discovery:moor_bothy",
+			 "ask": [
+			 		"res.res_rowan.step.shared_fire.ask.1",
+			 		"res.res_rowan.step.shared_fire.ask.2",
+			 	],
+			 "reply": [
+			 		"res.res_rowan.step.shared_fire.reply.1",
+			 		"res.res_rowan.step.shared_fire.reply.2",
+			 	],
+			 "keepsake": "res.res_rowan.step.shared_fire.keepsake",
+			 "gift": "keepsake_only"},
+		]},
+	{"id": "res_mael", "name": "res.res_mael.name", "region": "hollow", "role": "res.res_mael.role",
+		"x": -74.0, "z": 64.0, "shirt": [0.62, 0.54, 0.40], "hat": [0.30, 0.24, 0.18],
+		"lines": [
+			"res.res_mael.line.1",
+			"res.res_mael.line.2",
+			"res.res_mael.line.3",
+		],
+		"sched": {"day": [-74.0, 64.0], "dusk": [-70.0, 58.0], "night": [-77.0, 66.0]},
+		"bucket": {
+			"dusk": ["res.res_mael.dusk.1", "res.res_mael.dusk.2"],
+			"night": ["res.res_mael.night.1", "res.res_mael.night.2"],
+		},
+		"note": "res.res_mael.note",
+		"steps": [
+			{"id": "first_loaf", "condition": "at_start",
+			 "ask": [
+			 		"res.res_mael.step.first_loaf.ask.1",
+			 		"res.res_mael.step.first_loaf.ask.2",
+			 	],
+			 "reply": [
+			 		"res.res_mael.step.first_loaf.reply.1",
+			 		"res.res_mael.step.first_loaf.reply.2",
+			 	]},
+			{"id": "the_swing", "condition": "found_discovery:hollow_bridge",
+			 "ask": [
+			 		"res.res_mael.step.the_swing.ask.1",
+			 		"res.res_mael.step.the_swing.ask.2",
+			 	],
+			 "reply": [
+			 		"res.res_mael.step.the_swing.reply.1",
+			 		"res.res_mael.step.the_swing.reply.2",
+			 	],
+			 "keepsake": "res.res_mael.step.the_swing.keepsake",
+			 "gift": "keepsake_only"},
+		]},
+	{"id": "res_odla", "name": "res.res_odla.name", "region": "hollow", "role": "res.res_odla.role",
+		"x": -45.0, "z": 74.0, "shirt": [0.48, 0.55, 0.38], "hat": [0.68, 0.60, 0.44],
+		"lines": [
+			"res.res_odla.line.1",
+			"res.res_odla.line.2",
+			"res.res_odla.line.3",
+		],
+		"sched": {"day": [-45.0, 74.0], "dusk": [-42.0, 82.0], "night": [-48.0, 76.0]},
+		"bucket": {
+			"dusk": ["res.res_odla.dusk.1", "res.res_odla.dusk.2"],
+			"night": ["res.res_odla.night.1", "res.res_odla.night.2"],
+		},
+		"note": "res.res_odla.note",
+		"steps": [
+			{"id": "blossom_count", "condition": "at_start",
+			 "ask": [
+			 		"res.res_odla.step.blossom_count.ask.1",
+			 		"res.res_odla.step.blossom_count.ask.2",
+			 	],
+			 "reply": [
+			 		"res.res_odla.step.blossom_count.reply.1",
+			 		"res.res_odla.step.blossom_count.reply.2",
+			 	]},
+			{"id": "the_well", "condition": "found_discovery:hollow_well",
+			 "ask": [
+			 		"res.res_odla.step.the_well.ask.1",
+			 		"res.res_odla.step.the_well.ask.2",
+			 	],
+			 "reply": [
+			 		"res.res_odla.step.the_well.reply.1",
+			 		"res.res_odla.step.the_well.reply.2",
+			 	],
+			 "keepsake": "res.res_odla.step.the_well.keepsake",
+			 "gift": "keepsake_only"},
 		]},
 ]

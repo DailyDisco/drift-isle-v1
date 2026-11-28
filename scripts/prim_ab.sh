@@ -153,6 +153,7 @@ for c in $CONFIGS; do
 		nopad)     run nopad "--nopad" ;;  # phase 3 row 3 shipped the pad maps; this A/Bs them back
 		vramrep)   run vramrep "--vramreport" ;;  # phase 4 item 1 instrument: video-memory census pass inside a normal session
 		ritwalk)   run ritwalk "--ritwalk" ;;  # M11 staging arm: pot-side hold; frame-bills the daily layer's props with the prompt up
+		schedtest) run schedtest "--schedtest" ;;  # M12 staging arm: the scripted schedule walk on device
 		glyph)     die "arm 'glyph' is shipped default since row 4; use noglyph to A/B it back" ;;
 		noglyph)   run noglyph "--noglyph" ;;  # phase 3 row 4 shipped device-following prompts; this pins them to touch
 		hudclassic) run hudclassic "--hudclassic" ;;  # phase 4 item 2 shipped round icon buttons + stamina ring; this restores the old pills+band to price them
