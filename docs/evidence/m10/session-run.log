@@ -1,0 +1,19 @@
+phase session: lane=audit save md5 b651f5892fe89351fe6f49ca29179127
+-- session segment 1 (2 min, 720p/4 Mbps)
+  clip docs/evidence/m10/session/seg1.mp4 59187404 B / 120s
+-- session segment 2 (2 min, 720p/4 Mbps)
+  clip docs/evidence/m10/session/seg2.mp4 56602416 B / 120s
+-- session segment 3 (2 min, 720p/4 Mbps)
+  clip docs/evidence/m10/session/seg3.mp4 60104497 B / 120s
+-- session: 530s more play, no recording
+~/Programming_Projects/cozy-explorer-game/./scripts/audit_probe.sh: line 241:  7884 Terminated: 15          ( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2> /dev/null )
+session start epoch 1795830089
+first FOUND   : 11-27 19:41:33.645 I/godot   (16270): FOUND dock total=1/125
+first NPC open: none
+first NPC met : none
+found total   : found=38
+wall minutes  : 15
+  11-27 19:41:11.795 I/godot   (16270): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-27 19:41:14.316 I/godot   (16270): UPOINT journal=1633,1522 atlas=1913,1522 jump=2755,1522 settings=2194,1522 pause=2474,1522 scale=2.300
+  player save md5 unchanged (b651f5892fe89351fe6f49ca29179127)
+phase session done

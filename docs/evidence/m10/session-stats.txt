@@ -1,0 +1,17 @@
+M10  (e384df6)  n=455  under55=46.6%  fps 45/57/61  draw 60/120/279  worst draw step=2.33x median  prim 89842/154050/256984  vram 219.9
+      near find     windmill 100%/32, open ground (wreck 65m) 100%/6, cove 80%/61, bluff 76%/70, glow 69%/26, res_nettle 50%/6, isle 46%/26, cloak 32%/28
+      shaft density shafts 0-5 57%/264, shafts 12-19 51%/82, shafts 20+ 26%/70, shafts 6-11 3%/39
+      route stage   found 30+ 50%/186, found 20+ 47%/115, found 10+ 47%/47, found 0+ 40%/107
+      player height y below 0 (in water) 86%/214, y 0-2 41%/63, y 2-4 (eye height on shore) 3%/63, y 4+ (above shore) 0%/115
+M10  (e384df6)  speed: still <0.5 m/s n=208 under55=69%  walk 0.5-3 n=101 under55=48%  run 3-8 n=145 under55=14%  fast >8 n=0  |  median 0.0 m/s while dipping vs 0.7 m/s overall
+
+M0 baseline      n=457  under55=24.9%  fps 47/60/61  draw 57/113/369  worst draw step=3.27x median  prim 73708/153540/256770  vram 199.3
+      player height y below 0 (in water) 54%/188, y 0-2 18%/55, y 2-4 (eye height on shore) 3%/66, y 4+ (above shore) 0%/148
+      speed: still <0.5 m/s n=183 under55=46%  walk 0.5-3 n=110 under55=19%  run 3-8 n=163 under55=5%
+
+fps column is p5/min/median. Hard gates from the 2026-11-25 amendment: median >= 58, prims median <= 230k,
+vram < 250 MB. The under-55 share and the standing/walking dips are reported, not gated; they are carried
+in M14. This run: median 61 (PASS), prims median 154050 (PASS), vram 219.9 (PASS).
+Source: docs/evidence/m10/session/engine.log via scripts/session_stats.py, run 2026-11-27 19:40:56-19:56:30,
+battery 43% -> 42%, `SESSION EXIT=0`, `player save md5 unchanged (b651f589...)` in session-run.log.
+M0 row copied verbatim from docs/evidence/m8/session-stats.txt (same device, same route, same harness).

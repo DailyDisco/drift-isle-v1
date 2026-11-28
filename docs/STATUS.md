@@ -1,5 +1,24 @@
 # Drift Isle: build status
 
+Updated: 2026-11-27, after M10 (character, pose rig, beveled rocks, hero-prop detail).
+
+**M10 complete (roadmap 1.0).** Character rebuilt for readability (warm coat, scarf,
+brimmed hat, face, boots, rim light), seven procedural poses on the existing pivot
+(`--pose` rig through the same `_animate` path play uses), rocks beveled in three sizes,
+and a detail pass on boat/mill/lighthouse/dock/wreck. Before/after board captured 8/8
+both sides (`f12ffa8` vs `e384df6`), plus close-up and all seven poses at gameplay
+distance. Gate: **135 PASS / 0 FAIL exit 0**; 15-min session median **61 fps** (floor
+58), prims median **154k** (<=230k), VRAM **219.9 MB**; draw reported (median 120).
+The under-55 share rose vs M0 (24.9% -> 46.6%) with prims +0.3%: same dip shape as M8,
+carried in M14, not a new regression claim. Two harness bugs fixed on the way:
+`board_shots.sh` predated the M7 title boot (needed `--skip-title`; all 8 baseline
+frames FAILED before the fix), and a fresh worktree needs one `godot --headless
+--import` or `save_service.gd` fails to parse (class-name cache). Save safety: 13
+vaulted saves md5-verified after gate and session (`save_player.json` stable at
+`b651f589...`); two accidental parallel gate launches were cancelled, saves restored +
+re-verified before the clean run. Owner board judgment still open (roadmap: not a
+gate). Full proof: `docs/evidence/m10/acceptance.md`. `Current milestone` is now M11.
+
 Updated: 2026-11-27, after M8 (accessibility, layout, contrast; perf item carried into M14).
 
 **M8 complete (roadmap 1.0), one item carried.** The device gate found the settings sheet
