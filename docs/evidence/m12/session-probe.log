@@ -1,8 +1,144 @@
 phase session: lane=audit save md5 b651f5892fe89351fe6f49ca29179127
 -- session segment 1 (2 min, 720p/4 Mbps)
-  clip docs/evidence/m12/session/seg1.mp4 59063721 B / 120s
+  clip docs/evidence/m12/session/seg1.mp4 58623999 B / 120s
 -- session segment 2 (2 min, 720p/4 Mbps)
-  clip docs/evidence/m12/session/seg2.mp4 59497550 B / 120s
+  clip docs/evidence/m12/session/seg2.mp4 59898496 B / 120s
 -- session segment 3 (2 min, 720p/4 Mbps)
-  clip docs/evidence/m12/session/seg3.mp4 56713516 B / 120s
--- session: 531s more play, no recording
+  creep_talky: reacting to res_odla at 13:57:18
+  creep_talky met res_odla
+  creep_talky: reacting to res_moira at 13:58:30
+  clip docs/evidence/m12/session/seg3.mp4 60036027 B / 120s
+  creep_talky met res_moira
+-- session: 519s more play, no recording
+  creep_talky: reacting to res_moira at 13:58:56
+  creep_talky: res_moira pill stale 6s, stepping toward the voice
+  creep_talky: res_moira pill stale 10s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 13:59:12
+  creep_talky: res_moira pill stale 22s, stepping toward the voice
+  creep_talky: res_moira pill stale 26s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 13:59:29
+  creep_talky: res_moira pill stale 39s, stepping toward the voice
+  creep_talky: res_moira pill stale 43s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 13:59:45
+  creep_talky: res_moira pill stale 55s, stepping toward the voice
+  creep_talky: res_moira pill stale 59s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:00:01
+  creep_talky: res_moira pill stale 71s, stepping toward the voice
+  creep_talky: res_moira pill stale 75s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:00:18
+  creep_talky: res_moira pill stale 88s, stepping toward the voice
+  creep_talky: res_moira pill stale 92s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:00:35
+  creep_talky: res_moira pill stale 105s, stepping toward the voice
+  creep_talky: res_moira pill stale 109s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:00:51
+  creep_talky: res_moira pill stale 122s, stepping toward the voice
+  creep_talky: res_moira pill stale 126s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:01:08
+  creep_talky: res_moira pill stale 138s, stepping toward the voice
+  creep_talky: res_moira pill stale 143s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:01:25
+  creep_talky: res_moira pill stale 155s, stepping toward the voice
+  creep_talky: res_moira pill stale 160s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:01:42
+  creep_talky: res_moira pill stale 172s, stepping toward the voice
+  creep_talky: res_moira pill stale 176s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:01:59
+  creep_talky: res_moira pill stale 189s, stepping toward the voice
+  creep_talky: res_moira pill stale 194s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:02:16
+  creep_talky: res_moira pill stale 207s, stepping toward the voice
+  creep_talky: res_moira pill stale 211s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:02:34
+  creep_talky: res_moira pill stale 224s, stepping toward the voice
+  creep_talky: res_moira pill stale 228s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:02:51
+  creep_talky: res_moira pill stale 241s, stepping toward the voice
+  creep_talky: res_moira pill stale 245s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:03:08
+  creep_talky: res_moira pill stale 259s, stepping toward the voice
+  creep_talky: res_moira pill stale 263s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:03:26
+  creep_talky: res_moira pill stale 276s, stepping toward the voice
+  creep_talky: res_moira pill stale 281s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:03:44
+  creep_talky: res_moira pill stale 294s, stepping toward the voice
+  creep_talky: res_moira pill stale 298s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:04:01
+  creep_talky: res_moira pill stale 311s, stepping toward the voice
+  creep_talky: res_moira pill stale 316s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:04:19
+  creep_talky: res_moira pill stale 329s, stepping toward the voice
+  creep_talky: res_moira pill stale 334s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:04:37
+  creep_talky: res_moira pill stale 347s, stepping toward the voice
+  creep_talky: res_moira pill stale 352s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:04:55
+  creep_talky: res_moira pill stale 365s, stepping toward the voice
+  creep_talky: res_moira pill stale 370s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:05:13
+  creep_talky: res_moira pill stale 384s, stepping toward the voice
+  creep_talky: res_moira pill stale 388s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:05:32
+  creep_talky: res_moira pill stale 402s, stepping toward the voice
+  creep_talky: res_moira pill stale 407s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:05:50
+  creep_talky: res_moira pill stale 421s, stepping toward the voice
+  creep_talky: res_moira pill stale 425s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:06:09
+  creep_talky: res_moira pill stale 439s, stepping toward the voice
+  creep_talky: res_moira pill stale 444s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:06:28
+  creep_talky: res_moira pill stale 458s, stepping toward the voice
+  creep_talky: res_moira pill stale 463s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:06:47
+  creep_talky: res_moira pill stale 477s, stepping toward the voice
+  creep_talky: res_moira pill stale 482s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:07:05
+  creep_talky: res_moira pill stale 496s, stepping toward the voice
+  creep_talky: res_moira pill stale 500s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 14:07:24
+  creep_talky: res_moira pill stale 515s, stepping toward the voice
+  creep_talky: res_moira pill stale 519s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+./scripts/audit_probe.sh: line 315: 78881 Terminated: 15          ( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2> /dev/null )
+session start epoch 1795895551
+first FOUND   : 11-28 13:52:34.601 I/godot   (16076): FOUND dock total=1/125
+first NPC open: 11-28 13:57:24.118 I/godot   (16076): NPC open res_odla lines=4 step=res_odla/blossom_count ready=1
+first NPC met : 11-28 13:57:37.720 I/godot   (16076): NPC met res_odla total=1/14
+distinct met  : 2 res_moira res_odla 
+found total   : found=28
+wall minutes  : 15
+  11-28 13:52:13.433 I/godot   (16076): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-28 13:52:15.940 I/godot   (16076): UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+  player save md5 unchanged (b651f5892fe89351fe6f49ca29179127)
+phase session done

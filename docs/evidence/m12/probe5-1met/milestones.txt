@@ -1,0 +1,7 @@
+session start epoch 1795894459
+first FOUND   : 11-28 13:34:22.819 I/godot   ( 8827): FOUND dock total=1/125
+first NPC open: 11-28 13:39:11.688 I/godot   ( 8827): NPC open res_odla lines=4 step=res_odla/blossom_count ready=1
+first NPC met : 11-28 13:39:26.556 I/godot   ( 8827): NPC met res_odla total=1/14
+distinct met  : 1 res_odla 
+found total   : found=28
+wall minutes  : 15

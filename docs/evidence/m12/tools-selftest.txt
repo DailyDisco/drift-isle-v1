@@ -14,9 +14,9 @@ PASS T21 the wading state is billed apart: dips at y=-1 land in the water bucket
 PASS T22 fps is also billed against ground speed, so a standing run cannot look like a driven one ian 0.0 m/s while dipping vs 0.0 m/s overall
 PASS T23 8 m covered between 1-second samples bills as running; standing samples never do ian 0.0 m/s while dipping vs 8.0 m/s overall
 PASS T12 piping the report into head exits cleanly instead of tracebacking      
-PASS T13 the default hour is noon, and args, guard and provenance line all say it kuvrivz/onoon/ab/attribution.tsv
+PASS T13 the default hour is noon, and args, guard and provenance line all say it a616kz4/onoon/ab/attribution.tsv
 AB DONE
-PASS T14 HOUR=10 reaches the engine, the guard accepts it, the table records it ikuvrivz/oten/ab/attribution.tsv
+PASS T14 HOUR=10 reaches the engine, the guard accepts it, the table records it ga616kz4/oten/ab/attribution.tsv
 AB DONE
 PASS T15 a run whose clock is not the asked-for hour is refused and tabulates nothing 
 PASS T16 the scripted route still runs, asks for --demo, and is not sent a park teleport 

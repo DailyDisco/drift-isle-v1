@@ -1,0 +1,11 @@
+probe3 batch start 2026-11-28 13:51:56 -0600
+  level: 51
+vault=build/save-vault/m12-probe3-20261128T135156
+verified save_audit.json md5=fe60536cd443e7272c11969a0417cc41
+verified save_audit.json.bak md5=f9ce52875478bcfe8926cde6366111ee
+verified save_player.json md5=b651f5892fe89351fe6f49ca29179127
+verified save_player.json.bak md5=b651f5892fe89351fe6f49ca29179127
+PROBE_EXIT=0
+postcheck save_player.json md5=b651f5892fe89351fe6f49ca29179127
+probe3 batch end 2026-11-28 14:07:44 -0600
+  level: 50

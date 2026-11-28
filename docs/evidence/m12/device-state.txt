@@ -1,11 +1,11 @@
-captured 2026-11-28 12:15:15 -0600  device TABLET_SERIAL
-commit 7b2d68b-dirty
+captured 2026-11-28 13:51:58 -0600  device TABLET_SERIAL
+commit dd40f43-dirty
 low_power=0
 AC powered: false
 USB powered: true
-level: 47
+level: 51
 Capacity level: 3
-stayon_ac=15
+stayon_ac=0
 Physical size: 1840x2944
 Physical density: 340
 versionCode=3 minSdk=24 targetSdk=36

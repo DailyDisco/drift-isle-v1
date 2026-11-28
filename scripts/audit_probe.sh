@@ -146,14 +146,15 @@ creep() { # creep <seconds>
 
 # M12: the same forward creep, but a player who hears somebody walks up and talks.
 # The engine prints one "NPC near <id>" line per fresh approach; on each new one,
-# tap the engine-reported TALK pill and walk the conversation to its end the way a
-# thumb would. The last near-id is remembered so the same resident is not re-tapped
-# (their arc is done; re-tapping just reads the journal note again).
+# stop, face the voice and walk the conversation to its end the way a thumb would.
 creep_talky() { # creep_talky <seconds>
 	local end=$(( $(date +%s) + $1 ))
-	local last=""
+	local last="" tick=0
 	while [ "$(date +%s)" -lt $end ]; do
-		adb -s "$S" shell input swipe 345 1450 780 1520 6000 >/dev/null 2>&1
+		tick=$(( (tick + 1) % 8 ))
+		[ $tick -eq 0 ] && adb -s "$S" shell settings put system screen_off_timeout 2147473647 >/dev/null 2>&1
+		adb -s "$S" shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+		adb -s "$S" shell input swipe 345 1450 780 1520 2500 >/dev/null 2>&1
 		adb -s "$S" shell input swipe 2000 900 1750 940 700 >/dev/null 2>&1
 		# the stick swipe is released HERE: a tap injected while it is held is swallowed
 		# as multi-touch (cost the first session probe every meeting it had a shot at)
@@ -162,15 +163,57 @@ creep_talky() { # creep_talky <seconds>
 		if [ -n "${cur:-}" ] && [ "$cur" != "$last" ]; then
 			# react the way a player does: stop, turn to the voice, talk now - the
 			# walk left earshot twice while an earlier version slept for 12 s
+			echo "  creep_talky: reacting to $cur at $(date '+%H:%M:%S')"
 			adb -s "$S" shell input swipe 345 1450 470 1470 400 >/dev/null 2>&1
-			local i met=0
-			for i in 1 2 3 4 5 6 7 8; do
-				tap_talk >/dev/null 2>&1; sleep 1.1
+			# Prove the screen really accepts input BEFORE tapping: probe v5 showed the
+			# panel swallowing taps until `dismiss-keyguard` ran (the one meeting it did
+			# land followed a re-wake; every later reaction logged zero engine presses).
+			adb -s "$S" shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+			adb -s "$S" shell wm dismiss-keyguard >/dev/null 2>&1
+			adb -s "$S" shell svc power stayon true >/dev/null 2>&1
+			sleep 1
+			local i met=0 tries=0
+			for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
+				local L; L=$(adb -s "$S" logcat -d -v time -s godot:V 2>/dev/null)
+				# "dialogue currently open for this resident" = an open with no met yet
+				local opn; opn=$(( $(printf '%s' "$L" | grep -c "NPC open $cur") - $(printf '%s' "$L" | grep -c "NPC met $cur") ))
+				local TP EPOCH NOW AGE
+				TP=$(printf '%s' "$L" | grep 'TALKPOINT' | tail -1)
+				[ -z "${TP:-}" ] && break
+				# logcat -v time line begins "MM-DD HH:MM:SS.mmm"
+				EPOCH=$(date -j -f '%m-%d %H:%M:%S' "${TP:0:14}" +%s 2>/dev/null) || break
+				NOW=$(date +%s); AGE=$(( NOW - EPOCH ))
+				# The engine reprints TALKPOINT only while the button is on screen (during
+				# a conversation it reads NEXT at the same point). A stale report with
+				# nothing open means the pill hid: do NOT tap blind (v5 tapped an empty
+				# HUD and even opened the atlas). Step toward the voice once, which makes
+				# the engine re-announce the approach and reprint the pill; give up on the
+				# third miss and keep walking (probe v5's bug).
+				if [ $AGE -gt 4 ] && [ "${opn:-0}" -le 0 ]; then
+					tries=$((tries + 1))
+					[ $tries -ge 3 ] && { echo "  creep_talky: $cur pill gone ${tries}x, keep walking"; break; }
+					echo "  creep_talky: $cur pill stale ${AGE}s, stepping toward the voice"
+					adb -s "$S" shell input swipe 345 1450 620 1495 900 >/dev/null 2>&1
+					sleep 2
+					continue
+				fi
+				local before after
+				before=$(printf '%s' "$L" | grep -c 'TALK press')
+				adb -s "$S" shell input tap $(printf '%s' "$L" | grep -o 'TALKPOINT [0-9]* [0-9]*' | tail -1 | awk '{print $2" "$3}') >/dev/null 2>&1
+				sleep 1.1
+				after=$(adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -c 'TALK press')
+				# the engine logs every press it actually took; no delta = the tap never
+				# landed, so re-arm the panel rather than walking a dead conversation
+				[ "${after:-0}" -le "${before:-0}" ] && { echo "  creep_talky: tap unacknowledged, re-waking panel"
+					adb -s "$S" shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+					adb -s "$S" shell wm dismiss-keyguard >/dev/null 2>&1; sleep 1; }
 				met=$(adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -c "NPC met $cur")
 				[ "${met:-0}" -gt 0 ] && break
 			done
-			[ "${met:-0}" -gt 0 ] && echo "  creep_talky met $cur"
-			last=$cur
+			# remember the resident only once the meeting landed, so a walk-by gets a
+			# second chance on the next approach (their arc is done after success;
+			# re-tapping just reads the journal note again)
+			[ "${met:-0}" -gt 0 ] && { echo "  creep_talky met $cur"; last=$cur; }
 		fi
 	done
 }

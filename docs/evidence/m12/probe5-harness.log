@@ -1,0 +1,183 @@
+phase session: lane=audit save md5 b651f5892fe89351fe6f49ca29179127
+-- session segment 1 (2 min, 720p/4 Mbps)
+  clip docs/evidence/m12/session/seg1.mp4 58460364 B / 120s
+-- session segment 2 (2 min, 720p/4 Mbps)
+  clip docs/evidence/m12/session/seg2.mp4 59301554 B / 120s
+-- session segment 3 (2 min, 720p/4 Mbps)
+  creep_talky: reacting to res_odla at 13:39:07
+  creep_talky: tap unacknowledged, re-waking panel
+  creep_talky met res_odla
+  creep_talky: reacting to res_moira at 13:40:19
+  creep_talky: res_moira out of earshot after 6s, keep walking
+  clip docs/evidence/m12/session/seg3.mp4 59875738 B / 120s
+-- session: 532s more play, no recording
+  creep_talky: reacting to res_moira at 13:40:32
+  creep_talky: res_moira out of earshot after 14s, keep walking
+  creep_talky: reacting to res_moira at 13:40:37
+  creep_talky: res_moira out of earshot after 20s, keep walking
+  creep_talky: reacting to res_moira at 13:40:43
+  creep_talky: res_moira out of earshot after 26s, keep walking
+  creep_talky: reacting to res_moira at 13:40:49
+  creep_talky: res_moira out of earshot after 32s, keep walking
+  creep_talky: reacting to res_moira at 13:40:55
+  creep_talky: res_moira out of earshot after 38s, keep walking
+  creep_talky: reacting to res_moira at 13:41:01
+  creep_talky: res_moira out of earshot after 44s, keep walking
+  creep_talky: reacting to res_moira at 13:41:07
+  creep_talky: res_moira out of earshot after 50s, keep walking
+  creep_talky: reacting to res_moira at 13:41:13
+  creep_talky: res_moira out of earshot after 56s, keep walking
+  creep_talky: reacting to res_moira at 13:41:19
+  creep_talky: res_moira out of earshot after 62s, keep walking
+  creep_talky: reacting to res_moira at 13:41:25
+  creep_talky: res_moira out of earshot after 68s, keep walking
+  creep_talky: reacting to res_moira at 13:41:31
+  creep_talky: res_moira out of earshot after 74s, keep walking
+  creep_talky: reacting to res_moira at 13:41:37
+  creep_talky: res_moira out of earshot after 80s, keep walking
+  creep_talky: reacting to res_moira at 13:41:43
+  creep_talky: res_moira out of earshot after 86s, keep walking
+  creep_talky: reacting to res_moira at 13:41:50
+  creep_talky: res_moira out of earshot after 92s, keep walking
+  creep_talky: reacting to res_moira at 13:41:56
+  creep_talky: res_moira out of earshot after 98s, keep walking
+  creep_talky: reacting to res_moira at 13:42:02
+  creep_talky: res_moira out of earshot after 105s, keep walking
+  creep_talky: reacting to res_moira at 13:42:08
+  creep_talky: res_moira out of earshot after 111s, keep walking
+  creep_talky: reacting to res_moira at 13:42:15
+  creep_talky: res_moira out of earshot after 117s, keep walking
+  creep_talky: reacting to res_moira at 13:42:21
+  creep_talky: res_moira out of earshot after 123s, keep walking
+  creep_talky: reacting to res_moira at 13:42:27
+  creep_talky: res_moira out of earshot after 130s, keep walking
+  creep_talky: reacting to res_moira at 13:42:33
+  creep_talky: res_moira out of earshot after 136s, keep walking
+  creep_talky: reacting to res_moira at 13:42:40
+  creep_talky: res_moira out of earshot after 142s, keep walking
+  creep_talky: reacting to res_moira at 13:42:46
+  creep_talky: res_moira out of earshot after 149s, keep walking
+  creep_talky: reacting to res_moira at 13:42:52
+  creep_talky: res_moira out of earshot after 155s, keep walking
+  creep_talky: reacting to res_moira at 13:42:59
+  creep_talky: res_moira out of earshot after 161s, keep walking
+  creep_talky: reacting to res_moira at 13:43:05
+  creep_talky: res_moira out of earshot after 168s, keep walking
+  creep_talky: reacting to res_moira at 13:43:12
+  creep_talky: res_moira out of earshot after 174s, keep walking
+  creep_talky: reacting to res_moira at 13:43:18
+  creep_talky: res_moira out of earshot after 181s, keep walking
+  creep_talky: reacting to res_moira at 13:43:24
+  creep_talky: res_moira out of earshot after 187s, keep walking
+  creep_talky: reacting to res_moira at 13:43:31
+  creep_talky: res_moira out of earshot after 194s, keep walking
+  creep_talky: reacting to res_moira at 13:43:37
+  creep_talky: res_moira out of earshot after 200s, keep walking
+  creep_talky: reacting to res_moira at 13:43:44
+  creep_talky: res_moira out of earshot after 207s, keep walking
+  creep_talky: reacting to res_moira at 13:43:50
+  creep_talky: res_moira out of earshot after 213s, keep walking
+  creep_talky: reacting to res_moira at 13:43:57
+  creep_talky: res_moira out of earshot after 220s, keep walking
+  creep_talky: reacting to res_moira at 13:44:04
+  creep_talky: res_moira out of earshot after 226s, keep walking
+  creep_talky: reacting to res_moira at 13:44:10
+  creep_talky: res_moira out of earshot after 233s, keep walking
+  creep_talky: reacting to res_moira at 13:44:17
+  creep_talky: res_moira out of earshot after 240s, keep walking
+  creep_talky: reacting to res_moira at 13:44:24
+  creep_talky: res_moira out of earshot after 246s, keep walking
+  creep_talky: reacting to res_moira at 13:44:30
+  creep_talky: res_moira out of earshot after 253s, keep walking
+  creep_talky: reacting to res_moira at 13:44:37
+  creep_talky: res_moira out of earshot after 260s, keep walking
+  creep_talky: reacting to res_moira at 13:44:44
+  creep_talky: res_moira out of earshot after 267s, keep walking
+  creep_talky: reacting to res_moira at 13:44:51
+  creep_talky: res_moira out of earshot after 274s, keep walking
+  creep_talky: reacting to res_moira at 13:44:57
+  creep_talky: res_moira out of earshot after 280s, keep walking
+  creep_talky: reacting to res_moira at 13:45:04
+  creep_talky: res_moira out of earshot after 287s, keep walking
+  creep_talky: reacting to res_moira at 13:45:11
+  creep_talky: res_moira out of earshot after 294s, keep walking
+  creep_talky: reacting to res_moira at 13:45:18
+  creep_talky: res_moira out of earshot after 301s, keep walking
+  creep_talky: reacting to res_moira at 13:45:25
+  creep_talky: res_moira out of earshot after 308s, keep walking
+  creep_talky: reacting to res_moira at 13:45:32
+  creep_talky: res_moira out of earshot after 315s, keep walking
+  creep_talky: reacting to res_moira at 13:45:39
+  creep_talky: res_moira out of earshot after 322s, keep walking
+  creep_talky: reacting to res_moira at 13:45:46
+  creep_talky: res_moira out of earshot after 329s, keep walking
+  creep_talky: reacting to res_moira at 13:45:53
+  creep_talky: res_moira out of earshot after 336s, keep walking
+  creep_talky: reacting to res_moira at 13:46:00
+  creep_talky: res_moira out of earshot after 343s, keep walking
+  creep_talky: reacting to res_moira at 13:46:07
+  creep_talky: res_moira out of earshot after 350s, keep walking
+  creep_talky: reacting to res_moira at 13:46:14
+  creep_talky: res_moira out of earshot after 357s, keep walking
+  creep_talky: reacting to res_moira at 13:46:22
+  creep_talky: res_moira out of earshot after 365s, keep walking
+  creep_talky: reacting to res_moira at 13:46:29
+  creep_talky: res_moira out of earshot after 372s, keep walking
+  creep_talky: reacting to res_moira at 13:46:36
+  creep_talky: res_moira out of earshot after 379s, keep walking
+  creep_talky: reacting to res_moira at 13:46:43
+  creep_talky: res_moira out of earshot after 386s, keep walking
+  creep_talky: reacting to res_moira at 13:46:50
+  creep_talky: res_moira out of earshot after 394s, keep walking
+  creep_talky: reacting to res_moira at 13:46:58
+  creep_talky: res_moira out of earshot after 401s, keep walking
+  creep_talky: reacting to res_moira at 13:47:05
+  creep_talky: res_moira out of earshot after 408s, keep walking
+  creep_talky: reacting to res_moira at 13:47:12
+  creep_talky: res_moira out of earshot after 416s, keep walking
+  creep_talky: reacting to res_moira at 13:47:20
+  creep_talky: res_moira out of earshot after 423s, keep walking
+  creep_talky: reacting to res_moira at 13:47:27
+  creep_talky: res_moira out of earshot after 430s, keep walking
+  creep_talky: reacting to res_moira at 13:47:35
+  creep_talky: res_moira out of earshot after 438s, keep walking
+  creep_talky: reacting to res_moira at 13:47:42
+  creep_talky: res_moira out of earshot after 445s, keep walking
+  creep_talky: reacting to res_moira at 13:47:49
+  creep_talky: res_moira out of earshot after 453s, keep walking
+  creep_talky: reacting to res_moira at 13:47:57
+  creep_talky: res_moira out of earshot after 460s, keep walking
+  creep_talky: reacting to res_moira at 13:48:04
+  creep_talky: res_moira out of earshot after 468s, keep walking
+  creep_talky: reacting to res_moira at 13:48:12
+  creep_talky: res_moira out of earshot after 475s, keep walking
+  creep_talky: reacting to res_moira at 13:48:20
+  creep_talky: res_moira out of earshot after 483s, keep walking
+  creep_talky: reacting to res_moira at 13:48:27
+  creep_talky: res_moira out of earshot after 491s, keep walking
+  creep_talky: reacting to res_moira at 13:48:35
+  creep_talky: res_moira out of earshot after 498s, keep walking
+  creep_talky: reacting to res_moira at 13:48:42
+  creep_talky: res_moira out of earshot after 506s, keep walking
+  creep_talky: reacting to res_moira at 13:48:50
+  creep_talky: res_moira out of earshot after 514s, keep walking
+  creep_talky: reacting to res_moira at 13:48:58
+  creep_talky: res_moira out of earshot after 521s, keep walking
+  creep_talky: reacting to res_moira at 13:49:06
+  creep_talky: res_moira out of earshot after 529s, keep walking
+  creep_talky: reacting to res_moira at 13:49:14
+  creep_talky: res_moira out of earshot after 537s, keep walking
+  creep_talky: reacting to res_moira at 13:49:21
+  creep_talky: res_moira out of earshot after 545s, keep walking
+./scripts/audit_probe.sh: line 307: 70251 Terminated: 15          ( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2> /dev/null )
+session start epoch 1795894459
+first FOUND   : 11-28 13:34:22.819 I/godot   ( 8827): FOUND dock total=1/125
+first NPC open: 11-28 13:39:11.688 I/godot   ( 8827): NPC open res_odla lines=4 step=res_odla/blossom_count ready=1
+first NPC met : 11-28 13:39:26.556 I/godot   ( 8827): NPC met res_odla total=1/14
+distinct met  : 1 res_odla 
+found total   : found=28
+wall minutes  : 15
+  11-28 13:34:01.661 I/godot   ( 8827): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-28 13:34:04.191 I/godot   ( 8827): UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+  player save md5 unchanged (b651f5892fe89351fe6f49ca29179127)
+phase session done

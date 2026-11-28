@@ -1,5 +1,33 @@
 # Drift Isle: build status
 
+Updated: 2026-11-28, after M12 (people and rituals across five regions).
+
+**M12 complete (roadmap 1.0).** The island has people everywhere. Four new residents land in
+the empty regions - moor: Callum (flock) and Rowan (peat), hollow: Mael (mill) and Odla
+(orchard blossom) - taking the roster to **14 across all five regions**, and four new daily
+rituals join the soup pot on the same grammar: moor peat fire, hollow mill loaf, lake dusk
+count, peak observatory log (five total, `day % 3` ingredient rotation, no currency/timer/fail;
+`docs/SLICE-OF-LIFE.md` rules held). All new dialogue varies by day bucket (dusk/night sets)
+and quest step; the last line stays the journal note. Validator raised: residents >= 14, one
+per region (lake/peak/moor/hollow), every stand standable + in-region, ritual/gift ids exist,
+one ritual reachable with no gated ability (`validate.txt` `VALIDATE OK`); headless proof
+covers the rest (`desktop-schedtest.txt` every resident on every scheduled stand,
+`desktop-atlascensus.txt` residents listed=14, landmarks=14 isle=6 moor=2 hollow=2 lake=2
+peak=2). Gate: **169 PASS /
+0 FAIL exit 0** (`docs/evidence/m12/gate-verify_adhoc-final.log`, sha `72191493...`), new
+check **[26]** re-runs the schedule walk on device (verdict PASS, 6
+steps), proves bucket dialogue differs and the journal Today page carries all five rituals,
+real taps on lane `m12r`; `save_player.json` stable at `b651f589...` throughout. The
+knowledge-free bar passed: a 15-min no-fast-travel real-touch walk met **2 residents**
+(`res_odla`, `res_moira`; M0 baseline met 0, `session/milestones.txt`), `found=28`, zero
+script errors, perf inside budgets (fps p5=45 median=57, prim median 200,646 <= 230k, vram
+223.8 MB < 250; the walk's sub-55 share stays report-only for M14). Getting there cost six
+probe-harness iterations - the logcat-tap loop now wakes before first press, accounts presses
+by delta, and steps toward the voice on a stale pill instead of giving up
+(`docs/evidence/m12/acceptance.md`, "Probe history"). `audit_probe.sh session` carries that
+fix; `tools_selftest` 26/26. Full proof: `docs/evidence/m12/acceptance.md`. `Current
+milestone` is now **M12b**.
+
 Updated: 2026-11-28, after M11 (slice-of-life framework).
 
 **M11 complete (roadmap 1.0).** The island now has a today. `docs/SLICE-OF-LIFE.md` fixes the

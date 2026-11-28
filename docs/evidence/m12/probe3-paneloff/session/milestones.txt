@@ -1,0 +1,7 @@
+session start epoch 1795891315
+first FOUND   : 11-28 12:41:58.877 I/godot   (24558): FOUND dock total=1/125
+first NPC open: none
+first NPC met : none
+distinct met  : 0 
+found total   : found=34
+wall minutes  : 15

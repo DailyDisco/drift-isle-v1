@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M12**.
+Current milestone: **M12b**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -857,11 +857,11 @@ seasons or a sleep meter (see `docs/DESIGN-1.0.md`).
 
 **Acceptance.**
 
-- [ ] 14 residents and 5 rituals, all validator-clean.
-- [ ] Journal and atlas list every resident and ritual by region.
-- [ ] A no-teleport 15-minute probe meets at least two residents; report the M0 comparison.
-- [ ] Schedules and dialogue change as designed; `met`, steps and ritual counts survive reload.
-- [ ] Gate exits 0; perf floor met.
+- [x] 14 residents and 5 rituals, all validator-clean.
+- [x] Journal and atlas list every resident and ritual by region.
+- [x] A no-teleport 15-minute probe meets at least two residents; report the M0 comparison.
+- [x] Schedules and dialogue change as designed; `met`, steps and ritual counts survive reload.
+- [x] Gate exits 0; perf floor met.
 
 **Paste as `/goal`.**
 
