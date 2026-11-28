@@ -19,11 +19,15 @@ capture() {
 		./scripts/run_desktop.sh > "build/pose_$name.log" 2>&1
 	if grep -q "SHOT=build/shot.png" "build/pose_$name.log" && grep -q "POSE armed=" "build/run.log"; then
 		cp build/shot.png "$DEST/$name.png"
+		# Persist the self-verifying boot line next to the frame: build/run.log is
+		# overwritten by the next capture, so the claim must not live only there.
+		grep -m1 "POSE armed" build/run.log | sed "s|^|$name: |" >> "$DEST/pose-armed.txt"
 		echo "SHOT $name $(md5 -q "$DEST/$name.png")"
 	else
 		echo "SHOT $name FAILED"; FAIL=1
 	fi
 }
+: > "$DEST/pose-armed.txt"
 for p in idle walk run jump climb glide talk; do
 	capture "pose_$p" "--hour 12.0 --pose $p"
 done

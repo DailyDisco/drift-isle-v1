@@ -23,14 +23,17 @@ directory; nothing is carried over from an earlier milestone without a rerun.
 4. **Harness fixes found by running the harness:** `board_shots.sh` predated M7's
    title-screen boot, so all eight baseline frames FAILED until `--skip-title` was added
    (`e384df6`); a fresh worktree also needs `godot --headless --import` once or
-   `save_service.gd` fails to parse (missing class-name cache).
+   `save_service.gd` fails to parse (missing class-name cache). `pose_shots.sh` now
+   records each frame's `POSE armed=` boot line into `pose-armed.txt` beside the frames,
+   so the proof survives the next `build/run.log` overwrite (rule: tracked evidence
+   only).
 
 ## Acceptance, item by item
 
 | Item | Result | Evidence |
 |---|---|---|
 | Before/after board with eight shots and frame paths | PASS, 8/8 both sides, all md5-distinct | `before/*.before.png` at `f12ffa8` (`before/capture-before.txt`), `after/*.after.png` at `e384df6` (`after/capture-after.txt`); paths table below |
-| Readable character close-up with face and rim light | PASS | `closeup.png` (`POSE armed=idle closeup=1` in `build/run.log`); frame reviewed: hat brim, eye pixels, scarf stripe, coat, boots all read |
+| Readable character close-up with face and rim light | PASS | `closeup.png` (`POSE armed=idle closeup=1` recorded in `pose-armed.txt`, the per-frame boot lines); frame reviewed: hat brim, eye pixels, scarf stripe, coat, boots all read |
 | All seven poses shown at gameplay distance | PASS | `pose_idle/walk/run/jump/climb/glide/talk.png` at `e384df6`, one viewpoint via `--pose`; `pose-capture.txt` |
 | Fps floor met | PASS: median **61** >= 58 | `session-stats.txt` (n=455; p5 45, min 57), `session/engine.log` |
 | Primitives <= 230k | PASS: median **154 050**, max 256 984 | same run |
