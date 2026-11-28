@@ -242,14 +242,22 @@ func apply_engine_settings() -> void:
 ## The M6 gate greps keep their old prefixes: cam_sens and invert_y are appended, never inserted
 ## (M7 appends haptics, M8 appends run_mode, captions and markers the same way).
 func report_settings(why: String) -> void:
-	print("SETTINGS %s text=%.2f joy=%.2f right_hand=%s motion=%s fps=%d language=%s cam_sens=%.2f invert_y=%s haptics=%s run_mode=%s captions=%s markers=%s" % [
+	# M9: the six audio keys ride the SAME line, appended, so a relaunch proves the
+	# mix persisted exactly like every other setting does. The format is ONE string
+	# (two concatenated parts) with one argument array; nesting a second % operator
+	# inside the array leaves the outer bracket open and the parser rejects the file.
+	print(("SETTINGS %s text=%.2f joy=%.2f right_hand=%s motion=%s fps=%d language=%s cam_sens=%.2f invert_y=%s haptics=%s run_mode=%s captions=%s markers=%s"
+		+ " vol_master=%.2f vol_music=%.2f vol_amb=%.2f vol_sfx=%.2f vol_ui=%.2f muted=%s") % [
 		why, float(settings.get("text", 1.0)), float(settings.get("joy", 1.0)),
 		str(bool(settings.get("right_hand", false))),
 		str(bool(settings.get("reduced_motion", false))), Engine.max_fps,
 		str(settings.get("language", "system")),
 		float(settings.get("cam_sens", 1.0)), str(bool(settings.get("invert_y", false))),
 		str(bool(settings.get("haptics", true))), str(settings.get("run_mode", "hold")),
-		str(bool(settings.get("captions", false))), str(settings.get("markers", "classic"))])
+		str(bool(settings.get("captions", false))), str(settings.get("markers", "classic")),
+		float(settings.get("vol_master", 1.0)), float(settings.get("vol_music", 1.0)),
+		float(settings.get("vol_amb", 1.0)), float(settings.get("vol_sfx", 1.0)),
+		float(settings.get("vol_ui", 1.0)), str(bool(settings.get("muted", false)))])
 
 
 func mark_met(id: String) -> bool:

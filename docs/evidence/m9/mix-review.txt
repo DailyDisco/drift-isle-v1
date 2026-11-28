@@ -1,0 +1,9 @@
+MIXREVIEW ocean.wav seam_step=0.02771 max_internal=0.06265 OK
+MIXREVIEW wind.wav seam_step=0.03961 max_internal=0.27972 OK
+MIXREVIEW pad.wav seam_step=0.00000 max_internal=0.03290 OK
+MIXREVIEW forest.wav seam_step=0.02725 max_internal=0.19833 OK
+MIXREVIEW music_day.wav seam_step=0.04288 max_internal=0.18399 OK
+MIXREVIEW music_dusk.wav seam_step=0.00000 max_internal=0.02344 OK
+MIXREVIEW music_night.wav seam_step=0.00864 max_internal=0.03506 OK
+MIXREVIEW crossfade_day_dusk min_combined_db=-3.0 floor_target=-4.0 render=build/mix_review.wav
+MIXREVIEW files=7 fails=0

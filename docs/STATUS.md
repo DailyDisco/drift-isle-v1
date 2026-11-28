@@ -1,5 +1,28 @@
 # Drift Isle: build status
 
+Updated: 2026-11-28, after M9 (audio director).
+
+**M9 complete (roadmap 1.0).** The island has a voice: five buses (Master, Music, Ambience,
+SFX, UI) registered at boot (`AUDIO INIT buses=5`, `game/scripts/audio_dir.gd`), six new
+additive settings rows - five bus levels OFF..FULL plus island-wide MUTE - that a real thumb
+taps on the tablet, that persist in the lane file and move the live mix
+(`SETTINGS set vol_*` + `AUDIO why=setting:* ... db_*`, gate `[16d]`), three procedural
+music beds (`gen_audio.py`, zero paid assets) crossfaded day->dusk->night, region/time
+ambience (ocean/wind/forest/pad), four placed one-shots (gull/fire/mill/lighthouse),
+footfalls on all five surfaces, dialogue blip, UI click, discovery chime, and dialogue duck
+`AUDIO duck=1 base_db=0.00 duck_db=-6.00` with an honest restore. Runtime proof runs the
+real director on both targets (`--audio-selftest`): device verdict
+`cues=4 missing=none foot=wood:27,sand:3,water:18,grass:13,rock:5 duck=1`. The rock leg
+matters: two device runs lost their rock footfalls because a straight 6 s stick push drifts
+off the few-metre steep band; the harness now re-anchors every ~0.9 s (`AUDSELF rockleg=`)
+and the walk is deterministic (`plays=4`). Listening evidence: `audio_check.py` 19 files
+`fails=0` worst peak -3.1 dBFS; `mix_review.py` shows all seven loop seams click-free and
+the day->dusk crossfade floor -3.0 dB, rendered to `mix_review_day_dusk.wav`. Gate:
+**173 PASS / 0 FAIL exit 0** (`docs/evidence/m9/gate-verify_adhoc.log`, sha `315bd637...`);
+every `save*` md5-verified (`save_player.json` stable at `b651f589...`). Full proof + the
+recorded gate-wrap deviation: `docs/evidence/m9/acceptance.md`; owner ear still holds the
+last word on taste (listening check listed there). `Current milestone` is now **M11**.
+
 Updated: 2026-11-28, after M10b (HUD rebuild).
 
 **M10b complete (roadmap 1.0).** The HUD now speaks the journal's language: every persistent

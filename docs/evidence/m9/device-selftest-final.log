@@ -1,0 +1,377 @@
+--------- beginning of main
+11-28 06:16:37.039 27915 28023 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-28 06:16:37.080 27915 28023 I godot   : Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-28 06:16:37.245 27915 28023 I godot   : 
+11-28 06:16:37.732 27915 28023 I godot   : SETTINGS language=system
+11-28 06:16:37.732 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:16:37.732 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:16:37.732 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:16:37.732 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:16:37.732 27915 28023 I godot   : AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-28 06:16:37.744 27915 28023 I godot   : TITLE fresh=1
+11-28 06:16:37.745 27915 28023 I godot   : TITLE boot lane=m9rt continue=0 locale=en
+11-28 06:16:37.745 27915 28023 I godot   : TITLE skip=1 lane=m9rt
+11-28 06:16:38.014 27915 28023 I godot   : DEVARGS ["--fresh", "--lane", "m9rt", "--hour", "12.0", "--audio-selftest", "--skip-title", "--devprint"]
+11-28 06:16:38.014 27915 28023 I godot   : DEVARGS ["--fresh", "--lane", "m9rt", "--hour", "12.0", "--audio-selftest", "--skip-title", "--devprint"]
+11-28 06:16:38.014 27915 28023 I godot   : DEVARGS ["--fresh", "--lane", "m9rt", "--hour", "12.0", "--audio-selftest", "--skip-title", "--devprint"]
+11-28 06:16:38.014 27915 28023 I godot   : DEVARGS ["--fresh", "--lane", "m9rt", "--hour", "12.0", "--audio-selftest", "--skip-title", "--devprint"]
+11-28 06:16:38.014 27915 28023 I godot   : DEVARGS ["--fresh", "--lane", "m9rt", "--hour", "12.0", "--audio-selftest", "--skip-title", "--devprint"]
+11-28 06:16:38.014 27915 28023 I godot   : DEVARGS ["--fresh", "--lane", "m9rt", "--hour", "12.0", "--audio-selftest", "--skip-title", "--devprint"]
+11-28 06:16:39.889 27915 28023 I godot   : MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-28 06:16:39.890 27915 28023 I godot   : MOOR landmarks=7 heather=281 tufts
+11-28 06:16:39.965 27915 28023 I godot   : MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-28 06:16:39.979 27915 28023 I godot   : MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-28 06:16:39.979 27915 28023 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-28 06:16:40.043 27915 28023 I godot   : MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-28 06:16:40.045 27915 28023 I godot   : MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-28 06:16:40.045 27915 28023 I godot   : LAKE landmarks=8 reeds=760 lily=120
+11-28 06:16:40.047 27915 28023 I godot   : PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-28 06:16:40.048 27915 28023 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-28 06:16:40.049 27915 28023 I godot   : HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-28 06:16:40.214 27915 28023 I godot   : MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-28 06:16:40.239 27915 28023 I godot   : MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-28 06:16:40.239 27915 28023 I godot   : MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-28 06:16:40.239 27915 28023 I godot   : MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-28 06:16:40.240 27915 28023 I godot   : MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-28 06:16:40.263 27915 28023 I godot   : MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-28 06:16:40.263 27915 28023 I godot   : MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-28 06:16:40.263 27915 28023 I godot   : MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-28 06:16:40.263 27915 28023 I godot   : MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-28 06:16:40.286 27915 28023 I godot   : MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-28 06:16:40.286 27915 28023 I godot   : TREES broad=64 fir=50 willow=5
+11-28 06:16:40.292 27915 28023 I godot   : MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-28 06:16:40.339 27915 28023 I godot   : MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-28 06:16:40.365 27915 28023 I godot   : MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-28 06:16:40.391 27915 28023 I godot   : MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-28 06:16:40.417 27915 28023 I godot   : MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-28 06:16:40.419 27915 28023 I godot   : MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-28 06:16:40.420 27915 28023 I godot   : MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-28 06:16:40.420 27915 28023 I godot   : MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-28 06:16:40.420 27915 28023 I godot   : MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-28 06:16:40.478 27915 28023 I godot   : MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-28 06:16:40.488 27915 28023 I godot   : MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-28 06:16:40.488 27915 28023 I godot   : MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-28 06:16:40.488 27915 28023 I godot   : MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-28 06:16:40.514 27915 28023 I godot   : DEVARGS ["--fresh", "--lane", "m9rt", "--hour", "12.0", "--audio-selftest", "--skip-title", "--devprint"]
+11-28 06:16:40.515 27915 28023 I godot   : AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-28 06:16:40.515 27915 28023 I godot   : AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-28 06:16:40.515 27915 28023 I godot   : AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-28 06:16:40.515 27915 28023 I godot   : AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-28 06:16:40.515 27915 28023 I godot   : DEVARGS ["--fresh", "--lane", "m9rt", "--hour", "12.0", "--audio-selftest", "--skip-title", "--devprint"]
+11-28 06:16:40.553 27915 28023 I godot   : ATLAS fit base_height=800 map=402
+11-28 06:16:40.555 27915 28023 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-28 06:16:40.557 27915 28023 I godot   : AB hudpass=1 controls=9
+11-28 06:16:40.563 27915 28023 I godot   : AUDMUS READY beds=1 loop=FORWARD
+11-28 06:16:40.565 27915 28023 I godot   : AUDMUS READY beds=2 loop=FORWARD
+11-28 06:16:40.568 27915 28023 I godot   : AUDMUS READY beds=3 loop=FORWARD
+11-28 06:16:40.568 27915 28023 I godot   : DEVARGS ["--fresh", "--lane", "m9rt", "--hour", "12.0", "--audio-selftest", "--skip-title", "--devprint"]
+11-28 06:16:40.568 27915 28023 I godot   : NEW new game from title lane=m9rt (the old save stays on disk until this run first writes)
+11-28 06:16:40.568 27915 28023 I godot   : SAVE lane=m9rt
+11-28 06:16:40.568 27915 28023 I godot   : FRESH save ignored by --fresh: this run cannot read the player's progress
+11-28 06:16:43.838 27915 28023 I godot   : AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-28 06:16:43.839 27915 28023 I godot   : AB audio_selftest=1
+11-28 06:16:43.954 27915 28023 I godot   : PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-28 06:16:43.954 27915 28023 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-28 06:16:43.954 27915 28023 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-28 06:16:43.954 27915 28023 E godot   :    GDScript backtrace (most recent call first):
+11-28 06:16:43.954 27915 28023 E godot   :        [0] _ready (res://scenes/world.gd:863)
+11-28 06:16:43.954 27915 28023 I godot   : SCALING fsr 0.78
+11-28 06:16:43.956 27915 28023 I godot   : MOTION reduced=false k=1.0
+11-28 06:16:43.963 27915 28023 I godot   : NPCS built=10 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned
+11-28 06:16:43.963 27915 28023 I godot   : STORIES residents=10 with_story=10 pending=10 keepsakes=0
+11-28 06:16:43.963 27915 28023 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-28 06:16:43.963 27915 28023 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-28 06:16:44.114 27915 28023 I godot   : CLOCK pinned hour=12.00
+11-28 06:16:44.116 27915 28023 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-28 06:16:44.116 27915 28023 I godot   : REGION here=isle name=Drift Isle found=0/21
+11-28 06:16:44.116 27915 28023 I godot   : AUDMUS cur=day target=day hour=12.00
+11-28 06:16:44.117 27915 28023 I godot   : AUDCUE gull=1 bus=SFX
+11-28 06:16:44.117 27915 28023 I godot   : AUDCUE mill=1 bus=SFX
+11-28 06:16:45.977 27915 28023 I godot   : PERF fps=60 draw=144 prim=137378 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:16:46.476 27915 28023 I godot   : AUDSELF begin buses=Master,Music,Ambience,SFX,UI beds=3
+11-28 06:16:46.477 27915 28023 I godot   : UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+11-28 06:16:46.642 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:16:47.992 27915 28023 I godot   : PERF fps=60 draw=140 prim=132356 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:16:49.141 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:16:50.011 27915 28023 I godot   : PERF fps=60 draw=142 prim=132488 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:16:51.642 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:16:52.026 27915 28023 I godot   : PERF fps=60 draw=146 prim=132798 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:16:54.026 27915 28023 I godot   : AUDMUS cur=dusk target=dusk hour=17.00
+11-28 06:16:54.043 27915 28023 I godot   : PERF fps=60 draw=116 prim=127128 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:16:54.141 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:16:56.059 27915 28023 I godot   : PERF fps=60 draw=116 prim=127128 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:16:56.642 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:16:58.077 27915 28023 I godot   : PERF fps=60 draw=116 prim=127128 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:16:59.142 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:00.093 27915 28023 I godot   : PERF fps=60 draw=116 prim=127128 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:17:01.043 27915 28023 I godot   : AUDMUS cur=night target=night hour=21.00
+11-28 06:17:01.044 27915 28023 I godot   : AUDCUE fire=1 bus=Ambience
+11-28 06:17:01.127 27915 28023 I godot   : AUDCUE mill=2 bus=SFX
+11-28 06:17:01.141 27915 28023 I godot   : STARS inview=173 total=2200 hour=21.00
+11-28 06:17:01.641 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:02.108 27915 28023 I godot   : PERF fps=60 draw=114 prim=124916 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:17:02.141 27915 28023 I godot   : STARS inview=173 total=2200 hour=21.00
+11-28 06:17:03.141 27915 28023 I godot   : STARS inview=173 total=2200 hour=21.00
+11-28 06:17:04.125 27915 28023 I godot   : PERF fps=60 draw=114 prim=124916 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:17:04.141 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:04.142 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:05.141 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:06.143 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:06.144 27915 28023 I godot   : PERF fps=60 draw=114 prim=124916 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:17:06.641 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:07.149 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:08.034 27915 28023 I godot   : AUDSELF beds=3
+11-28 06:17:08.149 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:08.152 27915 28023 I godot   : PERF fps=60 draw=114 prim=124916 vram=221.0 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-28 06:17:09.072 27915 28023 I godot   : NPC near res_maren dist=2.0
+11-28 06:17:09.075 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:09.101 27915 28023 I godot   : FOUND dock total=1/125
+11-28 06:17:09.105 27915 28023 I godot   : VIBRATE ms=30 reason=discover
+11-28 06:17:09.177 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:09.178 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:10.049 27915 28023 I godot   : TALK press dlg=false target=res_maren
+11-28 06:17:10.049 27915 28023 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 06:17:10.050 27915 28023 I godot   : NPC open res_maren lines=5 step=res_maren/harbor_light ready=1
+11-28 06:17:10.052 27915 28023 I godot   : VIBRATE ms=25 reason=talk
+11-28 06:17:10.052 27915 28023 I godot   : AUDSELF duck_on music_db=-6.00 state=1
+11-28 06:17:10.100 27915 28023 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 06:17:10.169 27915 28023 I godot   : PERF fps=58 draw=120 prim=119836 vram=223.6 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-28 06:17:10.222 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:11.073 27915 28023 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 06:17:11.209 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:11.565 27915 28023 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 06:17:11.565 27915 28023 I godot   : AUDSELF duck_off music_db=0.00 state=1
+11-28 06:17:11.715 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:12.072 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:12.072 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:12.073 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:12.073 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:12.073 27915 28023 I godot   : AUDIO why=setting:vol_master master=50% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=-6.02 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-28 06:17:12.073 27915 28023 I godot   : SETTINGS set vol_master text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=0.50 vol_music=1.00 vol_amb=1.00 vol_sfx=1.00 vol_ui=1.00 muted=false
+11-28 06:17:12.108 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:12.155 27915 28023 I godot   : PERF fps=59 draw=115 prim=119014 vram=223.6 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-28 06:17:12.236 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:12.818 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:12.818 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:12.818 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:12.818 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:12.818 27915 28023 I godot   : AUDIO why=setting:vol_music master=50% music=25% amb=100% sfx=100% ui=100% mute=0 db_master=-6.02 db_music=-12.04 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-28 06:17:12.818 27915 28023 I godot   : SETTINGS set vol_music text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=0.50 vol_music=0.25 vol_amb=1.00 vol_sfx=1.00 vol_ui=1.00 muted=false
+11-28 06:17:13.144 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:13.524 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:13.524 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:13.524 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:13.524 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:13.525 27915 28023 I godot   : AUDIO why=setting:vol_amb master=50% music=25% amb=75% sfx=100% ui=100% mute=0 db_master=-6.02 db_music=-12.04 db_amb=-2.50 db_sfx=0.00 db_ui=0.00
+11-28 06:17:13.525 27915 28023 I godot   : SETTINGS set vol_amb text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=0.50 vol_music=0.25 vol_amb=0.75 vol_sfx=1.00 vol_ui=1.00 muted=false
+11-28 06:17:13.653 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:14.130 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:14.168 27915 28023 I godot   : PERF fps=41 draw=112 prim=118628 vram=223.6 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-28 06:17:14.222 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:14.222 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:14.222 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:14.222 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:14.222 27915 28023 I godot   : AUDIO why=setting:vol_sfx master=50% music=25% amb=75% sfx=50% ui=100% mute=0 db_master=-6.02 db_music=-12.04 db_amb=-2.50 db_sfx=-6.02 db_ui=0.00
+11-28 06:17:14.222 27915 28023 I godot   : SETTINGS set vol_sfx text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=0.50 vol_music=0.25 vol_amb=0.75 vol_sfx=0.50 vol_ui=1.00 muted=false
+11-28 06:17:14.932 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:14.932 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:14.932 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:14.932 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:14.932 27915 28023 I godot   : AUDIO why=setting:vol_ui master=50% music=25% amb=75% sfx=50% ui=75% mute=0 db_master=-6.02 db_music=-12.04 db_amb=-2.50 db_sfx=-6.02 db_ui=-2.50
+11-28 06:17:14.932 27915 28023 I godot   : SETTINGS set vol_ui text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=0.50 vol_music=0.25 vol_amb=0.75 vol_sfx=0.50 vol_ui=0.75 muted=false
+11-28 06:17:15.038 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:15.040 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:15.158 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:15.673 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:15.674 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:15.674 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:15.674 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:15.674 27915 28023 I godot   : AUDIO why=setting:muted master=50% music=25% amb=75% sfx=50% ui=75% mute=1 db_master=-6.02 db_music=-12.04 db_amb=-2.50 db_sfx=-6.02 db_ui=-2.50
+11-28 06:17:15.674 27915 28023 I godot   : SETTINGS set muted text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=0.50 vol_music=0.25 vol_amb=0.75 vol_sfx=0.50 vol_ui=0.75 muted=true
+11-28 06:17:16.155 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:16.198 27915 28023 I godot   : PERF fps=42 draw=112 prim=118628 vram=223.6 found=1 pos=110,2,93 stam=100 climb=0 glide=0
+11-28 06:17:16.374 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:16.374 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:16.374 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:16.374 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:16.375 27915 28023 I godot   : AUDIO why=setting:muted master=50% music=25% amb=75% sfx=50% ui=75% mute=0 db_master=-6.02 db_music=-12.04 db_amb=-2.50 db_sfx=-6.02 db_ui=-2.50
+11-28 06:17:16.375 27915 28023 I godot   : SETTINGS set muted text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=0.50 vol_music=0.25 vol_amb=0.75 vol_sfx=0.50 vol_ui=0.75 muted=false
+11-28 06:17:16.449 27915 28023 I godot   : STARS inview=172 total=2200 hour=21.00
+11-28 06:17:16.893 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:16.893 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:16.893 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:16.893 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:16.893 27915 28023 I godot   : AUDIO why=setting:vol_master master=100% music=25% amb=75% sfx=50% ui=75% mute=0 db_master=0.00 db_music=-12.04 db_amb=-2.50 db_sfx=-6.02 db_ui=-2.50
+11-28 06:17:16.893 27915 28023 I godot   : SETTINGS set vol_master text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=1.00 vol_music=0.25 vol_amb=0.75 vol_sfx=0.50 vol_ui=0.75 muted=false
+11-28 06:17:16.893 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:16.893 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:16.893 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:16.893 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:16.893 27915 28023 I godot   : AUDIO why=setting:vol_music master=100% music=100% amb=75% sfx=50% ui=75% mute=0 db_master=0.00 db_music=0.00 db_amb=-2.50 db_sfx=-6.02 db_ui=-2.50
+11-28 06:17:16.893 27915 28023 I godot   : SETTINGS set vol_music text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=1.00 vol_music=1.00 vol_amb=0.75 vol_sfx=0.50 vol_ui=0.75 muted=false
+11-28 06:17:16.893 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:16.893 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:16.893 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:16.893 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:16.893 27915 28023 I godot   : AUDIO why=setting:vol_amb master=100% music=100% amb=100% sfx=50% ui=75% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=-6.02 db_ui=-2.50
+11-28 06:17:16.893 27915 28023 I godot   : SETTINGS set vol_amb text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=1.00 vol_music=1.00 vol_amb=1.00 vol_sfx=0.50 vol_ui=0.75 muted=false
+11-28 06:17:16.893 27915 28023 I godot   : SETTINGS language=system
+11-28 06:17:16.893 27915 28023 I godot   : I18N en rows=571 locale=en fallback=en
+11-28 06:17:16.893 27915 28023 I godot   : I18N es rows=571 language=system active=en
+11-28 06:17:16.893 27915 28023 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 06:17:16.893 27915 28023 I godot   : AUDIO why=setting:vol_ui master=100% music=100% amb=100% sfx=50% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=-6.02 db_ui=0.00
+11-28 06:17:16.893 27915 28023 I godot   : SETTINGS set vol_ui text=1.00 joy=1.00 right_hand=false motion=false fps=60 language=system cam_sens=1.00 invert_y=false haptics=true run_mode=hold captions=false markers=classic vol_master=1.00 vol_music=1.00 vol_amb=1.00 vol_sfx=0.50 vol_ui=1.00 muted=false
+11-28 06:17:17.173 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:17.710 27915 28023 I godot   : FOOT kind=wood plays=1 y=2.39 slope=0.07
+11-28 06:17:17.788 27915 28023 I godot   : NPC near res_osric dist=3.7
+11-28 06:17:17.819 27915 28023 I godot   : STARS inview=164 total=2200 hour=21.00
+11-28 06:17:18.075 27915 28023 I godot   : FOOT kind=wood plays=2 y=2.74 slope=0.15
+11-28 06:17:18.158 27915 28023 I godot   : AUDCUE mill=3 bus=SFX
+11-28 06:17:18.176 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:18.222 27915 28023 I godot   : PERF fps=43 draw=104 prim=115340 vram=223.6 found=1 pos=115,3,96 stam=92 climb=0 glide=0
+11-28 06:17:18.524 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:19.217 27915 28023 I godot   : STARS inview=162 total=2200 hour=21.00
+11-28 06:17:20.220 27915 28023 I godot   : PERF fps=42 draw=78 prim=108336 vram=223.6 found=1 pos=126,3,105 stam=66 climb=0 glide=0
+11-28 06:17:20.603 27915 28023 I godot   : STARS inview=162 total=2200 hour=21.00
+11-28 06:17:21.011 27915 28023 I godot   : TRAVERSE deep-block at=(122.2358, 2.966967, 102.0872)
+11-28 06:17:21.071 27915 28023 I godot   : AUDCUE fire=2 bus=Ambience
+11-28 06:17:21.953 27915 28023 I godot   : STARS inview=162 total=2200 hour=21.00
+11-28 06:17:21.954 27915 28023 I godot   : MARK near=3 of=109 r=46
+11-28 06:17:22.258 27915 28023 I godot   : PERF fps=43 draw=74 prim=101336 vram=223.6 found=1 pos=129,3,108 stam=40 climb=0 glide=0
+11-28 06:17:22.495 27915 28023 I godot   : TRAVERSE deep-block at=(122.2817, 2.966967, 102.133)
+11-28 06:17:23.302 27915 28023 I godot   : AUDSELF foot=wood plays=15
+11-28 06:17:23.302 27915 28023 I godot   : AUDSELF woodprobe pos=(126.8,2.97,105.9) dock=(115.2,1.82,96.3) kind=wood iw=0 swim=0 spd=7.4
+11-28 06:17:23.417 27915 28023 I godot   : STARS inview=162 total=2200 hour=21.00
+11-28 06:17:24.167 27915 28023 I godot   : FOOT kind=sand plays=1 y=0.92 slope=0.30
+11-28 06:17:24.264 27915 28023 I godot   : PERF fps=44 draw=94 prim=115864 vram=223.6 found=1 pos=115,1,104 stam=45 climb=0 glide=0
+11-28 06:17:24.534 27915 28023 I godot   : FOOT kind=sand plays=2 y=0.66 slope=0.31
+11-28 06:17:24.771 27915 28023 I godot   : STARS inview=96 total=2200 hour=21.00
+11-28 06:17:25.419 27915 28023 I godot   : FOOT kind=water plays=1 y=0.24 slope=0.33
+11-28 06:17:25.447 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:25.936 27915 28023 I godot   : FOOT kind=water plays=2 y=0.03 slope=0.34
+11-28 06:17:26.185 27915 28023 I godot   : STARS inview=95 total=2200 hour=21.00
+11-28 06:17:26.288 27915 28023 I godot   : PERF fps=44 draw=99 prim=132728 vram=223.6 found=1 pos=122,-0,97 stam=18 climb=0 glide=0
+11-28 06:17:27.579 27915 28023 I godot   : STARS inview=95 total=2200 hour=21.00
+11-28 06:17:27.606 27915 28023 I godot   : TRAVERSE deep-block at=(125.3537, -0.826845, 93.52596)
+11-28 06:17:28.302 27915 28023 I godot   : PERF fps=45 draw=90 prim=132094 vram=223.6 found=1 pos=125,-1,94 stam=1 climb=0 glide=0
+11-28 06:17:28.968 27915 28023 I godot   : STARS inview=95 total=2200 hour=21.00
+11-28 06:17:28.969 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:29.751 27915 28023 I godot   : AUDSELF foot=sand plays=3
+11-28 06:17:30.234 27915 28023 I godot   : AUDCUE lighthouse=1 bus=SFX
+11-28 06:17:30.316 27915 28023 I godot   : PERF fps=45 draw=201 prim=142756 vram=223.6 found=1 pos=-142,-1,-23 stam=14 climb=0 glide=0
+11-28 06:17:30.329 27915 28023 I godot   : STARS inview=95 total=2200 hour=21.00
+11-28 06:17:31.598 27915 28023 I godot   : STARS inview=76 total=2200 hour=21.00
+11-28 06:17:32.302 27915 28023 I godot   : MARK near=5 of=109 r=46
+11-28 06:17:32.357 27915 28023 I godot   : PERF fps=49 draw=108 prim=106180 vram=223.6 found=1 pos=-141,-1,-28 stam=0 climb=0 glide=0
+11-28 06:17:32.990 27915 28023 I godot   : TRAVERSE deep-block at=(-140.9194, -0.8229, -29.94685)
+11-28 06:17:33.015 27915 28023 I godot   : STARS inview=76 total=2200 hour=21.00
+11-28 06:17:33.975 27915 28023 I godot   : TRAVERSE deep-block at=(-140.6647, -0.829395, -30.59112)
+11-28 06:17:34.351 27915 28023 I godot   : PERF fps=41 draw=105 prim=110480 vram=223.6 found=1 pos=-141,-1,-31 stam=0 climb=0 glide=0
+11-28 06:17:34.446 27915 28023 I godot   : STARS inview=76 total=2200 hour=21.00
+11-28 06:17:34.990 27915 28023 I godot   : TRAVERSE deep-block at=(-140.4056, -0.826737, -31.17413)
+11-28 06:17:35.859 27915 28023 I godot   : STARS inview=76 total=2200 hour=21.00
+11-28 06:17:35.861 27915 28023 I godot   : MARK near=6 of=109 r=46
+11-28 06:17:36.011 27915 28023 I godot   : TRAVERSE deep-block at=(-140.2059, -0.83084, -31.58772)
+11-28 06:17:36.161 27915 28023 I godot   : AUDSELF foot=water plays=18
+11-28 06:17:36.365 27915 28023 I godot   : PERF fps=42 draw=105 prim=110480 vram=223.6 found=1 pos=-140,-1,-32 stam=5 climb=0 glide=0
+11-28 06:17:36.617 27915 28023 I godot   : NPC near res_maren dist=0.4
+11-28 06:17:36.937 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:36.998 27915 28023 I godot   : FOOT kind=grass plays=1 y=2.40 slope=0.01
+11-28 06:17:37.279 27915 28023 I godot   : STARS inview=161 total=2200 hour=21.00
+11-28 06:17:37.366 27915 28023 I godot   : FOOT kind=grass plays=2 y=2.36 slope=0.05
+11-28 06:17:37.638 27915 28023 I godot   : NPC near res_osric dist=4.0
+11-28 06:17:37.949 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:38.364 27915 28023 I godot   : PERF fps=41 draw=98 prim=114586 vram=223.6 found=1 pos=117,3,97 stam=3 climb=0 glide=0
+11-28 06:17:38.696 27915 28023 I godot   : STARS inview=153 total=2200 hour=21.00
+11-28 06:17:39.357 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:40.072 27915 28023 I godot   : STARS inview=153 total=2200 hour=21.00
+11-28 06:17:40.370 27915 28023 I godot   : PERF fps=46 draw=78 prim=108360 vram=223.6 found=1 pos=127,3,107 stam=0 climb=0 glide=0
+11-28 06:17:41.003 27915 28023 I godot   : TRAVERSE deep-block at=(122.3826, 2.967676, 102.0297)
+11-28 06:17:41.087 27915 28023 I godot   : AUDCUE fire=3 bus=Ambience
+11-28 06:17:41.496 27915 28023 I godot   : STARS inview=153 total=2200 hour=21.00
+11-28 06:17:42.382 27915 28023 I godot   : PERF fps=43 draw=74 prim=101348 vram=223.6 found=1 pos=129,3,108 stam=0 climb=0 glide=0
+11-28 06:17:42.579 27915 28023 I godot   : AUDSELF foot=grass plays=3
+11-28 06:17:42.653 27915 28023 I godot   : TRAVERSE deep-block at=(122.3673, 2.967676, 102.0144)
+11-28 06:17:42.928 27915 28023 I godot   : STARS inview=153 total=2200 hour=21.00
+11-28 06:17:42.931 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:43.047 27915 28023 I godot   : ATLAS footer="Greydown Moor  -  0 of 22 found.  Heather upland behind a single pass. Colder, quieter, older."
+11-28 06:17:43.047 27915 28023 I godot   : REGION here=moor name=Greydown Moor found=0/22
+11-28 06:17:43.417 27915 28023 I godot   : FOOT kind=rock plays=1 y=6.89 slope=0.92
+11-28 06:17:43.910 27915 28023 I godot   : AUDSELF rockleg=1 pos=(45.8,8.20,-83.0) slope=1.15 kind=rock
+11-28 06:17:44.176 27915 28023 I godot   : FOOT kind=rock plays=2 y=7.40 slope=0.95
+11-28 06:17:44.245 27915 28023 I godot   : STARS inview=83 total=2200 hour=21.00
+11-28 06:17:44.400 27915 28023 I godot   : PERF fps=45 draw=116 prim=156014 vram=223.6 found=1 pos=48,6,-86 stam=29 climb=0 glide=0
+11-28 06:17:44.810 27915 28023 I godot   : AUDSELF rockleg=2 pos=(45.8,8.20,-83.0) slope=1.15 kind=rock
+11-28 06:17:45.548 27915 28023 I godot   : STARS inview=83 total=2200 hour=21.00
+11-28 06:17:45.715 27915 28023 I godot   : AUDSELF rockleg=3 pos=(45.8,8.20,-83.0) slope=1.15 kind=rock
+11-28 06:17:46.242 27915 28023 I godot   : MARK near=8 of=109 r=46
+11-28 06:17:46.416 27915 28023 I godot   : PERF fps=43 draw=116 prim=153938 vram=223.6 found=1 pos=48,6,-87 stam=25 climb=0 glide=0
+11-28 06:17:46.595 27915 28023 I godot   : AUDSELF rockleg=4 pos=(45.8,8.20,-83.0) slope=1.15 kind=rock
+11-28 06:17:46.906 27915 28023 I godot   : STARS inview=83 total=2200 hour=21.00
+11-28 06:17:47.496 27915 28023 I godot   : AUDSELF rockleg=5 pos=(45.8,8.20,-83.0) slope=1.15 kind=rock
+11-28 06:17:48.212 27915 28023 I godot   : STARS inview=83 total=2200 hour=21.00
+11-28 06:17:48.399 27915 28023 I godot   : AUDSELF rockleg=6 pos=(45.8,8.20,-83.0) slope=1.15 kind=rock
+11-28 06:17:48.417 27915 28023 I godot   : PERF fps=45 draw=113 prim=155780 vram=223.6 found=1 pos=46,8,-83 stam=21 climb=0 glide=0
+11-28 06:17:49.013 27915 28023 I godot   : AUDSELF foot=rock plays=5
+11-28 06:17:49.013 27915 28023 I godot   : AUDSELF rockprobe pos=(48.1,6.24,-86.6) slope=0.59 kind=grass spd=7.4
+11-28 06:17:49.565 27915 28023 I godot   : STARS inview=83 total=2200 hour=21.00
+11-28 06:17:49.566 27915 28023 I godot   : MARK near=8 of=109 r=46
+11-28 06:17:49.946 27915 28023 I godot   : NPC near res_maren dist=2.3
+11-28 06:17:49.946 27915 28023 I godot   : ATLAS footer="Drift Isle  -  1 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-28 06:17:49.946 27915 28023 I godot   : REGION here=isle name=Drift Isle found=1/21
+11-28 06:17:49.947 27915 28023 I godot   : AUDMUS cur=day target=day hour=12.00
+11-28 06:17:49.948 27915 28023 I godot   : AUDCUE gull=2 bus=SFX
+11-28 06:17:50.311 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:50.434 27915 28023 I godot   : PERF fps=45 draw=187 prim=158774 vram=223.6 found=1 pos=112,2,92 stam=57 climb=0 glide=0
+11-28 06:17:51.316 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:52.319 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:52.448 27915 28023 I godot   : PERF fps=44 draw=181 prim=158046 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:17:52.966 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:53.351 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:54.342 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:54.476 27915 28023 I godot   : PERF fps=44 draw=178 prim=157632 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:17:55.378 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:55.975 27915 28023 I godot   : AUDMUS cur=night target=night hour=19.50
+11-28 06:17:56.381 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:56.405 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:17:56.407 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:17:56.476 27915 28023 I godot   : PERF fps=42 draw=178 prim=162180 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:17:57.406 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:57.737 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:17:58.426 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:58.492 27915 28023 I godot   : PERF fps=45 draw=178 prim=162180 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:17:59.140 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:17:59.444 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:17:59.792 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:18:00.241 27915 28023 I godot   : AUDCUE lighthouse=2 bus=SFX
+11-28 06:18:00.456 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:00.466 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:18:00.504 27915 28023 I godot   : PERF fps=44 draw=178 prim=162180 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:18:01.458 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:01.839 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:18:02.461 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:02.507 27915 28023 I godot   : PERF fps=44 draw=178 prim=162180 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:18:03.214 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:18:03.215 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:18:03.462 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:04.459 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:04.503 27915 28023 I godot   : PERF fps=45 draw=178 prim=162180 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:18:04.569 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:18:05.487 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:05.970 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:18:06.510 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:06.525 27915 28023 I godot   : PERF fps=43 draw=178 prim=162180 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:18:06.637 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:18:07.284 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:18:07.506 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:08.522 27915 28023 I godot   : PERF fps=44 draw=178 prim=162180 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:18:08.522 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:08.653 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:18:09.545 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:09.968 27915 28023 I godot   : AUDSELF done cues=4 missing=none foot=wood:27,sand:3,water:18,grass:13,rock:5 duck=1
+11-28 06:18:10.054 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:18:10.056 27915 28023 I godot   : MARK near=4 of=109 r=46
+11-28 06:18:10.521 27915 28023 I godot   : PERF fps=43 draw=178 prim=162180 vram=223.6 found=1 pos=112,2,92 stam=100 climb=0 glide=0
+11-28 06:18:10.556 27915 28023 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 06:18:11.463 27915 28023 I godot   : STARS inview=83 total=2200 hour=19.50
+11-28 06:18:11.481 27915 28023 I godot   : AUDSELF quit

@@ -537,6 +537,17 @@ settings.captions,Captions,Subtítulos
 settings.markers,Map marks,Marcas del mapa
 settings.opt.classic,CLASSIC,CLÁSICAS
 settings.opt.shapes,SHAPES,FORMAS
+settings.volume_master,Master volume,Volumen maestro
+settings.volume_music,Music,Música
+settings.volume_ambience,Ambience,Ambiente
+settings.volume_sfx,Effects,Efectos
+settings.volume_ui,Interface,Interfaz
+settings.mute,Mute,Silencio
+settings.opt.vol_off,OFF,APAGADO
+settings.opt.vol_low,LOW,BAJO
+settings.opt.vol_mid,MID,MEDIO
+settings.opt.vol_high,HIGH,ALTO
+settings.opt.vol_full,FULL,TODO
 ui.caption.ambience,"Sound: waves, wind and a slow tune.","Sonido: olas, viento y una melodía lenta."
 ui.caption.chime,Sound: a bright chime - a find is recorded.,Sonido: un carillón brillante - se registra un hallazgo.
 title.game,Drift Isle,Drift Isle

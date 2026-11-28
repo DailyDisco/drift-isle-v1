@@ -72,6 +72,8 @@ const STRUCTURAL_EXACT := [
 	"harbour lamp has no ground at %s; skipped", "resident %s has no ground; skipped",
 	"keepsake with no shelf; skipped", "missing audio: ",
 	"Master",   # M7: AudioServer's default bus name (set_bus_mute on pause), an engine token
+	# M9: the four added bus names are engine tokens, same contract as "Master".
+	"Music", "Ambience", "SFX", "UI",
 	"Button",   # M7: Godot class name for find_children filters, not player text
 	"CanvasItem",   # M7: same — class filter for the locale repaint sweep
 	"Places", "Views", "Curios", "Creatures",
@@ -96,6 +98,9 @@ const STRUCTURAL_PREFIX := [
 	"CAPTION ", "RUNTOGGLE", "RUNNING ", "RUNWALK", "MARKERS ", "SPOTB", "SETTINGS ",
 	# M10b: HUD harness lines (REDRAW counter, journal ATLAS row coordinate report).
 	"REDRAW ", "ATLASPOINT ",
+	# M9: audio harness lines (AUDMUS crossfade, AUDSELF scripted run, FOOT footfalls)
+	# and the autoload node path, which is a scene-tree address, not text.
+	"AUDMUS ", "AUDSELF ", "FOOT ", "/root/AudioDir",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:

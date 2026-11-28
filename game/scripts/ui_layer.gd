@@ -984,6 +984,22 @@ func _on_pad_draw() -> void:
 
 # ---------------------------------------------------------------- panels
 
+## M9: UI-bus sounds from the panel layer. `click` answers a tap that changes something
+## (a settings choice); `ui_open` answers a panel opening or closing, the softer sibling.
+## Addressed through the tree, not the autoload name, so this file still parses where
+## autoload globals are absent.
+func _ui_click() -> void:
+	var ad := get_node_or_null("/root/AudioDir")
+	if ad != null:
+		ad.click()
+
+
+func _ui_open_sound() -> void:
+	var ad := get_node_or_null("/root/AudioDir")
+	if ad != null:
+		ad.ui_open()
+
+
 func _btn(text: String) -> Button:
 	var b := Button.new()
 	b.text = text
@@ -1323,6 +1339,7 @@ func _toggle_fullmap() -> void:
 		if map_marks != null and map_marks.visible:
 			map_marks.queue_redraw()   # M8: newest finds since last open
 		_atlas_fit_check()
+	_ui_open_sound()
 	# M10b: a panel up means the pause rows (or nothing) own focus, not the discs.
 	_set_cluster_focus(not (fullmap.visible or journal.visible or _settings_open or _pause_open))
 
@@ -1632,6 +1649,8 @@ func _toggle_journal() -> void:
 		# engine says it does before it taps there.
 		_fu_dismiss("journal")
 		_report_atlas_row()
+	if journal.visible:
+		_ui_open_sound()
 	_set_cluster_focus(not (fullmap.visible or journal.visible or _settings_open or _pause_open))
 
 
@@ -1753,6 +1772,16 @@ func set_talk(on: bool, who: String) -> void:
 
 
 func open_dialogue(who: String, line: String, last: bool) -> void:
+	# M9: the soft open answers the FIRST line only; every NEXT re-calls this function
+	# and the line-advance blip (world.gd) owns those, so a conversation never doubles.
+	# The same first-open moment starts the -6 dB music duck; close_dialogue restores it.
+	# Ducking from here (not from world.on_talk_pressed) means EVERY dialogue opener,
+	# including the dev _meet_all path, moves the bus through the one director function.
+	if not _dlg_open:
+		_ui_open_sound()
+		var ad := get_node_or_null("/root/AudioDir")
+		if ad != null:
+			ad.dialogue_duck(true)
 	_dlg_open = true
 	dialogue.visible = true
 	dlg_name.text = who
@@ -1764,6 +1793,9 @@ func open_dialogue(who: String, line: String, last: bool) -> void:
 func close_dialogue() -> void:
 	_dlg_open = false
 	dialogue.visible = false
+	var ad := get_node_or_null("/root/AudioDir")
+	if ad != null:
+		ad.dialogue_duck(false)
 	set_talk(false, "")
 
 
@@ -1830,6 +1862,7 @@ func toggle_settings() -> void:
 			_spot_scroll_y = _settings_scroll.scroll_vertical   # opening is not a scroll
 			_spot_settle = 0.0
 		_report_setting_spots()
+		_ui_open_sound()
 	_set_cluster_focus(not (fullmap.visible or journal.visible or _settings_open or _pause_open))
 
 
@@ -1885,6 +1918,18 @@ func _build_settings() -> void:
 	_setting_row(rows, "run_mode", "settings.run", ["settings.opt.hold", "settings.opt.toggle"], ["hold", "toggle"])
 	_setting_row(rows, "captions", "settings.captions", ["settings.opt.off", "settings.opt.on"], [false, true])
 	_setting_row(rows, "markers", "settings.markers", ["settings.opt.classic", "settings.opt.shapes"], ["classic", "shapes"])
+	# M9: the mix. Five buses (Master, Music, Ambience, SFX, UI) each get a row whose
+	# buttons are levels, not cycle choices: OFF .. FULL in five stops, 0 / .25 / .5 /
+	# .75 / 1.0. The whole row set is five _setting_row calls, so the rows inherit the
+	# SPOT/SPOTB reporting, the 48 dp targets, the moss highlight and the EN/ES repaint
+	# for free. Master is the row the acceptance names first, so it sits above the buses
+	# it contains, and the island-wide MUTE is its neighbour.
+	_setting_row(rows, "vol_master", "settings.volume_master", VOL_NAMES, VOL_VALUES)
+	_setting_row(rows, "muted", "settings.mute", ["settings.opt.off", "settings.opt.on"], [false, true])
+	_setting_row(rows, "vol_music", "settings.volume_music", VOL_NAMES, VOL_VALUES)
+	_setting_row(rows, "vol_amb", "settings.volume_ambience", VOL_NAMES, VOL_VALUES)
+	_setting_row(rows, "vol_sfx", "settings.volume_sfx", VOL_NAMES, VOL_VALUES)
+	_setting_row(rows, "vol_ui", "settings.volume_ui", VOL_NAMES, VOL_VALUES)
 	var close := _btn(tr("ui.btn.close"))
 	close.custom_minimum_size = Vector2(0, 44)   # M6: 50 -> 44, part of the tail trim
 	close.pressed.connect(toggle_settings)
@@ -1905,8 +1950,17 @@ func _build_settings() -> void:
 	apply_settings()
 
 
+## M9: the five-stop level set shared by every bus row. Values are the persisted floats;
+## OFF is 0.0, which the director maps to -60 dB so silence is silence, not a click.
+const VOL_VALUES := [0.0, 0.25, 0.5, 0.75, 1.0]
+const VOL_NAMES := ["settings.opt.vol_off", "settings.opt.vol_low", "settings.opt.vol_mid",
+		"settings.opt.vol_high", "settings.opt.vol_full"]
+
+
 func _setting_row(box: VBoxContainer, key: String, title: String, names: Array, values: Array) -> void:
 	# Title and choices share a line: eight settings have to live in one screenful.
+	# M9 grew the sheet to eighteen rows; a row with five choices uses the narrower
+	# button below so OFF/LOW/MID/HIGH/FULL still fit the panel width.
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	box.add_child(row)
@@ -1921,16 +1975,22 @@ func _setting_row(box: VBoxContainer, key: String, title: String, names: Array, 
 	_row_heads[key] = head
 	_row_titles[key] = title
 	_row_names[key] = names
+	var bw := 118 if values.size() >= 5 else 190
 	for i in values.size():
 		var b := _btn(tr(String(names[i])))
-		b.custom_minimum_size = Vector2(190, 48)
+		b.custom_minimum_size = Vector2(bw, 48)
 		var v = values[i]
 		b.pressed.connect(func() -> void:
 			# Saving is not applying. Everything that reads a setting - joystick radius, which
 			# half of the screen drives movement, the text sizes, the world's motion scale - is
 			# re-read here, so a choice takes effect under the player's finger.
 			SaveService.set_setting(key, v)
-			apply_settings())
+			apply_settings()
+			# M9: a settings tap is an interface event, so the UI bus answers it. The
+			# value is already applied when the click plays, and the director's tap
+			# ignores the bus being changed, so moving MASTER to OFF still lets you
+			# hear the taps that bring it back.
+			_ui_click())
 		row.add_child(b)
 		(_row_buttons[key] as Array).append(b)
 		_spot_rows["%s%d" % [key, i]] = b
@@ -2161,6 +2221,7 @@ func open_pause() -> void:
 		_build_pause()
 	_pause_open = true
 	pause_panel.visible = true
+	_ui_open_sound()
 	journal.visible = false
 	fullmap.visible = false
 	if settings_panel != null:

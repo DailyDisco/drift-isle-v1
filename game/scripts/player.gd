@@ -42,6 +42,7 @@ var can_glide := false
 var can_swim := false          # the snorkel: without it, chest-deep water is the end of the walk
 var stamina := STAMINA_MAX
 var climbing := false
+var on_dock := false           # M9: the last physics frame's feet were on dock planks
 var gliding := false
 var swimming := false
 var has_lantern := false
@@ -75,6 +76,25 @@ var _leg_r: Node3D
 var _arm_l: Node3D
 var _arm_r: Node3D
 var _head: Node3D
+
+
+func _dock_floor_probe() -> bool:
+	## Is a dock collider carrying these boots right now? The plank box and its boarding
+	## ramp live on terrain layer 3 and sit in group "dock_deck"; a 0.7 m downward ray
+	## from the boot line answers per frame. The capsule's feet are at global y + 0.005
+	## (radius 0.42, height 1.95, offset 0.98), so the ray starts 0.1 m over them and
+	## stops 0.6 m down: enough to catch the 0.2 m deck slab through its own top face,
+	## short enough to never touch the sea floor a metre under the walkway.
+	var st := get_world_3d().direct_space_state
+	if st == null:
+		return false
+	var from := global_position + Vector3(0, 0.1, 0)
+	var q := PhysicsRayQueryParameters3D.create(from, from + Vector3(0, -0.7, 0), 3, [get_rid()])
+	var hit: Dictionary = st.intersect_ray(q)
+	if hit.is_empty():
+		return false
+	var c: Object = hit.get("collider")
+	return c != null and c.is_in_group("dock_deck")
 
 
 func _ready() -> void:
@@ -306,9 +326,16 @@ func _physics_process(delta: float) -> void:
 	# Which of the three water states this is. Depth comes from the height field rather than a
 	# trigger volume, so any channel dug anywhere obeys the same rule as the lake: wade, or - with
 	# the snorkel - swim, or, without it, be turned back at the edge with a reason.
+	# The dock deck is the one floor that sits over deep water on purpose (M9): the
+	# height field knows nothing about planks, so the rule asks what is actually under
+	# the boots. A short downward ray against the terrain layer answers it: a boot on
+	# wood (or the ramp that boards it) is a dry boot, and the deep-shore bounce is
+	# suspended for that frame. get_floor_collider() does not exist in this engine's
+	# CharacterBody3D (probed: parse error), so the ray is the honest mechanism.
+	on_dock = _dock_floor_probe()
 	var deep := Island.depth(global_position.x, global_position.z) > WADE_DEPTH
-	swimming = deep and can_swim
-	if deep and not can_swim:
+	swimming = deep and can_swim and not on_dock
+	if deep and not can_swim and not on_dock:
 		blocked_deep = true
 		velocity = Vector3.ZERO
 		global_position = _last_shore
@@ -317,7 +344,10 @@ func _physics_process(delta: float) -> void:
 		if swimming:
 			# Buoyancy: the chest seeks the float line instead of sinking through it.
 			velocity.y = clampf((SWIM_SURFACE - global_position.y) * 5.0, -3.0, 3.0)
-		else:
+		elif not deep:
+			# Only solid ground is a shore worth returning to. (M9: the dock deck is
+			# deep-but-dry, so it must not become the bounce-back point, or falling
+			# off a plank would teleport you back onto open water, forever.)
 			_last_shore = global_position
 
 	var speed := (RUN_SPEED if running else SPEED) * (WADE_SCALE if in_water and not swimming else 1.0)

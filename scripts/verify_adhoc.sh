@@ -585,8 +585,93 @@ grep -q 'REDRAW pad=0 map=0 stam=0' "$L.44" \
 adb -s "$S" shell am force-stop "$PKG"
 devargs ""
 
+echo "[16d] M9 audio: five buses on the sheet, a real tap moves the mix, bytes persist, runtime proves itself"
+# Device half of the M9 acceptance. AUDIO INIT names the five buses at boot; a real
+# thumb tap on each of the five bus rows and on MUTE applies it (SETTINGS set +
+# AUDIO why=). The values then ride SETTINGS loaded when the SAME lane reboots
+# without --fresh, so persistence is proven by bytes. Settings live inside the
+# lane file (user://save_%s.json), so this relaunch must name --lane m9gate;
+# [14] can boot with no dev args only because it taps on the default player lane.
+wake
+devargs "--fresh --lane m9gate --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.45" 2>/dev/null
+grep -q 'SAVE lane=m9gate' "$L.45" && note "PASS [16d] disposable lane m9gate active" || { note "FAIL [16d] SAVE lane line absent"; fail=1; }
+grep -q 'AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI' "$L.45" \
+	&& note "PASS [16d] all five buses registered at boot" \
+	|| { note "FAIL [16d] AUDIO INIT never named five buses ($(grep 'AUDIO INIT' "$L.45" | tail -1))"; fail=1; }
+UP45=$(grep 'UPOINT ' "$L.45" | tail -1)
+SET45=$(echo "$UP45" | grep -o 'settings=[0-9]*,[0-9]*' | cut -d= -f2)
+[ -n "$SET45" ] && note "PASS [16d] SETTINGS disc reported at $SET45" || { note "FAIL [16d] no SETTINGS disc coordinate"; fail=1; SET45=0,0; }
+adb -s "$S" shell input tap ${SET45%,*} ${SET45#*,}; sleep 2
+adb -s "$S" logcat -d -s godot:V > "$L.46" 2>/dev/null
+# The bus rows sit under the twelve M8 rows: scroll in small steps until the engine
+# re-reports (SPOTB), then tap the wanted value button of each bus, as [14] does.
+# Rows are visited top-down (the swipe only scrolls one way), and coordinates come
+# from the newest step file only: an SPOTB from an earlier scroll position is stale.
+: > "$L.46b"
+for row in vol_master1 muted1 vol_music1 vol_amb3 vol_sfx4 vol_ui3; do
+	PT=""
+	for attempt in 1 2 3 4 5 6 7 8 9 10; do
+		adb -s "$S" shell input swipe 700 950 700 800 400 >/dev/null; sleep 1.2
+		adb -s "$S" logcat -d -t 400 -s godot:V > "$L.46.step" 2>/dev/null
+		cat "$L.46.step" >> "$L.46b"
+		PT=$(grep -o "SPOTB $row=[0-9]*,[0-9]*" "$L.46.step" | tail -1 | grep -oE '[0-9]+,[0-9]+$')
+		[ -n "$PT" ] && break
+	done
+	if [ -z "$PT" ]; then note "FAIL [16d] bus row $row never scrolled into reach"; fail=1; continue; fi
+	adb -s "$S" shell input tap ${PT%,*} ${PT#*,}; sleep 1.2
+done
+adb -s "$S" logcat -d -s godot:V > "$L.46c" 2>/dev/null
+for want in "set vol_master" "set vol_music" "set vol_amb" "set vol_ui" "set muted"; do
+	grep -q "SETTINGS $want" "$L.46c" && note "PASS [16d] tap applied $want" || { note "FAIL [16d] tap did not apply $want"; fail=1; }
+done
+AW=$(grep 'AUDIO why=setting' "$L.46c" | tail -1)
+echo "$AW" | grep -q 'db_music=-12' && echo "$AW" | grep -q 'mute=1' \
+	&& note "PASS [16d] the live mix read-back moved with the taps ($AW)" \
+	|| { note "FAIL [16d] AUDIO why= did not reflect the tapped values ($AW)"; fail=1; }
+mkdir -p docs/evidence/m9
+adb -s "$S" exec-out screencap -p > build/tab_m9_buses.png
+magick build/tab_m9_buses.png -quality 88 docs/evidence/m9/settings-bus-rows.jpg
+# Close the sheet, reboot the SAME lane with no --fresh: the six keys return by bytes.
+CL46=$(grep 'SPOT close=' "$L.46" | tail -1 | grep -o '[0-9]*,[0-9]*$')
+if [ -n "$CL46" ]; then adb -s "$S" shell input tap ${CL46%,*} ${CL46#*,}; sleep 1.5; fi
+devargs "--lane m9gate"
+adb -s "$S" logcat -d -s godot:V > "$L.47" 2>/dev/null
+S47=$(grep 'SETTINGS loaded' "$L.47" | tail -1)
+echo "$S47" | grep -q 'vol_master=0.25' && echo "$S47" | grep -q 'vol_music=0.25' && echo "$S47" | grep -q 'vol_amb=0.75' && echo "$S47" | grep -q 'vol_sfx=1.00' && echo "$S47" | grep -q 'vol_ui=0.75' && echo "$S47" | grep -q 'muted=true' \
+	&& note "PASS [16d] all six audio keys persist across relaunch ($S47)" \
+	|| { note "FAIL [16d] audio keys did not persist ($S47)"; fail=1; }
+adb -s "$S" shell am force-stop "$PKG"
+adb -s "$S" shell "run-as $PKG rm -f files/save_m9gate.json files/save_m9gate.json.bak" >/dev/null 2>&1
+# Runtime: the same director code paths a player drives, armed by --audio-selftest.
+# One disposable lane proves the day/dusk/night crossfade lines, duck/restore, the
+# four cues, and an audible FOOT per surface (wood walked up the ramp, no teleport).
+devargs "--fresh --lane m9rt --hour 12.0 --audio-selftest"
+sleep 130
+adb -s "$S" logcat -d -s godot:V > "$L.48" 2>/dev/null
+grep -q 'AUDSELF begin buses=Master,Music,Ambience,SFX,UI beds=3' "$L.48" \
+	&& note "PASS [16d] runtime selftest armed on the tablet" \
+	|| { note "FAIL [16d] AUDSELF begin absent (device audio init failed?)"; fail=1; }
+for want in 'AUDMUS cur=day' 'AUDMUS cur=dusk' 'AUDMUS cur=night'; do
+	grep -q "$want" "$L.48" && note "PASS [16d] crossfade line: $want" || { note "FAIL [16d] missing $want"; fail=1; }
+done
+grep -q 'AUDIO duck=1 base_db=0.00 duck_db=-6.00' "$L.48" && grep -q 'AUDIO duck=0 duck_db=-6.00 restored_db=0.00' "$L.48" \
+	&& note "PASS [16d] dialogue ducked music -6 dB and restored it" \
+	|| { note "FAIL [16d] duck/restore lines absent"; fail=1; }
+DONE48=$(grep 'AUDSELF done' "$L.48" | tail -1)
+echo "$DONE48" | grep -q 'cues=4 missing=none' && echo "$DONE48" | grep -q 'duck=1' \
+	&& note "PASS [16d] four cues + duck verdict ($DONE48)" \
+	|| { note "FAIL [16d] runtime verdict incomplete ($DONE48)"; fail=1; }
+for surf in wood sand water grass rock; do
+	grep -q "FOOT kind=$surf plays=1" "$L.48" && note "PASS [16d] footfall audible on $surf" || { note "FAIL [16d] no footfall heard on $surf"; fail=1; }
+done
+grep -q 'AUDSELF quit' "$L.48" && note "PASS [16d] runtime selftest reached its honest quit" || note "note: [16d] AUDSELF quit not yet in the window"
+adb -s "$S" shell am force-stop "$PKG"
+adb -s "$S" shell "run-as $PKG rm -f files/save_m9rt.json files/save_m9rt.json.bak" >/dev/null 2>&1
+devargs ""
+
 echo "[17] no script errors anywhere in the captured device logs"
-ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.20c" "$L.21" "$L.22" "$L.23" "$L.24" "$L.25" "$L.26" "$L.27" "$L.27b" "$L.28" "$L.39" "$L.40" "$L.41" "$L.42" "$L.43" "$L.44" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
+ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.20c" "$L.21" "$L.22" "$L.23" "$L.24" "$L.25" "$L.26" "$L.27" "$L.27b" "$L.28" "$L.39" "$L.40" "$L.41" "$L.42" "$L.43" "$L.44" "$L.45" "$L.46" "$L.46b" "$L.46c" "$L.47" "$L.48" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
 if [ "${ERRS:-1}" -eq 0 ]; then
   note "PASS device logs are free of script errors"
 else

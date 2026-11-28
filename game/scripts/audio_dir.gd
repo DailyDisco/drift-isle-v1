@@ -106,18 +106,27 @@ func _report(why: String) -> void:
 
 func dialogue_duck(on: bool) -> void:
 	## M9: while a resident is talking the Music bus drops 6 dB and comes back exactly.
-	## The printed dB values are read back, so the line proves the engine moved.
+	## The restore INVERTS the live value instead of replaying a captured base, so a
+	## slider change made mid-conversation survives: apply_mix keeps re-deriving
+	## settings_db - DUCK_DB while the duck is held, and +DUCK_DB unwinds whichever
+	## number that produced. The printed dB values are read back from the server, so
+	## the line proves the engine moved, not that this function was called.
 	if on == _duck:
 		return
 	_duck = on
 	var mi := AudioServer.get_bus_index("Music")
-	var base := AudioServer.get_bus_volume_db(mi)
-	AudioServer.set_bus_volume_db(mi, base + (DUCK_DB if not on else -DUCK_DB))
+	var was := AudioServer.get_bus_volume_db(mi)
+	AudioServer.set_bus_volume_db(mi, was + (DUCK_DB if not on else -DUCK_DB))
 	if on:
-		print("AUDIO duck=1 base_db=%.2f duck_db=%.2f" % [base,
+		print("AUDIO duck=1 base_db=%.2f duck_db=%.2f" % [was,
 				AudioServer.get_bus_volume_db(mi)])
 	else:
-		print("AUDIO duck=0 base_db=%.2f" % AudioServer.get_bus_volume_db(mi))
+		print("AUDIO duck=0 duck_db=%.2f restored_db=%.2f" % [was,
+				AudioServer.get_bus_volume_db(mi)])
+
+
+func ducking() -> bool:
+	return _duck
 
 
 func set_pause_mute(on: bool) -> void:
@@ -136,11 +145,19 @@ func _load(path: String) -> AudioStream:
 	return load(path) as AudioStream
 
 
-func play(bus: String, stream: AudioStream, vol_db := 0.0, pitch := 1.0) -> void:
+func load_wav(path: String) -> AudioStream:
+	## Public loader for world-owned streams (footsteps). Callers cache, so the missing
+	## -asset warning below fires at most once per path even on a hot footsteps path.
+	return _load(path)
+
+
+func play(bus: String, stream: AudioStream, vol_db := 0.0, pitch := 1.0) -> bool:
 	## One-shot on a pooled player so overlapping cues never cut each other off. The pool
 	## is bounded: an unbounded player-per-cue is how a footsteps pass dies on a tablet.
+	## The bool is "a foot is audible": the FOOT log counts plays, never call attempts,
+	## so a saturated pool can never make the log overstate what the mix contains.
 	if stream == null:
-		return
+		return false
 	var p: AudioStreamPlayer
 	for i in _pool.size():
 		var c: AudioStreamPlayer = _pool[(_pool_i + i) % _pool.size()]
@@ -150,7 +167,7 @@ func play(bus: String, stream: AudioStream, vol_db := 0.0, pitch := 1.0) -> void
 			break
 	if p == null:
 		if _pool.size() >= 8:
-			return
+			return false
 		p = AudioStreamPlayer.new()
 		add_child(p)
 		_pool.append(p)
@@ -159,10 +176,18 @@ func play(bus: String, stream: AudioStream, vol_db := 0.0, pitch := 1.0) -> void
 	p.volume_db = vol_db
 	p.pitch_scale = pitch
 	p.play()
+	return true
 
 
 func click() -> void:
 	play("UI", _click_stream, -4.0)
+
+
+func ui_open() -> void:
+	## A panel opening or closing: the softer sibling of click() (M9). The same click
+	## wav at lower gain and a shade lower pitch reads as paper, not a button, so the
+	## UI bus tells "page" apart from "press". ui_layer._ui_open_sound calls exactly this.
+	play("UI", _click_stream, -9.0, 0.72)
 
 
 func blip() -> void:

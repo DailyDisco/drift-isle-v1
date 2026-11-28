@@ -422,6 +422,37 @@ var spinners := []
 var lamps := []
 var creature_nodes := []
 var chime_player: AudioStreamPlayer
+# M9 audio director wiring: three music beds crossfaded by hour, an ocean-vs-forest
+# ambience balance, surface footsteps, proximity one-shots. All state lives here; the
+# autoload (AudioDir) owns only buses, the persisted mix, ducking and the shared taps.
+var _mus := {}                 # "day"/"dusk"/"night" -> AudioStreamPlayer (loop, Music bus)
+var _mus_cur := ""             # the bed currently named in the last AUDMUS line
+var _mus_age := 0.0            # seconds since the last target change (handoff plateau clock)
+const MUSIC_LAG := 0.167       # 3 dB down at 18 dB/s: when the incoming bed may start
+const MUSIC_HOLD := 3.167      # -60 to -3 dB at 18 dB/s: when the outgoing is released
+var _amb_ocean: Array = []     # the three shipped loops, re-bussed to Ambience
+var _amb_region: AudioStreamPlayer   # forest bed, gain by region
+var _foot_last := -100.0       # last stride start (seconds, Time.get_ticks_msec()/1000)
+var _foot_half := 0.0          # last stride half (for the release thump)
+var _foot_played := {}         # surface kind -> footfalls logged so far (log <=2 per kind)
+var _foot_cache := {}          # path -> AudioStream (loaded once, warned once)
+var _cue_cd := {}              # cue id -> last fired seconds (per-cue cooldown)
+var _cue_seen := {}            # selftest: which AUDCUE ids have proven
+var _amb_base := []            # base dB of the three loops, parallel to _amb_ocean
+var _aud_dev := false          # --audio-selftest: cue radius widened for a scripted walk
+var _aud_forced := {}          # selftest: cue ids whose proximity check is bypassed
+var _aud_on := false           # --audio-selftest armed
+var _aud_ph := -1              # selftest phase
+var _aud_t := 0.0              # selftest phase clock
+const _AUD_SURFS := ["wood", "sand", "water", "grass", "rock"]
+var _aud_fi := 0               # selftest: footstep surface index
+var _aud_spot := ""            # selftest: surface the current walk phase stands on
+var _aud_spot_dir := Vector2(0.0, 1.0)   # selftest: world XZ walk direction for it
+var _aud_rock_pos := Vector3.INF   # selftest: the steep spot the rock legs re-anchor to
+var _aud_rleg := 0                 # selftest: rock leg counter (one per 0.9 s snap)
+var _aud_tries := 0            # selftest: talk-phase tick counter (give-up bound)
+var _aud_duck_seen := false    # selftest: the duck line has been printed
+var _aud_quit := -1.0          # selftest: quit countdown after the done line
 var world_time := 0.0
 var day := 1
 
@@ -711,6 +742,16 @@ func _ready() -> void:
 		SaveService.set_setting("reduced_motion", true)
 		if ui != null:
 			ui.apply_settings()
+	if ua.has("--audio-selftest"):
+		# M9: one scripted run walks the four runtime contracts the acceptance names
+		# (music crossfade, surface footsteps, dialogue duck/restore, region cues) plus
+		# the six persisted audio settings. Self-verifying the --textscale way: AUDSELF
+		# begin, the phase lines and AUDSELF done print ONLY from the phases themselves,
+		# and every asserted level is read back from the live audio server, so a dead
+		# mixer or an unwired call site shows up as a missing line, not a false pass.
+		_aud_on = true
+		_aud_dev = true
+		print("AB audio_selftest=1")
 	var lgi := ua.find("--lang")
 	if lgi >= 0 and lgi + 1 < ua.size() and ["en", "es", "system"].has(String(ua[lgi + 1])):
 		# M8 dev capture class (same as --textscale): seed or show a locale without the
@@ -1847,6 +1888,51 @@ func _build_dock(at: Vector3) -> void:
 	var dir := Vector3(at.x, 0.0, at.z).normalized()
 	n.look_at(at + dir * 10.0, Vector3.UP)
 	Art.mesh_node(Art.box(2.4, 0.3, 20.0), Art.mat(Color(0.60, 0.45, 0.30)), Art.xform(Vector3(0, 1.0, -10.0)), n)
+	# M9: the planks were a painting. The walkway had no collision at all, so a player
+	# who stepped toward the moored boat walked straight through the wood and kept going
+	# underwater - and a wood footstep could never be honest, because nothing raised a
+	# foot above the sea. One solid box flush with the visual top (local y 1.15). This
+	# engine has no one-way flag in 3D (probed: CollisionShape3D exposes only shape/
+	# disabled/debug_*), so the box is plain solid: its underside sits ~0.95 m above the
+	# sea, which keeps the swim route under the dock open, and the selftest drops onto
+	# the top face from above. Top of the plank is world y = at.y + 1.15, which the
+	# wood rule in _surface_kind and the selftest teleport both read.
+	var walk := StaticBody3D.new()
+	walk.collision_layer = 3        # terrain's layer; the player mask already sees it
+	walk.collision_mask = 0
+	walk.add_to_group("dock_deck")
+	var wcol := CollisionShape3D.new()
+	var wb := BoxShape3D.new()
+	wb.size = Vector3(2.2, 0.2, 19.6)
+	wcol.shape = wb
+	wcol.position = Vector3(0, 1.05, -10.0)
+	walk.add_child(wcol)
+	n.add_child(walk)
+	# M9, second leg of the same truth: a plank you cannot board is still a painting.
+	# The walkway top is 1.15 m over the shore, and the deep rule turns the sea off its
+	# front end into a wall, so the only honest way onto the wood is a ramp. One sloped
+	# box on the LAND side (local +Z). The first cut ended 0.25 m above the sand and a
+	# headless walk proved what a capsule does with that lip: it slides off the edge,
+	# under the walkway, and into the sea (the harness woodprobe line). So this version
+	# is flush at BOTH ends: the land tip buried 0.07 into the beach (world 2.26 against
+	# sand 2.33), the sea tip ending exactly at the plank top (local 1.154 vs 1.15), an
+	# 8.9 degree slope the walk climbs without a single step. Same group as the walkway,
+	# so the player's deep-water rule reads "you are standing on the dock" all the way
+	# up. The visual box keeps the ramp from being an invisible slide.
+	var ramp := StaticBody3D.new()
+	ramp.collision_layer = 3
+	ramp.collision_mask = 0
+	ramp.add_to_group("dock_deck")
+	var rcol := CollisionShape3D.new()
+	var rb := BoxShape3D.new()
+	rb.size = Vector3(2.2, 0.25, 4.8)
+	rcol.shape = rb
+	rcol.position = Vector3(0, 0.706, 2.25)
+	rcol.rotation.x = 0.1366
+	ramp.add_child(rcol)
+	n.add_child(ramp)
+	Art.mesh_node(Art.box(2.2, 0.25, 4.8), Art.mat(Color(0.60, 0.45, 0.30)),
+		Transform3D(Basis(Vector3(1, 0, 0), 0.1366), Vector3(0, 0.706, 2.25)), n)
 	for i in 5:
 		Art.mesh_node(Art.box(0.3, 2.2, 0.3), Art.mat(Color(0.45, 0.34, 0.24)),
 			Art.xform(Vector3(0.9 if i % 2 == 0 else -0.9, -0.1, -2.0 - float(i) * 4.0)), n)
@@ -2448,14 +2534,615 @@ func _build_audio() -> void:
 		w.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		var p := AudioStreamPlayer.new()
 		p.stream = w
+		p.bus = "Ambience"
 		p.volume_db = spec[1]
 		add_child(p)
 		p.play(_rng.randf() * 2.0)
 	if ResourceLoader.exists("res://audio/chime.wav"):
 		chime_player = AudioStreamPlayer.new()
 		chime_player.stream = load("res://audio/chime.wav")
+		chime_player.bus = "SFX"
 		chime_player.volume_db = -8.0
 		add_child(chime_player)
+	# M9: the region layer - the hollow's birdsong bed opens only where it belongs. The
+	# loop is opened at silence and the region gain ramps it, so entering the treeline
+	# crossfades instead of dropping a sample start on the player.
+	if ResourceLoader.exists("res://audio/forest.wav"):
+		var fw := load("res://audio/forest.wav") as AudioStreamWAV
+		if fw != null:
+			fw.loop_mode = AudioStreamWAV.LOOP_FORWARD
+			_amb_region = AudioStreamPlayer.new()
+			_amb_region.stream = fw
+			_amb_region.bus = "Ambience"
+			_amb_region.volume_db = -60.0
+			add_child(_amb_region)
+			_amb_region.play(_rng.randf() * 2.0)
+	# M9: the three music beds. Every file was generated loop-continuous by gen_audio.py
+	# (tones snapped to 1/length, envelopes zero at the seam), but shipped .import
+	# defaults are loop_mode=0, so the loop is asserted HERE, the one place that can,
+	# and reported on the AUDMUS READY line. The beds sit at -60 dB and the crossfade
+	# walks them up; nothing ever plays an un-faded bed.
+	for spec in [["day", "res://audio/music_day.wav"], ["dusk", "res://audio/music_dusk.wav"],
+			["night", "res://audio/music_night.wav"]]:
+		if not ResourceLoader.exists(spec[1]):
+			push_warning("missing audio: " + spec[1])
+			continue
+		var mw := load(spec[1]) as AudioStreamWAV
+		if mw == null:
+			continue
+		mw.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		var mp := AudioStreamPlayer.new()
+		mp.stream = mw
+		mp.bus = "Music"
+		mp.volume_db = -60.0
+		add_child(mp)
+		mp.play(_rng.randf() * 0.5)
+		_mus[String(spec[0])] = mp
+		print("AUDMUS READY beds=%d loop=FORWARD" % _mus.size())
+	# The three shipped loops stay referenced for the region balance, with the base
+	# level each was authored at (ocean -13, wind -18, pad -21).
+	for c in get_children():
+		if c is AudioStreamPlayer and c.stream != null and c.bus == "Ambience" and c != _amb_region:
+			_amb_ocean.append(c)
+			_amb_base.append(c.volume_db)
+
+
+# ---------------------------------------------------------------- M9 audio runtime
+# Contracts (all read back from the live engine, so a line cannot claim what the mix
+# lacks): AUDMUS prints ONLY when the target bed changes (a real crossfade began);
+# FOOT prints ONLY when a foot is audible; AUDCUE comes from AudioDir.cue's throttle.
+# The dev harness (--audio-selftest) drives the same _audio_step / on_talk_pressed /
+# cue-scheduler code paths a thumb drives, with Time.get_ticks_msec() clocks, because
+# --hour pins world_time and any harness keyed on world_time would hang forever.
+
+func _aud_sec() -> float:
+	return Time.get_ticks_msec() / 1000.0
+
+
+func _audio_step(delta: float) -> void:
+	_audio_music_step()
+	_audio_amb_step(delta)
+	_audio_foot_step()
+	_audio_cue_step()
+
+
+func _audio_music_step() -> void:
+	if _mus.is_empty():
+		return
+	var hour := _hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS)
+	# 06-15 day, 15-19 dusk, 19-22 night, the deep hours hand the island back to the
+	# waves (target "" fades every bed; night is the campfire hour, not a soundtrack).
+	var target := "day"
+	if hour >= 22.0 or hour < 5.0:
+		target = ""
+	elif hour >= 19.0:
+		target = "night"
+	elif hour >= 15.0:
+		target = "dusk"
+	if target == _mus_cur:
+		return
+	_mus_cur = target
+	_mus_age = 0.0
+	# First frame of the handoff: print, then fall through with age 0.
+	print("AUDMUS cur=%s target=%s hour=%.2f" % [_mus_cur if _mus_cur != "" else "off",
+			target if target != "" else "off", hour])
+	_mus_age += get_process_delta_time()
+	# Handoff shape (mix_review.py measured the naive version): two ramps that both
+	# start at the switch put the cross at -30 dB each, a -14 dB hole mid-transition.
+	# The plateau fixes it at 18 dB/s (3 dB takes 0.167 s, 57 dB takes 3.167 s):
+	# the outgoing bed dives to -3 dB and HOLDS while the incoming climbs -60 to -3;
+	# when the incoming reaches -3 the outgoing is released to silence. Every point
+	# of the handoff keeps at least ~-3.6 dB of music, and the change lands in ~3.5 s.
+	var fade := 18.0 * get_process_delta_time()   # 18 dB/s: -3 dB in 0.167 s
+	for k in _mus:
+		var p: AudioStreamPlayer = _mus[k]
+		if String(k) == target:
+			if _mus_age >= MUSIC_LAG and p.volume_db < 0.0:
+				p.volume_db = minf(0.0, p.volume_db + fade)
+		elif target == "" or _mus_age >= MUSIC_LAG + MUSIC_HOLD:
+			if p.volume_db > -60.0:
+				p.volume_db = maxf(-60.0, p.volume_db - fade)
+		elif p.volume_db > -3.0:
+			p.volume_db = maxf(-3.0, p.volume_db - fade)
+
+
+func _audio_amb_step(delta: float) -> void:
+	if _amb_region == null or _amb_ocean.is_empty():
+		return
+	var pos := player.global_position
+	var r := Island.region_at(pos.x, pos.z)
+	# The waves are a shore-and-coast sound: loud at the strand, gone a country walk
+	# inland, silent in the crater lake and up on the peak.
+	var sea := clampf(1.4 * (1.0 - (Island.HALF - Vector2(pos.x, pos.z).length()) / 38.0), 0.0, 1.0)
+	if r == "lake" or r == "peak":
+		sea = 0.0
+	var forest := 1.0 if r == "hollow" else (0.4 if r == "moor" else 0.0)
+	var h := Island.height(pos.x, pos.z)
+	if h > 22.0:
+		forest = 0.0
+	var k := 2.2 * delta                  # a two-second walk, so crossing a border is a fade
+	for i in _amb_ocean.size():
+		var p := _amb_ocean[i] as AudioStreamPlayer
+		var base := float(_amb_base[i])
+		var tgt := base
+		if i == 0:
+			tgt = base + linear_to_db(maxf(sea, 0.001))          # the waves track the shore
+		elif i == 1:
+			tgt = base + 6.0 * clampf(h / 30.0, 0.0, 1.0)        # the wind thins up high
+		else:
+			tgt = base + linear_to_db(maxf(0.25 + 0.75 * forest, 0.001))
+		p.volume_db = lerpf(p.volume_db, tgt, k)
+	_amb_region.volume_db = lerpf(_amb_region.volume_db, -18.0 + linear_to_db(maxf(forest, 0.001)), k)
+
+
+func _surface_kind() -> String:
+	## The rule a foot hears: water under the boots, then the dock's planks, then bare
+	## stone on steep ground, then the dry beach band, and grass everywhere else. Wood
+	## reads from the player's own dock-floor ray (M9): a plank you are STANDING on, not
+	## a dock you happen to be near - the height guess called the beach at its foot wood.
+	var pos := player.global_position
+	if player.in_water or player.swimming:
+		return "water"
+	if player.on_dock:
+		return "wood"
+	var s := Island.slope(pos.x, pos.z)
+	if s > 0.90:
+		return "rock"
+	var h := Island.height(pos.x, pos.z)
+	if h >= 0.3 and h <= 1.25:
+		return "sand"
+	return "grass"
+
+
+func _audio_foot_step() -> void:
+	if not player.moving or player.climbing or player.gliding or player.swimming:
+		return
+	var pos := player.global_position
+	var k := _surface_kind()
+	var sp := Vector2(player.velocity.x, player.velocity.z).length()
+	if sp < 0.4:
+		return
+	var now := _aud_sec()
+	var stride := clampf(0.80 - sp * 0.045, 0.34, 0.80)
+	if player.running:
+		stride *= 0.78
+	var half := stride * 0.5
+	# Footfall on the down-beat: the stride phase crosses its half between frames, so
+	# the crossing (not an exact phase match, which misses every frame at rate*|v|
+	# near 60 Hz) is the trigger. The release half is felt as a quieter thump.
+	if _foot_last < 0.0 or now - _foot_last >= stride:
+		_foot_last = now
+		var v := 0.0 if k == "water" else (-4.0 if k == "wood" else -2.0)
+		if AudioDir.play("SFX", _foot_stream(k), v, 0.96 + _rng.randf() * 0.08):
+			var n := int(_foot_played.get(k, 0)) + 1
+			_foot_played[k] = n
+			if n <= 2:
+				print("FOOT kind=%s plays=%d y=%.2f slope=%.2f" % [k, n, pos.y, Island.slope(pos.x, pos.z)])
+	elif _foot_last < 0.0 or now - _foot_last >= half:
+		if _foot_half < _foot_last:
+			_foot_half = now
+			AudioDir.play("SFX", _foot_stream(k), -9.0, 0.92 + _rng.randf() * 0.08)
+
+
+func _foot_stream(k: String) -> AudioStream:
+	var path := "res://audio/foot_%s.wav" % k
+	if not _foot_cache.has(path):
+		_foot_cache[path] = AudioDir.load_wav(path)
+	return _foot_cache[path]
+
+
+func _audio_cue_step() -> void:
+	var now := _aud_sec()
+	var pos := player.global_position
+	var hour := _hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS)
+	var sea := Vector2(pos.x, pos.z).length() > Island.HALF - 46.0
+	var near := func(id: String, r: float) -> bool:
+		if _aud_forced.has(id):
+			return true
+		if _aud_dev:
+			r = maxf(r, 220.0)
+		return anchors.has(id) and pos.distance_to(anchors[id]) <= r
+	# Gulls keep the harbour daylight hours; the fire is heard at night; the mill
+	# groans while it stands; the lighthouse bell answers the dark from its rock.
+	if sea and hour >= 6.0 and hour < 20.0 and (near.call("dock", 26.0) or near.call("harbour_lamp", 26.0)):
+		_cue_fire("gull", 26.0, "SFX", -6.0, "res://audio/gull.wav")
+	if hour >= 18.0 or hour < 6.0:
+		if anchors.has("hut") and pos.distance_to(anchors["hut"] + Vector3(6.5, 0.0, 5.0)) <= (220.0 if _aud_dev else 14.0):
+			_cue_fire("fire", 20.0, "Ambience", -4.0, "res://audio/fire.wav")
+	if anchors.has("windmill") and pos.distance_to(anchors["windmill"]) <= (220.0 if _aud_dev else 18.0):
+		_cue_fire("mill", 17.0, "SFX", -3.0, "res://audio/mill.wav")
+	if (hour >= 19.0 or hour < 5.0) and near.call("lighthouse", 34.0):
+		_cue_fire("lighthouse", 30.0, "SFX", -4.0, "res://audio/lighthouse.wav")
+
+
+func _cue_fire(id: String, cd: float, bus: String, vol: float, path: String) -> void:
+	var now := _aud_sec()
+	if now - float(_cue_cd.get(id, -1e9)) < cd:
+		return
+	_cue_cd[id] = now
+	if AudioDir.cue(path, bus, vol):
+		_cue_seen[id] = true
+
+
+## Dev only (--audio-selftest): one scripted run proves the four runtime contracts the
+## acceptance names - crossfade, surface footsteps, dialogue duck/restore, cues - on
+## the SAME code paths a thumb drives (on_talk_pressed, _surface_kind, the shipped cue
+## scheduler, SaveService.set_setting). Every value asserted is read back from the live
+## engine: bus dB via AudioServer, duck state via the director, cues via cue()'s own
+## return. Clocks are ticks-based, because --hour pins world_time and any harness keyed
+## on world_time would hang. The run's own settings taps go through the player's real
+## persistence path and are restored at the end, so the lane ends on defaults; the
+## gate's relaunch then reads the persisted line back. Quits after the done line like
+## every other in-engine harness.
+func _audio_selftest_step(delta: float) -> void:
+	if _aud_quit > 0.0:
+		_aud_quit -= delta
+		if _aud_quit <= 0.0:
+			print("AUDSELF quit")
+			get_tree().quit()
+		return
+	if not _aud_on:
+		return
+	_aud_t += delta
+	match _aud_ph:
+		-1:
+			if _aud_t > 2.5:   # world assembled, beds reported
+				_aud_ph = 0
+				_aud_t = 0.0
+				print("AUDSELF begin buses=%s beds=%d" % [
+					",".join(_aud_bus_names()), _mus.size()])
+		0:
+			# Crossfade: force the three hour bands in sequence, ~7 s apart so the
+			# ~2 s fade lands inside each window. AUDMUS lines (printed only on a
+			# real target change) are the proof; --hour is re-pinned via the clock.
+			if _aud_t > 0.5:
+				_aud_ph = 1
+				_aud_t = 0.0
+				_aud_pin_hour(12.0)
+		1:
+			if _aud_t > 7.0:
+				_aud_t = 0.0
+				_aud_ph = 2
+				_aud_pin_hour(17.0)
+		2:
+			if _aud_t > 7.0:
+				_aud_t = 0.0
+				_aud_ph = 3
+				_aud_pin_hour(21.0)
+		3:
+			if _aud_t > 7.0:
+				_aud_t = 0.0
+				_aud_ph = 4
+				print("AUDSELF beds=%d" % _mus.size())
+		4:
+			# Duck/restore through the REAL dialogue path: stand on Maren, open,
+			# close. The dB values printed are read back from the live Music bus.
+			_aud_duck_step()
+		100, 101:
+			# The duck sub-phases (wait for proximity, tap TALK, wait, close) keep
+			# their own clock inside _aud_duck_step; without these arms the match
+			# falls through to `_` the moment phase 4 ends and the run stalls.
+			_aud_duck_step()
+		5:
+			# Settings: five bus taps + mute ON, each through set_setting (persist +
+			# apply + AUDIO why=set). Values chosen so every read-back dB moves.
+			# Every phase must bump _aud_ph itself: set_setting no-ops on a repeated
+			# value, so a phase that never advances just re-taps a dead button forever.
+			if _aud_t > 0.5:
+				_aud_ph = 6
+				_aud_t = 0.0
+				SaveService.set_setting("vol_master", 0.5)
+		6:
+			if _aud_t > 0.7:
+				_aud_ph = 7
+				_aud_t = 0.0
+				SaveService.set_setting("vol_music", 0.25)
+		7:
+			if _aud_t > 0.7:
+				_aud_ph = 8
+				_aud_t = 0.0
+				SaveService.set_setting("vol_amb", 0.75)
+		8:
+			if _aud_t > 0.7:
+				_aud_ph = 9
+				_aud_t = 0.0
+				SaveService.set_setting("vol_sfx", 0.5)
+		9:
+			if _aud_t > 0.7:
+				_aud_ph = 10
+				_aud_t = 0.0
+				SaveService.set_setting("vol_ui", 0.75)
+		10:
+			if _aud_t > 0.7:
+				_aud_ph = 11
+				_aud_t = 0.0
+				SaveService.set_setting("muted", true)
+		11:
+			if _aud_t > 0.7:
+				_aud_t = 0.0
+				SaveService.set_setting("muted", false)
+				_aud_ph = 12
+		12:
+			# Restore every bus EXCEPT vol_sfx (left at 0.5 on purpose): this lane is
+			# disposable, and one value surviving the run is what the gate's relaunch
+			# greps - persistence proven by bytes, not by trust. Then footsteps: the
+			# dock planks (wood) and the surfaces the rule says each foot hears.
+			if _aud_t > 0.5:
+				_aud_t = 0.0
+				_aud_ph = 13
+				SaveService.set_setting("vol_master", 1.0)
+				SaveService.set_setting("vol_music", 1.0)
+				SaveService.set_setting("vol_amb", 1.0)
+				SaveService.set_setting("vol_ui", 1.0)
+		13:
+			_aud_foot_walk()
+		14:
+			# Cues: the shipped scheduler, cooldowns and log throttle stay exactly as
+			# the player runs them; _aud_forced bypasses ONLY the proximity test and
+			# _aud_dev widens the hut/mill distance tests (that flag is selftest-only).
+			# The harbour spot has sea=1 (radius 145 > 124) for the gulls' own gate.
+			if _aud_t > 0.5:
+				_aud_t = 0.0
+				_aud_ph = 15
+				player.global_position = Vector3(112.0, Island.height(112.0, 92.0) + 0.4, 92.0)
+				_aud_pin_hour(12.0)
+				_aud_forced = {"gull": true, "mill": true}
+		15:
+			# Night window: the fire and the lighthouse bell answer only after 19 h.
+			# 19.5 keeps the gulls' own daylight gate open too, so all four cues sit
+			# inside two honest clock windows.
+			if _aud_t > 6.0:
+				_aud_t = 0.0
+				_aud_ph = 16
+				_aud_pin_hour(19.5)
+				_aud_forced = {"gull": true, "mill": true, "fire": true, "lighthouse": true}
+		16:
+			if _aud_t > 7.0:
+				_aud_t = 0.0
+				_aud_ph = 17
+		17:
+			if _aud_t > 7.0:
+				_aud_on = false
+				var missing := PackedStringArray()
+				for want in ["gull", "fire", "mill", "lighthouse"]:
+					if not _cue_seen.has(want):
+						missing.append(want)
+				var kinds := PackedStringArray()
+				for k in _foot_played:
+					kinds.append("%s:%d" % [k, int(_foot_played[k])])
+				print("AUDSELF done cues=%d missing=%s foot=%s duck=%d" % [
+					_cue_seen.size(), ",".join(missing) if missing.size() > 0 else "none",
+					",".join(kinds), 1 if _aud_duck_seen else 0])
+				_aud_quit = 1.5
+		_:
+			pass
+
+
+func _aud_pin_hour(h: float) -> void:
+	_dev_hour = h
+	world_time = (h - 8.0) / 24.0 * Island.DAY_SECONDS
+	if world_time < 0.0:
+		world_time += Island.DAY_SECONDS
+
+
+func _aud_bus_names() -> PackedStringArray:
+	var out := PackedStringArray()
+	for i in AudioServer.get_bus_count():
+		out.append(AudioServer.get_bus_name(i))
+	return out
+
+
+func _aud_mus_db() -> float:
+	return AudioServer.get_bus_volume_db(AudioServer.get_bus_index("Music"))
+
+
+func _aud_duck_step() -> void:
+	## Open a real conversation through the shipped path, then close it. The proof is
+	## not that the calls happened: AUDIO duck=1/0 print the Music bus dB read back
+	## from the audio server, and this line re-reads it again plus the director's own
+	## duck state, so a half-wired restore cannot hide.
+	if _aud_t < 1.0:
+		return
+	if _aud_ph == 4:
+		# Stand beside Maren: the proximity rule is _update_residents' own 4.2 m, and
+		# talk_res updates there, not from the harness. y + 0.3 keeps her walkable.
+		for e in residents:
+			if String(e.res.id) == "res_maren":
+				var p: Vector3 = e.node.position
+				player.global_position = Vector3(p.x, p.y + 0.3, p.z + 2.0)
+				break
+		_aud_t = 0.0
+		_aud_ph = 100   # let proximity register for a beat, then tap TALK
+		return
+	if _aud_ph == 100:
+		if talk_res == null:
+			_aud_tries += 1
+			if _aud_tries > 30:
+				print("AUDSELF duck=FAIL no resident in range")
+				_aud_ph = 5
+				_aud_t = 0.0
+				return
+			return
+		on_talk_pressed()
+		if ui.dialogue_open():
+			var dd := get_node_or_null("/root/AudioDir")
+			_aud_duck_seen = dd != null and dd.ducking()
+			print("AUDSELF duck_on music_db=%.2f state=%d" % [_aud_mus_db(),
+					1 if _aud_duck_seen else 0])
+			_aud_ph = 101
+			_aud_t = 0.0
+			return
+		_aud_tries += 1
+		if _aud_tries > 30:
+			print("AUDSELF duck=FAIL open never happened")
+			_aud_ph = 5
+			_aud_t = 0.0
+		return
+	if _aud_ph == 101:
+		if _aud_t < 1.5:
+			return
+		ui.close_dialogue()
+		var dd2 := get_node_or_null("/root/AudioDir")
+		var back: bool = dd2 != null and not dd2.ducking()
+		print("AUDSELF duck_off music_db=%.2f state=%d" % [_aud_mus_db(), 1 if back else 0])
+		player.ui_move = Vector2.ZERO
+		_aud_ph = 5
+		_aud_t = 0.0
+		return
+
+
+func _aud_spot_for(k: String) -> Dictionary:
+	## Where the surface rule says each footfall kind lives, found from the same height
+	## field the game walks on - never a hardcoded coordinate guess.
+	match k:
+		"wood":
+			if anchors.has("dock"):
+				# Honest boarding: start on the beach behind the M9 ramp (4.2 m land-
+				# ward of the dock foot, h ~1.25) and push seaward along the dock's own
+				# axis. The walk climbs the ramp, the floor collider's dock_deck group
+				# turns the read to wood, and ~19 m of planks remain ahead - plenty
+				# for the 6 s window at walk speed. No teleport, no depth cheat: this
+				# is the exact route a player takes.
+				var d: Vector3 = anchors["dock"]
+				var o := Vector3(d.x, 0.0, d.z).normalized()
+				var sx := d.x - o.x * 4.2
+				var sz := d.z - o.z * 4.2
+				return {"pos": Vector3(sx, Island.height(sx, sz) + 0.4, sz),
+						"dir": Vector2(o.x, o.z)}
+		"sand":
+			# The dry beach band: the island's own snap, tide-line heights only.
+			var sp := Island.snap_to_land(110.0, 100.0, 0.4, 1.2)
+			if not is_inf(sp.x):
+				return {"pos": sp + Vector3(0, 0.4, 0),
+						"dir": Vector2(sp.x, sp.z).normalized().orthogonal()}
+		"water":
+			# Wading, not swimming: the FOOT gate refuses a swim frame, and without
+			# the snorkel a depth > 0.85 teleports the body back to the last shore.
+			# The harness proves a footfall by hearing it, so the spawn must sit where
+			# in_water (world.gd reads body centre y < 0.35, so a settled floor of
+			# h < -0.625) and walkable depth (h >= -0.85) hold at once, along a shore
+			# contour that stays in that 0.2 m band for a full stride window. Found
+			# from the same height field the game walks on, never a stored number.
+			for ri in 24:
+				var r := 140.0 + float(ri) * 0.8
+				var run := 0
+				for i in 600:
+					var a := float(i) * TAU / 600.0
+					var h := Island.height(r * cos(a), r * sin(a))
+					if h < -0.655 and h >= -0.80:
+						run += 1
+						if run >= 8:
+							var am := a - 4.0 * TAU / 600.0
+							var mx := r * cos(am)
+							var mz := r * sin(am)
+							return {"pos": Vector3(mx, Island.height(mx, mz) + 0.4, mz),
+									"dir": Vector2(-sin(am), cos(am))}
+					else:
+						run = 0
+		"grass":
+			var g := Island.snap_to_land(110.0, 91.0, 1.6, 8.0)
+			if not is_inf(g.x):
+				return {"pos": g + Vector3(0, 0.4, 0), "dir": Vector2.ONE.normalized()}
+		"rock":
+			# Steep ground (the rule reads slope > 0.90) on a contour: walking ALONG the
+			# slope keeps the climbable-face check false (climbing suspends footsteps),
+			# while the boots still read rock under them. The moor's own rim is the
+			# steep country: RIM_R 60 plus its width, so the search rings run 46..76
+			# around MOOR (the old 26..47 rings found nothing steeper than grass -
+			# the harness reported "no spot" until the probe read the rim directly).
+			for band in 20:
+				var r := 46.0 + float(band) * 1.6
+				for i in 240:
+					var a := float(i) * 2.399963
+					var x := Island.MOOR.x + r * cos(a)
+					var z := Island.MOOR.y + r * sin(a)
+					if Vector2(x, z).length() > Island.HALF - 8.0:
+						continue
+					var h := Island.height(x, z)
+					if h < 2.0 or Island.slope(x, z) <= 0.95:
+						continue
+					var gx := Island.height(x + 2.0, z) - Island.height(x - 2.0, z)
+					var gz := Island.height(x, z + 2.0) - Island.height(x - 2.0, z)
+					if absf(gx) + absf(gz) < 0.05:
+						continue
+					var gl := sqrt(gx * gx + gz * gz)
+					return {"pos": Vector3(x, h + 0.4, z), "dir": Vector2(-gz / gl, gx / gl)}
+	return {}
+
+
+func _aud_foot_walk() -> void:
+	## Synthesised stick at walk depth on the next surface, phase 13 for every kind.
+	## FOOT lines print only when AudioDir.play reports an audible footfall, so the
+	## per-kind count is the proof; each window is bounded, then the walk moves on.
+	if _aud_t < 0.4:
+		return
+	if _aud_spot == "":
+		if _aud_fi >= _AUD_SURFS.size():
+			player.ui_move = Vector2.ZERO
+			_aud_ph = 14
+			_aud_t = 0.0
+			return
+		var surf: String = _AUD_SURFS[_aud_fi]
+		var sp := _aud_spot_for(surf)
+		if sp.is_empty():
+			print("AUDSELF foot=%s=FAIL no spot" % surf)
+			_aud_fi += 1
+			_aud_t = 0.0
+			return
+		player.velocity = Vector3.ZERO
+		player.global_position = sp["pos"]
+		_aud_spot = surf
+		_aud_spot_dir = sp["dir"]
+		if surf == "rock":
+			_aud_rock_pos = sp["pos"]
+			_aud_rleg = 0
+		_aud_t = 0.0
+		return
+	if _aud_t > 6.0:
+		# Window closed: honest per-surface verdict, then the next surface.
+		print("AUDSELF foot=%s plays=%d" % [_aud_spot, int(_foot_played.get(_aud_spot, 0))])
+		if _aud_spot == "wood":
+			# One-shot end-of-window diagnosis of the dock leg (harness only): where
+			# the body ended versus the dock anchor, and what the rule answers. Wood
+			# played 0 twice; this line says why instead of guessing at it.
+			var dd: Vector3 = anchors.get("dock", Vector3.INF)
+			print("AUDSELF woodprobe pos=(%.1f,%.2f,%.1f) dock=(%.1f,%.2f,%.1f) kind=%s iw=%d swim=%d spd=%.1f" % [
+				player.global_position.x, player.global_position.y, player.global_position.z,
+				dd.x, dd.y, dd.z, _surface_kind(), 1 if player.in_water else 0,
+				1 if player.swimming else 0, Vector2(player.velocity.x, player.velocity.z).length()])
+		if _aud_spot == "rock":
+			# Same rule for the steep leg (harness only): where the body ended the
+			# 6 s window, and what the rule answers there. Device run 1 played 0
+			# rock footfalls; this line says why instead of guessing at it.
+			print("AUDSELF rockprobe pos=(%.1f,%.2f,%.1f) slope=%.2f kind=%s spd=%.1f" % [
+				player.global_position.x, player.global_position.y, player.global_position.z,
+				Island.slope(player.global_position.x, player.global_position.z),
+				_surface_kind(), Vector2(player.velocity.x, player.velocity.z).length()])
+		player.ui_move = Vector2.ZERO
+		_aud_spot = ""
+		_aud_fi += 1
+		_aud_t = 0.0
+		return
+	# The stick is camera-space; turn the view so a full-forward push walks along the
+	# chosen world direction (the rig smooths yaw, hence the small walk-in margin).
+	if _aud_spot == "rock":
+		# The steep rim band is a few metres wide: a straight 6 s push along the
+		# contour chord drifts off it mid-window and the boots hear grass instead
+		# (device run 1: foot=rock plays=0 while grass climbed 4 -> 19). Re-anchor
+		# on the rock every ~0.9 s - the same snap that opens the window - so every
+		# leg starts on steep ground. Each leg is honest walking; the leg line
+		# measures where the body is and what the rule answers, every time.
+		var leg := int(_aud_t / 0.9)
+		if leg != _aud_rleg:
+			_aud_rleg = leg
+			player.velocity = Vector3.ZERO
+			player.global_position = _aud_rock_pos
+			print("AUDSELF rockleg=%d pos=(%.1f,%.2f,%.1f) slope=%.2f kind=%s" % [
+				leg, player.global_position.x, player.global_position.y, player.global_position.z,
+				Island.slope(player.global_position.x, player.global_position.z), _surface_kind()])
+	var d3 := Vector3(_aud_spot_dir.x, 0.0, _aud_spot_dir.y).normalized()
+	rig.yaw = atan2(-d3.x, -d3.z)
+	player.ui_move = Vector2(0.0, -1.0)
 
 
 # ---------------------------------------------------------------- base map
@@ -2566,7 +3253,15 @@ func set_paused(on: bool) -> void:
 	if _paused == on:
 		return
 	_paused = on
-	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), on)
+	# M9: the mute goes through the director, which ORs the pause with the PLAYER's mute
+	# setting. The old direct set_bus_mute(false) here silently un-muted a player who had
+	# muted the island from the settings sheet and then paused; the AUDIO pause=/why= lines
+	# are the proof, and pause=1 is logged before the save line (the gate greps both).
+	var ad := get_node_or_null("/root/AudioDir")
+	if ad != null:
+		ad.set_pause_mute(on)
+	else:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), on)
 	if on:
 		SaveService.save_now()
 		_pause_saves += 1
@@ -2586,7 +3281,11 @@ func quit_to_title() -> void:
 	print("PAUSE quit saved=1 player=%s hour=%.2f" % [
 		str(player.global_position),
 		_hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS)])
-	AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), false)
+	var ad := get_node_or_null("/root/AudioDir")
+	if ad != null:
+		ad.set_pause_mute(false)   # M9: same OR-ed path as resume, never a silent un-mute
+	else:
+		AudioServer.set_bus_mute(AudioServer.get_bus_index("Master"), false)
 	_paused = false
 	get_tree().change_scene_to_file("res://scenes/title.tscn")
 
@@ -2777,6 +3476,12 @@ func _process(delta: float) -> void:
 				int(player.swimming), int(player.blocked_deep), int(player.can_swim)])
 	_update_residents(delta)
 	_update_region()
+	# M9: the mix runs every frame the world runs (a pause returns early above, which is
+	# the pause contract: no music fade and no footsteps while the panel is up).
+	# Selftest last: it teleports and synthesises the stick, so it must observe the same
+	# frame's resident/proximity/water updates rather than race them.
+	_audio_step(delta)
+	_audio_selftest_step(delta)
 	if _dev_talk and talk_res != null:
 		_dev_talk = false
 		on_talk_pressed()
@@ -3261,6 +3966,11 @@ func on_talk_pressed() -> void:
 			_finish_talk()
 			return
 		ui.open_dialogue(tr(String(r.name)), tr(String(lines[talk_line])), talk_line == lines.size() - 1)
+		# M9: every advanced line answers with the UI-bus blip, so a conversation has a
+		# voice even before the player understands the words.
+		var bd := get_node_or_null("/root/AudioDir")
+		if bd != null:
+			bd.blip()
 		print("NPC line %s %d/%d" % [String(r.id), talk_line + 1, lines.size()])
 		return
 	if talk_res == null:

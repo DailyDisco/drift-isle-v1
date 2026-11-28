@@ -23,18 +23,20 @@ def write(name, seconds, fn):
     wav(name, [fn(i / RATE) for i in range(n)])
 
 
-# --- ocean: filtered brown noise with a slow swell envelope, seamless via crossfade
+# --- ocean: filtered brown noise with a slow swell envelope, seamless via a periodic
+#     noise source and a pre-warmed filter state (M9: the first take restarted the
+#     hash noise at sample 0 and left a 0.10 sample-step at the wrap, a real loop click)
 def ocean():
-    brown = 0.0
+    n = int(RATE * 8.0)
+    src = noise_fn(n, 12.9898, 43758.5453)  # the frame hash repeats every 8 s exactly
+    brown = [0.0]
     def fn(t):
-        nonlocal brown
-        white = math.sin(t * 12345.678) * 0.5  # cheap deterministic pseudo-noise
-        h = int(t * RATE)
-        white = math.sin(h * 12.9898) * 43758.5453 % 1 - 0.5
-        brown = brown * 0.985 + white * 0.015
+        brown[0] = brown[0] * 0.985 + src(t) * 0.015
         swell = 0.55 + 0.45 * (0.5 - 0.5 * math.cos(2 * math.pi * t / 8.0))
         # shipped file saturated the int16 clamp at 0 dBFS; M9 audio_check needs <= -3 dB headroom
-        return brown * 26.0 * swell * 0.277
+        return brown[0] * 26.0 * swell * 0.277
+    for j in range(2 * n):  # drive the brown state into its periodic steady state
+        fn(j / RATE)
     return fn
 
 def wind():

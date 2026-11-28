@@ -1,0 +1,20 @@
+AUDIOCHECK blip.wav peak_db=-5.9 rms_db=-14.1 OK
+AUDIOCHECK chime.wav peak_db=-5.8 rms_db=-20.9 OK
+AUDIOCHECK click.wav peak_db=-4.0 rms_db=-21.2 OK
+AUDIOCHECK fire.wav peak_db=-4.8 rms_db=-18.7 OK
+AUDIOCHECK foot_grass.wav peak_db=-5.4 rms_db=-16.7 OK
+AUDIOCHECK foot_rock.wav peak_db=-5.7 rms_db=-22.4 OK
+AUDIOCHECK foot_sand.wav peak_db=-7.6 rms_db=-21.5 OK
+AUDIOCHECK foot_water.wav peak_db=-4.9 rms_db=-18.7 OK
+AUDIOCHECK foot_wood.wav peak_db=-3.2 rms_db=-24.8 OK
+AUDIOCHECK forest.wav peak_db=-16.1 rms_db=-28.6 OK
+AUDIOCHECK gull.wav peak_db=-4.2 rms_db=-9.0 OK
+AUDIOCHECK lighthouse.wav peak_db=-6.8 rms_db=-15.1 OK
+AUDIOCHECK mill.wav peak_db=-3.5 rms_db=-18.2 OK
+AUDIOCHECK music_day.wav peak_db=-5.8 rms_db=-16.5 OK
+AUDIOCHECK music_dusk.wav peak_db=-13.5 rms_db=-27.4 OK
+AUDIOCHECK music_night.wav peak_db=-11.1 rms_db=-23.1 OK
+AUDIOCHECK ocean.wav peak_db=-3.1 rms_db=-16.5 OK
+AUDIOCHECK pad.wav peak_db=-9.0 rms_db=-20.4 OK
+AUDIOCHECK wind.wav peak_db=-14.6 rms_db=-23.8 OK
+AUDIOCHECK files=19 fails=0
