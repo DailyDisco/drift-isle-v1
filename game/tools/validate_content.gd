@@ -85,6 +85,8 @@ const STRUCTURAL_PREFIX := [
 	"NPCS ", "STORIES ", "KEEPSAKE ", "ENDING ", "AURORA ", "FEELTEST ", "FT ", "TWOTALK ",
 	"ATPOS ", "MOTION ", "SPOT ", "PROMPT ", "JOURNAL ", "VIGNETTE ", "ABILITIES ",
 	"GLOW ", "FOUND ", "HARBOURLAMP ", "DEVARGS ", "VIEWPORT ", " | ",
+	# M10: pose evidence rig lines (POSE covers POSE armed and POSEFRAME).
+	"POSE",
 	"found_discovery:", "night_and_at:", "ability:", "found_count_in_region:",
 	"REGIONS ", "%s@",
 	# M7: title/pause/credits shell + haptics harness lines (no trailing space where the

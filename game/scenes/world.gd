@@ -449,6 +449,12 @@ var _dev_meet_all := false
 var _dev_journal := false
 var _dev_wade := false     # --wade: park at the --at point IN the wading band (see teleport block)
 var _dev_talk := false
+# M10 evidence rig (dev-only): force one shipped pose and photograph it the way a
+# player sees it. POSES is the same set the roadmap names; an unknown name warns and
+# does nothing, so a typo can never pass as a pose.
+const POSES := ["idle", "walk", "run", "jump", "climb", "glide", "talk"]
+var _dev_pose := ""
+var _dev_closeup := false
 # Harbor residents: {node, res, y0, phase, mark}. talk_res is whoever is in earshot,
 # talk_line is the line currently on screen.
 var residents: Array = []
@@ -756,6 +762,21 @@ func _ready() -> void:
 	# needs the same ground AND the same heading, and on a tablet the gameplay rig is the only
 	# camera there is, so the heading has to come from the game rather than from a thumb.
 	var ffi := ua.find("--face")
+	var psi := ua.find("--pose")
+	if psi >= 0 and psi + 1 < ua.size():
+		# Dev only: force one of the seven shipped poses for the M10 evidence frames.
+		# The pose feeds the SAME _animate path play uses; this only pins its name.
+		_dev_pose = String(ua[psi + 1])
+	if ua.has("--posecloseup"):
+		# Dev only: pull the gameplay rig to portrait distance so the character
+		# close-up (face, scarf, hat, rim light) is shot through the shipped camera.
+		_dev_closeup = true
+	if _dev_pose != "" and not POSES.has(_dev_pose):
+		push_warning("POSE unknown name=%s known=%s" % [_dev_pose, ",".join(POSES)])
+		_dev_pose = ""
+	if _dev_pose != "":
+		player.pose = _dev_pose
+		print("POSE armed=%s closeup=%d" % [_dev_pose, 1 if _dev_closeup else 0])
 	if ua.find("--wade") >= 0:
 		# The parked-route instrument could never reach the wading state: snap_to_land always slides
 		# onto dry standing ground, and the frame dips that the floor clause counts live almost only
@@ -2691,6 +2712,24 @@ func _process(delta: float) -> void:
 			print("FACE at=%s yaw=%.3f pitch=%.2f player=%s" % [
 				str(_dev_face), rig.yaw, rig.pitch, str(player.global_position)])
 
+	if _dev_pose != "":
+		# Dev-only evidence rig: hold the gameplay camera at one fixed three-quarter
+		# angle with the character centred, so all seven pose frames share a viewpoint
+		# and the face still catches the sun. The rig, not a second camera, so the
+		# frame is framed exactly as a player sees it (wall pullback included).
+		rig.hold()
+		var pry := 2.45
+		rig.yaw = pry
+		rig.pitch = 0.10 if _dev_closeup else 0.30
+		rig.dist = 2.2 if _dev_closeup else 7.6
+		rig.target = player.global_position
+		var cam_dir := Basis(Vector3.UP, pry + 0.5) * Vector3(0, 0, 1)
+		player.set_pose_facing(player.global_position + cam_dir * 10.0)
+		if Engine.get_frames_drawn() % 90 == 0:
+			print("POSEFRAME pose=%s closeup=%d yaw=%.2f pitch=%.2f player=%s" % [
+				_dev_pose, 1 if _dev_closeup else 0, rig.yaw, rig.pitch,
+				str(player.global_position)])
+
 	if _dev_tp > 0.0:
 		# Held for most of a second: the restored save position lands after _ready, so a
 		# one-frame teleport can be overwritten by it.
@@ -3237,6 +3276,10 @@ func on_talk_pressed() -> void:
 	print("NPC open %s lines=%d step=%s ready=%d" % [
 		String(rr.id), talk_lines.size(), talk_key, 1 if talk_finish else 0])
 	_vibrate("talk", 25)
+	# M10: the explorer gestures while the line is on screen, so a conversation reads
+	# as two people talking even at gameplay distance (and --pose talk forces the same
+	# arm path for the evidence frame).
+	player.show_talk_gesture()
 
 
 ## The lines this conversation will speak, and which step it settles at the end. A resident with a

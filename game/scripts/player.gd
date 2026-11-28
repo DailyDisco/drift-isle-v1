@@ -62,31 +62,101 @@ var _flasks := {}
 var _last_shore := Vector3.ZERO
 var _pivot: Node3D
 var _cape: MeshInstance3D
+# M10 pose rig: the limbs hang from ball pivots at hip, shoulder and neck so the
+# explorer can breathe, swing, reach and gesture instead of bobbing as one block.
+# `pose` is "auto" in play (the traversal state drives the limbs below) or a forced
+# name from --pose for the seven-pose evidence set; both run through _animate, so a
+# pose frame shows the shipped animation rather than a screenshot-only mannequin.
+var pose := "auto"
+var _anim_t := 0.0
+var talk_anim := 0.0
+var _leg_l: Node3D
+var _leg_r: Node3D
+var _arm_l: Node3D
+var _arm_r: Node3D
+var _head: Node3D
 
 
 func _ready() -> void:
 	_pivot = Node3D.new()
 	add_child(_pivot)
-	Art.mesh_node(Art.box(0.60, 0.95, 0.46), Art.mat(Color(0.93, 0.86, 0.72)),
+	# M10 character pass (ART-DIRECTION pillar 7): warm peach coat, deep-teal trousers
+	# and boots, a soft-coral scarf at the neck, a friendly face under a brimmed hat.
+	# All colours are pillar 1 (warm cream/peach/coral over cool teal), no greys. The
+	# materials go through Art.mat, which carries pillar 2's rim light, so the rim the
+	# acceptance names is the same cached-material mechanism as the rest of the island.
+	var skin := Art.mat(Color(0.87, 0.69, 0.55))
+	var coat := Art.mat(Color(0.90, 0.66, 0.44))
+	var pants := Art.mat(Color(0.20, 0.31, 0.35))
+	var boot := Art.mat(Color(0.33, 0.24, 0.17))
+	var coral := Art.mat(Color(0.78, 0.30, 0.26))
+	var dark := Art.mat(Color(0.16, 0.13, 0.12))
+	var pack := Art.mat(Color(0.62, 0.35, 0.22))
+	var hat := Art.mat(Color(0.55, 0.44, 0.26))
+	# Torso (unchanged size: the collision capsule and every camera framing were built
+	# around it) and the scarf over its top edge, with one tail hanging behind so the
+	# silhouette says "scarf" from the side and from behind too.
+	Art.mesh_node(Art.box(0.60, 0.95, 0.46), coat,
 		Transform3D(Basis.IDENTITY, Vector3(0, 1.18, 0)), _pivot)
-	Art.mesh_node(Art.box(0.18, 0.62, 0.20), Art.mat(Color(0.30, 0.34, 0.40)),
-		Transform3D(Basis.IDENTITY, Vector3(-0.15, 0.36, 0)), _pivot)
-	Art.mesh_node(Art.box(0.18, 0.62, 0.20), Art.mat(Color(0.30, 0.34, 0.40)),
-		Transform3D(Basis.IDENTITY, Vector3(0.15, 0.36, 0)), _pivot)
-	Art.mesh_node(Art.box(0.14, 0.55, 0.16), Art.mat(Color(0.93, 0.86, 0.72)),
-		Transform3D(Basis.IDENTITY, Vector3(-0.37, 1.16, 0)), _pivot)
-	Art.mesh_node(Art.box(0.14, 0.55, 0.16), Art.mat(Color(0.93, 0.86, 0.72)),
-		Transform3D(Basis.IDENTITY, Vector3(0.37, 1.16, 0)), _pivot)
-	Art.mesh_node(Art.sph(0.3), Art.mat(Color(0.87, 0.69, 0.55)),
-		Transform3D(Basis.IDENTITY, Vector3(0, 1.82, 0)), _pivot)
-	Art.mesh_node(Art.box(0.5, 0.55, 0.32), Art.mat(Color(0.62, 0.35, 0.22)),
+	Art.mesh_node(Art.box(0.58, 0.17, 0.48), coral,
+		Transform3D(Basis.IDENTITY, Vector3(0, 1.55, 0)), _pivot)
+	Art.mesh_node(Art.box(0.17, 0.46, 0.07), coral,
+		Transform3D(Basis.IDENTITY, Vector3(-0.15, 1.28, -0.26)), _pivot)
+	# Legs from hip pivots, boots capping the shin so the feet read at gameplay distance.
+	_leg_l = Node3D.new()
+	_leg_l.position = Vector3(-0.15, 0.66, 0)
+	_pivot.add_child(_leg_l)
+	Art.mesh_node(Art.box(0.18, 0.62, 0.20), pants,
+		Transform3D(Basis.IDENTITY, Vector3(0, -0.31, 0)), _leg_l)
+	Art.mesh_node(Art.box(0.21, 0.15, 0.30), boot,
+		Transform3D(Basis.IDENTITY, Vector3(0, -0.575, 0.04)), _leg_l)
+	_leg_r = Node3D.new()
+	_leg_r.position = Vector3(0.15, 0.66, 0)
+	_pivot.add_child(_leg_r)
+	Art.mesh_node(Art.box(0.18, 0.62, 0.20), pants,
+		Transform3D(Basis.IDENTITY, Vector3(0, -0.31, 0)), _leg_r)
+	Art.mesh_node(Art.box(0.21, 0.15, 0.30), boot,
+		Transform3D(Basis.IDENTITY, Vector3(0, -0.575, 0.04)), _leg_r)
+	# Arms from shoulder pivots, hands as small skin caps so a raised arm still ends in
+	# something readable instead of a peach stump.
+	_arm_l = Node3D.new()
+	_arm_l.position = Vector3(-0.37, 1.44, 0)
+	_pivot.add_child(_arm_l)
+	Art.mesh_node(Art.box(0.14, 0.55, 0.16), coat,
+		Transform3D(Basis.IDENTITY, Vector3(0, -0.275, 0)), _arm_l)
+	Art.mesh_node(Art.box(0.15, 0.12, 0.17), skin,
+		Transform3D(Basis.IDENTITY, Vector3(0, -0.60, 0)), _arm_l)
+	_arm_r = Node3D.new()
+	_arm_r.position = Vector3(0.37, 1.44, 0)
+	_pivot.add_child(_arm_r)
+	Art.mesh_node(Art.box(0.14, 0.55, 0.16), coat,
+		Transform3D(Basis.IDENTITY, Vector3(0, -0.275, 0)), _arm_r)
+	Art.mesh_node(Art.box(0.15, 0.12, 0.17), skin,
+		Transform3D(Basis.IDENTITY, Vector3(0, -0.60, 0)), _arm_r)
+	# Head from a neck pivot: face, brows and hat all ride the turn, so a talk gesture
+	# or a look up reads in the face and not just the body. The anti-goal is explicit:
+	# simple friendly eyes and brows, NOT giant anime eyes. Two short dark eyes, brows
+	# tilted a touch inward for warmth, under the shipped brimmed hat.
+	_head = Node3D.new()
+	_head.position = Vector3(0, 1.62, 0)
+	_pivot.add_child(_head)
+	Art.mesh_node(Art.sph(0.3), skin, Transform3D(Basis.IDENTITY, Vector3(0, 0.20, 0)), _head)
+	Art.mesh_node(Art.box(0.065, 0.10, 0.02), dark,
+		Transform3D(Basis.IDENTITY, Vector3(-0.105, 0.245, 0.283)), _head)
+	Art.mesh_node(Art.box(0.065, 0.10, 0.02), dark,
+		Transform3D(Basis.IDENTITY, Vector3(0.105, 0.245, 0.283)), _head)
+	Art.mesh_node(Art.box(0.10, 0.028, 0.02), dark,
+		Transform3D(Basis(Vector3(0, 0, 1), -0.14), Vector3(-0.105, 0.315, 0.292)), _head)
+	Art.mesh_node(Art.box(0.10, 0.028, 0.02), dark,
+		Transform3D(Basis(Vector3(0, 0, 1), 0.14), Vector3(0.105, 0.315, 0.292)), _head)
+	Art.mesh_node(Art.cyl(0.52, 0.52, 0.06), hat,
+		Transform3D(Basis.IDENTITY, Vector3(0, 0.36, 0)), _head)
+	Art.mesh_node(Art.cyl(0.26, 0.3, 0.24), hat,
+		Transform3D(Basis.IDENTITY, Vector3(0, 0.49, 0)), _head)
+	Art.mesh_node(Art.box(0.5, 0.55, 0.32), pack,
 		Transform3D(Basis.IDENTITY, Vector3(0, 1.05, -0.4)), _pivot)
-	Art.mesh_node(Art.cyl(0.52, 0.52, 0.06), Art.mat(Color(0.55, 0.44, 0.26)),
-		Transform3D(Basis.IDENTITY, Vector3(0, 1.86, 0)), _pivot)
-	Art.mesh_node(Art.cyl(0.26, 0.3, 0.24), Art.mat(Color(0.55, 0.44, 0.26)),
-		Transform3D(Basis.IDENTITY, Vector3(0, 1.99, 0)), _pivot)
 	# The kite cloak: folded against the back, opens into a wing while gliding.
-	_cape = Art.mesh_node(Art.box(1.5, 0.04, 0.9), Art.mat(Color(0.78, 0.30, 0.26)),
+	_cape = Art.mesh_node(Art.box(1.5, 0.04, 0.9), coral,
 		Transform3D(Basis.IDENTITY, Vector3(0, 1.25, -0.62)), _pivot, false)
 	_cape.visible = false
 	var col := CollisionShape3D.new()
@@ -261,16 +331,18 @@ func _physics_process(delta: float) -> void:
 		velocity.z = move_toward(velocity.z, target.z, (14.0 if gliding else 55.0) * delta)
 	move_and_slide()
 
-	_cape.visible = gliding
-	if gliding:
+	_cape.visible = gliding or pose == "glide"
+	if gliding or pose == "glide":
 		_cape.scale = _cape.scale.lerp(Vector3(2.2, 1.0, 1.6), 9.0 * delta)
 		_cape.rotation.x = lerpf(_cape.rotation.x, -0.5, 8.0 * delta)
-	else:
+	elif pose != "glide":
+		# A forced glide frame (the M10 pose set) holds the wing open; in play the
+		# cloak folds the moment glide ends.
 		_cape.scale = _cape.scale.move_toward(Vector3.ONE, 6.0 * delta)
 		_cape.rotation.x = move_toward(_cape.rotation.x, 0.0, 5.0 * delta)
 
 	moving = dir.length() > 0.15
-	if moving:
+	if moving and pose == "auto":
 		var face := atan2(dir.x, dir.z)
 		_pivot.rotation.y = lerp_angle(_pivot.rotation.y, face, 12.0 * delta)
 		var rate := 8.5 if running else 6.0
@@ -279,7 +351,7 @@ func _physics_process(delta: float) -> void:
 		walk_phase += delta * rate * v.length()
 		_pivot.position.y = absf(sin(walk_phase)) * (0.16 if climbing else 0.07)
 		_pivot.rotation.z = sin(walk_phase) * (0.09 if climbing else 0.035)
-	else:
+	elif pose == "auto":
 		_pivot.position.y = move_toward(_pivot.position.y, 0.0, 2.0 * delta)
 		_pivot.rotation.z = move_toward(_pivot.rotation.z, 0.0, 0.3 * delta)
 	_report_traversal()
@@ -303,3 +375,139 @@ func _report_traversal() -> void:
 	_prev_climb = climbing
 	_prev_glide = gliding
 	_prev_swim = swimming
+
+
+## The seven M10 poses, procedural on the pivots built in _ready: idle breathe, walk,
+## run, jump, climb, glide, talk. Auto mode reads the real traversal state, so the
+## shipped animation and the --pose evidence frames run through the SAME code path (a
+## forced frame cannot flatter a pose the game never shows). `talk` also fires from a
+## real conversation: on_talk_pressed calls show_talk_gesture().
+func _process(delta: float) -> void:
+	_animate(delta)
+
+
+func show_talk_gesture() -> void:
+	## One raised-arm gesture, held about 1.1 s: the same arm path --pose talk forces,
+	## so the dialogue code path and the evidence frame are one code path.
+	talk_anim = 1.1
+
+
+## Face the rig at a world point (--pose frames pin the character to the camera).
+func set_pose_facing(at: Vector3) -> void:
+	var d := at - global_position
+	if absf(d.x) + absf(d.z) > 0.01:
+		_pivot.rotation.y = atan2(d.x, d.z)
+
+
+func _animate(delta: float) -> void:
+	_anim_t += delta
+	var st := pose
+	if st == "auto":
+		talk_anim = maxf(0.0, talk_anim - delta)
+		if climbing:
+			st = "climb"
+		elif gliding:
+			st = "glide"
+		elif talk_anim > 0.0:
+			st = "talk"
+		elif not is_on_floor():
+			st = "jump"
+		elif moving and running:
+			st = "run"
+		elif moving:
+			st = "walk"
+		else:
+			st = "idle"
+	var t := _anim_t
+	if _leg_l == null:
+		return   # _ready has not finished yet on the very first frame
+	# A forced talk frame holds the gesture at full: the wave and the nod stay visible
+	# whenever the shot lands, instead of decaying out like the in-play version does.
+	if pose == "talk":
+		talk_anim = 1.1
+	# Only glide tilts the arms outward; everything starts from hanging straight.
+	_arm_l.rotation.z = 0.0
+	_arm_r.rotation.z = 0.0
+	# A forced walk/run frame freezes the phase mid-stride instead of advancing it: the
+	# evidence sheet wants a definite stride, and a phase that keeps running would put
+	# one frame at full stride and the next with the feet together, depending on when
+	# the shot landed. In play (pose == "auto") the physics block owns walk_phase.
+	if st in ["walk", "run"] and pose != "auto":
+		walk_phase = 0.9 if st == "walk" else 1.15
+	match st:
+		"idle":
+			# Breathe: a slow chest rise and one arm drifting, the two things that make
+			# a standing low-poly figure look alive instead of parked.
+			_pivot.position.y = sin(t * 1.6) * 0.015
+			_head.rotation.x = sin(t * 1.6 + 0.6) * 0.03
+			_arm_l.rotation.x = sin(t * 1.6) * 0.05
+			_arm_r.rotation.x = sin(t * 1.6 + PI) * 0.05
+			_leg_l.rotation.x = 0.0
+			_leg_r.rotation.x = 0.0
+		"walk":
+			var w := walk_phase
+			_leg_l.rotation.x = sin(w) * 0.62
+			_leg_r.rotation.x = sin(w + PI) * 0.62
+			_arm_l.rotation.x = sin(w + PI) * 0.50
+			_arm_r.rotation.x = sin(w) * 0.50
+			_head.rotation.x = 0.0
+			if pose != "auto":
+				# In play the shipped body bob (the physics block) owns this; only a
+				# forced frame needs its own.
+				_pivot.position.y = maxf(0.0, sin(w * 2.0)) * 0.05
+		"run":
+			var r := walk_phase * 1.45
+			_leg_l.rotation.x = sin(r) * 0.95
+			_leg_r.rotation.x = sin(r + PI) * 0.95
+			_arm_l.rotation.x = sin(r + PI) * 0.85 - 0.15
+			_arm_r.rotation.x = sin(r) * 0.85 - 0.15
+			_head.rotation.x = -0.08
+			if pose != "auto":
+				_pivot.position.y = maxf(0.0, sin(r * 2.0)) * 0.07
+		"jump":
+			# Tuck on the way up, reach on the way down: velocity.y picks the variant
+			# so a launch and a fall are visibly different mid-air shapes. A forced
+			# jump frame stands on the ground, so it gets the launch tuck by name.
+			var up := (velocity.y > 0.5) if pose == "auto" else true
+			_leg_l.rotation.x = -0.55 if up else 0.25
+			_leg_r.rotation.x = -0.35 if up else -0.15
+			_arm_l.rotation.x = -2.4 if up else -0.9
+			_arm_r.rotation.x = -2.4 if up else -0.9
+			_head.rotation.x = -0.12 if up else 0.10
+		"climb":
+			# Alternating reach against the wall; the body's own bob already comes from
+			# the walk_phase block in _physics_process.
+			var c := t * 4.0
+			_arm_l.rotation.x = -2.0 + sin(c) * 0.5
+			_arm_r.rotation.x = -2.0 + sin(c + PI) * 0.5
+			_leg_l.rotation.x = sin(c + PI) * 0.45
+			_leg_r.rotation.x = sin(c) * 0.45
+			_head.rotation.x = -0.25
+		"glide":
+			# Arms out to the wing spars: the kite cloak is the wing, the arms hold it.
+			_arm_l.rotation.x = -1.35
+			_arm_r.rotation.x = -1.35
+			_arm_l.rotation.z = 0.45
+			_arm_r.rotation.z = -0.45
+			_leg_l.rotation.x = 0.30
+			_leg_r.rotation.x = 0.18
+			_head.rotation.x = -0.15
+		"talk":
+			# One arm raised, palm forward, with a small wave; the head nods on the
+			# line. In play the gesture decays through talk_anim (and the hold above
+			# keeps it at full only while a pose is forced), so the conversation wave
+			# ends and the explorer goes back to breathing.
+			var g := clampf(talk_anim / 1.1, 0.0, 1.0)
+			_arm_r.rotation.x = (-1.9 + sin(t * 7.0) * 0.22) * g
+			_arm_l.rotation.x = -0.12 * g
+			if pose == "auto" and moving:
+				# Talking while walking keeps the legs swinging; only the forced
+				# evidence frame stands the feet square.
+				_leg_l.rotation.x = sin(walk_phase) * 0.62
+				_leg_r.rotation.x = sin(walk_phase + PI) * 0.62
+			else:
+				_leg_l.rotation.x = 0.0
+				_leg_r.rotation.x = 0.0
+			_head.rotation.x = sin(t * 3.4) * 0.07 * g
+		_:
+			pass
