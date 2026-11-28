@@ -80,7 +80,10 @@ devargs() {
 	adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1; sleep 1
 	# M7: the app boots into the title now; probe launches are world-side, so the skip
 	# switch rides along (dev_args.txt is overwritten by this same line each launch).
-	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1 --skip-title --devprint\" > files/dev_args.txt'" >/dev/null 2>&1
+	# TITLE=0 keeps the title screen (M13 onboarding timing); every probe default still skips it.
+	local skip=" --skip-title"
+	[ "${TITLE:-1}" = "0" ] && skip=""
+	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1$skip --devprint\" > files/dev_args.txt'" >/dev/null 2>&1
 	adb -s "$S" logcat -c >/dev/null 2>&1
 	adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 	sleep "${LAUNCH_WAIT:-20}"
