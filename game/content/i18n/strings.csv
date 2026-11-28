@@ -452,7 +452,7 @@ res.res_ned.step.give_chart.reply.2,"The sky is the biggest thing on this island
 res.res_ned.step.give_chart.keepsake,"the old keeper's brass peephole, for small important eyes","la mira de latón del guardián viejo, para ojos pequeños e importantes"
 ui.hud.journal,JOURNAL,DIARIO
 ui.hud.atlas,ATLAS,ATLAS
-ui.hud.settings,SET,AJUSTES
+ui.hud.settings,SETTINGS,AJUSTES
 ui.hud.jump,JUMP,SALTAR
 ui.hud.talk,TALK,HABLAR
 ui.hud.day,Day %d   %02d:%02d,Día %d   %02d:%02d
@@ -558,4 +558,4 @@ credits.thanks,Thank you for wandering slowly.,Gracias por pasear despacio.
 pause.title,PAUSED,EN PAUSA
 pause.resume,RESUME,SEGUIR
 pause.quit,QUIT TO TITLE,VOLVER AL INICIO
-ui.hud.pause,PAUSA,PAUSA
+ui.hud.pause,PAUSE,PAUSA
