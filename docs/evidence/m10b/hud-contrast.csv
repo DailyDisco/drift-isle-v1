@@ -1,0 +1,17 @@
+kind,label,frame,sha256,fg_x,fg_y,bg_x,bg_y,ratio
+hud10b,clock,build/m10bcap/m10b_hud_day.png,f51351e5c9a4bcdef516c40c9f86d1ebe1e7d28b9afd6e33667480d81dc58046,105,41,46,17,9.890
+hud10b,counter,build/m10bcap/m10b_hud_day.png,f51351e5c9a4bcdef516c40c9f86d1ebe1e7d28b9afd6e33667480d81dc58046,43,79,46,17,10.032
+hud10b,hint,build/m10bcap/m10b_hud_day.png,f51351e5c9a4bcdef516c40c9f86d1ebe1e7d28b9afd6e33667480d81dc58046,383,682,18,648,9.979
+hud10b,label journal,build/m10bcap/m10b_hud_day.png,f51351e5c9a4bcdef516c40c9f86d1ebe1e7d28b9afd6e33667480d81dc58046,790,506,734,490,10.034
+hud10b,label settings,build/m10bcap/m10b_hud_day.png,f51351e5c9a4bcdef516c40c9f86d1ebe1e7d28b9afd6e33667480d81dc58046,925,505,884,488,9.716
+hud10b,label pause,build/m10bcap/m10b_hud_day.png,f51351e5c9a4bcdef516c40c9f86d1ebe1e7d28b9afd6e33667480d81dc58046,1057,506,1002,522,9.979
+hud10b,label jump,build/m10bcap/m10b_hud_day.png,f51351e5c9a4bcdef516c40c9f86d1ebe1e7d28b9afd6e33667480d81dc58046,1193,506,1136,521,10.055
+hud10b,clock,build/m10bcap/m10b_hud_night.png,2d9da12cee772c90f67f32b69cdd6c4a558970cd93cbd605cc679fa7d378ec81,104,41,78,48,9.036
+hud10b,counter,build/m10bcap/m10b_hud_night.png,2d9da12cee772c90f67f32b69cdd6c4a558970cd93cbd605cc679fa7d378ec81,43,79,78,48,9.165
+hud10b,hint,build/m10bcap/m10b_hud_night.png,2d9da12cee772c90f67f32b69cdd6c4a558970cd93cbd605cc679fa7d378ec81,383,682,35,659,9.536
+hud10b,label journal,build/m10bcap/m10b_hud_night.png,2d9da12cee772c90f67f32b69cdd6c4a558970cd93cbd605cc679fa7d378ec81,790,506,746,488,9.536
+hud10b,label settings,build/m10bcap/m10b_hud_night.png,2d9da12cee772c90f67f32b69cdd6c4a558970cd93cbd605cc679fa7d378ec81,925,505,883,488,9.507
+hud10b,label pause,build/m10bcap/m10b_hud_night.png,2d9da12cee772c90f67f32b69cdd6c4a558970cd93cbd605cc679fa7d378ec81,1057,506,1014,488,9.536
+hud10b,label jump,build/m10bcap/m10b_hud_night.png,2d9da12cee772c90f67f32b69cdd6c4a558970cd93cbd605cc679fa7d378ec81,1193,506,1148,488,9.536
+hud10b-toast,toast,build/m10bcap/m10b_toast.png,425c1ad8a92d822259140e6736a7fce73c98564831396d502bcc3d417d2f8691,640,97,600,122,9.732
+hud10b-caption,caption,build/m10bcap/m10b_caption.png,5e70ea034b40a8e57fe80883dcd6ca9086295857315daf9027ddc27a7efd712b,636,176,724,140,9.333

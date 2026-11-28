@@ -1,5 +1,24 @@
 # Drift Isle: build status
 
+Updated: 2026-11-28, after M10b (HUD rebuild).
+
+**M10b complete (roadmap 1.0).** The HUD now speaks the journal's language: every persistent
+plate is translucent parchment with dark-brown ink (16 sampled text/backdrop pairs, minimum
+**9.036:1**, day and night; `docs/evidence/m10b/hud-contrast.csv`), `Found 0 / 125` became a
+discovery-stamp glyph plus a bare count, the corner minimap is a parchment map with a
+facing-driven ink chevron (heading 112deg at spawn vs -73deg mid-demo,
+`m10b_arrow_walk.png`), soft fog edge, `N` tick and discovery stamps, the thumb cluster is
+four discs (X gone, atlas folded into the journal, `UPOINT atlas=-1,-1`) each proven by a real
+tablet touch, the caption bar shrinks to its text, and the joystick has a dark rim and stays
+hidden until first touch. Redraws are change-driven: device `REDRAW pad=0 map=0 stam=0`
+across the still windows, with the only repaints attributed to the first-use label fade and
+pause open/close; gate world.gd prints now sit behind `--devprint` (a boot without it logs
+zero STARS/MARK/PERF). Gate: **150 PASS / 0 FAIL exit 0** (`gate-verify_adhoc.log`, sha
+`a475e6a3...`); every `save*` including `.bak` md5-verified after restore with the 25 s
+recheck (`save_player.json` stable at `b651f589...`). Not re-run this milestone: the 15-min
+real-touch session and a VRAM re-sample (M8's 0.0 MB HUD figure stands until M14). Full
+proof: `docs/evidence/m10b/acceptance.md`. `Current milestone` is now **M11**.
+
 Updated: 2026-11-27, after M10 (character, pose rig, beveled rocks, hero-prop detail).
 
 **M10 complete (roadmap 1.0).** Character rebuilt for readability (warm coat, scarf,

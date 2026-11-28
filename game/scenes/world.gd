@@ -596,6 +596,10 @@ func _ready() -> void:
 	# from disk, and one parse feeding every branch is what keeps the boot report and the
 	# dev switches honest about the same launch.
 	var ua := _dev_args()
+	# M10b: the per-frame frame-counter prints (STARS / MARK / PERF) are harness traffic,
+	# not game traffic - a release APK was printing them every second. --devprint puts them
+	# back for every script that greps them (verify_adhoc [11], audit_probe, prim_ab).
+	_dev_print = ua.has("--devprint")
 	var fresh := ua.has("--fresh") or SaveService.fresh_from_title
 	if SaveService.fresh_from_title:
 		# M7: NEW was confirmed on the title screen. The old save stays on disk untouched
@@ -2637,7 +2641,7 @@ func _process(delta: float) -> void:
 		world_time += delta
 	water_mat.set_shader_parameter("t", world_time)
 	star_mat.set_shader_parameter("time", world_time)
-	if _star_alpha > 0.01 and Engine.get_frames_drawn() % 60 == 0:
+	if _dev_print and _star_alpha > 0.01 and Engine.get_frames_drawn() % 60 == 0:
 		# Exact count behind the "100+ stars in the night frame" gate; pixels alone cannot
 		# count faint points reliably, the frustum can.
 		print("STARS inview=%d total=%d hour=%.2f" % [_stars_in_view(), STAR_COUNT,
@@ -2659,7 +2663,7 @@ func _process(delta: float) -> void:
 			sh.visible = want
 		if want:
 			near_shafts += 1
-	if Engine.get_frames_drawn() % 150 == 0:
+	if _dev_print and Engine.get_frames_drawn() % 150 == 0:
 		print("MARK near=%d of=%d r=%.0f" % [near_shafts, shafts.size(), SHAFT_NEAR])
 	if not _collects.is_empty():
 		var keep: Array = []
@@ -2816,7 +2820,8 @@ func _process(delta: float) -> void:
 	if _perf_t >= 2.0:
 		_perf_t = 0.0
 		var pp := player.global_position
-		print("PERF fps=%d draw=%d prim=%d vram=%.1f found=%d pos=%.0f,%.0f,%.0f stam=%d climb=%d glide=%d" % [
+		if _dev_print:
+			print("PERF fps=%d draw=%d prim=%d vram=%.1f found=%d pos=%.0f,%.0f,%.0f stam=%d climb=%d glide=%d" % [
 			Engine.get_frames_per_second(),
 			Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME),
 			Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME),
@@ -4295,6 +4300,7 @@ func _tt_step(delta: float) -> void:
 # engine build, not assumed from Xbox layout: A/B/X/Y = 0/1/2/3, BACK=4, GUIDE=5, START=6,
 # LEFT_SHOULDER(L1)=9, RIGHT_SHOULDER(R1)=10, dpad 11-14.
 var pad_enabled := true
+var _dev_print := false     # M10b: --devprint arms STARS/MARK/PERF; release builds print none
 var _hud_classic := false
 var _map_classic := false
 var _stam_pin := -1.0

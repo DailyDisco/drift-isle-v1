@@ -41,6 +41,10 @@ static func reveal_world(x: float, z: float, radius_m: float) -> void:
 	ensure()
 	var c := Island.world_to_map(x, z)
 	var r := int(radius_m * Island.MAP_SIZE / Island.SIZE)
+	# M10b: the world calls this every 0.15 s from a timer, so standing still re-runs it
+	# over the same pixels. Only a real pixel change may bump rev / re-upload the texture,
+	# or the corner-map arrow repaints ~7x a second while nobody moves (REDRAW map=).
+	var changed := false
 	for dy in range(-r, r + 1):
 		for dx in range(-r, r + 1):
 			if dx * dx + dy * dy > r * r:
@@ -49,7 +53,11 @@ static func reveal_world(x: float, z: float, radius_m: float) -> void:
 			var py := c.y + dy
 			if px < 0 or py < 0 or px >= Island.MAP_SIZE or py >= Island.MAP_SIZE:
 				continue
-			img.set_pixel(px, py, Color(0.0, 0.0, 0.0, 0.0))
+			if img.get_pixel(px, py) != Color(0.0, 0.0, 0.0, 0.0):
+				img.set_pixel(px, py, Color(0.0, 0.0, 0.0, 0.0))
+				changed = true
+	if not changed:
+		return
 	texture.update(img)
 	rev += 1
 	cache.clear()

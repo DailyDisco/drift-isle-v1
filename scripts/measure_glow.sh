@@ -18,7 +18,7 @@ PKG=com.craftdigital.driftisle
 OUT=${OUT:-build/glow}
 mkdir -p "$OUT"
 W=/sdcard/dcim/Camera
-devargs(){ adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
+devargs(){ adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1 --devprint\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
 wake(){ adb -s "$S" shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1; sleep 1; }
 fpsmin(){ awk '/PERF fps=/{for(i=1;i<=NF;i++) if($i ~ /^fps=/){sub("fps=","",$i); print $i+0}}' "$1" | sort -n | head -1; }
 fpsmed(){ awk '/PERF fps=/{for(i=1;i<=NF;i++) if($i ~ /^fps=/){sub("fps=","",$i); print $i+0}}' "$1" | sort -n | awk '{a[NR]=$1} END{if(NR==0) print 0; else print a[int((NR+1)/2)]}'; }

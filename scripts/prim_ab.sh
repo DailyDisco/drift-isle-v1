@@ -66,7 +66,7 @@ run() {
 	local label="$1"; shift
 	local flags="$*"
 	adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1
-	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour $HOURF $ROUTEFLAGS --abilities $flags\" > files/dev_args.txt'" \
+	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour $HOURF $ROUTEFLAGS --abilities $flags --devprint\" > files/dev_args.txt'" \
 		|| die "$label: could not write dev args"
 	adb -s "$S" logcat -c >/dev/null 2>&1
 	adb -s "$S" shell am start -S -n "$ACTIVITY" >/dev/null 2>&1 || die "$label: launch failed"

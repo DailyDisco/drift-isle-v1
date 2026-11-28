@@ -392,6 +392,12 @@ func show_talk_gesture() -> void:
 	talk_anim = 1.1
 
 
+func facing_yaw() -> float:
+	# The same smoothed yaw the body pivot carries (see _animate's lerp_angle): what the
+	# minimap arrow should point along, walk or stand.
+	return _pivot.rotation.y
+
+
 ## Face the rig at a world point (--pose frames pin the character to the camera).
 func set_pose_facing(at: Vector3) -> void:
 	var d := at - global_position

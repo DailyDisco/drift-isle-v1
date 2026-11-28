@@ -96,7 +96,7 @@ adb -s "$S" shell am force-stop --user "$U" "$PKG"; adb -s "$S" shell pm clear -
 # M7: pm clear wiped files/, so seed the dev-arg channel before the cold launch. These
 # checks ([5]-[9]) are world probes - joystick, stamina, counter, save-survival - and the
 # cold boot now lands on the title, which the dedicated [19] checks in its own right.
-adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--skip-title\" > files/dev_args.txt'" >/dev/null 2>&1
+adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--skip-title --devprint\" > files/dev_args.txt'" >/dev/null 2>&1
 adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 14
 adb -s "$S" logcat -d -s godot:V > "$L" 2>/dev/null
 grep -q 'WORLD READY' "$L" && note "PASS world assembled" || { note "FAIL no WORLD READY"; fail=1; }
@@ -166,8 +166,8 @@ display_live() {
 # M7: devargs runs are world-side probes, and the app now boots into the title, so every
 # legacy call site gets --skip-title without each line repeating it. devargs_t() is the
 # title-bound variant (raw args, no injection) used by the M7 title checks themselves.
-devargs() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1 --skip-title\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
-devargs_t() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
+devargs() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1 --skip-title --devprint\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
+devargs_t() { adb -s "$S" shell am force-stop "$PKG"; adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1 --devprint\" > files/dev_args.txt'"; adb -s "$S" logcat -c; adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 20; }
 wake
 devargs "--lookmoon --hour 24.0"
 # (The liveness guard lives at the head of check [12], where the game is in normal play mode.
@@ -433,11 +433,18 @@ if [ -n "$JP" ]; then
 else
   note "FAIL engine never reported the JOURNAL button for the moor check"; fail=1
 fi
-# A panel fills the screen and swallows taps, so the cluster is unreachable while it is open:
-# relaunch to get clean HUD, then drive the atlas the same way.
+# Journal first, from the clean HUD. M10b: the atlas disc left the thumb cluster, so the
+# atlas leg goes journal -> ATLAS row; the row's real coordinates come from the engine's own
+# ATLASPOINT line, printed when the journal opens.
 devargs "--atmoor --hour 12.0"
 adb -s "$S" logcat -d -s godot:V > "$L.20b" 2>/dev/null
-AP=$(grep 'UPOINT ' "$L.20b" | tail -1 | grep -o 'atlas=[0-9]*,[0-9]*' | cut -d= -f2)
+JP2=$(grep 'UPOINT ' "$L.20b" | tail -1 | grep -o 'journal=[0-9]*,[0-9]*' | cut -d= -f2)
+AP=""
+if [ -n "$JP2" ]; then
+  adb -s "$S" shell input tap ${JP2%,*} ${JP2#*,}; sleep 2
+  adb -s "$S" logcat -d -s godot:V > "$L.20c" 2>/dev/null
+  AP=$(grep 'ATLASPOINT ' "$L.20c" | tail -1 | grep -o 'journal_atlas=[0-9]*,[0-9]*' | cut -d= -f2)
+fi
 if [ -n "$AP" ]; then
   adb -s "$S" shell input tap ${AP%,*} ${AP#*,}; sleep 2
   adb -s "$S" logcat -d -s godot:V > "$L.21" 2>/dev/null
@@ -490,10 +497,17 @@ if [ -n "$JP3" ]; then
 else
   note "FAIL engine never reported the JOURNAL button for the hollow check"; fail=1
 fi
-# A second relaunch: the journal panel would otherwise eat the atlas tap.
+# A second relaunch: the journal panel would otherwise eat the next taps, and (M10b) the
+# atlas now opens from the journal's own ATLAS row, reported as ATLASPOINT when it opens.
 devargs "--athollow --hour 12.0"
 adb -s "$S" logcat -d -s godot:V > "$L.27" 2>/dev/null
-AP3=$(grep 'UPOINT ' "$L.27" | tail -1 | grep -o 'atlas=[0-9]*,[0-9]*' | cut -d= -f2)
+JP4=$(grep 'UPOINT ' "$L.27" | tail -1 | grep -o 'journal=[0-9]*,[0-9]*' | cut -d= -f2)
+AP3=""
+if [ -n "$JP4" ]; then
+  adb -s "$S" shell input tap ${JP4%,*} ${JP4#*,}; sleep 2
+  adb -s "$S" logcat -d -s godot:V > "$L.27b" 2>/dev/null
+  AP3=$(grep 'ATLASPOINT ' "$L.27b" | tail -1 | grep -o 'journal_atlas=[0-9]*,[0-9]*' | cut -d= -f2)
+fi
 if [ -n "$AP3" ]; then
   adb -s "$S" shell input tap ${AP3%,*} ${AP3#*,}; sleep 2
   adb -s "$S" logcat -d -s godot:V > "$L.28" 2>/dev/null
@@ -507,13 +521,77 @@ else
 fi
 devargs ""
 
+echo "[16c] M10b thumb cluster: four discs, each proven by a real touch"
+# M10b acceptance: the shipped cluster is exactly four buttons (journal, settings, pause,
+# ascend) and every one of them answers to a real adb tap, the channel the thumb uses.
+# One fresh disposable lane does all four legs in a row; sweep_litter removes the lane
+# save at the end. --touchlog arms the jump print, --hudredraw arms the REDRAW counter,
+# whose pad/map/stam zeroes here double as the standing-still redraw proof.
+wake
+devargs "--fresh --lane m10btn --hour 12.0 --touchlog --hudredraw"
+adb -s "$S" logcat -d -s godot:V > "$L.39" 2>/dev/null
+grep -q 'SAVE lane=m10btn' "$L.39" && note "PASS [16c] disposable lane m10btn active" || { note "FAIL [16c] SAVE lane line absent"; fail=1; }
+grep -q 'AB hudredraw=1' "$L.39" && note "PASS [16c] REDRAW counter armed" || { note "FAIL [16c] --hudredraw never reached the HUD"; fail=1; }
+UP39=$(grep 'UPOINT ' "$L.39" | tail -1)
+JPC=$(echo "$UP39" | grep -o 'journal=[0-9]*,[0-9]*' | cut -d= -f2)
+SETPT=$(echo "$UP39" | grep -o 'settings=[0-9]*,[0-9]*' | cut -d= -f2)
+PAUPT=$(echo "$UP39" | grep -o 'pause=[0-9]*,[0-9]*' | cut -d= -f2)
+JMPT=$(echo "$UP39" | grep -o 'jump=[0-9]*,[0-9]*' | cut -d= -f2)
+ATW=$(echo "$UP39" | grep -o 'atlas=-1,-1' || true)
+[ -n "$JPC" ] && [ -n "$SETPT" ] && [ -n "$PAUPT" ] && [ -n "$JMPT" ] \
+	&& note "PASS [16c] engine reported all four discs ($UP39)" \
+	|| { note "FAIL [16c] UPOINT missing a disc coordinate ($UP39)"; fail=1; }
+[ -n "$ATW" ] && note "PASS [16c] the fifth disc is gone: atlas reports off-cluster (-1,-1)" \
+	|| note "note: [16c] atlas=-1 sentinel absent from the UPOINT line"
+# Leg 1, ascend: the jump disc fires the action (TOUCHLOG tap jump is _ui_jump_down's own line).
+adb -s "$S" shell input tap ${JMPT%,*} ${JMPT#*,}; sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.40" 2>/dev/null
+grep -q 'TOUCHLOG tap jump' "$L.40" && note "PASS [16c] ascend disc fired jump on touch" || { note "FAIL [16c] jump disc tap produced no TOUCHLOG line"; fail=1; }
+# Leg 2, pause: the disc opens (PPOINT rows); the panel then closes through its own
+# RESUME row, the same proven-by-touch route the settings leg uses for its close.
+# (The pause panel is modal by design: _panel's full-rect CenterContainer is a
+# MOUSE_FILTER_STOP dimmer, exactly like journal and settings, so a thumb tap lands
+# on the panel, not on the disc underneath. Closing via a reported row is the real
+# touch path a player takes.)
+adb -s "$S" shell input tap ${PAUPT%,*} ${PAUPT#*,}; sleep 1.5
+adb -s "$S" logcat -d -s godot:V > "$L.41" 2>/dev/null
+grep -q 'PPOINT resume=' "$L.41" && note "PASS [16c] pause disc opened the pause rows" || { note "FAIL [16c] pause tap produced no PPOINT rows"; fail=1; }
+RP41=$(grep -o 'PPOINT resume=[0-9]*,[0-9]*' "$L.41" | tail -1 | grep -oE '[0-9]+,[0-9]+' | tail -1)
+if [ -n "$RP41" ]; then
+	adb -s "$S" shell input tap ${RP41%,*} ${RP41#*,}; sleep 1
+else
+	note "note: [16c] PPOINT resume coordinate absent, close leg cannot tap"
+fi
+adb -s "$S" logcat -d -s godot:V > "$L.42" 2>/dev/null
+grep -q 'PAUSE open=0' "$L.42" && note "PASS [16c] pause RESUME row closed the panel" || { note "FAIL [16c] resume-row tap produced no PAUSE open=0"; fail=1; }
+# Leg 3, settings: the panel answers with its SPOT rows; close it via its own reported row
+# so the journal leg below taps a clean HUD.
+adb -s "$S" shell input tap ${SETPT%,*} ${SETPT#*,}; sleep 2
+adb -s "$S" logcat -d -s godot:V > "$L.43" 2>/dev/null
+SP43=$(grep -o 'SPOT close=[0-9]*,[0-9]*' "$L.43" | tail -1 | grep -oE '[0-9]+,[0-9]+' | tail -1)
+[ -n "$SP43" ] && note "PASS [16c] settings disc opened the sheet (SPOT rows printed)" || { note "FAIL [16c] settings tap produced no SPOT rows"; fail=1; }
+if [ -n "$SP43" ]; then
+	adb -s "$S" shell input tap ${SP43%,*} ${SP43#*,}; sleep 1
+fi
+# Leg 4, journal: the book opens and prints its region report.
+adb -s "$S" shell input tap ${JPC%,*} ${JPC#*,}; sleep 1.5
+adb -s "$S" logcat -d -s godot:V > "$L.44" 2>/dev/null
+grep -q 'JOURNAL regions ' "$L.44" && note "PASS [16c] journal disc opened the book" || { note "FAIL [16c] journal tap produced no JOURNAL line"; fail=1; }
+# Redraw discipline, same lane, standing still the whole run: pad/map/stam must all read 0
+# (frames= only ever counts the engine's own draw loop).
+grep -q 'REDRAW pad=0 map=0 stam=0' "$L.44" \
+	&& note "PASS [16c] REDRAW flat while still: $(grep 'REDRAW ' "$L.44" | tail -1)" \
+	|| { note "FAIL [16c] a HUD canvas item repainted while nothing changed ($(grep 'REDRAW ' "$L.44" | tail -1))"; fail=1; }
+adb -s "$S" shell am force-stop "$PKG"
+devargs ""
+
 echo "[17] no script errors anywhere in the captured device logs"
-ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.21" "$L.22" "$L.23" "$L.24" "$L.25" "$L.26" "$L.27" "$L.28" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
+ERRS=$(cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.9b" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.20c" "$L.21" "$L.22" "$L.23" "$L.24" "$L.25" "$L.26" "$L.27" "$L.27b" "$L.28" "$L.39" "$L.40" "$L.41" "$L.42" "$L.43" "$L.44" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
 if [ "${ERRS:-1}" -eq 0 ]; then
   note "PASS device logs are free of script errors"
 else
   note "FAIL ${ERRS} script-error lines from the build on the tablet"
-  cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.21" "$L.22" "$L.23" "$L.24" "$L.25" "$L.26" "$L.27" "$L.28" 2>/dev/null | grep -hoE '(SCRIPT ERROR|Invalid assignment).*' | sort | uniq -c | sort -rn | head -4 | sed 's/^/    /'
+  cat "$L" "$L.2" "$L.3" "$L.4" "$L.5" "$L.6" "$L.7" "$L.8" "$L.9" "$L.10" "$L.11" "$L.12" "$L.13" "$L.14" "$L.15" "$L.15b" "$L.15c" "$L.16" "$L.17" "$L.18" "$L.19" "$L.20" "$L.20b" "$L.20c" "$L.21" "$L.22" "$L.23" "$L.24" "$L.25" "$L.26" "$L.27" "$L.27b" "$L.28" "$L.39" "$L.40" "$L.41" "$L.42" "$L.43" "$L.44" 2>/dev/null | grep -hoE '(SCRIPT ERROR|Invalid assignment).*' | sort | uniq -c | sort -rn | head -4 | sed 's/^/    /'
   fail=1
 fi
 

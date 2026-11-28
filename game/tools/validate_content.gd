@@ -94,6 +94,8 @@ const STRUCTURAL_PREFIX := [
 	"PAUSE", "VIBRATE", "NEW ", "TITLE", "TPOINT", "PPOINT", "CONFIRM", "CREDITS", "SETPOINT",
 	# M8: accessibility harness lines.
 	"CAPTION ", "RUNTOGGLE", "RUNNING ", "RUNWALK", "MARKERS ", "SPOTB", "SETTINGS ",
+	# M10b: HUD harness lines (REDRAW counter, journal ATLAS row coordinate report).
+	"REDRAW ", "ATLASPOINT ",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:

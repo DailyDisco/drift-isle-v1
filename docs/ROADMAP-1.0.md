@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M10b**.
+Current milestone: **M11**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -755,13 +755,13 @@ stop the waste.
 
 **Acceptance.**
 
-- [ ] Day and night device frames of the new HUD beside the M8 "before" frame.
-- [ ] Every HUD text pair >= 4.5:1 against its own worst backdrop, day and night.
-- [ ] Redraw counter flat while standing still; no `queue_redraw()` in `_process` outside a
+- [x] Day and night device frames of the new HUD beside the M8 "before" frame.
+- [x] Every HUD text pair >= 4.5:1 against its own worst backdrop, day and night.
+- [x] Redraw counter flat while standing still; no `queue_redraw()` in `_process` outside a
       state-change branch.
-- [ ] Minimap shows a rotating player arrow and a soft fog edge at spawn and after a discovery.
-- [ ] Four thumb buttons, each proven by touch on the tablet.
-- [ ] Gate exits 0; save md5 unchanged outside the test lane.
+- [x] Minimap shows a rotating player arrow and a soft fog edge at spawn and after a discovery.
+- [x] Four thumb buttons, each proven by touch on the tablet.
+- [x] Gate exits 0; save md5 unchanged outside the test lane.
 
 **Paste as `/goal`.**
 

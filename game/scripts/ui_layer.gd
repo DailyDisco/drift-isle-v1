@@ -4,6 +4,15 @@ extends CanvasLayer
 
 const JOY_BASE := 78.0
 var joy_r := JOY_BASE        # JOY_BASE scaled by the joystick size setting
+
+# M10b HUD language: the journal's own parchment, dark-brown ink, brown keyline. No
+# near-black plates anywhere on the shipped HUD; --hudclassic keeps the pre-M10b dark
+# family byte-for-byte for scripts/prim_ab.sh attribution rows.
+const HUD_PARCH := Color(0.94, 0.89, 0.76)          # journal paper (panels already use this)
+const HUD_INK := Color(0.25, 0.18, 0.10)            # headings / icons on parchment
+const HUD_INK_SOFT := Color(0.35, 0.30, 0.24)       # body copy on parchment
+const HUD_BORDER := Color(0.55, 0.44, 0.30, 0.9)    # the _panel() keyline, reused
+const JOY_RIM := Color(0.25, 0.16, 0.08, 0.85)      # joystick rim that reads on pale sand
 var _right_hand := false     # move-side flip from Settings
 var _reduced_motion := false
 
@@ -28,6 +37,13 @@ var cam_id := -1
 var base_tex: ImageTexture
 var preview_box: Control
 var preview_fog: TextureRect
+var preview_arrow: Control    # M10b: rotating player arrow + discovery stamps on the minimap
+var _arrow_sig := ""          # cheap signature; the arrow redraws only when it changes
+var _fog_rev := -1            # Atlas.rev the fog rects last drew (redraw-on-change)
+var _joy_seen := false        # M10b: the joystick ring stays hidden until the first touch
+var _redraw_dev := false      # --hudredraw: periodic REDRAW counter line for the gate
+var _redraw_n := [0, 0, 0]    # pad / minimap-arrow / stamina-ring draw callbacks per REDRAW
+var _redraw_t := 0.0
 var fullmap: Control
 var fullmap_holder: Control
 var fullmap_view: Control     # the 560x560 map area: pinch zoom, drag pan, tap to inspect
@@ -43,6 +59,9 @@ var toast: Label
 var _toast_panel: Control         # M8: the pill's CenterContainer wrapper (fade + shrink)
 var clock: Label
 var counter: Label
+var counter_icon: TextureRect   # M10b: discovery-stamp glyph beside the count
+var _fu_row: HBoxContainer      # M10b: first-use label row above the thumb discs
+var _journal_atlas: Button      # M10b: the atlas folded into journal navigation (row 0)
 var hint: Label
 var caption: Label            # M8: text for meaningful sound cues (captions setting)
 var _caption_panel: Control       # M8: caption pill wrapper (CenterContainer, shrink-to-text)
@@ -123,6 +142,9 @@ func setup(w) -> void:
 	# and --hudpass were silently dead in every on-device probe. Same channel as the world, now.
 	var _args: PackedStringArray = w._dev_args()
 	_touch_log = "--touchlog" in _args
+	_redraw_dev = "--hudredraw" in _args
+	if _redraw_dev:
+		print("AB hudredraw=1 REDRAW counter every 4s; steady HUD must show pad=0")
 	# Phase 3 row 1 shipped on 25 Nov: both fixes are the default path now (priced free -
 	# docs/evidence/polish/p3fix: fix and base rows byte-identical, medians equal to the digit,
 	# two matched runs). The opt-out arms are what prim_ab.sh's `notouchfix` A/Bs back to.
@@ -160,6 +182,20 @@ func setup(w) -> void:
 		_hud_pass_apply()
 
 
+func _hud_plate(radius: int, ink_border: bool) -> StyleBoxFlat:
+	# M10b: every persistent HUD plate is the journal's own parchment with a brown
+	# keyline. --hudclassic returns the pre-M10b dark plate untouched so prim_ab.sh's
+	# base rows stay byte-identical.
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.08, 0.10, 0.72) if classic_hud else Color(HUD_PARCH.r, HUD_PARCH.g, HUD_PARCH.b, 0.94)
+	sb.set_corner_radius_all(radius)
+	sb.set_content_margin_all(10)
+	if ink_border and not classic_hud:
+		sb.set_border_width_all(2)
+		sb.border_color = HUD_BORDER
+	return sb
+
+
 func _hud_pass_apply() -> void:
 	# The owner's report: "I can't look around while walking at the same time". The camera half of the
 	# pad starts at 45% of the panel width, and on the real panel the thumb cluster covers 1332x345 px
@@ -186,10 +222,83 @@ func _hud_pass_apply() -> void:
 
 func _ui_jump_down() -> void:
 	world.player.ui_jump = true
+	_fu_dismiss("jump")
 	if _touch_log:
 		# The tap half of Phase 3 row 1: a button must fire while the walk finger is held.
 		# Gated by --touchlog so the shipped path prints nothing new.
 		print("TOUCHLOG tap jump")
+
+
+# ------------------------------------------------------------------ M10b HUD language
+# One family: journal parchment, dark-brown ink, brown keyline (constants at the top).
+# Every persistent plate is translucent parchment, so the text pairs are ink-on-parchment
+# and clear 4.5:1 against the plate's own worst backdrop, day and night (sampled via
+# scripts/contrast_audit.py). The redraw discipline that rides along: the three canvas
+# items that used to repaint every frame (joystick pad, minimap arrow, stamina ring) now
+# queue_redraw only on change, proven by the --hudredraw REDRAW counter line.
+
+func _set_cluster_focus(idle: bool) -> void:
+	# M10b pad focus: idle, the discs answer to keyboard/gamepad Tab (FOCUS_ALL; a mouse or
+	# finger press does not grab Godot focus, so touch never draws a ring on them - the
+	# manual _pad_hi caret stays the pad path, exactly as before). When the pause panel
+	# opens, its rows grab_focus() natively (M7); the cluster steps back to FOCUS_NONE so
+	# nothing competes, and restores when the panel closes.
+	for c in cluster.get_children():
+		if c is Button:
+			(c as Button).focus_mode = Control.FOCUS_ALL if idle else Control.FOCUS_NONE
+
+
+func _fu_dismiss(which: String) -> void:
+	# First-use labels: the four words above the discs fade on the first press of any disc
+	# (or the first joystick touch), once per save. Flag-first so a second press costs
+	# nothing; --hudclassic never built the row.
+	if _fu_row == null or _fu_row.modulate.a <= 0.0:
+		return
+	SaveService.set_flag("hud_labels_seen")
+	if _reduced_motion:
+		_fu_row.visible = false
+		return
+	var tw := create_tween()
+	tw.tween_property(_fu_row, "modulate:a", 0.0, 0.4)
+	tw.tween_callback(func(): _fu_row.visible = false)
+
+
+func _draw_minimap_arrow(ci: Control) -> void:
+	# The corner map's player arrow + discovery stamps. Redraw-on-change only (the sig in
+	# _process); _redraw_n[1] counts every real draw so the REDRAW line can prove it.
+	_redraw_n[1] += 1
+	var sz := ci.size
+	if sz.x <= 0.0:
+		return
+	# `world` is an untyped reference, so every member chain below is a Variant at parse
+	# time: the results carry explicit annotations or `:=` refuses to infer them.
+	var p: Vector3 = world.player.global_position
+	var c := Vector2(Island.world_to_map(p.x, p.z)) * (sz.x / float(Island.MAP_SIZE))
+	# Arrow: a slim ink chevron with a cream keyline, so it reads on explored ground and on
+	# parchment fog alike. Points along the body's smoothed yaw (world's +z maps to map +v).
+	var yaw: float = world.player.facing_yaw()
+	var dir := Vector2(sin(yaw), cos(yaw))
+	var pts := PackedVector2Array([
+		c + dir * 11.0,
+		c + dir.rotated(2.5) * 8.0,
+		c + dir * 3.5,
+		c + dir.rotated(-2.5) * 8.0])
+	ci.draw_colored_polygon(pts, HUD_INK)
+	var off := 1.6
+	var o := PackedVector2Array([
+		c + dir * (11.0 + off),
+		c + dir.rotated(2.5) * (8.0 + off),
+		c + dir * (3.5 - off),
+		c + dir.rotated(-2.5) * (8.0 + off)])
+	var key := PackedVector2Array([o[0], o[1], o[2], o[2], o[3], o[0]])
+	for s in key.size() - 1:
+		ci.draw_line(key[s], key[s + 1], Color(0.97, 0.94, 0.86, 0.9), 2.0)
+
+
+func _minimap_sig() -> String:
+	var p: Vector3 = world.player.global_position
+	return "%d,%d,%.2f" % [Island.world_to_map(p.x, p.z).x, Island.world_to_map(p.x, p.z).y,
+		world.player.facing_yaw()]
 
 
 func _build_vignette() -> void:
@@ -230,16 +339,12 @@ func _build_vignette() -> void:
 
 
 func _build_hud() -> void:
-	# Top-right: live atlas preview + buttons.
+	# Top-right: live atlas preview, parchment corner map (M10b: was a blank dark square).
 	var panel := PanelContainer.new()
 	panel.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	panel.position = Vector2(-186, 10)
 	panel.custom_minimum_size = Vector2(176, 176)
-	var psb := StyleBoxFlat.new()
-	psb.bg_color = Color(0.05, 0.08, 0.10, 0.72)
-	psb.set_corner_radius_all(16)
-	psb.set_content_margin_all(8)
-	panel.add_theme_stylebox_override("panel", psb)
+	panel.add_theme_stylebox_override("panel", _hud_plate(16, true))
 	root.add_child(panel)
 
 	var prev := Control.new()
@@ -248,27 +353,40 @@ func _build_hud() -> void:
 	preview_box = prev
 	preview_fog = TextureRect.new()
 	_preview_tex(prev, preview_fog, true)
+	# M10b: the corner map is a map, not a void: a north tick, the discovery dots the fog
+	# already carries, and an arrow that turns with the player (drawn in _draw_minimap_arrow,
+	# redraw-on-change only). --hudclassic keeps the pre-M10b square exactly as it was.
+	if not classic_hud:
+		var north := Label.new()
+		north.text = "N"
+		north.position = Vector2(74, -2)
+		north.add_theme_font_size_override("font_size", 15)
+		north.add_theme_color_override("font_color", HUD_INK)
+		north.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		prev.add_child(north)
+	preview_arrow = Control.new()
+	preview_arrow.set_anchors_preset(Control.PRESET_FULL_RECT)
+	preview_arrow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	preview_arrow.draw.connect(_draw_minimap_arrow.bind(preview_arrow))
+	prev.add_child(preview_arrow)
 
-	# Thumb cluster, bottom right: journal, atlas, settings, jump. Classic text pills stay
-	# reachable behind --hudclassic for scripts/prim_ab.sh; the shipped look is small soft
-	# circles with drawn icons (the bundled font has no dingbats, so icons are Image draws,
-	# supersampled 3x for soft edges - probed, not guessed). 104 base px stays above 48 dp
-	# on the tablet, a 1280x720 window, and a 2400x1080 phone at any stretch.
+	# Thumb cluster, bottom right (M10b): four buttons - journal, settings, pause, ascend.
+	# The atlas circle folded into the journal's own ATLAS row (journal navigation carries
+	# it now), and the X that meant nothing at rest is gone. Buttons are parchment discs
+	# with ink icons; the first four labels ride above the discs until each has been used
+	# once (persisted flag), then fade. Classic text pills stay reachable behind
+	# --hudclassic for scripts/prim_ab.sh. 120 base px stays above 48 dp on the tablet, a
+	# 1280x720 window, and a 2400x1080 phone at any stretch.
 	cluster = HBoxContainer.new()
 	cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	# M7: the pause button joins the cluster, so the row is one control wider - the offset
-	# keeps the same ~30 px right margin the shipped four had.
-	cluster.position = Vector2(-740 if classic_hud else -622, -190)
+	# Four 120 px discs + 3x18 separation + the ~30 px right margin the shipped row had.
+	cluster.position = Vector2(-740 if classic_hud else -546, -190)
 	cluster.add_theme_constant_override("separation", 18)
 	root.add_child(cluster)
 	var book_btn := _hud_btn(tr("ui.hud.journal"), "book")
 	book_btn.pressed.connect(_toggle_journal)
 	cluster.add_child(book_btn)
 	hud_journal = book_btn
-	var atlas_btn := _hud_btn(tr("ui.hud.atlas"), "map")
-	atlas_btn.pressed.connect(_toggle_fullmap)
-	cluster.add_child(atlas_btn)
-	hud_atlas = atlas_btn
 
 	var gb := _hud_btn(tr("ui.hud.settings"), "gear")
 	gb.pressed.connect(toggle_settings)
@@ -280,12 +398,56 @@ func _build_hud() -> void:
 	cluster.add_child(pb)
 	hud_pause = pb
 
+	# "jump" keeps its action key and icon id (the gate's UPOINT word, prim_ab, and the
+	# pad map all speak jump); the caption reads ASCEND because hold-in-air glides.
 	var jb := _hud_btn(tr("ui.hud.jump"), "jump")
 	jb.button_down.connect(_ui_jump_down)
 	jb.button_up.connect(func(): world.player.ui_jump = false)
 	cluster.add_child(jb)
 	hud_jump = jb
 	cluster_anchor_left = cluster.position
+	# M10b: the shipped cluster drops the atlas circle (journal navigation carries an
+	# ATLAS row now), but --hudclassic keeps the original five-pill row byte-for-byte so
+	# prim_ab.sh's classic arm still measures the pre-M10b HUD. The atlas button stays a
+	# member for the UPOINT line the gate greps; off-cluster it is untabbable and draws
+	# nowhere, and checks [15]/[16] tap the journal's ATLAS row via ATLASPOINT instead.
+	if classic_hud:
+		var atlas_btn := _hud_btn(tr("ui.hud.atlas"), "map")
+		atlas_btn.pressed.connect(_toggle_fullmap)
+		cluster.add_child(atlas_btn)
+		hud_atlas = atlas_btn
+	else:
+		hud_atlas = _hud_btn(tr("ui.hud.atlas"), "map")
+		hud_atlas.focus_mode = Control.FOCUS_NONE
+	_set_cluster_focus(true)
+
+	# M10b first-use labels: one word above each disc until that disc has been pressed
+	# once in this save (SaveService flag hud_labels_seen), then all four fade together.
+	# Classic pills already caption themselves, so this row is shipped-mode only.
+	if not classic_hud:
+		# Each word rides its own parchment pill (same plate family as the clock and the
+		# hint): the roadmap demands every HUD text pair clear 4.5:1 on its own worst
+		# backdrop, and at night these labels float over dark water where bare ink dies.
+		var fu_row := HBoxContainer.new()
+		fu_row.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+		fu_row.position = Vector2(-546, -236)
+		fu_row.add_theme_constant_override("separation", 18)
+		fu_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for k in ["ui.hud.journal", "ui.hud.settings", "ui.hud.pause", "ui.hud.jump"]:
+			var pill := PanelContainer.new()
+			pill.add_theme_stylebox_override("panel", _hud_plate(10, false))
+			pill.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			var l := Label.new()
+			l.text = tr(k)
+			l.add_theme_font_size_override("font_size", 17)
+			l.add_theme_color_override("font_color", HUD_INK)
+			l.custom_minimum_size = Vector2(96, 0)
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			pill.add_child(l)
+			fu_row.add_child(pill)
+		fu_row.modulate.a = 0.0 if SaveService.flag_on("hud_labels_seen") else 1.0
+		root.add_child(fu_row)
+		_fu_row = fu_row
 
 	# Stamina, integrated: a ring hugging the jump button - hidden while full so the HUD
 	# stays calm, warm amber as it drains (the only cue that climbing and gliding cost
@@ -307,33 +469,43 @@ func _build_hud() -> void:
 		stam.visible = false
 		jb.add_child(stam)
 
-	# Top-left: clock + counter on a dark pill. White-on-world measured below 4.5:1 against
-	# the midday sky, so the persistent text now sits on the same dark family as the minimap.
+	# Top-left: clock + counter on a parchment plate (M10b: the dark pill became journal
+	# paper; ink on parchment clears 4.5:1 against the plate's own worst backdrop). The
+	# "Found 0 / 125" chore-list fraction became a discovery stamp + a count. Classic keeps
+	# the dark pill and the fraction untouched.
 	var info_panel := PanelContainer.new()
 	info_panel.set_anchors_preset(Control.PRESET_TOP_LEFT)
 	info_panel.position = Vector2(16, 12)
-	var isb := StyleBoxFlat.new()
-	isb.bg_color = Color(0.05, 0.08, 0.10, 0.72)
-	isb.set_corner_radius_all(14)
-	isb.set_content_margin_all(10)
-	info_panel.add_theme_stylebox_override("panel", isb)
+	info_panel.add_theme_stylebox_override("panel", _hud_plate(14, true))
 	root.add_child(info_panel)
 	var info := VBoxContainer.new()
 	info_panel.add_child(info)
 	clock = Label.new()
 	clock.text = tr("ui.hud.day") % [1, 6, 0]
+	clock.add_theme_color_override("font_color", Color(1, 1, 1) if classic_hud else HUD_INK)
 	_label_shadow(clock)
 	info.add_child(clock)
+	var counter_row := HBoxContainer.new()
+	counter_row.add_theme_constant_override("separation", 8)
+	info.add_child(counter_row)
+	counter_icon = TextureRect.new()
+	counter_icon.custom_minimum_size = Vector2(30, 30)
+	counter_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	counter_icon.stretch_mode = TextureRect.STRETCH_KEEP_CENTERED
+	counter_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	counter_icon.texture = _icon_tex("count", HUD_INK)
+	counter_icon.visible = not classic_hud
+	counter_row.add_child(counter_icon)
 	counter = Label.new()
 	counter.text = tr("ui.hud.found") % [0, 18]
-	counter.add_theme_color_override("font_color", Color(1.0, 0.93, 0.65))
+	counter.add_theme_color_override("font_color", Color(1.0, 0.93, 0.65) if classic_hud else HUD_INK)
 	_label_shadow(counter)
-	info.add_child(counter)
+	counter_row.add_child(counter)
 
 	toast = Label.new()
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	toast.add_theme_font_size_override("font_size", 34)
-	toast.add_theme_color_override("font_color", Color(1.0, 0.97, 0.8))
+	toast.add_theme_color_override("font_color", Color(1.0, 0.97, 0.8) if classic_hud else HUD_INK)
 	_label_shadow(toast)
 	# M8 contrast pass: cream-on-sand measured 1.42:1 at the worst frame (toast over bright
 	# midday beach). The toast now sits on the same dark pill family as the clock and the
@@ -349,9 +521,12 @@ func _build_hud() -> void:
 	toast_c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	toast_c.add_child(toast_panel)
 	var tsb := StyleBoxFlat.new()
-	tsb.bg_color = Color(0.05, 0.08, 0.10, 0.82)
+	tsb.bg_color = Color(0.05, 0.08, 0.10, 0.82) if classic_hud else Color(HUD_PARCH.r, HUD_PARCH.g, HUD_PARCH.b, 0.94)
 	tsb.set_corner_radius_all(14)
 	tsb.set_content_margin_all(10)
+	if not classic_hud:
+		tsb.set_border_width_all(2)
+		tsb.border_color = HUD_BORDER
 	toast_panel.add_theme_stylebox_override("panel", tsb)
 	toast_panel.add_child(toast)
 	toast_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -364,7 +539,7 @@ func _build_hud() -> void:
 	caption = Label.new()
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	caption.add_theme_font_size_override("font_size", 24)
-	caption.add_theme_color_override("font_color", Color(1, 1, 1))
+	caption.add_theme_color_override("font_color", Color(1, 1, 1) if classic_hud else HUD_INK)
 	_label_shadow(caption)
 	var cap_panel := PanelContainer.new()
 	var cap_c := CenterContainer.new()
@@ -373,9 +548,12 @@ func _build_hud() -> void:
 	cap_c.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	cap_c.add_child(cap_panel)
 	var csb := StyleBoxFlat.new()
-	csb.bg_color = Color(0.05, 0.08, 0.10, 0.82)
+	csb.bg_color = Color(0.05, 0.08, 0.10, 0.82) if classic_hud else Color(HUD_PARCH.r, HUD_PARCH.g, HUD_PARCH.b, 0.94)
 	csb.set_corner_radius_all(14)
 	csb.set_content_margin_all(8)
+	if not classic_hud:
+		csb.set_border_width_all(2)
+		csb.border_color = HUD_BORDER
 	cap_panel.add_theme_stylebox_override("panel", csb)
 	cap_panel.add_child(caption)
 	cap_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -387,7 +565,7 @@ func _build_hud() -> void:
 	hint.position = Vector2(10, -7)
 	hint.text = move_hint()
 	hint.add_theme_font_size_override("font_size", 24)
-	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.92))
+	hint.add_theme_color_override("font_color", Color(1, 1, 1, 0.92) if classic_hud else HUD_INK)
 	_label_shadow(hint)
 	var hint_panel := PanelContainer.new()
 	hint_panel.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
@@ -395,11 +573,7 @@ func _build_hud() -> void:
 	# 1.3, caught on the ES device pass) must extend upward, never below the bottom edge.
 	hint_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	hint_panel.position = Vector2(16, -12)
-	var hsb := StyleBoxFlat.new()
-	hsb.bg_color = Color(0.05, 0.08, 0.10, 0.72)
-	hsb.set_corner_radius_all(14)
-	hsb.set_content_margin_all(10)
-	hint_panel.add_theme_stylebox_override("panel", hsb)
+	hint_panel.add_theme_stylebox_override("panel", _hud_plate(14, true))
 	hint_panel.add_child(hint)
 	root.add_child(hint_panel)
 
@@ -411,7 +585,12 @@ func _build_hud() -> void:
 	completion.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	completion.add_theme_font_size_override("font_size", 36)
 	completion.add_theme_color_override("font_color", Color(1.0, 0.92, 0.6))
-	_label_shadow(completion)
+	# The one persistent-style label that floats over the world with no plate under it, so
+	# it keeps its drop shadow in both HUD families (M10b moved the shadowed-on-plate labels
+	# to ink, which needs none).
+	completion.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.7))
+	completion.add_theme_constant_override("shadow_offset_x", 2)
+	completion.add_theme_constant_override("shadow_offset_y", 2)
 	completion.visible = false
 	root.add_child(completion)
 
@@ -422,7 +601,9 @@ func _build_hud() -> void:
 	# small window. The device gate taps it, so its centre is (W-560, H-270) by construction.
 	talk_btn = _hud_btn(tr("ui.hud.talk"), "talk")
 	talk_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	talk_btn.position = Vector2(-620, -330)
+	# M10b: the cluster narrowed from five controls to four (offset -546), so the talk
+	# pill slides in with it; it has always sat directly above the cluster's left edge.
+	talk_btn.position = Vector2(-546 if not classic_hud else -620, -330)
 	talk_btn.visible = false
 	talk_btn.pressed.connect(func() -> void:
 		if world != null:
@@ -530,7 +711,12 @@ func set_clock(day: int, hour: float) -> void:
 
 
 func set_counter(found: int, total: int) -> void:
-	counter.text = tr("ui.hud.found") % [found, total]
+	# Classic keeps the "Found 0 / 125" fraction verbatim; the shipped HUD (M10b) reads the
+	# discovery-stamp glyph plus a bare count - the fraction read as a chore list.
+	if classic_hud:
+		counter.text = tr("ui.hud.found") % [found, total]
+	else:
+		counter.text = str(found)
 
 
 func show_toast(text: String) -> void:
@@ -594,15 +780,39 @@ func _process(delta: float) -> void:
 		_settings_scroll_moved()
 	if stam != null and world != null and world.player != null:
 		var k := clampf(world.player.stamina / 100.0, 0.0, 1.0)
+		var want_vis: bool = k < 0.995 or world.player.climbing or world.player.gliding
 		if stam is ColorRect:
 			stam.size = Vector2(426.0 * k, 9.0)
 			stam.color = Color(0.96, 0.86, 0.58, 0.8).lerp(Color(0.93, 0.44, 0.28, 0.92), 1.0 - k)
 		else:
+			# M10b redraw-on-change: the ring repaints only when the arc visibly moves
+			# (0.4% of the circle) or a climb/glide starts or ends. Standing with full
+			# stamina it does not draw at all - the old every-frame queue_redraw is gone.
+			var d := absf(k - _stam_k)
 			_stam_k = k
-			stam.queue_redraw()
-		stam.visible = k < 0.995 or world.player.climbing or world.player.gliding
-	pad.queue_redraw()
-	preview_fog.queue_redraw()   # fog ImageTexture updates in place; force a repaint
+			if d > 0.004 or want_vis != stam.visible:
+				stam.queue_redraw()
+		stam.visible = want_vis
+	# M10b: the pad and the corner map no longer repaint every frame. The joystick redraws
+	# from its own press/drag/release paths; the fog preview redraws when the fog revision
+	# bumps; the player arrow when the fog, the map cell, or the facing changes.
+	if Atlas.rev != _fog_rev:
+		_fog_rev = Atlas.rev
+		preview_fog.queue_redraw()
+	if preview_arrow != null and world != null and world.player != null:
+		var sig := "%d|%s" % [Atlas.rev, _minimap_sig()]
+		if sig != _arrow_sig:
+			_arrow_sig = sig
+			preview_arrow.queue_redraw()
+	if _redraw_dev:
+		# --hudredraw: the acceptance line. Standing still every counter must read 0;
+		# walking moves map= (fog + arrow) but never pad= while the stick rests.
+		_redraw_t -= delta
+		if _redraw_t <= 0.0:
+			_redraw_t = 4.0
+			print("REDRAW pad=%d map=%d stam=%d frames=%d" % [
+				_redraw_n[0], _redraw_n[1], _redraw_n[2], Engine.get_frames_drawn()])
+			_redraw_n = [0, 0, 0]
 	# The device gate has to tap this button, and the HUD is authored in a 1280x720 base
 	# space that Godot stretches (mode canvas_items, aspect expand) onto the tablet panel -
 	# so arithmetic on `wm size` lands somewhere else entirely, which is exactly how the
@@ -668,6 +878,7 @@ func _on_pad_gui(ev: InputEvent) -> void:
 				joy_id = ev.index
 				joy_center = ev.position
 				joy_pos = ev.position
+				_joy_engaged()
 				pad.queue_redraw()
 			elif not _settings_open and cam_id == -1:
 				cam_id = ev.index
@@ -698,6 +909,7 @@ func _on_pad_gui(ev: InputEvent) -> void:
 				joy_id = 0
 				joy_center = ev.position
 				joy_pos = ev.position
+				_joy_engaged()
 				pad.queue_redraw()
 			elif ev.pressed and cam_id == -1:
 				cam_id = 0
@@ -729,6 +941,13 @@ func _set_joy(p: Vector2) -> void:
 	pad.queue_redraw()
 
 
+func _joy_engaged() -> void:
+	# One line per new joystick grab: the M10b ring only exists once the player has
+	# touched it, and the first-use labels retire on that same first touch.
+	_joy_seen = true
+	_fu_dismiss("stick")
+
+
 func stick_rest() -> Vector2:
 	# The resting joystick's centre in the pad's own canvas space: one definition for the
 	# draw and for the two-pointer probes, so a probe can never chase a moved constant.
@@ -742,15 +961,24 @@ func stick_rest_ev() -> Vector2:
 
 
 func _on_pad_draw() -> void:
-	# The resting joystick belongs on the move side, wherever the player put it.
+	# M10b: the resting ring is hidden until the first move-side touch (an untouched
+	# control is clutter), dims while held (the thumb covers the world less), and carries
+	# a dark-brown rim so it reads on pale sand, snow and water - the old white-on-white
+	# vanished on the spawn beach. _redraw_n[0] counts draws for the REDRAW line; every
+	# caller is now an input event, never _process.
+	_redraw_n[0] += 1
+	if not _joy_seen and joy_id == -1:
+		return
 	var rest := stick_rest()
-	pad.draw_circle(rest, joy_r, Color(1, 1, 1, 0.13))
-	pad.draw_circle(rest, joy_r, Color(1, 1, 1, 0.30), false, 3.0)
-	pad.draw_circle(rest, 30.0, Color(1, 1, 1, 0.22))
+	var rest_a := 1.0 if joy_id == -1 else 0.55
+	var rim := Color(JOY_RIM.r, JOY_RIM.g, JOY_RIM.b, JOY_RIM.a * rest_a)
+	pad.draw_circle(rest, joy_r, Color(1, 1, 1, 0.13 * rest_a))
+	pad.draw_circle(rest, joy_r, rim, false, 4.0)
+	pad.draw_circle(rest, 30.0, Color(1, 1, 1, 0.22 * rest_a))
 	if joy_id == -1:
 		return
 	pad.draw_circle(joy_center, joy_r, Color(1, 1, 1, 0.16))
-	pad.draw_circle(joy_center, joy_r, Color(1, 1, 1, 0.35), false, 3.0)
+	pad.draw_circle(joy_center, joy_r, Color(JOY_RIM.r, JOY_RIM.g, JOY_RIM.b, 0.85), false, 4.0)
 	pad.draw_circle(joy_pos, 30.0, Color(1, 1, 1, 0.45))
 
 
@@ -775,35 +1003,48 @@ func _btn(text: String) -> Button:
 	return b
 
 
-## Small soft round icon button: 104 base px circle, drawn icon, no label. Chosen size:
-## at the tablet's stretch (~2.3x, density 340) that is ~112 dp, at a 1280x720 window 49 dp,
-## at 2400x1080 ~92 dp - above the 48 dp floor in all three, and smaller than the 120/150
-## pills it replaces. --hudclassic returns the old text pill untouched.
+## Small round icon button: 120 base px disc (M10b: parchment with ink glyphs; the icon
+## renders 64 px inside it, so one size bump kept the glyph's share of the disc from
+## shrinking). Chosen size: at the tablet's stretch (~2.3x, density 340) that is ~112 dp,
+## at a 1280x720 window 56 dp, at 2400x1080 ~92 dp - above the 48 dp floor in all three.
+## --hudclassic returns the old dark text pill untouched.
 func _hud_btn(text: String, kind: String) -> Button:
 	if classic_hud:
 		return _round_btn(text)
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(104, 104)
+	b.custom_minimum_size = Vector2(120, 120)
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.10, 0.12, 0.80)
-	sb.set_corner_radius_all(52)
+	sb.bg_color = Color(HUD_PARCH.r, HUD_PARCH.g, HUD_PARCH.b, 0.94)
+	sb.set_corner_radius_all(60)
+	sb.set_border_width_all(2)
+	sb.border_color = HUD_BORDER
 	b.add_theme_stylebox_override("normal", sb)
 	b.add_theme_stylebox_override("hover", sb)
-	b.add_theme_stylebox_override("pressed", sb)
-	b.icon = _icon_tex(kind)
+	var sbp := StyleBoxFlat.new()
+	sbp.bg_color = Color(0.86, 0.79, 0.63, 0.96)
+	sbp.set_corner_radius_all(60)
+	sbp.set_border_width_all(2)
+	sbp.border_color = HUD_BORDER
+	b.add_theme_stylebox_override("pressed", sbp)
+	# TALK is the one disc that carries words in shipped mode (set_talk above); ink, because
+	# the disc is parchment now. Icon-only discs never draw text, so this only matters there.
+	b.add_theme_color_override("font_color", HUD_INK)
+	b.icon = _icon_tex(kind, HUD_INK)
 	b.expand_icon = false
 	b.set_meta("hud_label", text)
 	return b
 
 
 ## Icons are Image draws (the bundled font carries no dingbats - probed with get_string_size
-## against a private-use codepoint). Drawn at 3x and box-downsampled for soft edges.
-func _icon_tex(kind: String) -> ImageTexture:
+## against a private-use codepoint). Drawn at 3x and box-downsampled for soft edges. One
+## ink colour for every HUD glyph (M10b); "count" is the counter's discovery stamp, "map"
+## survives for the classic pill arm.
+func _icon_tex(kind: String, col: Color) -> ImageTexture:
 	const N := 192
 	var img := Image.create(N, N, false, Image.FORMAT_RGBA8)
 	img.fill(Color(0, 0, 0, 0))
-	var w := Color(1, 1, 1, 0.92)
+	var w := col
 	var e := Color(0, 0, 0, 0)
 	match kind:
 		"book":
@@ -840,6 +1081,20 @@ func _icon_tex(kind: String) -> ImageTexture:
 			# The universal two bars, as tall as the jump chevrons' span.
 			img.fill_rect(Rect2i(62, 50, 24, 92), w)
 			img.fill_rect(Rect2i(106, 50, 24, 92), w)
+		"count":
+			# The discovery stamp for the counter: a filled disc with a four-point star
+			# punched out (the landmark language of the atlas, at text size).
+			_disc(img, Vector2(96, 96), 58.0, w)
+			var pts: Array[Vector2] = [Vector2(96, 44), Vector2(112, 80), Vector2(148, 96),
+				Vector2(112, 112), Vector2(96, 148), Vector2(80, 112), Vector2(44, 96),
+				Vector2(80, 80)]
+			for i in 8:
+				var a := pts[i]
+				var b := pts[(i + 1) % 8]
+				for yy in range(int(minf(a.y, b.y)), int(maxf(a.y, b.y)) + 1):
+					for xx in range(int(minf(a.x, b.x)), int(maxf(a.x, b.x)) + 1):
+						if _tri(Vector2(xx + 0.5, yy + 0.5), Vector2(96, 96), a, b):
+							img.set_pixel(xx, yy, e)
 	img.resize(64, 64, Image.INTERPOLATE_LANCZOS)
 	return ImageTexture.create_from_image(img)
 
@@ -857,6 +1112,16 @@ func _line(img: Image, a: Vector2, b: Vector2, w: float, col: Color) -> void:
 		_disc(img, a.lerp(b, float(i) / max(n, 1)), w / 2.0, col)
 
 
+func _tri(p: Vector2, o: Vector2, a: Vector2, b: Vector2) -> bool:
+	# Point-in-triangle (o,a,b) for the counter glyph's punched-out star.
+	var d1 := (p - a).cross(o - a)
+	var d2 := (p - b).cross(a - b)
+	var d3 := (p - o).cross(b - o)
+	var neg := (d1 < 0.0) or (d2 < 0.0) or (d3 < 0.0)
+	var pos := (d1 > 0.0) or (d2 > 0.0) or (d3 > 0.0)
+	return not (neg and pos)
+
+
 ## The stamina ring around the jump button - same calm-while-full, amber-to-hot semantics as
 ## the old band, just attached to the thing that spends it.
 func _draw_player_dot(dot: Control) -> void:
@@ -867,12 +1132,15 @@ func _draw_player_dot(dot: Control) -> void:
 func _draw_stam_ring(ring: Control) -> void:
 	# Measured reality over authored intent: the button renders 120 px wide (icon + button
 	# internals), so the ring centre and radius come from the parent's actual size - a
-	# hard-coded 104 px centre left the arc visibly detached from the rim.
+	# hard-coded 104 px centre left the arc visibly detached from the rim. M10b: the empty
+	# track is a whisper of ink on the parchment disc (the white track disappeared into it);
+	# _redraw_n[2] counts draws for the REDRAW line.
+	_redraw_n[2] += 1
 	var btn := ring.get_parent() as Control
 	var half := btn.size.x / 2.0
 	var c := -ring.position + Vector2(half, half)
 	var r := half + 1.0
-	ring.draw_arc(c, r, 0.0, TAU, 64, Color(1, 1, 1, 0.10), 7.0, true)
+	ring.draw_arc(c, r, 0.0, TAU, 64, Color(HUD_INK.r, HUD_INK.g, HUD_INK.b, 0.16), 7.0, true)
 	if _stam_k > 0.001:
 		var col := Color(0.96, 0.86, 0.58, 0.85).lerp(Color(0.93, 0.44, 0.28, 0.95), 1.0 - _stam_k)
 		ring.draw_arc(c, r, -PI / 2.0, -PI / 2.0 + TAU * _stam_k, 64, col, 7.0, true)
@@ -1055,6 +1323,8 @@ func _toggle_fullmap() -> void:
 		if map_marks != null and map_marks.visible:
 			map_marks.queue_redraw()   # M8: newest finds since last open
 		_atlas_fit_check()
+	# M10b: a panel up means the pause rows (or nothing) own focus, not the discs.
+	_set_cluster_focus(not (fullmap.visible or journal.visible or _settings_open or _pause_open))
 
 
 func _atlas_fit_check() -> void:
@@ -1336,7 +1606,9 @@ func _ui_scale() -> float:
 
 
 func _screen_pt(ctl: Control) -> Vector2:
-	if ctl == null:
+	if ctl == null or not ctl.is_inside_tree():
+		# M10b: the shipped cluster has no atlas disc, and hud_atlas lives off-tree in that
+		# mode; report -1,-1 rather than a lying 0,0 that a gate could try to tap.
 		return Vector2(-1.0, -1.0)
 	var c := ctl.get_canvas_transform() * ctl.get_global_rect().get_center()
 	var sc := _ui_scale()
@@ -1355,6 +1627,26 @@ func _toggle_journal() -> void:
 	if journal.visible:
 		_rebuild_journal()
 		journal_report()
+		# First-use labels retire when the disc they caption is used, and the device gate
+		# (check [15]/[16], M10b) proves the journal's ATLAS row really lands where the
+		# engine says it does before it taps there.
+		_fu_dismiss("journal")
+		_report_atlas_row()
+	_set_cluster_focus(not (fullmap.visible or journal.visible or _settings_open or _pause_open))
+
+
+func _report_atlas_row() -> void:
+	# ATLASPOINT: where the journal's own ATLAS row sits after layout. The cluster no
+	# longer carries an atlas disc (M10b folded it into journal navigation), so the gate
+	# taps this instead of the old UPOINT atlas= coordinate in checks [15]/[16].
+	if _journal_atlas == null or not journal.visible:
+		return
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if _journal_atlas == null or not is_instance_valid(_journal_atlas) or not journal.visible:
+		return
+	var p := _screen_pt(_journal_atlas)
+	print("ATLASPOINT journal_atlas=%d,%d" % [int(p.x), int(p.y)])
 
 
 func _build_journal() -> void:
@@ -1371,6 +1663,13 @@ func _build_journal() -> void:
 	journal_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	journal_box.add_theme_constant_override("separation", 10)
 	scroll.add_child(journal_box)
+	# M10b: the thumb cluster dropped its atlas disc, so journal navigation carries it:
+	# row 0 of the book opens the same full map the L1/R1 pad keys and the old disc did.
+	_journal_atlas = _btn(tr("ui.hud.atlas_page"))
+	_journal_atlas.pressed.connect(func() -> void:
+		_fu_dismiss("atlas")
+		_toggle_fullmap())
+	journal_box.add_child(_journal_atlas)
 	_journal_scroll = scroll
 	var close := _btn(tr("ui.btn.close"))
 	close.pressed.connect(_toggle_journal)
@@ -1381,6 +1680,11 @@ func _build_journal() -> void:
 
 func _rebuild_journal() -> void:
 	for c in journal_box.get_children():
+		# M10b: the ATLAS row lives in journal_box but is NOT rebuilt - it is the one
+		# child the panel keeps across opens, so freeing it would break _report_atlas_row
+		# and the gate's ATLASPOINT tap on every reopen after the first.
+		if c == _journal_atlas:
+			continue
 		c.queue_free()
 	# Region by region: the journal is a record of where you have been, not just of what the
 	# categories were. A region you have not set foot in still shows its empty columns.
@@ -1526,6 +1830,7 @@ func toggle_settings() -> void:
 			_spot_scroll_y = _settings_scroll.scroll_vertical   # opening is not a scroll
 			_spot_settle = 0.0
 		_report_setting_spots()
+	_set_cluster_focus(not (fullmap.visible or journal.visible or _settings_open or _pause_open))
 
 
 func _build_settings() -> void:
@@ -1691,6 +1996,19 @@ func refresh_locale() -> void:
 		_journal_head.text = tr("journal.title")
 	if _journal_close != null:
 		_journal_close.text = tr("ui.btn.close")
+	if _journal_atlas != null:
+		# M10b: the atlas row lives in journal_box, which rebuilds on every open; repaint
+		# the open copy in place so a mid-run language switch cannot leave it in the old
+		# tongue (a closed journal repaints at its next rebuild anyway).
+		_journal_atlas.text = tr("ui.hud.atlas_page")
+	if _fu_row != null:
+		# M10b first-use words: one parchment pill per disc, in the same fixed order, and
+		# the Label is the pill's only child (M8 contrast pass put the ink on a plate).
+		var fuk := ["ui.hud.journal", "ui.hud.settings", "ui.hud.pause", "ui.hud.jump"]
+		for i in mini(_fu_row.get_child_count(), fuk.size()):
+			var pill := _fu_row.get_child(i) as PanelContainer
+			var lab := pill.get_child(0) as Label
+			lab.text = tr(fuk[i])
 	if journal_box != null:
 		_rebuild_journal()
 	if _atlas_head != null:
@@ -1852,6 +2170,7 @@ func open_pause() -> void:
 	world.set_paused(true)
 	(_pause_btns["resume"] as Button).grab_focus.call_deferred()
 	_report_pause_spots()
+	_set_cluster_focus(false)   # M10b: the pause rows own focus while they are up
 
 
 func close_pause() -> void:
@@ -1860,6 +2179,10 @@ func close_pause() -> void:
 	_pause_open = false
 	pause_panel.visible = false
 	world.set_paused(false)
+	_set_cluster_focus(true)   # M10b: the discs answer to focus again
+	# The gate's thumb-cluster check proves the pause disc closes what it opened: open is
+	# already visible as PPOINT lines, so the close needs its own grammable line.
+	print("PAUSE open=0")
 
 
 func _build_pause() -> void:
@@ -2197,6 +2520,9 @@ func _pad_nav_rows() -> Array:
 				rows.append([c])
 		rows.append([(_panel_close(fullmap))])
 	elif journal.visible:
+		# M10b: the ATLAS row (row 0) joined CLOSE so the book is navigable by pad, not
+		# just closable; the walker phases that count rows see the extra row.
+		rows.append([_journal_atlas])
 		rows.append([(_panel_close(journal))])
 	elif _dlg_open:
 		rows.append([dlg_next])

@@ -457,6 +457,7 @@ ui.hud.jump,JUMP,SALTAR
 ui.hud.talk,TALK,HABLAR
 ui.hud.day,Day %d   %02d:%02d,Día %d   %02d:%02d
 ui.hud.found,Found %d / %d,Hallados %d / %d
+ui.hud.atlas_page,ATLAS,ATLAS
 ui.hud.complete,Every corner of Drift Isle is on your map.,Cada rincón de Drift Isle está en tu mapa.
 ui.hint.pad,Left stick to walk. Right stick to look. %s to jump - hold it in the air to glide.,Stick izquierdo para caminar. Stick derecho para mirar. %s para saltar; mantenlo en el aire para planear.
 ui.hint.touch_lh,Drag the LEFT side to walk. Drag the RIGHT side to look around.,Arrastra el lado IZQUIERDO para caminar. Arrastra el DERECHO para mirar alrededor.

@@ -70,7 +70,7 @@ wake() {
 }
 devargs() {
 	adb -s "$S" shell am force-stop "$PKG"
-	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1\" > files/dev_args.txt'"
+	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$1 --devprint\" > files/dev_args.txt'"
 	adb -s "$S" logcat -c
 	adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
 	sleep ${WAIT:-20}

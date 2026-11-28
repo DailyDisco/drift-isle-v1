@@ -61,8 +61,9 @@ CSV_OUT = None       # set by --csv: write the per-sample evidence table here
 # --- authored colours (r, g, b[, a]) as used in the code under audit ---------------
 PARCH = (0.94, 0.89, 0.76, 0.97)          # panel paper over anything
 PARCH_OPAQUE = (0.94, 0.89, 0.76)         # the 0.97-alpha paper, effectively
-PLATE = (0.05, 0.08, 0.10, 0.72)          # HUD info/hint plate over the world
-PLATE_M8 = (0.05, 0.08, 0.10, 0.82)       # M8 toast/caption plate
+PLATE = (0.05, 0.08, 0.10, 0.72)          # classic-HUD plate over the world (--classic-hud)
+PLATE_M8 = (0.05, 0.08, 0.10, 0.82)       # M8 toast/caption plate (--classic-hud)
+HUD_PLATE_10B = (0.94, 0.89, 0.76, 0.94)  # M10b shipped HUD plate over the world
 INK_HEAD = (0.25, 0.18, 0.10)             # journal/atlas/dialogue header ink
 INK_BODY = (0.35, 0.30, 0.24)             # journal entry body
 INK_NAME = (0.16, 0.12, 0.08)             # found entry name
@@ -109,11 +110,17 @@ def pairs_report():
          BTN_SEL, over((0.10, 0.16, 0.18, 0.80), PARCH_OPAQUE)),
         ("settings choice label (unselected paper modulate)",
          BTN_OFF, over((0.10, 0.16, 0.18, 0.80), PARCH_OPAQUE)),
-        ("HUD clock (white on plate over bright sky)", WHITE, over(PLATE, sky)),
-        ("HUD counter (cream on plate over bright sky)", CREAM, over(PLATE, sky)),
-        ("move hint (white on plate over bright sky)", WHITE, over(PLATE, sky)),
-        ("M8 toast (cream on M8 plate over bright sand)", TOAST, over(PLATE_M8, (0.85, 0.82, 0.70))),
-        ("M8 caption (white on M8 plate over bright sand)", WHITE, over(PLATE_M8, (0.85, 0.82, 0.70))),
+        # M10b shipped HUD: dark ink on a 0.94-alpha parchment plate. For dark ink the
+        # worst backdrop is the plate over a BLACK world (the plate only gets brighter
+        # over anything lighter), so the backing is 0.94*parchment, not sky-blended.
+        ("M10b HUD clock / counter (ink on parchment plate, dark-world backing)",
+         INK_HEAD, over(HUD_PLATE_10B, (0.0, 0.0, 0.0))),
+        ("M10b move hint (ink on parchment plate, dark-world backing)",
+         INK_HEAD, over(HUD_PLATE_10B, (0.0, 0.0, 0.0))),
+        ("M10b toast / caption (ink on parchment plate, dark-world backing)",
+         INK_HEAD, over(HUD_PLATE_10B, (0.0, 0.0, 0.0))),
+        ("M10b minimap N tick + first-use labels (ink on parchment plate)",
+         INK_HEAD, over(HUD_PLATE_10B, (0.0, 0.0, 0.0))),
         ("dialogue body line", (0.22, 0.18, 0.13), PARCH_OPAQUE),
         ("title sheet row head (M8 darken)", INK_CAT, PARCH_OPAQUE),
     ]
@@ -280,6 +287,24 @@ PANEL_RUNS = {
         ("toast", (388, 81, 892, 118), (377, 62, 901, 128), "plate", "bright"),
         ("caption", (428, 164, 852, 191), (391, 150, 888, 199), "plate", "bright"),
     ],
+    # M10b shipped HUD (scripts/m10b_capture.sh): ink on 0.94-alpha parchment plates.
+    # Runs and rects scanned from both the day and the night frames with an ink mask
+    # (L<0.30) and the plate family mask below; the tightest common boxes were used.
+    "hud10b": [
+        ("clock", (20, 14, 196, 60), (10, 10, 240, 108), "hudparch", "dark"),
+        ("counter", (20, 56, 240, 104), (10, 10, 240, 108), "hudparch", "dark"),
+        ("hint", (18, 654, 764, 708), (18, 648, 770, 712), "hudparch", "dark"),
+        ("label journal", (740, 495, 845, 525), (734, 488, 849, 527), "hudparch", "dark"),
+        ("label settings", (905, 495, 950, 525), (868, 488, 983, 527), "hudparch", "dark"),
+        ("label pause", (1028, 495, 1092, 525), (1002, 488, 1117, 527), "hudparch", "dark"),
+        ("label jump", (1165, 495, 1220, 525), (1136, 488, 1251, 527), "hudparch", "dark"),
+    ],
+    "hud10b-toast": [
+        ("toast", (382, 66, 896, 127), (377, 62, 901, 131), "hudparch", "dark"),
+    ],
+    "hud10b-caption": [
+        ("caption", (424, 145, 856, 198), (420, 140, 860, 202), "hudparch", "dark"),
+    ],
 }
 PANEL_KINDS = {
     "journal": "journal", "journal_night": "journal",
@@ -293,6 +318,10 @@ GREEN_FAM = lambda R, G, B: (G > R + 6) & (G < 110) & ((R + G + B) < 280)
 # caps every channel under 0.82*26 + 0.18*255 = 67, so R<95/G<105/B<115 with a
 # little tone slack is honest; the green button fill never falls in these rects.
 PLATE_FAM = lambda R, G, B: (R < 95) & (G < 105) & (B < 115)
+# M10b HUD plate = 0.94*parchment + 0.06*world, so per channel the plate pixel is
+# bounded by [0.94*c, 0.94*c + 0.06*255] for parchment c=(240,227,194):
+# R in [226,241], G in [213,229], B in [182,197]. The window below adds 3-unit slack.
+HUD_PARCH_FAM = lambda R, G, B: (R >= 222) & (R <= 246) & (G >= 210) & (G <= 234) & (B >= 177) & (B <= 202)
 PANEL_MIN_AREA = 0.35      # family pixels must cover this share of the plate rect
 PANEL_LUMA_TOL = 0.030     # a "core" glyph pixel sits this far from the modal core colour
 CORNER_R = 14              # button/plate corner radius zone excluded from backing
@@ -303,7 +332,7 @@ def _panel_arrays(path):
     R, G, B = im[..., 0], im[..., 1], im[..., 2]
     L = (0.2126 * R + 0.7152 * G + 0.0722 * B) / 255.0
     fam = {"paper": PAPER_FAM(R, G, B), "green": GREEN_FAM(R, G, B),
-           "plate": PLATE_FAM(R, G, B)}
+           "plate": PLATE_FAM(R, G, B), "hudparch": HUD_PARCH_FAM(R, G, B)}
     return im, L, fam
 
 
