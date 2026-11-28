@@ -1,0 +1,51 @@
+# desktop --warmthtest run 2026-11-28 16:03, lane m12ev, fresh, godot 4.7.2 headless
+WARMTH built=15 regions=15
+GULL built at=(109.2058, 4.396883, 96.28099)
+AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+AB hudpass=1 controls=9
+AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+AB warmthtest=1 verdict=done_line
+KEEPSAKE add n=1 text=Maren's wick-trimmer, brass gone soft as cloth prov=-
+LETTER delivered=res_maren at=hut-door
+LETTER delivered=res_osric at=hut-door
+WARMTHTEST step=seed ok=1 keeps=1 letters=2
+ACT id=w_hut_door kind=lean
+WARMTHTEST step=w_hut_door ok=1 kind=lean near=1 line=1
+ACT id=w_harbour_bell kind=ring
+WARMTHTEST step=w_harbour_bell ok=1 kind=ring near=1 line=1
+ACT id=w_windmill kind=sit
+WARMTHTEST step=w_windmill ok=1 kind=sit near=1 line=1
+ACT id=w_moor_circle kind=sit
+WARMTHTEST step=w_moor_circle ok=1 kind=sit near=1 line=1
+ACT id=w_moor_splitstone kind=lean
+WARMTHTEST step=w_moor_splitstone ok=1 kind=lean near=1 line=1
+ACT id=w_moor_bell kind=ring
+WARMTHTEST step=w_moor_bell ok=1 kind=ring near=1 line=1
+ACT id=w_hollow_bridge kind=sit
+WARMTHTEST step=w_hollow_bridge ok=1 kind=sit near=1 line=1
+ACT id=w_hollow_kiln kind=lean
+WARMTHTEST step=w_hollow_kiln ok=1 kind=lean near=1 line=1
+ACT id=w_hollow_bell kind=ring
+WARMTHTEST step=w_hollow_bell ok=1 kind=ring near=1 line=1
+ACT id=w_boathouse_step kind=sit
+WARMTHTEST step=w_boathouse_step ok=1 kind=sit near=1 line=1
+ACT id=w_lake_lantern kind=light
+WARMTHTEST step=w_lake_lantern ok=1 kind=light near=1 line=1
+ACT id=w_heron_bank kind=feed
+WARMTHTEST step=w_heron_bank ok=1 kind=feed near=1 line=1
+ACT id=w_north_bench kind=sit
+WARMTHTEST step=w_north_bench ok=1 kind=sit near=1 line=1
+ACT id=w_wind_grass kind=ring
+WARMTHTEST step=w_wind_grass ok=1 kind=ring near=1 line=1
+ACT id=w_thrush_rock kind=feed
+WARMTHTEST step=w_thrush_rock ok=1 kind=feed near=1 line=1
+SHELF open=1 keeps=1 letters=2
+WARMTHTEST step=shelf ok=1 near=1 open=1 read_row=1 keeps=1 letters=2
+LETTER read=res_maren kept=1
+SHELF panel closed
+WARMTHTEST step=read ok=1 kept=1
+WARMTHTEST step=gull ok=1 dist=7.3
+WARMTHTEST done spots=15 bad=0 verdict=PASS

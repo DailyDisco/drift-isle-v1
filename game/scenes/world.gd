@@ -497,6 +497,28 @@ var talk_step := {}
 var talk_finish := false
 var hut_shelf: Node3D = null
 var _keepsakes := 0
+var _keepsake_rows := []            # M12b shelf sheet rows: {name, prov} catalog keys
+var hut_node: Node3D = null         # M12b: the hut, so letters can find its door
+var _door_letters := {}             # M12b: delivered letter res id -> envelope Node3D at the door
+var _warm_rows := {}                # M12b: id -> built warmth spot {def, node, pos}
+var _act_id := ""                   # M12b: the spot (or "shelf") the prompt points at now
+var _act_reported := {}             # M12b: ids whose ACTPROMPT line was already printed
+var _warm_line := false             # M12b: a warmth line is the dialogue currently on screen
+var _letter_open := ""              # M12b: the letter whose text is on screen ("" = none)
+var _dev_warmth_target := ""        # --warmthspot id: which spot to park at
+var _dev_warmth_tp := 0.0           # --warmthspot: hold the player there while it settles
+var _warm_test := false             # --warmthtest: the scripted micro-interaction walk
+var _warm_test_i := -1              # harness step cursor (-1 seed, >=0 row)
+var _warm_test_t := 0.0             # harness beat timer
+var _warm_test_bad := 0             # harness failure count
+var _letter_test := false           # --lettertest: finish all stories, deliver all letters
+var _letter_test_phase := 0         # harness pass counter
+var _letter_test_t := 0.0           # harness beat timer
+var _bell_swing := {}               # M12b: spot id -> seconds of ring animation left
+var gull: Node3D = null             # M12b: the harbour gull; follows, never blocks
+var _gull_wing_l: Node3D = null
+var _gull_wing_r: Node3D = null
+var _gull_t := 0.0
 var _talk_guard := -999999
 # M11 (docs/SLICE-OF-LIFE.md): the daily layer. The pot's node set, the session-local
 # step inside an available day's panel (choose|stir|ladle), and the dev switches. The
@@ -802,6 +824,9 @@ func _ready() -> void:
 	ui.set_counter(SaveService.found_count(), SaveService.total_count())
 	# The shelf is furnished before the first frame, from the save, not from what happens next.
 	_restore_keepsakes()
+	# M12b: the same rule for the letters: delivered ones hang back up (at the door if
+	# unread, on the shelf once read) before the first frame, from the save alone.
+	_restore_letters()
 	# A player who has already seen the ending keeps it: on the next dark night the curtain comes
 	# back without being re-earned, because the flag is in the save, not in the moment.
 	if SaveService.flag_on("ending_seen"):
@@ -1222,6 +1247,28 @@ func _ready() -> void:
 		# Persistence semantics match a real dawn: the new day rides the next autosave,
 		# so a same-lane relaunch after a dayjump boots ON the jumped day.
 		_dev_dayjump = int(String(ua[dji + 1]))
+	var wsi := ua.find("--warmthspot")
+	if wsi >= 0 and wsi + 1 < ua.size():
+		# M12b dev only: park at one warmth spot the way --ritwalk parks at the pot, so
+		# the device gate can tap the prompt without a walk. AB warmth=1 is printed by
+		# _update_warmth only once the prompt is actually on screen; a park that never
+		# raises it prints FAIL instead, so a silent stage can never read as a pass.
+		_dev_warmth_target = String(ua[wsi + 1])
+		_dev_warmth_tp = 1.0
+	if ua.has("--warmthtest"):
+		# M12b desktop harness: fire all fifteen micro-interactions, the shelf sheet and
+		# every letter through the SHIPPED handlers (the same Buttons a thumb presses),
+		# then flush the save. Self-verifying: every step prints WARMTHTEST, the last
+		# carries the verdict, and the run quits on that line.
+		_warm_test = true
+		print("AB warmthtest=1 verdict=done_line")
+	if ua.has("--lettertest"):
+		# M12b desktop/device harness: finish every original resident's story through the
+		# real conversation engine (recording the finds and standing at the night posts
+		# dev-style), which delivers all ten letters through the same _complete_step a
+		# player triggers, then flushes. LETTERS done is the verdict line.
+		_letter_test = true
+		print("AB lettertest=1 verdict=done_line")
 	var rti := ua.find("--ritualtest")
 	if rti >= 0 and rti + 1 < ua.size():
 		# Desktop harness: a scripted walk of the shipped handlers (the very Buttons the
@@ -1887,6 +1934,10 @@ func _build_structures() -> void:
 	_build_dock(anchors.dock)
 	_build_wreck(anchors.wreck)
 	_build_harbour_lamp()
+	# M12b: the warmth props and the gull need the structures (anchors, the hut), and
+	# they must exist before the first frame and before _restore_letters runs in _ready.
+	_build_warmth()
+	_build_gull()
 
 
 func _build_lighthouse(at: Vector3) -> void:
@@ -1923,6 +1974,7 @@ func _build_hut(at: Vector3) -> void:
 	n.position = at
 	n.rotate_y(0.6)
 	add_child(n)
+	hut_node = n   # M12b: the door beside this wall is where letters arrive
 	# The keepsake shelf: what the island gave back to you, on a board by the hut wall, in sight
 	# every time you walk home. Built empty and filled from the save, so it never lies about what
 	# you have done.
@@ -3570,6 +3622,10 @@ func _process(delta: float) -> void:
 				int(player.swimming), int(player.blocked_deep), int(player.can_swim)])
 	_update_residents(delta)
 	_update_ritual(delta)
+	_update_warmth(delta)
+	_update_gull(delta)
+	_warmthtest_step(delta)
+	_lettertest_step(delta)
 	_update_region()
 	# M9: the mix runs every frame the world runs (a pause returns early above, which is
 	# the pause contract: no music fade and no footsteps while the panel is up).
@@ -4310,7 +4366,7 @@ func _pending_step(res_id: String) -> String:
 ## One small warm object on the shelf in the hut, per keepsake. Shapes cycle so five of them do
 ## not read as five identical cubes, and the log line carries the text because a screenshot of a
 ## 20-centimetre box proves nothing on its own.
-func _add_keepsake(text: String, restored := false) -> void:
+func _add_keepsake(text: String, restored := false, prov := "") -> void:
 	if hut_shelf == null:
 		push_warning("keepsake with no shelf; skipped")
 		return
@@ -4327,7 +4383,10 @@ func _add_keepsake(text: String, restored := false) -> void:
 		_:
 			Art.mesh_node(Art.cone(0.13, 0.26, 8), warm, Art.xform(slot), hut_shelf)
 	_keepsakes += 1
-	print("KEEPSAKE %s n=%d text=%s" % ["restore" if restored else "add", _keepsakes, tr(text)])
+	# M12b: the sheet row is built from the same step the prop came from, so the page
+	# cannot list a keepsake the shelf does not carry, or a provenance the giver did not.
+	_keepsake_rows.append({"name": text, "prov": prov})
+	print("KEEPSAKE %s n=%d text=%s prov=%s" % ["restore" if restored else "add", _keepsakes, tr(text), tr(prov) if prov != "" else "-"])
 
 
 ## Everything the save says was given goes back on the shelf before the first frame, so a
@@ -4338,7 +4397,7 @@ func _restore_keepsakes() -> void:
 			var key := "%s/%s" % [String(r.id), String(st.id)]
 			var keeps := String(st.get("keepsake", ""))
 			if keeps.strip_edges() != "" and SaveService.flag_on("keepsake:" + key):
-				_add_keepsake(keeps, true)
+				_add_keepsake(keeps, true, String(st.get("provenance", "")))
 
 
 func _conversation(r: Dictionary) -> Dictionary:
@@ -4422,7 +4481,10 @@ func _complete_step(key: String, st: Dictionary) -> void:
 		ui.show_toast(tr("ui.toast.map_piece"))
 	var keeps := String(st.get("keepsake", ""))
 	if keeps.strip_edges() != "" and SaveService.set_flag("keepsake:" + key):
-		_add_keepsake(keeps)
+		_add_keepsake(keeps, false, String(st.get("provenance", "")))
+	# M12b: the last step of an original resident's story also posts a letter to the
+	# hut door (the flag is the additive `letter:<res>`; see Island.LETTERS).
+	_maybe_deliver_letter(String(key.split("/", false, 1)[0]), st)
 
 
 func _finish_talk() -> void:
@@ -6129,3 +6191,505 @@ func _press_rit_button(name: String, step: String) -> void:
 		return
 	b.pressed.emit()
 	print("RITTEST step=%s button=%s pressed=1" % [step, name])
+
+
+# ============================================================ M12b: the warmth pass
+# Fifteen micro-interactions (three per region), readable keepsakes (the shelf's
+# provenance lines), ten letters that arrive at the hut door after a story ends, and
+# one gull that keeps harbour company. The grammar stays the slice-of-life one the
+# rituals proved: one prompt, one short line, no journal entry, no reward, no state
+# beyond the animation and the line. Letters are the only saved thing here, through
+# the additive `flag:letter:<res>` key, restored to props at boot exactly like the
+# keepsakes are.
+
+const WARM_REACH := 3.2      # metres to a warmth prop that raise its prompt
+
+
+## One authored prop per micro-interaction, within reach of its discoverable anchor's
+## ground, and never on the find trigger itself (the stands' nudge rule). The prompt's
+## proximity is measured to the PROP, so what the validator proves standable is exactly
+## what the player walks to.
+func _build_warmth() -> void:
+	var wood := Art.mat(Color(0.50, 0.36, 0.22))
+	var stone := Art.mat(Color(0.52, 0.50, 0.48))
+	for def in Island.WARMTH:
+		var id := String(def.id)
+		var kind := String(def.kind)
+		if not anchors.has(String(def.anchor)):
+			print("FAIL warmth %s anchor %s missing; spot skipped" % [id, String(def.anchor)])
+			continue
+		var a: Vector3 = anchors[String(def.anchor)]
+		var base := Island.snap_to_land(a.x + float(def.get("dx", 2.2)),
+			a.z + float(def.get("dz", 1.6)), 1.4, 22.0)
+		if is_inf(base.x):
+			print("FAIL warmth %s has no standable ground near its anchor; spot skipped" % id)
+			continue
+		var node := Node3D.new()
+		node.position = base
+		add_child(node)
+		match kind:
+			"sit":
+				Art.mesh_node(Art.box(1.1, 0.14, 0.42), wood, Art.xform(Vector3(0, 0.44, 0)), node)
+				Art.mesh_node(Art.box(0.12, 0.44, 0.36), wood, Art.xform(Vector3(-0.42, 0.22, 0)), node)
+				Art.mesh_node(Art.box(0.12, 0.44, 0.36), wood, Art.xform(Vector3(0.42, 0.22, 0)), node)
+			"lean":
+				Art.mesh_node(Art.box(0.34, 1.7, 0.24), stone,
+					Transform3D(Basis(Vector3.RIGHT, -0.14), Vector3(0, 0.85, 0)), node)
+				Art.mesh_node(Art.box(1.5, 0.3, 1.0), stone, Art.xform(Vector3(0, 0.15, 0)), node)
+			"ring":
+				Art.mesh_node(Art.cyl(0.06, 0.06, 1.7, 6), stone, Art.xform(Vector3(0, 0.85, 0)), node)
+				var bell := Node3D.new()
+				bell.position = Vector3(0, 1.62, 0)
+				node.add_child(bell)
+				Art.mesh_node(Art.cone(0.24, 0.40, 8), Art.mat(Color(0.62, 0.50, 0.28), 0.4,
+					Color(0.30, 0.22, 0.10)), Art.xform(Vector3(0, -0.18, 0)), bell)
+				node.set_meta("bell", bell)
+			"feed":
+				Art.mesh_node(Art.cyl(0.34, 0.26, 0.20, 8), wood, Art.xform(Vector3(0, 0.10, 0)), node)
+				for k in 3:
+					Art.mesh_node(Art.sph(0.06, 6, 4), Art.mat(Color(0.86, 0.72, 0.42)),
+						Art.xform(Vector3(cos(k * 2.1) * 0.14, 0.24, sin(k * 2.1) * 0.14)), node)
+			"light":
+				Art.mesh_node(Art.cyl(0.05, 0.07, 1.5, 6), stone, Art.xform(Vector3(0, 0.75, 0)), node)
+				var lamp := OmniLight3D.new()
+				lamp.position = Vector3(0, 1.6, 0)
+				lamp.omni_range = 7.0
+				lamp.light_energy = 0.0
+				lamp.light_color = Color(1.0, 0.8, 0.5)
+				node.add_child(lamp)
+				Art.mesh_node(Art.box(0.20, 0.26, 0.20),
+					Art.mat(Color(1.0, 0.88, 0.55), 1.6, Color(1.0, 0.82, 0.5)),
+					Art.xform(Vector3(0, 1.62, 0)), node)
+				node.set_meta("lamp", lamp)
+			_:
+				push_warning("warmth kind unknown; spot skipped")
+		_warm_rows[id] = {"def": def, "node": node, "pos": base}
+	print("WARMTH built=%d regions=%d" % [_warm_rows.size(), Island.WARMTH.size()])
+
+
+## The harbour gull: one companion that keeps you company at a distance. No meter, no
+## mechanics, no prompt, no collision — it follows a lagged point behind you and bobs
+## on a wing-beat. It never blocks anything because it is nothing a tap can reach.
+func _build_gull() -> void:
+	if not anchors.has("dock"):
+		print("FAIL gull has no dock anchor; skipped")
+		return
+	var body := Art.mat(Color(0.93, 0.93, 0.90))
+	var tip := Art.mat(Color(0.30, 0.32, 0.36))
+	gull = Node3D.new()
+	gull.name = "HarbourGull"
+	var d: Vector3 = anchors["dock"]
+	gull.position = Vector3(d.x - 6.0, maxf(Island.height(d.x - 6.0, d.z), 0.0) + 2.0, d.z)
+	add_child(gull)
+	Art.mesh_node(Art.sph(0.24, 8, 6), body, Art.xform(Vector3(0, 0, 0), 0.0, 1.0,
+		Vector3(1.5, 0.8, 0.9)), gull)
+	Art.mesh_node(Art.sph(0.11, 6, 5), body, Art.xform(Vector3(0, 0.14, 0.30)), gull)
+	Art.mesh_node(Art.cone(0.045, 0.16, 6), Art.mat(Color(0.85, 0.62, 0.25)),
+		Art.xform(Vector3(0, 0.13, 0.44), 1.5708, 1.0, Vector3.ONE), gull)
+	_gull_wing_l = Node3D.new()
+	_gull_wing_l.position = Vector3(-0.16, 0.06, 0)
+	gull.add_child(_gull_wing_l)
+	Art.mesh_node(Art.box(0.72, 0.035, 0.30), body, Art.xform(Vector3(-0.36, 0, 0)), _gull_wing_l)
+	Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip, Art.xform(Vector3(-0.66, 0, -0.02)), _gull_wing_l)
+	_gull_wing_r = Node3D.new()
+	_gull_wing_r.position = Vector3(0.16, 0.06, 0)
+	gull.add_child(_gull_wing_r)
+	Art.mesh_node(Art.box(0.72, 0.035, 0.30), body, Art.xform(Vector3(0.36, 0, 0)), _gull_wing_r)
+	Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip, Art.xform(Vector3(0.66, 0, -0.02)), _gull_wing_r)
+	print("GULL built at=%s" % str(gull.position))
+
+
+func _update_gull(delta: float) -> void:
+	if gull == null:
+		return
+	_gull_t += delta
+	# A lagged point 7 m behind the player: the gull keeps company without ever
+	# standing in a walk line or covering a prompt.
+	var yaw: float = player.facing_yaw()
+	var back := Vector3(-sin(yaw), 0.0, -cos(yaw)) * 7.0
+	var want := player.global_position + back
+	var ground := maxf(Island.height(want.x, want.z), 0.0)
+	want.y = ground + 1.6 + 0.35 * sin(_gull_t * 2.2)
+	gull.position = gull.position.lerp(want, minf(1.0, 1.1 * delta * motion_k))
+	var flat := Vector2(want.x - gull.position.x, want.z - gull.position.z)
+	if flat.length() > 0.2:
+		gull.rotation.y = lerp_angle(gull.rotation.y, atan2(flat.x, flat.y), 5.0 * delta)
+	var beat := 0.55 * sin(_gull_t * 7.5)
+	if _gull_wing_l != null:
+		_gull_wing_l.rotation.z = beat
+		_gull_wing_r.rotation.z = -beat
+
+
+## The shelf sheet: keepsakes with their provenance, letters with a READ row. Built
+## from the same restored rows the props come from, so the page and the shelf cannot
+## disagree.
+func open_shelf_sheet() -> void:
+	ui.open_shelf(_keepsake_rows.duplicate(true), _letter_rows())
+
+
+func _letter_rows() -> Array:
+	var out := []
+	for l in Island.LETTERS:
+		if SaveService.flag_on("letter:" + String(l.res)):
+			out.append({"key": String(l.res), "header": String(l.header)})
+	return out
+
+
+## Proximity pass for the warmth spots and the shelf. The prompt anchor is shared and
+## exclusive: the world raises at most one of TALK (residents), TEND (a stand) and the
+## act prompt (warmth / shelf) at a time, and any open dialogue or sheet hides them
+## all — the gull, by design, is never in this competition.
+func _update_warmth(_delta: float) -> void:
+	if _dev_warmth_tp > 0.0:
+		_dev_warmth_tp -= _delta
+		if _dev_warmth_target == "shelf" and hut_shelf != null:
+			player.global_position = hut_shelf.global_position + Vector3(0.0, 1.2, 1.5)
+		elif _warm_rows.has(_dev_warmth_target):
+			var sp: Vector3 = _warm_rows[_dev_warmth_target].pos
+			player.global_position = sp + Vector3(0.0, 1.0, 1.6)
+		if ui.act_btn != null and ui.act_btn.visible and not _warm_test:
+			var pp: Vector2 = ui.act_prompt_pt()
+			print("AB warmth=1 spot=%s prompt=%d,%d verdict=prompt_visible" % [
+				_dev_warmth_target, int(pp.x), int(pp.y)])
+			_dev_warmth_tp = 0.0
+		elif _dev_warmth_tp <= 0.001:
+			print("FAIL warmth spot %s unknown or unplaced; prompt never raised" % _dev_warmth_target)
+	if ui.dialogue_open() or ui.shelf_open() or ui.ritual_open():
+		ui.set_act(false, "ui.hud.sit")
+		_act_id = ""
+		return
+	var best_id := ""
+	var best_d := WARM_REACH
+	for id in _warm_rows:
+		var d: float = Vector2(player.global_position.x - (_warm_rows[id] as Dictionary).pos.x,
+			player.global_position.z - (_warm_rows[id] as Dictionary).pos.z).length()
+		if d < best_d:
+			best_id = id
+			best_d = d
+	var shelf_at: Vector3 = hut_shelf.global_position if hut_shelf != null else Vector3(INF, 0.0, INF)
+	var shelf_d: float = Vector2(player.global_position.x - shelf_at.x,
+		player.global_position.z - shelf_at.z).length()
+	if shelf_d < best_d:
+		best_id = "shelf"
+	if best_id != _act_id:
+		_act_id = best_id
+		if best_id == "":
+			ui.set_act(false, "ui.hud.sit")
+		elif best_id == "shelf":
+			ui.set_act(true, "ui.hud.read")
+		else:
+			ui.set_act(true, "ui.hud." + String((_warm_rows[best_id] as Dictionary).def.kind))
+		if best_id != "" and not _act_reported.has(best_id):
+			_act_reported[best_id] = true
+			var pp2: Vector2 = ui.act_prompt_pt()
+			print("ACTPROMPT id=%s pt=%d,%d" % [best_id, int(pp2.x), int(pp2.y)])
+	# The ring animation decays on its own clock; a rung bell swings for a second.
+	for id in _bell_swing.keys():
+		_bell_swing[id] -= _delta
+		var row: Dictionary = _warm_rows.get(id, {})
+		if row.is_empty():
+			continue
+		var bell: Node3D = (row.node as Node3D).get_meta("bell", null) as Node3D
+		if bell != null:
+			(bell as Node3D).rotation.z = 0.35 * sin(world_time * 14.0) \
+				* clampf(float(_bell_swing[id]), 0.0, 1.0)
+		if float(_bell_swing[id]) <= 0.0:
+			if bell != null:
+				(bell as Node3D).rotation.z = 0.0
+
+
+## The one handler for the act pill (touch, pad, and the harness all land here). A
+## micro-interaction is one animation plus one short line in the dialogue panel: no
+## journal, no toast, no reward, nothing saved.
+func on_act_pressed() -> void:
+	if _act_id == "":
+		return
+	if _act_id == "shelf":
+		print("SHELF open=%d keeps=%d letters=%d" % [1, _keepsake_rows.size(), _letter_rows().size()])
+		open_shelf_sheet()
+		_vibrate("talk", 25)
+		return
+	var row: Dictionary = _warm_rows.get(_act_id, {})
+	if row.is_empty():
+		push_warning("act prompt with no spot; skipped")
+		return
+	var kind := String((row.def as Dictionary).kind)
+	if kind == "sit" or kind == "lean":
+		player.show_warm_gesture(kind)
+	else:
+		player.show_talk_gesture()   # the arm the ring, feed and light actions use
+	if kind == "ring":
+		_bell_swing[_act_id] = 1.0
+	if kind == "light":
+		var lamp: OmniLight3D = (row.node as Node3D).get_meta("lamp", null) as OmniLight3D
+		if lamp != null:
+			(lamp as OmniLight3D).light_energy = 0.9
+	print("ACT id=%s kind=%s" % [_act_id, kind])
+	_warm_line = true
+	ui.open_dialogue(tr("ui.hud." + kind), tr(String((row.def as Dictionary).line)), true)
+	_vibrate("talk", 25)
+
+
+## A READ row on the shelf sheet: the letter's text in the dialogue panel, and the
+## envelope moves off the door onto the shelf (its flag gains ".read"). The sheet
+## repaints with the row retired, so a letter cannot be read from two places at once.
+func on_letter_read(res_id: String) -> void:
+	var l := Island.letter_for(res_id)
+	if l.is_empty() or not SaveService.flag_on("letter:" + res_id):
+		print("FAIL READ letter %s is not delivered; ignored" % res_id)
+		return
+	if not SaveService.flag_on("letter:" + res_id + ".read"):
+		SaveService.set_flag("letter:" + res_id + ".read")
+		if _door_letters.has(res_id):
+			(_door_letters[res_id] as Node3D).queue_free()
+			_door_letters.erase(res_id)
+		print("LETTER read=%s kept=1" % res_id)
+	_letter_open = res_id
+	ui.close_shelf()
+	ui.open_dialogue(tr(String(l.header)), tr(String(l.text)), true)
+	_vibrate("talk", 25)
+
+
+## The letter post: an envelope by the hut door, hung the morning a story ended. Once
+## read it hangs on the shelf instead. Restored from the save before the first frame,
+## so a returning player finds unread mail exactly where they left it.
+func _envelope(at: Vector3, parent: Node) -> Node3D:
+	var e := Node3D.new()
+	Art.mesh_node(Art.box(0.26, 0.18, 0.03), Art.mat(Color(0.93, 0.88, 0.74), 0.2,
+		Color(0.60, 0.52, 0.38)), Art.xform(at), e)
+	parent.add_child(e)
+	return e
+
+
+func _deliver_letter(res_id: String) -> void:
+	var l := Island.letter_for(res_id)
+	if l.is_empty():
+		return   # the four new neighbours never post; that is their choice
+	if not SaveService.set_flag("letter:" + res_id):
+		return   # already delivered; one letter, one flag
+	_hang_door_letter(res_id)
+	ui.show_toast(tr("ui.toast.letter"))
+	print("LETTER delivered=%s at=hut-door" % res_id)
+
+
+func _hang_door_letter(res_id: String) -> void:
+	if hut_node == null or _door_letters.has(res_id):
+		return
+	var e := _envelope(Vector3(0.62, 1.35, 2.46), hut_node)
+	_door_letters[res_id] = e
+
+
+func _restore_letters() -> void:
+	for l in Island.LETTERS:
+		var res_id := String(l.res)
+		if not SaveService.flag_on("letter:" + res_id):
+			continue
+		if SaveService.flag_on("letter:" + res_id + ".read"):
+			_hang_shelf_envelope()
+			print("LETTER restore=%s at=shelf" % res_id)
+		else:
+			_hang_door_letter(res_id)
+			print("LETTER restore=%s at=hut-door" % res_id)
+
+
+func _hang_shelf_envelope() -> void:
+	if hut_shelf == null:
+		return
+	_envelope(Vector3(0.95, 0.12, 0.02), hut_shelf)
+
+
+## Everything a story's end pays out goes through here (the keepsake line is M2/M12's
+## existing shape). M12b adds the letter, which arrives only when the LAST step of an
+## original resident's story is the one that just settled.
+func _maybe_deliver_letter(res_id: String, st: Dictionary) -> void:
+	var l := Island.letter_for(res_id)
+	if l.is_empty():
+		return
+	if String(st.get("id", "")) != String(l.step):
+		return   # a mid-story step; letters come when the story is done, not before
+	_deliver_letter(res_id)
+
+
+## --warmthtest: the shipped-handler walk of all fifteen micro-interactions plus the
+## shelf, headless. Each press is the real on_act_pressed; each line is retired through
+## the real dialogue handler; the shelf opens, presses a real READ Button and closes.
+## No `await`: the harness advances one step per beat (the SCHEDULEDTEST precedent), so
+## proximity and prompt state settle exactly the way a walking thumb's do. Self-
+## verifying: every step prints WARMTHTEST, the last carries the verdict, then quits.
+func _warmthtest_step(delta: float) -> void:
+	if not _warm_test:
+		return
+	if not is_instance_valid(ui) or ui.act_btn == null or hut_shelf == null:
+		return
+	if _warm_test_i == -1:
+		if _warm_rows.is_empty():
+			print("WARMTHTEST FAIL no warmth spots built")
+			print("WARMTHTEST done spots=0 bad=1 verdict=FAIL")
+			_warm_test = false
+			get_tree().quit()
+			return
+		_warm_test_i = 0
+		# Seed one keepsake and TWO letters on the throwaway lane so the sheet proves its
+		# provenance row and its READ rows against real delivered state. The FIRST
+		# resident's letter is READ by the shelf step below (proving the read path and,
+		# next boot, the shelf-retired state); the SECOND stays unread so a later leg
+		# can tap a real door letter after the process restarts.
+		var st0: Dictionary = (Island.RESIDENTS[0] as Dictionary).steps.back()
+		_add_keepsake(String(st0.keepsake))
+		_deliver_letter(String(Island.LETTERS[0].res))
+		_deliver_letter(String(Island.LETTERS[1].res))
+		print("WARMTHTEST step=seed ok=%d keeps=%d letters=%d" % [
+			int(_keepsake_rows.size() == 1 and _letter_rows().size() == 2),
+			_keepsake_rows.size(), _letter_rows().size()])
+		return
+	_warm_test_t -= delta
+	if _warm_test_t > 0.0:
+		return
+	_warm_test_t = 0.35
+	if _warm_test_i < Island.WARMTH.size():
+		var def: Dictionary = Island.WARMTH[_warm_test_i]
+		var id := String(def.id)
+		if ui.dialogue_open():
+			on_talk_pressed()   # retire the previous line through the real handler
+		if not _warm_rows.has(id):
+			print("WARMTHTEST FAIL step=%s spot missing" % id)
+			_warm_test_bad += 1
+		else:
+			var pos: Vector3 = (_warm_rows[id] as Dictionary).pos
+			player.global_position = pos + Vector3(0.0, 1.0, 1.2)
+			# The beat above already gave _update_warmth a frame on the previous tick;
+			# drive one here so the prompt is live BEFORE the press, like a thumb's.
+			_update_warmth(0.35)
+			var near_ok := _act_id == id
+			on_act_pressed()
+			var line_ok: bool = bool(ui.dialogue_open())
+			print("WARMTHTEST step=%s ok=%d kind=%s near=%d line=%d" % [
+				id, int(near_ok and line_ok), String(def.kind), int(near_ok), int(line_ok)])
+			if not (near_ok and line_ok):
+				_warm_test_bad += 1
+		_warm_test_i += 1
+		return
+	if _warm_test_i == Island.WARMTH.size():
+		if ui.dialogue_open():
+			on_talk_pressed()
+		var hp: Vector3 = hut_shelf.global_position
+		player.global_position = hp + Vector3(0.0, 1.2, 1.4)
+		_update_warmth(0.35)
+		var shelf_near: bool = bool(_act_id == "shelf")
+		on_act_pressed()
+		var rid := String(Island.LETTERS[0].res)
+		var rb: Button = ui.shelf_button("read_" + rid)
+		var ok: bool = bool(shelf_near and ui.shelf_open() and rb != null)
+		print("WARMTHTEST step=shelf ok=%d near=%d open=%d read_row=%d keeps=%d letters=%d" % [
+			int(ok), int(shelf_near), int(ui.shelf_open()), int(rb != null),
+			_keepsake_rows.size(), _letter_rows().size()])
+		if not ok:
+			_warm_test_bad += 1
+		if rb != null:
+			rb.pressed.emit()   # the shipped READ handler: shelf keeps the letter
+			var kept: bool = bool(SaveService.flag_on("letter:" + rid + ".read") and not ui.shelf_open() \
+				and ui.dialogue_open())
+			print("WARMTHTEST step=read ok=%d kept=%d" % [int(kept), int(kept)])
+			if not kept:
+				_warm_test_bad += 1
+		# One more beat as a follow trial: the gull lags toward a point 7 m behind the
+		# player at about 1.1/s, and the walk just teleported the player across the
+		# island, so give it six seconds of leash time, then measure the company.
+		_warm_test_t = 6.0
+		_warm_test_i += 1
+		return
+	if _warm_test_i == Island.WARMTH.size() + 1:
+		if gull == null or not is_instance_valid(gull):
+			print("WARMTHTEST step=gull ok=0 no gull")
+			_warm_test_bad += 1
+		else:
+			var gd: float = player.global_position.distance_to(gull.position)
+			var gk: bool = gd <= 12.0
+			print("WARMTHTEST step=gull ok=%d dist=%.1f" % [int(gk), gd])
+			if not gk:
+				_warm_test_bad += 1
+		_warm_test_i += 1
+		return
+	# Done: retire any line, flush, verdict, quit.
+	if ui.dialogue_open():
+		on_talk_pressed()
+	SaveService.save_now()
+	print("WARMTHTEST done spots=%d bad=%d verdict=%s" % [Island.WARMTH.size(),
+		_warm_test_bad, "PASS" if _warm_test_bad == 0 else "FAIL"])
+	_warm_test = false
+	get_tree().quit()
+
+
+## --lettertest: finish every original resident's story through the real conversation
+## engine so all ten letters post through the real _complete_step, then flush so the
+## next launch of the same lane proves the restore. Find-hungry steps get their finds
+## recorded dev-style (the atlas tests' own channel); the two night steps get a real
+## dark clock and a teleport to their post (the --npc precedent). Verdict: LETTERS done.
+func _lettertest_step(delta: float) -> void:
+	if not _letter_test:
+		return
+	if residents.is_empty() or not is_instance_valid(ui):
+		return
+	_letter_test_t -= delta
+	if _letter_test_t > 0.0:
+		return
+	_letter_test_t = 0.2
+	if _letter_test_phase == 0:
+		# Record every find a story condition asks for, plus eight per region for the
+		# >=N steps, through the same recorder the atlas harness uses.
+		for r in Island.RESIDENTS:
+			for st in r.get("steps", []):
+				var cond := String(st.get("condition", ""))
+				if cond.begins_with("found_discovery:"):
+					_dev_find_id(cond.substr(len("found_discovery:")))
+		var per := {}
+		for e in Island.DISCOVERABLES:
+			var reg := String(e.get("region", "isle"))
+			var n := int(per.get(reg, 0))
+			if n < 8:
+				_dev_find_id(String(e.id))
+				per[reg] = n + 1
+		_letter_test_phase = 1
+		return
+	if _letter_test_phase <= 3:
+		# Day sweeps: each _meet_all pass settles one pending step per resident,
+		# through the engine's own conversation walk. Three passes carry every
+		# day-satisfiable step to its end (the longest day-only chain is three).
+		_meet_all()
+		_letter_test_phase += 1
+		return
+	if _letter_test_phase == 4 or _letter_test_phase == 5:
+		# Night pass: pin the clock dark (the day counter untouched) and stand at the
+		# night_and_at posts in turn. --npc's rule with a teleport instead of a walk.
+		world_time = Island.DAY_SECONDS * (22.0 / 24.0)
+		day_k = 0.0
+		var post := "lighthouse" if _letter_test_phase == 4 else "peak_observatory"
+		var e := Island.entry_by_id(post)
+		if not e.is_empty():
+			player.global_position = Vector3(float(e.x),
+				maxf(Island.height(float(e.x), float(e.z)), 0.5) + 0.4, float(e.z))
+		_meet_all()   # completes the night step of whoever is standing there
+		_letter_test_phase += 1
+		return
+	if _letter_test_phase <= 8:
+		# Back into the daylight for the last steps (a chart pin is not a night errand).
+		world_time = Island.DAY_SECONDS * (10.0 / 24.0)
+		day_k = 1.0
+		_meet_all()
+		_letter_test_phase += 1
+		return
+	var delivered := 0
+	for l in Island.LETTERS:
+		if SaveService.flag_on("letter:" + String(l.res)):
+			delivered += 1
+	var pending := 0
+	for r in Island.RESIDENTS:
+		if _pending_step(String(r.id)) != "":
+			pending += 1
+	var shelf := _letter_rows().size()
+	SaveService.save_now()
+	print("LETTERS done delivered=%d shelf=%d pending=%d verdict=%s" % [
+		delivered, shelf, pending,
+		"PASS" if delivered == Island.LETTERS.size() and pending == 0 else "FAIL"])
+	_letter_test = false
+	get_tree().quit()

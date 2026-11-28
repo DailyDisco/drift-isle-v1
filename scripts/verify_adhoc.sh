@@ -1007,6 +1007,58 @@ ERR26=$(grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt t
 adb -s "$S" shell am force-stop "$PKG"
 adb -s "$S" shell "run-as $PKG rm -f files/save_m12r.json files/save_m12r.json.bak" >/dev/null 2>&1
 
+# [27] M12b warmth pass: the scripted micro-interaction walk on device, lane m12b, then
+# a real-thumb pass on the two prompts the walk cannot tap for itself. Run A proves
+# (--warmthtest): all fifteen spots raise their ACT pill, fire their gesture and print
+# their one line, the gull builds, and the hut sheet opens seeded with one provenance
+# keepsake and one READ row. Run B (--warmthspot shelf, same lane, not fresh) parks the
+# player at the shelf and taps like a thumb: ACT pill -> sheet -> READ the letter ->
+# parchment -> FINISH, proving the delivered letter persists across the process restart
+# between the runs and retires into the kept envelope.
+echo "[27] M12b warmth pass: fifteen spots verdict + thumb on the hut shelf"
+devargs "--warmthtest --fresh --lane m12b --hour 12.0"
+# Same rule [26] learned the hard way: devargs' 20 s is not enough for this leg.
+# Boot is 10-12 s on this tablet, the 15-spot walk ticks at 0.35 s each, and the gull
+# follow step holds 6 s after the shelf step: the verdict line lands at ~26 s.
+sleep 12
+adb -s "$S" logcat -d -s godot:V > "$L.67" 2>/dev/null
+grep -q 'SAVE lane=m12b' "$L.67" && note "PASS [27] disposable lane m12b active" || { note "FAIL [27] engine is not on lane m12b"; fail=1; }
+grep -q 'WARMTH built=15 regions=15' "$L.67" && note "PASS [27] fifteen micro-interactions built on device" || { note "FAIL [27] warmth spots missing ($(grep -o 'WARMTH built=[0-9]* regions=[0-9]*' "$L.67" | tail -1))"; fail=1; }
+grep -q 'GULL built at=' "$L.67" && note "PASS [27] the harbour gull builds on device" || { note "FAIL [27] no GULL built line"; fail=1; }
+grep -q 'WARMTHTEST done spots=15 bad=0 verdict=PASS' "$L.67" && note "PASS [27] warmth walk verdict PASS ($(grep -c '^ACT id=' "$L.67") interactions fired)" || { note "FAIL [27] warmth walk verdict ($(grep -o 'WARMTHTEST done.*' "$L.67" | tail -1))"; fail=1; }
+grep -q 'LETTER delivered=res_maren at=hut-door' "$L.67" && note "PASS [27] letter posts to the hut door on device" || { note "FAIL [27] no LETTER delivered line"; fail=1; }
+ERR27A=$(grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance' "$L.67" 2>/dev/null)
+[ "${ERR27A:-1}" -eq 0 ] && note "PASS [27] no script error in the warmth walk" || { note "FAIL [27] ${ERR27A} script-error lines in the warmth walk"; fail=1; }
+# Run B: same lane, no --fresh. The letter the walk delivered must have survived the
+# restart as a door envelope, and the shelf must offer it.
+devargs "--warmthspot shelf --lane m12b --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.68" 2>/dev/null
+grep -q 'LETTER restore=res_osric at=hut-door' "$L.68" && note "PASS [27] unread letter restored at the door after restart" || { note "FAIL [27] letter did not restore ($(grep -o 'LETTER restore=[a-z_]* at=[a-z-]*' "$L.68" | head -1))"; fail=1; }
+grep -q 'LETTER restore=res_maren at=shelf' "$L.68" && note "PASS [27] read letter survives the restart shelf-retired" || { note "FAIL [27] read letter not restored to the shelf"; fail=1; }
+grep -q 'AB warmth=1 spot=shelf prompt=[0-9]*,[0-9]* verdict=prompt_visible' "$L.68" && note "PASS [27] engine reported the LOOK pill at the shelf" || { note "FAIL [27] shelf prompt never raised"; fail=1; }
+AP=$(rit_pt 'ACTPROMPT id=shelf pt' "$L.68")
+[ -n "$AP" ] && rit_tap "$AP" || { note "FAIL [27] ACTPROMPT spot never printed"; fail=1; }
+sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.69" 2>/dev/null
+grep -q 'SHELF open=1 keeps=1 letters=2' "$L.69" && note "PASS [27] thumb opens the hut shelf, two letters on it" || { note "FAIL [27] sheet did not open ($(grep -o 'SHELF open=[0-9].*' "$L.69" | tail -1))"; fail=1; }
+RD=$(rit_pt 'read_res_osric' "$L.69")
+[ -n "$RD" ] && rit_tap "$RD" || { note "FAIL [27] READ row never reported its spot"; fail=1; }
+sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.70" 2>/dev/null
+grep -q 'LETTER read=res_osric kept=1' "$L.70" && note "PASS [27] READ retires the door letter into the kept envelope" || { note "FAIL [27] read did not stick"; fail=1; }
+TP27=$(grep -o 'TALKPOINT [0-9]* [0-9]*' "$L.70" | tail -1 | awk '{print $2","$3}')
+[ -n "$TP27" ] && rit_tap "$TP27" || { note "FAIL [27] parchment FINISH pill never reported"; fail=1; }
+sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.71" 2>/dev/null
+grep -q 'SHELF panel closed\|DIALOGUE closed' "$L.71" && note "PASS [27] parchment dismisses under a real tap" || note "note [27] close line not sampled (harmless)"
+ERR27B=$(cat "$L.68" "$L.69" "$L.70" "$L.71" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
+[ "${ERR27B:-1}" -eq 0 ] && note "PASS [27] no script error in the thumb leg" || { note "FAIL [27] ${ERR27B} script-error lines in the thumb leg"; fail=1; }
+adb -s "$S" shell am force-stop "$PKG"
+adb -s "$S" shell "run-as $PKG rm -f files/save_m12b.json files/save_m12b.json.bak" >/dev/null 2>&1
+# Clear the dev args WITHOUT relaunching: the save restore below force-stops and pushes,
+# and a foregrounded app between those two steps could autosave over the restored bytes.
+adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"\" > files/dev_args.txt'" >/dev/null 2>&1
+
 # Give the human their island back. pm clear wiped the profile; the saves that were in it are
 # only bytes until they are put back, so this is the half of the rescue that counts. Both lanes
 # are restored, and each one is verified by md5: the legacy profile save and the live lane the

@@ -1,0 +1,60 @@
+# M12b desktop evidence: --lettertest lane m12lt4 fresh + same-lane relaunch, 2026-11-28, godot 4.7.2 headless.
+# Raw redirect capture (SIGKILL-safe); trimmed after the runs. See acceptance.md for what each line proves.
+
+STORIES residents=14 with_story=14 pending=14 keepsakes=0
+WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+NPC met res_maren total=1/14
+NPC met res_osric total=2/14
+NPC met res_pell total=3/14
+NPC met res_bram total=4/14
+NPC met res_nettle total=5/14
+NPC met res_tamsin total=6/14
+NPC met res_bryn total=7/14
+NPC met res_elspeth total=8/14
+NPC met res_moira total=9/14
+NPC met res_ned total=10/14
+NPC met res_callum total=11/14
+NPC met res_rowan total=12/14
+NPC met res_mael total=13/14
+NPC met res_odla total=14/14
+KEEPSAKE add n=1 text=a fish carved from the wherry's mast, knife scars and all prov=Moira's carved fish, cut from the wherry's new mast on the day she floated.
+KEEPSAKE add n=2 text=Callum's counting stick: twelve notches, one wrong year. prov=Callum's weather tag, clipped from the flock gate the evening your reading came true.
+KEEPSAKE add n=3 text=Rowan's paring knife, blunt on purpose, sharp in the handle. prov=Rowan's fire-stone, warm from the bothy hearth you kept lit together.
+KEEPSAKE add n=4 text=A notch of Mael's swing rope, smoothed by a hundred hands. prov=Mael's rope seat, hung in the mill where the swing was, for whoever remembers it.
+KEEPSAKE add n=5 text=Odla's well cup, green with a hundred summers. prov=Odla's blossom ring, strung the morning the orchard let go all at once.
+KEEPSAKE add n=6 text=Osric's square knot, tied in a fathom of hard-laid rope and cut from the dock prov=Osric cut it from the dock line the day you tied his square knot and it held.
+KEEPSAKE add n=7 text=Pell's soup ladle, one thumb-worn handle, scorched on the flat side prov=Pell handed it over the morning the pot finally tasted of the hollow's weir.
+KEEPSAKE add n=8 text=Bram's rope coil, weather-grey, tied off with the second ledge at the end of it prov=Bram's coil, paid out at the second ledge and never cut down. Yours now, on purpose.
+KEEPSAKE add n=9 text=Nettle's gull whistle, bone, taped at the mouth where her teeth sit prov=Nettle's whistle, taped where her teeth sit. It has blown from every high place since.
+KEEPSAKE add n=10 text=a heron bill from the reed bank, worn smooth by use prov=Tamsin's heron bill, earned on the reed water and worn smooth by the years before yours.
+KEEPSAKE add n=11 text=a spare wick from the swift cave, coiled in a tin, hooked on a bent nail prov=Bryn's spare wick, tin and bent nail and all, from the dark of the swift cave.
+KEEPSAKE add n=12 text=a brass chart pin, worn soft by thumb prov=Elspeth's chart pin. The first thing you ever pinned to the new chart.
+KEEPSAKE add n=13 text=Maren's wick-trimmer, brass gone soft as cloth prov=Maren gave it the evening the harbour lamp burned again, and pretended not to watch you walk home.
+KEEPSAKE add n=14 text=the old keeper's brass peephole, for small important eyes prov=Ned's brass peephole, loaned out to small important eyes. It comes back. It always comes back.
+LETTERS done delivered=10 shelf=10 pending=0 verdict=PASS
+KEEPSAKE restore n=1 text=Maren's wick-trimmer, brass gone soft as cloth prov=Maren gave it the evening the harbour lamp burned again, and pretended not to watch you walk home.
+KEEPSAKE restore n=2 text=Osric's square knot, tied in a fathom of hard-laid rope and cut from the dock prov=Osric cut it from the dock line the day you tied his square knot and it held.
+KEEPSAKE restore n=3 text=Pell's soup ladle, one thumb-worn handle, scorched on the flat side prov=Pell handed it over the morning the pot finally tasted of the hollow's weir.
+KEEPSAKE restore n=4 text=Bram's rope coil, weather-grey, tied off with the second ledge at the end of it prov=Bram's coil, paid out at the second ledge and never cut down. Yours now, on purpose.
+KEEPSAKE restore n=5 text=Nettle's gull whistle, bone, taped at the mouth where her teeth sit prov=Nettle's whistle, taped where her teeth sit. It has blown from every high place since.
+KEEPSAKE restore n=6 text=a heron bill from the reed bank, worn smooth by use prov=Tamsin's heron bill, earned on the reed water and worn smooth by the years before yours.
+KEEPSAKE restore n=7 text=a spare wick from the swift cave, coiled in a tin, hooked on a bent nail prov=Bryn's spare wick, tin and bent nail and all, from the dark of the swift cave.
+KEEPSAKE restore n=8 text=a brass chart pin, worn soft by thumb prov=Elspeth's chart pin. The first thing you ever pinned to the new chart.
+KEEPSAKE restore n=9 text=a fish carved from the wherry's mast, knife scars and all prov=Moira's carved fish, cut from the wherry's new mast on the day she floated.
+KEEPSAKE restore n=10 text=the old keeper's brass peephole, for small important eyes prov=Ned's brass peephole, loaned out to small important eyes. It comes back. It always comes back.
+KEEPSAKE restore n=11 text=Callum's counting stick: twelve notches, one wrong year. prov=Callum's weather tag, clipped from the flock gate the evening your reading came true.
+KEEPSAKE restore n=12 text=Rowan's paring knife, blunt on purpose, sharp in the handle. prov=Rowan's fire-stone, warm from the bothy hearth you kept lit together.
+KEEPSAKE restore n=13 text=A notch of Mael's swing rope, smoothed by a hundred hands. prov=Mael's rope seat, hung in the mill where the swing was, for whoever remembers it.
+KEEPSAKE restore n=14 text=Odla's well cup, green with a hundred summers. prov=Odla's blossom ring, strung the morning the orchard let go all at once.
+LETTER restore=res_maren at=hut-door
+LETTER restore=res_osric at=hut-door
+LETTER restore=res_pell at=hut-door
+LETTER restore=res_bram at=hut-door
+LETTER restore=res_nettle at=hut-door
+LETTER restore=res_tamsin at=hut-door
+LETTER restore=res_bryn at=hut-door
+LETTER restore=res_elspeth at=hut-door
+LETTER restore=res_moira at=hut-door
+LETTER restore=res_ned at=hut-door
+STORIES residents=14 with_story=14 pending=0 keepsakes=14
+WORLD READY found=48 total=125 met=14 loaded=true hour=18.01 player=(-90.0, 43.49524, -103.0)

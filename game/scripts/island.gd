@@ -800,6 +800,7 @@ const RESIDENTS := [
 		  		"res.res_maren.step.lit_lamp.reply.2",
 		  	],
 		  "keepsake": "res.res_maren.step.lit_lamp.keepsake",
+		  "provenance": "res.res_maren.step.lit_lamp.provenance",
 		  "gift": "keepsake_only"}]},
 	{"id": "res_osric", "name": "res.res_osric.name", "x": 124.0, "z": 100.0,
 	 "shirt": [0.28, 0.46, 0.52], "hat": [0.86, 0.78, 0.58],
@@ -842,6 +843,7 @@ const RESIDENTS := [
 		  		"res.res_osric.step.square_knot.reply.1",
 		  	],
 		  "keepsake": "res.res_osric.step.square_knot.keepsake",
+		  "provenance": "res.res_osric.step.square_knot.provenance",
 		  "gift": "keepsake_only"}]},
 	{"id": "res_pell", "name": "res.res_pell.name", "x": 96.0, "z": 96.0,
 	 "shirt": [0.86, 0.68, 0.30], "hat": [0.34, 0.30, 0.26],
@@ -887,6 +889,7 @@ const RESIDENTS := [
 		  		"res.res_pell.step.the_keepers_eel.reply.2",
 		  	],
 		  "keepsake": "res.res_pell.step.the_keepers_eel.keepsake",
+		  "provenance": "res.res_pell.step.the_keepers_eel.provenance",
 		  "gift": "keepsake_only"}]},
 	{"id": "res_bram", "name": "res.res_bram.name", "x": 84.0, "z": 78.0,
 	 "shirt": [0.42, 0.55, 0.34], "hat": [0.20, 0.18, 0.16],
@@ -931,6 +934,7 @@ const RESIDENTS := [
 		  		"res.res_bram.step.the_second_ledge.reply.2",
 		  	],
 		  "keepsake": "res.res_bram.step.the_second_ledge.keepsake",
+		  "provenance": "res.res_bram.step.the_second_ledge.provenance",
 		  "gift": "keepsake_only"}]},
 	{"id": "res_nettle", "name": "res.res_nettle.name", "x": 116.0, "z": 74.0,
 	 "shirt": [0.55, 0.40, 0.62], "hat": [0.90, 0.88, 0.82],
@@ -975,6 +979,7 @@ const RESIDENTS := [
 		  		"res.res_nettle.step.the_wind_reports.reply.2",
 		  	],
 		  "keepsake": "res.res_nettle.step.the_wind_reports.keepsake",
+		  "provenance": "res.res_nettle.step.the_wind_reports.provenance",
 		  "gift": "keepsake_only"}]},
 	
 
@@ -1035,6 +1040,7 @@ const RESIDENTS := [
 			 		"res.res_tamsin.step.give_snorkel.reply.2",
 			 	],
 			 "keepsake": "res.res_tamsin.step.give_snorkel.keepsake",
+			 "provenance": "res.res_tamsin.step.give_snorkel.provenance",
 			 "gift": "snorkel"},
 		]},
 	{"id": "res_bryn", "name": "res.res_bryn.name", "region": "peak", "role": "res.res_bryn.role",
@@ -1080,6 +1086,7 @@ const RESIDENTS := [
 			 		"res.res_bryn.step.give_lantern.reply.2",
 			 	],
 			 "keepsake": "res.res_bryn.step.give_lantern.keepsake",
+			 "provenance": "res.res_bryn.step.give_lantern.provenance",
 			 "gift": "lantern"},
 		]},
 	{"id": "res_elspeth", "name": "res.res_elspeth.name", "region": "isle", "role": "res.res_elspeth.role",
@@ -1123,6 +1130,7 @@ const RESIDENTS := [
 			 		"res.res_elspeth.step.give_map_piece.reply.2",
 			 	],
 			 "keepsake": "res.res_elspeth.step.give_map_piece.keepsake",
+			 "provenance": "res.res_elspeth.step.give_map_piece.provenance",
 			 "gift": "map_piece"},
 		]},
 	{"id": "res_moira", "name": "res.res_moira.name", "region": "lake", "role": "res.res_moira.role",
@@ -1158,6 +1166,7 @@ const RESIDENTS := [
 			 		"res.res_moira.step.stem_post.reply.3",
 			 	],
 			 "keepsake": "res.res_moira.step.stem_post.keepsake",
+			 "provenance": "res.res_moira.step.stem_post.provenance",
 			 "gift": "keepsake_only"},
 		]},
 	{"id": "res_ned", "name": "res.res_ned.name", "region": "peak", "role": "res.res_ned.role",
@@ -1210,6 +1219,7 @@ const RESIDENTS := [
 			 		"res.res_ned.step.give_chart.reply.2",
 			 	],
 			 "keepsake": "res.res_ned.step.give_chart.keepsake",
+			 "provenance": "res.res_ned.step.give_chart.provenance",
 			 "gift": "map_piece"},
 		]},
 	# M12: the two moor and two hollow residents, so all five regions have somebody who
@@ -1251,6 +1261,7 @@ const RESIDENTS := [
 			 		"res.res_callum.step.weather_reading.reply.2",
 			 	],
 			 "keepsake": "res.res_callum.step.weather_reading.keepsake",
+			 "provenance": "res.res_callum.step.weather_reading.provenance",
 			 "gift": "keepsake_only"},
 		]},
 	{"id": "res_rowan", "name": "res.res_rowan.name", "region": "moor", "role": "res.res_rowan.role",
@@ -1286,6 +1297,7 @@ const RESIDENTS := [
 			 		"res.res_rowan.step.shared_fire.reply.2",
 			 	],
 			 "keepsake": "res.res_rowan.step.shared_fire.keepsake",
+			 "provenance": "res.res_rowan.step.shared_fire.provenance",
 			 "gift": "keepsake_only"},
 		]},
 	{"id": "res_mael", "name": "res.res_mael.name", "region": "hollow", "role": "res.res_mael.role",
@@ -1321,6 +1333,7 @@ const RESIDENTS := [
 			 		"res.res_mael.step.the_swing.reply.2",
 			 	],
 			 "keepsake": "res.res_mael.step.the_swing.keepsake",
+			 "provenance": "res.res_mael.step.the_swing.provenance",
 			 "gift": "keepsake_only"},
 		]},
 	{"id": "res_odla", "name": "res.res_odla.name", "region": "hollow", "role": "res.res_odla.role",
@@ -1356,6 +1369,82 @@ const RESIDENTS := [
 			 		"res.res_odla.step.the_well.reply.2",
 			 	],
 			 "keepsake": "res.res_odla.step.the_well.keepsake",
+			 "provenance": "res.res_odla.step.the_well.provenance",
 			 "gift": "keepsake_only"},
 		]},
 ]
+
+## M12b warmth: fifteen small interactions, three per region. Each is one prompt, one
+## short line, and an animation: no journal entry, no reward, no save state. `anchor` is
+## an existing discoverable id whose ground the prop stands near; `kind` picks the prop,
+## the verb label and the gesture. The validator is the leash: standable ground, correct
+## region, resolvable keys, exactly three per region.
+const WARMTH_KINDS := ["sit", "lean", "ring", "feed", "light"]
+const WARMTH := [
+	{"id": "w_hut_door", "kind": "lean", "region": "isle", "anchor": "hut",
+		"dx": -3.5, "dz": 2.6, "line": "warmth.w_hut_door.line"},
+	{"id": "w_harbour_bell", "kind": "ring", "region": "isle", "anchor": "bell",
+		"line": "warmth.w_harbour_bell.line"},
+	{"id": "w_windmill", "kind": "sit", "region": "isle", "anchor": "windmill",
+		"line": "warmth.w_windmill.line"},
+	{"id": "w_moor_circle", "kind": "sit", "region": "moor", "anchor": "moor_circle",
+		"line": "warmth.w_moor_circle.line"},
+	{"id": "w_moor_splitstone", "kind": "lean", "region": "moor", "anchor": "moor_splitstone",
+		"line": "warmth.w_moor_splitstone.line"},
+	{"id": "w_moor_bell", "kind": "ring", "region": "moor", "anchor": "moor_bell",
+		"line": "warmth.w_moor_bell.line"},
+	{"id": "w_hollow_bridge", "kind": "sit", "region": "hollow", "anchor": "hollow_bridge",
+		"dx": -2.0, "dz": -2.0, "line": "warmth.w_hollow_bridge.line"},
+	{"id": "w_hollow_kiln", "kind": "lean", "region": "hollow", "anchor": "hollow_kiln",
+		"line": "warmth.w_hollow_kiln.line"},
+	{"id": "w_hollow_bell", "kind": "ring", "region": "hollow", "anchor": "hollow_bell",
+		"line": "warmth.w_hollow_bell.line"},
+	{"id": "w_boathouse_step", "kind": "sit", "region": "lake", "anchor": "lake_boathouse",
+		"line": "warmth.w_boathouse_step.line"},
+	{"id": "w_lake_lantern", "kind": "light", "region": "lake", "anchor": "lake_lantern",
+		"line": "warmth.w_lake_lantern.line"},
+	{"id": "w_heron_bank", "kind": "feed", "region": "lake", "anchor": "lake_patient_heron",
+		"line": "warmth.w_heron_bank.line"},
+	{"id": "w_north_bench", "kind": "sit", "region": "peak", "anchor": "peak_north_bench",
+		"line": "warmth.w_north_bench.line"},
+	{"id": "w_wind_grass", "kind": "ring", "region": "peak", "anchor": "peak_wind_grass",
+		"line": "warmth.w_wind_grass.line"},
+	{"id": "w_thrush_rock", "kind": "feed", "region": "peak", "anchor": "peak_windside_thrush",
+		"dx": -1.2, "dz": -1.4, "line": "warmth.w_thrush_rock.line"},
+]
+
+## M12b letters: one for each of the ten original residents, arriving at the hut door
+## after their story's LAST step settles, then kept on the shelf. `step` must equal the
+## resident's final step id (the validator proves it); delivery is the additive save
+## flag `letter:<res>`, restored to envelopes at boot like the keepsakes are.
+const LETTERS := [
+	{"res": "res_maren", "step": "lit_lamp",
+		"header": "letter.res_maren.header", "text": "letter.res_maren.text"},
+	{"res": "res_osric", "step": "square_knot",
+		"header": "letter.res_osric.header", "text": "letter.res_osric.text"},
+	{"res": "res_pell", "step": "the_keepers_eel",
+		"header": "letter.res_pell.header", "text": "letter.res_pell.text"},
+	{"res": "res_bram", "step": "the_second_ledge",
+		"header": "letter.res_bram.header", "text": "letter.res_bram.text"},
+	{"res": "res_nettle", "step": "the_wind_reports",
+		"header": "letter.res_nettle.header", "text": "letter.res_nettle.text"},
+	{"res": "res_tamsin", "step": "give_snorkel",
+		"header": "letter.res_tamsin.header", "text": "letter.res_tamsin.text"},
+	{"res": "res_bryn", "step": "give_lantern",
+		"header": "letter.res_bryn.header", "text": "letter.res_bryn.text"},
+	{"res": "res_elspeth", "step": "give_map_piece",
+		"header": "letter.res_elspeth.header", "text": "letter.res_elspeth.text"},
+	{"res": "res_moira", "step": "stem_post",
+		"header": "letter.res_moira.header", "text": "letter.res_moira.text"},
+	{"res": "res_ned", "step": "give_chart",
+		"header": "letter.res_ned.header", "text": "letter.res_ned.text"},
+]
+
+
+static func letter_for(res_id: String) -> Dictionary:
+	## The letter an original resident writes when their story ends, or {} for a
+	## resident who never posts one (the four new neighbours keep their own counsel).
+	for l in LETTERS:
+		if String(l.res) == res_id:
+			return l
+	return {}

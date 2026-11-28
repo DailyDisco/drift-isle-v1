@@ -422,6 +422,20 @@ func show_talk_gesture() -> void:
 	talk_anim = 1.1
 
 
+var _forced_pose := ""    # M12b: "sit"/"lean" from a micro-interaction, "" when at rest
+var _forced_t := 0.0
+
+
+func show_warm_gesture(kind: String) -> void:
+	## M12b warmth: the sit and lean gestures, held about 1.6 s. They run through the
+	## SAME _animate path as the seven evidence poses, so a micro-interaction animates
+	## on the shipped rig rather than a screenshot-only shape. Ringing, feeding and
+	## lighting ride the talk gesture's arm raise (show_talk_gesture).
+	if kind == "sit" or kind == "lean":
+		_forced_pose = kind
+		_forced_t = 1.6
+
+
 func facing_yaw() -> float:
 	# The same smoothed yaw the body pivot carries (see _animate's lerp_angle): what the
 	# minimap arrow should point along, walk or stand.
@@ -438,12 +452,20 @@ func set_pose_facing(at: Vector3) -> void:
 func _animate(delta: float) -> void:
 	_anim_t += delta
 	var st := pose
+	if _forced_t > 0.0:
+		_forced_t -= delta
+		if _forced_t <= 0.0:
+			_forced_pose = ""
 	if st == "auto":
 		talk_anim = maxf(0.0, talk_anim - delta)
 		if climbing:
 			st = "climb"
 		elif gliding:
 			st = "glide"
+		elif _forced_pose != "" and is_on_floor() and not moving:
+			# A warmth gesture holds only while the player stands still: walking off
+			# cancels it at once, because mid-stride sitting would be a fall, not a sit.
+			st = _forced_pose
 		elif talk_anim > 0.0:
 			st = "talk"
 		elif not is_on_floor():
@@ -457,6 +479,10 @@ func _animate(delta: float) -> void:
 	var t := _anim_t
 	if _leg_l == null:
 		return   # _ready has not finished yet on the very first frame
+	# M12b: the lean pose tilts the whole body; every other state runs with a level
+	# spine, so the tilt always eases back out rather than sticking on.
+	if st != "lean":
+		_pivot.rotation.x = lerpf(_pivot.rotation.x, 0.0, 8.0 * delta)
 	# A forced talk frame holds the gesture at full: the wave and the nod stay visible
 	# whenever the shot lands, instead of decaying out like the in-play version does.
 	if pose == "talk":
@@ -545,5 +571,24 @@ func _animate(delta: float) -> void:
 				_leg_l.rotation.x = 0.0
 				_leg_r.rotation.x = 0.0
 			_head.rotation.x = sin(t * 3.4) * 0.07 * g
+		"sit":
+			# M12b warmth: hips fold, the body drops onto them, hands rest. The pivot
+			# lowers so the figure reads as sitting on the prop, not standing folded.
+			_pivot.position.y = lerpf(_pivot.position.y, -0.42, 10.0 * delta)
+			_leg_l.rotation.x = -1.15
+			_leg_r.rotation.x = -1.15
+			_arm_l.rotation.x = -0.35
+			_arm_r.rotation.x = -0.35
+			_head.rotation.x = sin(t * 1.4) * 0.04
+		"lean":
+			# M12b warmth: weight onto one shoulder; the body tilt is eased in the
+			# guard above so leaving the pose returns the spine level.
+			_pivot.rotation.x = lerpf(_pivot.rotation.x, 0.16, 10.0 * delta)
+			_pivot.rotation.z = lerpf(_pivot.rotation.z, -0.10, 10.0 * delta)
+			_leg_l.rotation.x = 0.18
+			_leg_r.rotation.x = -0.12
+			_arm_l.rotation.x = -0.22
+			_arm_r.rotation.x = 0.10
+			_head.rotation.x = -0.06 + sin(t * 1.6) * 0.03
 		_:
 			pass

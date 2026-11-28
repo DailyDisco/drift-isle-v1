@@ -62,7 +62,8 @@ const GUARDED := [
 	"res://scenes/title.gd",
 ]
 const KEY_ROOTS := ["disc.", "res.", "region.", "ui.", "hint.", "journal.", "atlas.", "settings.",
-	"title.", "pause.", "credits.", "confirm.", "ritual."]   # M7 adds the shell screens' roots; M11 the daily layer
+	"title.", "pause.", "credits.", "confirm.", "ritual.",   # M7 adds the shell screens' roots; M11 the daily layer
+	"warmth.", "letter."]   # M12b: the warmth pass and the letters it posts
 const STRUCTURAL_EXACT := [
 	"wireless controller", "Wireless Controller",
 	"Sony Interactive Entertainment DualSense Wireless Controller",
@@ -75,6 +76,11 @@ const STRUCTURAL_EXACT := [
 	# M9: the four added bus names are engine tokens, same contract as "Master".
 	"Music", "Ambience", "SFX", "UI",
 	"ritual pot has no ground; the daily layer stays silent this run",
+	# M12b: skip-and-skip warnings and node names (engine tokens, same contract as the
+	# other push_warning strings), and the flag suffix that turns a delivered letter
+	# into a read one (a key fragment, not prose).
+	"warmth kind unknown; spot skipped", "act prompt with no spot; skipped",
+	"HarbourGull", ".read",
 	"_btn",   # M11: a method name handed to Callable, not a label
 	"Button",   # M7: Godot class name for find_children filters, not player text
 	"PASS", "FAIL",   # M12: schedule-harness verdict tokens, same contract as "SAVED"
@@ -110,6 +116,9 @@ const STRUCTURAL_PREFIX := [
 	"JOURNALTODAY ", "RITPROP ", "FAIL ",
 	# M12: schedule harness lines (SCHEDULE covers SCHEDULE and SCHEDULEDTEST).
 	"SCHEDULE", "ATLASCENSUS",
+	# M12b: warmth-pass harness lines. ACT covers ACTPROMPT; LETTER covers LETTERS and
+	# the delivered/read/restore rows; SHELF covers SHELFPOINT; WARMTH covers WARMTHTEST.
+	"ACT", "LETTER", "SHELF", "WARMTH", "GULL ",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:
@@ -633,6 +642,83 @@ func _init() -> void:
 		errors += 1
 	if ungated < 1:
 		printerr("FAIL every ritual stands behind a gated ability; the daily layer must be livable on foot")
+		errors += 1
+	## M12b: the warmth pass. Three micro-interactions per region, each standing on real
+	## ground inside its own region next to a discoverable that exists, naming a verb the
+	## HUD can print and a line that resolves; every keepsake carries a provenance line;
+	## every letter belongs to a resident whose story ENDS on the named step.
+	var warm_per := {}
+	var wids := {}
+	for w in Island.WARMTH:
+		var wid := String(w.id)
+		if wid == "" or wids.has(wid):
+			printerr("FAIL warmth id '%s' empty or duplicated" % wid)
+			errors += 1
+		wids[wid] = true
+		var wreg := String(w.region)
+		if not region_ids.has(wreg):
+			printerr("FAIL warmth %s names region %s, which does not exist" % [wid, wreg])
+			errors += 1
+		warm_per[wreg] = int(warm_per.get(wreg, 0)) + 1
+		var wkind := String(w.kind)
+		if not Island.WARMTH_KINDS.has(wkind):
+			printerr("FAIL warmth %s kind '%s' is not one of %s" % [wid, wkind, ", ".join(Island.WARMTH_KINDS)])
+			errors += 1
+		elif text_of(catalog, "ui.hud." + wkind, "warmth/%s/verb" % wid).strip_edges() == "":
+			printerr("FAIL warmth %s verb '%s' has no HUD label" % [wid, wkind])
+		if not disc_ids.has(String(w.anchor)):
+			printerr("FAIL warmth %s anchors on '%s', which is no discoverable" % [wid, String(w.anchor)])
+			continue
+		if text_of(catalog, String(w.line), "warmth/%s/line" % wid).strip_edges() == "":
+			printerr("FAIL warmth %s has no line" % wid)
+		var de := Island.entry_by_id(String(w.anchor))
+		if String(de.get("region", "isle")) != wreg:
+			printerr("FAIL warmth %s is %s but its anchor %s stands in %s" % [
+				wid, wreg, String(w.anchor), String(de.get("region", "isle"))])
+		var wp := Island.snap_to_land(float(de.x) + float(w.get("dx", 2.2)),
+				float(de.z) + float(w.get("dz", 1.6)), 1.4, 22.0)
+		if is_inf(wp.x):
+			printerr("FAIL warmth %s has no standable ground by its anchor" % wid)
+		elif Island.region_at(wp.x, wp.z) != wreg:
+			printerr("FAIL warmth %s would stand in %s, not %s" % [wid, Island.region_at(wp.x, wp.z), wreg])
+	for rid3 in region_ids:
+		if int(warm_per.get(rid3, 0)) != 3:
+			printerr("FAIL region %s has %d micro-interactions; the warmth pass is three per region" % [
+				rid3, int(warm_per.get(rid3, 0))])
+	if Island.WARMTH.size() != 15:
+		printerr("FAIL %d micro-interactions; the warmth pass is 15" % Island.WARMTH.size())
+		errors += 1
+	var lres := {}
+	for l in Island.LETTERS:
+		var lid := String(l.res)
+		if lres.has(lid):
+			printerr("FAIL letter for %s duplicated" % lid)
+			errors += 1
+		lres[lid] = true
+		if not rids.has(lid):
+			printerr("FAIL letter names resident %s, who does not live here" % lid)
+			continue
+		var lfound := false
+		for r in Island.RESIDENTS:
+			if String(r.id) != lid:
+				continue
+			var steps: Array = r.get("steps", [])
+			if steps.is_empty() or String((steps.back() as Dictionary).get("id", "")) != String(l.step):
+				printerr("FAIL letter %s names step '%s'; a letter follows the LAST step of the story" % [
+					lid, String(l.step)])
+				errors += 1
+			lfound = true
+		if not lfound:
+			printerr("FAIL letter %s resolved to no resident" % lid)
+		if text_of(catalog, String(l.header), "letter/%s/header" % lid).strip_edges() == "":
+			printerr("FAIL letter %s has no header" % lid)
+		if text_of(catalog, String(l.text), "letter/%s/text" % lid).strip_edges() == "":
+			printerr("FAIL letter %s has no text" % lid)
+		elif text_of(catalog, String(l.text), "letter/%s/text" % lid).length() > 420:
+			printerr("FAIL letter %s text is %d chars, too long for the panel" % [
+				lid, text_of(catalog, String(l.text), "letter/%s/text" % lid).length()])
+	if Island.LETTERS.size() != 10:
+		printerr("FAIL %d letters; the ten original residents each write one" % Island.LETTERS.size())
 		errors += 1
 	# A region has to carry its own weight: five discoveries on a patch of land is a texture,
 	# not somewhere to go looking. This is what stops "second region" meaning one more hill.

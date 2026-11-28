@@ -752,3 +752,64 @@ ritual.peak_observatory_log.toast,The observatory log gains your line.,El regist
 ritual.peak_observatory_log.line.1,Clear enough to read tomorrow in it.,Suficientemente despejado para leer el mañana en él.
 ritual.peak_observatory_log.line.2,Every line in this book was somebody standing out in the cold.,Cada línea de este libro fue alguien de pie en el frío.
 ritual.peak_observatory_log.line.3,"Your hand, my book, the same sky. That's a record.","Tu letra, mi libro, el mismo cielo. Eso es un registro."
+res.res_maren.step.lit_lamp.provenance,"Maren gave it the evening the harbour lamp burned again, and pretended not to watch you walk home.","Maren te lo dio la tarde que la lámpara del puerto volvió a arder, y fingió no verte caminar de vuelta."
+res.res_osric.step.square_knot.provenance,"Osric cut it from the dock line the day you tied his square knot and it held.","Osric lo cortó de la soga del muelle el día que ataste su nudo derecho y aguantó."
+res.res_pell.step.the_keepers_eel.provenance,"Pell handed it over the morning the pot finally tasted of the hollow's weir.","Pell te la pasó la mañana que la olla por fin supo a la anguila del molino hueco."
+res.res_bram.step.the_second_ledge.provenance,"Bram's coil, paid out at the second ledge and never cut down. Yours now, on purpose.","El ovillo de Bram, soltado en la segunda repisa y nunca bajado. Tuyo ahora, a propósito."
+res.res_nettle.step.the_wind_reports.provenance,"Nettle's whistle, taped where her teeth sit. It has blown from every high place since.","El silbato de Nettle, con cinta donde apoyan sus dientes. Ha sonado desde todos los sitios altos desde entonces."
+res.res_tamsin.step.give_snorkel.provenance,"Tamsin's heron bill, earned on the reed water and worn smooth by the years before yours.","El pico de garza de Tamsin, ganado en el agua de juncos y pulido por los años anteriores al tuyo."
+res.res_bryn.step.give_lantern.provenance,"Bryn's spare wick, tin and bent nail and all, from the dark of the swift cave.","La mecha de reserva de Bryn, con su lata y su clavo doblado, de la oscuridad de la cueva de los vencejos."
+res.res_elspeth.step.give_map_piece.provenance,"Elspeth's chart pin. The first thing you ever pinned to the new chart.","El alfiler de carta de Elspeth. Lo primero que fijaste en la carta nueva."
+res.res_moira.step.stem_post.provenance,"Moira's carved fish, cut from the wherry's new mast on the day she floated.","El pez tallado de Moira, cortado del mástil nuevo del wherry el día que flotó."
+res.res_ned.step.give_chart.provenance,"Ned's brass peephole, loaned out to small important eyes. It comes back. It always comes back.","La mira de latón de Ned, prestada a ojos pequeños e importantes. Vuelve. Siempre vuelve."
+res.res_callum.step.weather_reading.provenance,"Callum's weather tag, clipped from the flock gate the evening your reading came true.","La etiqueta meteorológica de Callum, cortada de la puerta del rebaño la tarde que tu lectura acertó."
+res.res_rowan.step.shared_fire.provenance,"Rowan's fire-stone, warm from the bothy hearth you kept lit together.","La piedra de fuego de Rowan, tibia del hogar del refugio que mantuvisteis encendido."
+res.res_mael.step.the_swing.provenance,"Mael's rope seat, hung in the mill where the swing was, for whoever remembers it.","El asiento de soga de Mael, colgado en el molino donde estaba el columpio, para quien lo recuerde."
+res.res_odla.step.the_well.provenance,"Odla's blossom ring, strung the morning the orchard let go all at once.","El anillo de flores de Odla, enhebrado la mañana que el huerto se soltó todo de golpe."
+warmth.w_hut_door.line,"You lean in the doorway and let the day go by outside, unhurried.","Te apoyas en el marco y dejas que el día pase afuera, sin prisa."
+warmth.w_harbour_bell.line,"The harbour bell swings once. Nobody is counting. It just likes ringing.","La campana del puerto gira una vez. Nadie cuenta. Solo le gusta sonar."
+warmth.w_windmill.line,"You sit in the mill's shade and watch the blades take their time.","Te sientas a la sombra del molino y ves las aspas tomarse su tiempo."
+warmth.w_moor_circle.line,"You sit between the stones. The heather wind smells of rain that never lands.","Te sientas entre las piedras. El viento de brezo huele a lluvia que nunca cae."
+warmth.w_moor_splitstone.line,"You lean on the split stone, on exactly the seam somebody chose.","Te apoyas en la piedra partida, justo en la grieta que alguien eligió."
+warmth.w_moor_bell.line,"The moor bell gives one round note to nobody in particular.","La campana del páramo da una nota redonda a nadie en particular."
+warmth.w_hollow_bridge.line,"You sit on the bridge and let the water do the talking.","Te sientas en el puente y dejas que el agua haga la conversación."
+warmth.w_hollow_kiln.line,"You lean against the cold kiln and feel somebody's afternoon still in the brick.","Te apoyas en el horno frío y sientes en el ladrillo la tarde de alguien."
+warmth.w_hollow_bell.line,"The hollow bell rings twice: once for here, once for whoever is listening.","La campana del hueco suena dos veces: una por aquí, otra por quien escuche."
+warmth.w_boathouse_step.line,"You sit on the boathouse step and count the rings the lake is drawing.","Te sientas en el escalón del hangar y cuentas los círculos que dibuja el lago."
+warmth.w_lake_lantern.line,"You light the lake lantern, and the marsh agrees to be seen tonight.","Enciendes el farol del lago, y el pantano acepta ser visto esta noche."
+warmth.w_heron_bank.line,"You toss a fish to the heron. It accepts, entirely without thanks.","Le lanzas un pez a la garza. Lo acepta, enteramente sin agradecimiento."
+warmth.w_north_bench.line,"You sit on the north bench, above every weather on the island.","Te sientas en el banco norte, por encima de todo el clima de la isla."
+warmth.w_wind_grass.line,"You rake the wind grass and it chimes like glass that has forgiven you.","Pasas la mano por la hierba del viento y suena como vidrio que te ha perdonado."
+warmth.w_thrush_rock.line,"You leave crumbs on the thrush rock. The thrush will find them. It always does.","Dejas migas en la roca del zorzal. El zorzal las encontrará. Siempre lo hace."
+letter.res_maren.header,"A letter from Maren","Una carta de Maren"
+letter.res_maren.text,"You lit the lamp that night and were asleep before I had finished being sentimental about it, I expect. The harbour sees you now. So do I.","Encendiste la lámpara esa noche y estarías dormido antes de que yo terminara de ponerme sentimental, me lo figuro. El puerto ya te ve. Yo también."
+letter.res_osric.header,"A letter from Osric","Una carta de Osric"
+letter.res_osric.text,"I put your knot on the tally, under held. That is the whole review. Timber is honest when the knots are. Come by before the spring tides.","Puse tu nudo en la lista, bajo aguanta. Esa es toda la reseña. La madera es honesta cuando los nudos lo son. Pasa antes de las mareas vivas."
+letter.res_pell.header,"A letter from Pell","Una carta de Pell"
+letter.res_pell.text,"The pot is still on, and today it tasted of the weir, and of the hollow, and of somebody staying for supper. Come and take the blame.","La olla sigue al fuego, y hoy sabía a la anguila, y al hueco, y a alguien que se queda a cenar. Ven a asumir la culpa."
+letter.res_bram.header,"A letter from Bram","Una carta de Bram"
+letter.res_bram.text,"Saw you second-ledged it clean. The rope is yours now, but the ledge keeps its secret, same as me. Tie the next one where the next person can reach it.","Te vi subir la segunda repisa limpio. La soga es tuya ahora, pero la repisa guarda su secreto, igual que yo. Ata la siguiente donde el próximo pueda alcanzarla."
+letter.res_nettle.header,"A letter from Nettle","Una carta de Nettle"
+letter.res_nettle.text,"Heard your whistle from the dock and did not admit I had been listening. Glide better than me some day and then I will admit it properly.","Oí tu silbato desde el muelle y no admití que había estado escuchando. Un día vuela mejor que yo y entonces lo admitiré bien."
+letter.res_tamsin.header,"A letter from Tamsin","Una carta de Tamsin"
+letter.res_tamsin.text,"The snorkel is earning its keep, I can tell by the tide of your finds. The reeds say hello, whether you asked them or not.","El esnórquel está ganándose su comida, se nota por la marea de tus hallazgos. Los juncos te mandan saludos, les hayas preguntado o no."
+letter.res_bryn.header,"A letter from Bryn","Una carta de Bryn"
+letter.res_bryn.text,"The cave knows your lamp now. That is a real thing, up here: a dark that expects you. Bring the wick tin back dry if you can.","La cueva ya conoce tu farol. Eso es algo de verdad, aquí arriba: una oscuridad que te espera. Si puedes, trae la lata de la mecha seca."
+letter.res_elspeth.header,"A letter from Elspeth","Una carta de Elspeth"
+letter.res_elspeth.text,"I pinned you to the new chart myself. The blank parts are getting smaller, and it is mostly your fault. Mind the hollow in autumn; the paths get opinions.","Te fijé yo misma en la carta nueva. Los espacios en blanco se hacen más pequeños, y es en gran parte culpa tuya. Cuidado con el hueco en otoño; los caminos se vuelven opinados."
+letter.res_moira.header,"A letter from Moira","Una carta de Moira"
+letter.res_moira.text,"The wherry is floating and the mortise holds, and I told the post it was your doing. It agreed, eventually. She wants you to see her on the water.","El wherry está a flote y la mortaja aguanta, y le dije al poste que fue cosa tuya. Estuvo de acuerdo, al final. Quiere que la veas en el agua."
+letter.res_ned.header,"A letter from Ned","Una carta de Ned"
+letter.res_ned.text,"The peephole is still yours. Weather is coming in off the glass tonight, thin and high, and I logged you as expected, should you care to be here for it.","La mira sigue siendo tuya. Entra tiempo esta noche por el vidrio, fino y alto, y te registré como esperado, por si te apetece estar aquí para verlo."
+ui.hud.sit,Sit,Siéntate
+ui.hud.lean,Lean,Apóyate
+ui.hud.ring,Ring,Toca
+ui.hud.feed,Feed,Alimenta
+ui.hud.light,Light,Enciende
+ui.hud.read,Read,Leer
+ui.shelf.title,The Keeper's Shelf,La Estante del Guardián
+ui.shelf.keepsakes,Keepsakes,Recuerdos
+ui.shelf.letters,Letters,Cartas
+ui.shelf.empty,"Nothing yet. The island gives things back at the end of stories.","Todavía nada. La isla devuelve las cosas al final de las historias."
+ui.shelf.no_letters,"No letters yet. People write when a story is done.","Aún no hay cartas. La gente escribe cuando una historia termina."
+ui.toast.letter,A letter is waiting at the hut door,Hay una carta esperando en la puerta de la cabaña

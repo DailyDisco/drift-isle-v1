@@ -89,8 +89,15 @@ var dlg_line: Label
 var dlg_next: Button
 const RitualPanel := preload("res://scripts/ritual_panel.gd")   # M11 panel content (see its header)
 var rit_btn: Button               # M11: the pot's TEND/LOOK prompt, anchored where TALK anchors
+var act_btn: Button               # M12b: the warmth/READ prompt, same shared anchor as TALK
 var _rit_center: CenterContainer = null   # the ritual panel while it is open (freed on close)
 var _rit_open := false
+var _shelf_open := false                   # M12b: the keepsake shelf sheet while it is open
+var _shelf_center: CenterContainer = null
+var _shelf_buttons := {}
+var _shelf_close: Button = null
+var _shelf_rows := {}                      # {keeps: [{name,prov} keys], letters: [{key,header}]}
+var _act_verb := "ui.hud.sit"              # M12b: the prompt pill's current verb key
 var _rit_buttons := {}
 var _rit_cbs := {}
 var _rit_close: Button = null
@@ -630,6 +637,21 @@ func _build_hud() -> void:
 			world.on_ritual_pressed())
 	_rit_btn_pass_shim()
 	root.add_child(rit_btn)
+	# M12b: the third prompt on the same trusted anchor (sit / lean / ring / feed / light,
+	# and READ at the shelf). The world only ever raises one of talk, tend and act at a
+	# time, and a dialogue or an open sheet hides the prompt pills, so they can never
+	# stack on each other's pixels.
+	act_btn = _hud_btn(tr("ui.hud.sit"), "talk")
+	act_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	act_btn.position = Vector2(-546 if not classic_hud else -620, -330)
+	act_btn.visible = false
+	act_btn.pressed.connect(func() -> void:
+		if world != null:
+			world.on_act_pressed())
+	if _hud_pass:
+		act_btn.mouse_filter = Control.MOUSE_FILTER_PASS
+		act_btn.gui_input.connect(func(ev): _on_pad_gui(ev))
+	root.add_child(act_btn)
 	_build_dialogue()
 
 
@@ -1866,7 +1888,8 @@ func set_talk(on: bool, who: String) -> void:
 	# M11: Pell's pot sits a few steps from his post, so TALK and the ritual prompt share
 	# the anchor; while the pot's sheet is up the talk pill yields (a dialogue still wins
 	# its own NEXT, which is why the guard is on _rit_open, not on dialogue state).
-	talk_btn.visible = (on or _dlg_open) and not _rit_open
+	# M12b: the shelf sheet holds the same claim on the anchor.
+	talk_btn.visible = (on or _dlg_open) and not _rit_open and not _shelf_open
 	if _dlg_open:
 		talk_btn.text = tr("ui.btn.next")
 	else:
@@ -1920,7 +1943,8 @@ func set_ritual(on: bool, state: String) -> void:
 	if rit_btn == null:
 		return
 	# An open dialogue owns the anchor (NEXT); the pot's own sheet keeps its prompt up.
-	rit_btn.visible = (on or _rit_open) and not _dlg_open
+	# M12b: so does the shelf sheet, and both hide the warmth prompt.
+	rit_btn.visible = (on or _rit_open) and not _dlg_open and not _shelf_open
 	rit_btn.text = tr("ui.hud.look") if state == "done_today" else tr("ui.hud.tend")
 
 
@@ -1967,8 +1991,140 @@ func ritual_open() -> bool:
 
 
 func ritual_button(name: String) -> Button:
-	## The harness (and nothing shipped) presses these: the same Buttons a thumb taps.
+	## The harness (and nothing shipped) presses these: the same Buttons the panel builds.
 	return _rit_buttons.get(name, null) as Button
+
+
+# ------------------------------------------------------------- warmth prompts + shelf (M12b)
+## The small hand of the warmth pass: one contextual prompt pill for the fifteen
+## micro-interactions and for the shelf (READ), plus the parchment sheet the shelf
+## opens. The world owns every decision; this layer only draws and forwards.
+
+func act_prompt_pt() -> Vector2:
+	return _screen_pt(act_btn)
+
+
+func set_act(on: bool, verb_key: String) -> void:
+	## The third prompt at the shared anchor. A dialogue (NEXT) or any open sheet owns
+	## the anchor while it lives, exactly like set_ritual.
+	if act_btn == null:
+		return
+	act_btn.visible = on and not _dlg_open and not _rit_open and not _shelf_open
+	_act_verb = verb_key
+	act_btn.text = tr(verb_key)
+
+
+func open_shelf(keeps: Array, letters: Array) -> void:
+	## The shelf sheet: every keepsake with its provenance line, every delivered letter
+	## with a READ button. `keeps` rows are {name, prov}; `letters` rows are
+	## {key, header}. Rows come from the world's restored state, so the sheet can never
+	## list a thing the save does not carry.
+	if _shelf_open:
+		return
+	_shelf_rows = {"keeps": keeps, "letters": letters}
+	_paint_shelf()
+	_shelf_open = true
+	_ui_open_sound()
+	_set_cluster_focus(false)
+	_report_shelf_row()
+
+
+func close_shelf() -> void:
+	if not _shelf_open:
+		return
+	_shelf_open = false
+	print("SHELF panel closed")   # the device gate's proof the sheet dismissed
+	if _shelf_center != null and is_instance_valid(_shelf_center):
+		_shelf_center.queue_free()
+	_shelf_center = null
+	_shelf_buttons = {}
+	_shelf_close = null
+	_set_cluster_focus(not (fullmap.visible or journal.visible or _settings_open
+		or _pause_open or _rit_open))
+
+
+func shelf_open() -> bool:
+	return _shelf_open
+
+
+func shelf_button(name: String) -> Button:
+	## The harness (and the gate) presses these: the same Buttons a thumb taps.
+	return _shelf_buttons.get(name, null) as Button
+
+
+func _paint_shelf() -> void:
+	if _shelf_center != null and is_instance_valid(_shelf_center):
+		_shelf_center.queue_free()
+	var box := _panel("ui.shelf.title")
+	_shelf_center = box.get_parent().get_parent() as CenterContainer
+	_shelf_center.mouse_filter = Control.MOUSE_FILTER_STOP   # a modal sheet, like journal
+	var keeps: Array = _shelf_rows.get("keeps", [])
+	var letters: Array = _shelf_rows.get("letters", [])
+	var head := Label.new()
+	head.text = tr("ui.shelf.keepsakes")
+	head.add_theme_font_size_override("font_size", 26)
+	head.add_theme_color_override("font_color", Color(0.45, 0.26, 0.08))
+	box.add_child(head)
+	if keeps.is_empty():
+		var none := Label.new()
+		none.text = tr("ui.shelf.empty")
+		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(none)
+	for row in keeps:
+		var k: Dictionary = row
+		var nm := Label.new()
+		nm.text = tr(String(k.get("name", "")))
+		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		nm.add_theme_font_size_override("font_size", 24)
+		nm.add_theme_color_override("font_color", Color(0.16, 0.12, 0.08))
+		box.add_child(nm)
+		var pr := Label.new()
+		pr.text = "    " + tr(String(k.get("prov", "")))
+		pr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		pr.add_theme_font_size_override("font_size", 21)
+		pr.add_theme_color_override("font_color", Color(0.35, 0.30, 0.24))
+		box.add_child(pr)
+	var lhead := Label.new()
+	lhead.text = tr("ui.shelf.letters")
+	lhead.add_theme_font_size_override("font_size", 26)
+	lhead.add_theme_color_override("font_color", Color(0.45, 0.26, 0.08))
+	box.add_child(lhead)
+	if letters.is_empty():
+		var nlet := Label.new()
+		nlet.text = tr("ui.shelf.no_letters")
+		nlet.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		box.add_child(nlet)
+	for row in letters:
+		var l: Dictionary = row
+		var b := _btn(tr(String(l.get("header", ""))))
+		var lkey := String(l.get("key", ""))
+		b.pressed.connect(func() -> void:
+			if world != null:
+				world.on_letter_read(lkey))
+		_shelf_buttons["read_" + lkey] = b
+		box.add_child(b)
+	_shelf_close = _btn(tr("ui.btn.close"))
+	_shelf_close.pressed.connect(close_shelf)
+	box.add_child(_shelf_close)
+
+
+func _report_shelf_row() -> void:
+	# SHELFPOINT: live button spots after two layout frames (the ATLASPOINT precedent).
+	# The device gate taps the READ rows and CLOSE at these coordinates.
+	if not _shelf_open or _shelf_center == null or not is_instance_valid(_shelf_center):
+		return
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not _shelf_open or _shelf_center == null or not is_instance_valid(_shelf_center):
+		return
+	var parts := PackedStringArray()
+	for k in _shelf_buttons.keys():
+		var p := _screen_pt(_shelf_buttons[k] as Control)
+		parts.append("%s=%d,%d" % [k, int(p.x), int(p.y)])
+	print("SHELFPOINT %s keeps=%d letters=%d close=%d,%d" % [
+		" ".join(parts), int((_shelf_rows.get("keeps", []) as Array).size()),
+		int((_shelf_rows.get("letters", []) as Array).size()),
+		int(_screen_pt(_shelf_close).x), int(_screen_pt(_shelf_close).y)])
 
 
 func _paint_ritual(st: Dictionary) -> void:
@@ -2283,6 +2439,14 @@ func refresh_locale() -> void:
 		# M11: same labeled-pill rule as talk_btn - the prompt reads LOOK on a shared day.
 		rit_btn.text = tr("ui.hud.look") if String(_rit_last_st.get("state", "")) == "done_today" \
 			else tr("ui.hud.tend")
+	if act_btn != null:
+		# M12b: the warmth prompt is a labeled pill too (SIT/LEAN/RING/FEED/LIGHT/READ).
+		act_btn.text = tr(_act_verb)
+	if _shelf_open:
+		# M12b: a shelf sheet left open across the switch repaints now; closed ones
+		# repaint at their next open, same contract as the ritual sheet.
+		_paint_shelf()
+		_report_shelf_row()
 	if _rit_open:
 		# A sheet left open across the switch repaints now; closed ones repaint at open.
 		_paint_ritual(_rit_last_st)
@@ -2750,7 +2914,7 @@ func _input(ev: InputEvent) -> void:
 
 func _pad_update_modal() -> void:
 	if world != null and world.player != null:
-		world.player.ui_modal = _dlg_open or journal.visible or fullmap.visible or _settings_open or _pause_open
+		world.player.ui_modal = _dlg_open or journal.visible or fullmap.visible or _settings_open or _pause_open or _shelf_open
 
 func _pad_poll(delta: float) -> void:
 	if world == null or not world.pad_enabled:

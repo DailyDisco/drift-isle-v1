@@ -1,5 +1,23 @@
 # Drift Isle: build status
 
+Updated: 2026-11-28, M12b in progress (warmth pass): desktop proven, device gate waiting on a busy tablet.
+
+**M12b WIP (roadmap 1.0).** The warmth pass is written and desktop-proven: fifteen
+micro-interactions (sit/lean/ring/feed/light, three per region, validator-enforced ground and
+region), shelf inspect with a provenance line for all fourteen keepsakes, a harbour gull that
+lag-follows at 7 m with no mechanics, and ten letters that post to the hut door when an original
+story ends (additive `letter:<res>` / `.read` flags; door envelope vs kept shelf envelope restored
+before the first frame). `./scripts/validate.sh` is `VALIDATE OK` with the M12b rules; the
+harnesses are green headless: `--warmthtest done spots=15 bad=0 verdict=PASS` (gull `dist=7.3`),
+`--lettertest ... verdict=PASS` with ten `LETTER restore` and fourteen `KEEPSAKE restore` lines on
+relaunch. Evidence: `docs/evidence/m12b/` + `acceptance.md` (per-bar map). **Open:** the device
+gate never ran - `drift-omp-sequence --with-tablet` refused 14 admissions 15:07-17:26
+(`DRIFT WAIT: game still running on tablet`; the player session was never touched, saves never
+read). Gate leg [27] (warmth verdict walk + real-thumb shelf READ across a process restart, lane
+`m12b`, desktop-emulated end to end) ships with this commit. Next session: idle tablet ->
+`DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` -> complete `acceptance.md`, cursor M13.
+Previous cursor state unchanged: `Current milestone: **M12b**`.
+
 Updated: 2026-11-28, after M12 (people and rituals across five regions).
 
 **M12 complete (roadmap 1.0).** The island has people everywhere. Four new residents land in

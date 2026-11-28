@@ -1,0 +1,15 @@
+# shelf restart emulation, lane m12em4, 17:26: warmthtest fresh (reads LETTERS[0]), then relaunch --warmthspot shelf
+AB warmthtest=1 verdict=done_line
+LETTER delivered=res_maren at=hut-door
+LETTER delivered=res_osric at=hut-door
+WARMTHTEST step=seed ok=1 keeps=1 letters=2
+SHELF open=1 keeps=1 letters=2
+WARMTHTEST step=shelf ok=1 near=1 open=1 read_row=1 keeps=1 letters=2
+LETTER read=res_maren kept=1
+SHELF panel closed
+WARMTHTEST step=read ok=1 kept=1
+WARMTHTEST step=gull ok=1 dist=7.3
+WARMTHTEST done spots=15 bad=0 verdict=PASS
+LETTER restore=res_maren at=shelf
+LETTER restore=res_osric at=hut-door
+AB warmth=1 spot=shelf prompt=40,50 verdict=prompt_visible
