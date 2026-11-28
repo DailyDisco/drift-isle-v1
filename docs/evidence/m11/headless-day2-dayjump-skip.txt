@@ -1,0 +1,13 @@
+SAVE lane=ritw
+JOURNALTODAY harbor_soup=done_today count=1
+DAYJUMP day=2 jumped=1
+RITUAL harbor_soup state=available day=2 count=1
+RITPROP bowl=0 glow=0 worn=1 day=2
+RITUAL open state=available want=eel skip=1 day=2 count=1
+RITUAL skip day=2 count=2
+RITUAL done id=harbor_soup day=2 count=2
+RITUAL done id=harbor_soup day=2 count=2 journal=1
+RITUAL panel closed
+RITPROP bowl=1 glow=1 worn=1 day=2
+JOURNALTODAY harbor_soup=done_today count=2
+RITTEST done mode=skip verdict=done_line

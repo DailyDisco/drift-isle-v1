@@ -1,0 +1,30 @@
+PASS T1 discoverables are read out of the content file, not hardcoded here      
+PASS T2 a PERF line parses to (fps, draw, prim, vram, found, x, z, shafts)      
+PASS T3 a dip is billed to the place the player stood, by position              s                  n=24  under55=50.0%  fps 50/5
+PASS T4 the under-55 share and the worst draw step against the median are computed correctly s                  n=24  under55=50.0%  fps 50/5
+PASS T5 consecutive low samples count as runs, and the longest is the headline  
+PASS T6 a log that starts low and ends low counts both open runs                
+PASS T7 an all-low log is one run of the whole length, not one per sample       
+PASS T8 the threshold is single-sourced: 54 counts, 55 and 56 do not            
+PASS T9 a clean log says so rather than printing an empty table                 
+PASS T10 the floor-session figures quoted in the report reproduce from its log  in.log                   n=455  fps 48/60  low 5
+PASS T11 a tail window cuts a long log (boundary inclusive) so unequal runs stay comparable 
+PASS T20 the dip-minutes evidence reproduces, including the 63.3% minute at the shoreline  14   30     63.3%       53    161342       103 
+PASS T21 the wading state is billed apart: dips at y=-1 land in the water bucket, not the shore one (in water) 50%/12, y 2-4 (eye height on shore) 0
+PASS T22 fps is also billed against ground speed, so a standing run cannot look like a driven one ian 0.0 m/s while dipping vs 0.0 m/s overall
+PASS T23 8 m covered between 1-second samples bills as running; standing samples never do ian 0.0 m/s while dipping vs 8.0 m/s overall
+PASS T12 piping the report into head exits cleanly instead of tracebacking      
+PASS T13 the default hour is noon, and args, guard and provenance line all say it zvt48ay/onoon/ab/attribution.tsv
+AB DONE
+PASS T14 HOUR=10 reaches the engine, the guard accepts it, the table records it azvt48ay/oten/ab/attribution.tsv
+AB DONE
+PASS T15 a run whose clock is not the asked-for hour is refused and tabulates nothing 
+PASS T16 the scripted route still runs, asks for --demo, and is not sent a park teleport 
+PASS T17 the table starts with its columns row, under the provenance comment    
+PASS T18 a parked run where the teleport never landed is refused                AB ABORT: base: no DEVAT line, the parked player
+PASS T19 a parked run keeps the last PERF position as proof the player stayed put 
+PASS T24 edge_scan passes a frame whose rim is all world art                    OK  /var/folders/d6/cfxqsmb92ss3sd_5cpnjh3g00000
+PASS T25 a UI-coloured blob on the top strip is a CLIP FAIL                     FAIL  /var/folders/d6/cfxqsmb92ss3sd_5cpnjh3g000
+PASS T26 the dusk sky (255,220,174) is world-backed; panel paper (238,226,193) is a UI surface 
+
+26/26 PASS, scratch removed

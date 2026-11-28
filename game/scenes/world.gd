@@ -498,6 +498,28 @@ var talk_finish := false
 var hut_shelf: Node3D = null
 var _keepsakes := 0
 var _talk_guard := -999999
+# M11 (docs/SLICE-OF-LIFE.md): the daily layer. The pot's node set, the session-local
+# step inside an available day's panel (choose|stir|ladle), and the dev switches. The
+# persistent truth (last_day, count) lives ONLY in SaveService.rituals; nothing here
+# may decide availability on its own.
+var _dev_rit_tp := 0.0       # --ritwalk: hold the player at the pot (device gate taps there)
+var _dev_dayjump := 0        # --dayjump N: boot on day+N, the persistence-legal day roll
+var _rit_test := ""          # --ritualtest <mode>: the scripted desktop walk
+var rit_pot: Node3D = null
+var _rit_pot_pos := Vector3(INF, 0.0, INF)
+var _rit_near := false
+var _rit_phase := "choose"
+var _rit_stir := 0
+var _rit_bowl: Node3D = null       # today's object: only visible on a shared day
+var _rit_glow: OmniLight3D = null  # the same evening-warm the camp lamp family uses
+var _rit_worn: Node3D = null       # the done_before habit mark (count > 0)
+var _rit_line_open := false        # the ritual's one line of dialogue is on screen
+var _rit_walk_ab := false          # --ritwalk's self-verdict already printed (either way)
+var _rit_park_dir := Vector3(0.0, 0.0, 1.0)   # away from Pell: the --ritwalk park side
+var _rit_test_ready := false
+var _rit_test_steps: PackedStringArray = PackedStringArray()
+var _rit_test_i := 0
+var _rit_test_t := 0.0
 var near_id := ""
 # 1.0 normally, 0.0 in reduced-motion mode: every ambient loop multiplies through it, so the
 # world stops drifting without any behaviour or physics changing.
@@ -1146,6 +1168,28 @@ func _ready() -> void:
 		_dev_tp = 0.8
 		_tt_on = true
 		print("AB twotalk=1 stage=npc0 pointers=0=stick 1=talk verdict=dialogue_state")
+	if ua.has("--ritwalk"):
+		# M11: stand the player at Pell's pot, the way --npc stands them at an earshot.
+		# The ritual prompt only exists within reach, and the device gate must tap it
+		# without a walk. Self-verifying the honest way: "AB ritwalk" is printed by
+		# _update_ritual only once the hold has landed AND the prompt is on screen
+		# (RITPROMPT then proves the button for the gate's tap); a stage that never
+		# shows prints a FAIL line the gate cannot mistake for the verdict.
+		_dev_rit_tp = 1.0
+	var dji := ua.find("--dayjump")
+	if dji >= 0 and dji + 1 < ua.size():
+		# Dev only: roll the clock forward N days without waiting out the day cycle.
+		# Persistence semantics match a real dawn: the new day rides the next autosave,
+		# so a same-lane relaunch after a dayjump boots ON the jumped day.
+		_dev_dayjump = int(String(ua[dji + 1]))
+	var rti := ua.find("--ritualtest")
+	if rti >= 0 and rti + 1 < ua.size():
+		# Desktop harness: a scripted walk of the shipped handlers (the very Buttons the
+		# panel builds, emitting their pressed signal) across a whole ritual, then the
+		# journal and a save flush, then quit. Device gates use REAL taps instead; this
+		# exists so the state machine can be proven headless, where nothing taps.
+		_rit_test = String(ua[rti + 1])
+		print("AB ritualtest=1 mode=%s verdict=done_line" % _rit_test)
 	if ua.has("--lookmoon"):
 		# Aim the real gameplay camera at the moon: the night check needs a device frame
 		# that actually contains it, and on device the only camera is this rig.
@@ -1160,6 +1204,15 @@ func _ready() -> void:
 	_build_residents()
 	if _dev_meet_all:
 		_meet_all()
+	# M11: the daily layer stands up after the residents (the pot leans on Pell's post)
+	# and before the first frame's prompt pass. A dayjump lands BEFORE the boot state
+	# line, so the day the log names is the day the gate plays on.
+	if _dev_dayjump != 0:
+		day = maxi(1, day + _dev_dayjump)
+		print("DAYJUMP day=%d jumped=%d" % [day, _dev_dayjump])
+		SaveService.request_save()
+	_build_rituals()
+	_rit_boot_report()
 	if not is_inf(at_x):
 		var tp := Island.snap_to_land(at_x, at_z, 1.6, 26.0)
 		if _dev_wade:
@@ -3475,6 +3528,7 @@ func _process(delta: float) -> void:
 				_dev_deep, str(player.global_position), Island.depth(0.0, 150.0),
 				int(player.swimming), int(player.blocked_deep), int(player.can_swim)])
 	_update_residents(delta)
+	_update_ritual(delta)
 	_update_region()
 	# M9: the mix runs every frame the world runs (a pause returns early above, which is
 	# the pause contract: no music fade and no footsteps while the panel is up).
@@ -3691,6 +3745,10 @@ func _update_daylight() -> void:
 	if frac < _prev_frac:
 		day += 1
 		SaveService.request_save()
+		# M11: one day, one roll. The dawn hook is THIS branch and nothing else: the
+		# rituals reset here or not at all, so the clock the HUD shows is the only day
+		# counter in the game (docs/SLICE-OF-LIFE.md).
+		_ritual_dawn()
 	_prev_frac = frac
 	var hour := _hour_of(frac)
 	var elev := sin(TAU * (hour - 6.0) / 24.0)
@@ -3951,6 +4009,14 @@ func on_talk_pressed() -> void:
 	print("TALK press dlg=%s target=%s" % [str(ui.dialogue_open()),
 		"none" if talk_res == null else String(talk_res.res.id)])
 	if ui.dialogue_open():
+		# M11: the ritual's shared-day line is a one-line dialogue with no resident
+		# behind it; NEXT (or the panel tap) simply retires it. Without this guard the
+		# advance path below would dereference a null talk_res.
+		if talk_res == null:
+			ui.close_dialogue()
+			_rit_line_open = false
+			print("RITUAL line retired")
+			return
 		# One tap can arrive twice (a screen touch and its synthesised mouse event, or a tap
 		# that lands on both the panel and its own button), so lines must not skip. Ticks,
 		# not world_time: the --hour dev pin freezes world_time, and the first version of
@@ -5231,3 +5297,333 @@ func _register_pad_maps() -> void:
 	add.call("ui_down", [jb.call(JOY_BUTTON_DPAD_DOWN)])
 	add.call("ui_left", [jb.call(JOY_BUTTON_DPAD_LEFT)])
 	add.call("ui_right", [jb.call(JOY_BUTTON_DPAD_RIGHT)])
+
+# --------------------------------------------------------------------------- rituals
+# M11: the slice-of-life layer (docs/SLICE-OF-LIFE.md). One ritual ships: Pell's soup
+# pot at the harbour. This section owns the world props and the three-step state
+# machine; availability itself lives ONLY in SaveService.ritual_state/can_do/do_ritual,
+# so no UI path can double-spend a day. The grammar the other four rituals will copy:
+# prompt -> panel -> machine -> one line + one journal note + one object for today.
+
+const RIT_REACH := 3.4   # metres to the pot that raise the prompt
+
+
+func _build_rituals() -> void:
+	rit_pot = Node3D.new()
+	add_child(rit_pot)
+	var base := Vector3(INF, 0.0, INF)
+	for e in residents:
+		if String(e.res.id) == "res_pell":
+			var p: Vector3 = e.node.global_position
+			# A few steps along +X from his post, snapped to the same kind of ground a
+			# resident stands on, so tending the pot never blocks his story post.
+			base = Island.snap_to_land(p.x + 3.4, p.z + 1.2, 1.2, 20.0)
+			if not is_inf(base.x):
+				_rit_park_dir = (Vector3(base.x - p.x, 0.0, base.z - p.z).normalized()
+					if base != p else Vector3(1.0, 0.0, 0.0))
+			break
+	if is_inf(base.x):
+		push_warning("ritual pot has no ground; the daily layer stays silent this run")
+		print("FAIL ritual pot has no landing; prompts suppressed")
+		rit_pot.queue_free()
+		rit_pot = null   # every reader below guards on this: no props, no prompt, no crash
+		return
+	rit_pot.position = base
+	_rit_pot_pos = base
+	Art.mesh_node(Art.cyl(1.05, 1.05, 0.12, 12), Art.mat(Color(0.48, 0.46, 0.44)),
+		Art.xform(Vector3(0, 0.06, 0)), rit_pot)                       # hot stone circle
+	for a in range(6):
+		Art.mesh_node(Art.box(0.34, 0.22, 0.34), Art.mat(Color(0.56, 0.52, 0.48)),
+			Art.xform(Vector3(cos(a * TAU / 6.0) * 0.78, 0.20, sin(a * TAU / 6.0) * 0.78)),
+			rit_pot)
+	Art.mesh_node(Art.cyl(0.62, 0.52, 0.72, 12), Art.mat(Color(0.26, 0.24, 0.23)),
+		Art.xform(Vector3(0, 0.62, 0)), rit_pot)                       # the pot
+	Art.mesh_node(Art.cyl(0.50, 0.50, 0.06, 12), Art.mat(Color(0.85, 0.80, 0.70)),
+		Art.xform(Vector3(0, 1.00, 0)), rit_pot)                       # chalk-marked lid
+	# Today's object: a bowl by the pot, only ever visible on a shared day.
+	_rit_bowl = Node3D.new()
+	Art.mesh_node(Art.cyl(0.30, 0.18, 0.20, 10), Art.mat(Color(0.80, 0.62, 0.36)),
+		Art.xform(Vector3(0, 0.24, 1.15)), _rit_bowl)
+	Art.mesh_node(Art.cyl(0.24, 0.24, 0.03, 10), Art.mat(Color(0.93, 0.78, 0.52), 0.35,
+		Color(1.0, 0.85, 0.55)), Art.xform(Vector3(0, 0.34, 1.15)), _rit_bowl)
+	_rit_bowl.visible = false
+	rit_pot.add_child(_rit_bowl)
+	# The habit mark (done_before): worn scuffs around the stones once count > 0.
+	_rit_worn = Node3D.new()
+	for a in range(4):
+		Art.mesh_node(Art.box(0.5, 0.02, 0.16), Art.mat(Color(0.36, 0.32, 0.28)),
+			Art.xform(Vector3(cos(a * 1.7) * 1.35, 0.13, sin(a * 1.7) * 1.35), a * 1.7),
+			_rit_worn)
+	_rit_worn.visible = false
+	rit_pot.add_child(_rit_worn)
+	# The warm glow the design promises for a shared day: the same evening-warm family
+	# the harbour lamps use, kept small so the light budget barely notices it.
+	_rit_glow = OmniLight3D.new()
+	_rit_glow.position = Vector3(0, 1.1, 0.6)
+	_rit_glow.light_energy = 0.7
+	_rit_glow.light_color = Color(1.0, 0.78, 0.45)
+	_rit_glow.omni_range = 4.0
+	_rit_glow.visible = false
+	rit_pot.add_child(_rit_glow)
+
+
+func _rit_state() -> Dictionary:
+	var st := SaveService.ritual_state(Rituals.SOUP_ID, day)
+	return {"id": Rituals.SOUP_ID,
+		"state": "done_today" if st == "done_today" else "available",
+		"want": Rituals.soup_want(day),
+		"stir": _rit_stir,
+		"phase": _rit_phase,
+		"count": SaveService.ritual_count(Rituals.SOUP_ID)}
+
+
+func _rit_update_props() -> void:
+	if rit_pot == null:
+		return
+	var done_today := SaveService.ritual_state(Rituals.SOUP_ID, day) == "done_today"
+	_rit_bowl.visible = done_today
+	_rit_glow.visible = done_today
+	_rit_worn.visible = SaveService.ritual_count(Rituals.SOUP_ID) > 0
+	# The acceptance bar says "the world object changes"; this line is its receipt at
+	# boot, at the finish and at dawn, so the evidence files can prove the props moved.
+	print("RITPROP bowl=%d glow=%d worn=%d day=%d" % [
+		int(done_today), int(done_today), int(_rit_worn.visible), day])
+
+
+func _rit_boot_report() -> void:
+	if rit_pot == null:
+		return
+	var st := _rit_state()
+	print("RITUAL harbor_soup state=%s day=%d count=%d" % [
+		String(st.state), day, int(st.count)])
+	_rit_update_props()
+
+
+func _update_ritual(delta: float) -> void:
+	if rit_pot == null:
+		return
+	if _dev_rit_tp > 0.0:
+		# --ritwalk: hold the player on the far side of the pot (clear of Pell's earshot,
+		# inside the pot's reach) until the prompt is provably on screen, then release.
+		_dev_rit_tp -= delta
+		var pk := _rit_pot_pos + _rit_park_dir * 2.2
+		pk.y = _rit_pot_pos.y
+		player.global_position = pk
+		rig.face_dir((_rit_pot_pos - player.global_position))
+		if not _rit_walk_ab and ui.rit_btn.visible:
+			_rit_walk_ab = true
+			var pp: Vector2 = ui.ritual_prompt_pt()
+			print("AB ritwalk=1 stage=pot prompt=%d,%d verdict=prompt_visible" % [
+				int(pp.x), int(pp.y)])
+		elif _dev_rit_tp <= 0.0 and not _rit_walk_ab:
+			_rit_walk_ab = true   # report the failure once; the gate reads it as FAIL
+			print("FAIL ritwalk prompt never appeared (near=%d dlg=%d)" % [
+				int(_rit_near), int(ui.dialogue_open())])
+	var d := player.global_position.distance_to(_rit_pot_pos)
+	var near: bool = d <= RIT_REACH and not ui.dialogue_open()
+	if near != _rit_near:
+		_rit_near = near
+		if near:
+			print("RIT near pot dist=%.1f" % d)
+	ui.set_ritual(_rit_near, String(_rit_state().state))
+	if _rit_near and not _rit_prompt_reported():
+		var pp2: Vector2 = ui.ritual_prompt_pt()
+		_rit_prompt_mark()
+		print("RITPROMPT tend=%d,%d state=%s day=%d count=%d" % [
+			int(pp2.x), int(pp2.y), String(_rit_state().state), day,
+			SaveService.ritual_count(Rituals.SOUP_ID)])
+	_rit_test_step(delta)
+
+
+var _rit_prompt_key := ""
+
+
+func _rit_prompt_reported() -> bool:
+	return _rit_prompt_key == "%d:%s" % [day, SaveService.ritual_state(Rituals.SOUP_ID, day)]
+
+
+func _rit_prompt_mark() -> void:
+	_rit_prompt_key = "%d:%s" % [day, SaveService.ritual_state(Rituals.SOUP_ID, day)]
+
+
+func on_ritual_pressed() -> void:
+	if rit_pot == null or ui.ritual_open():
+		return
+	var st := _rit_state()
+	print("RITUAL open state=%s want=%s skip=%d day=%d count=%d" % [
+		String(st.state), String(st.want),
+		1 if int(st.count) > 0 and st.state == "available" else 0,
+		day, int(st.count)])
+	ui.open_ritual(st, {
+		pick = Callable(self, "ritual_pick"),
+		stir = Callable(self, "ritual_stir"),
+		ladle = Callable(self, "ritual_ladle"),
+		skip = Callable(self, "ritual_skip")})
+
+
+func ritual_pick(ing: String) -> void:
+	var st := _rit_state()
+	if st.state != "available" or _rit_phase != "choose":
+		return
+	var ok: bool = ing == String(st.want)
+	print("RITUAL pick ok=%d want=%s got=%s" % [int(ok), String(st.want), ing])
+	if not ok:
+		# Resets the ritual, punishes nothing: back to step one, chalk still there,
+		# no state written anywhere.
+		_rit_phase = "choose"
+		_rit_stir = 0
+		print("RITUAL mistake -> reset phase=choose day=%d" % day)
+		ui.refresh_ritual(_rit_state())
+		return
+	_rit_phase = "stir"
+	_rit_stir = 0
+	ui.refresh_ritual(_rit_state())
+
+
+func ritual_stir() -> void:
+	var st := _rit_state()
+	if st.state != "available" or _rit_phase != "stir":
+		return
+	_rit_stir += 1
+	print("RITUAL stir n=%d" % _rit_stir)
+	if _rit_stir >= 3:
+		_rit_phase = "ladle"
+	ui.refresh_ritual(_rit_state())
+
+
+func ritual_ladle() -> void:
+	if _rit_state().state != "available" or _rit_phase != "ladle":
+		return
+	_rit_finish()
+
+
+func ritual_skip() -> void:
+	# The courtesy, not the gate: one press runs the whole day, and only once the pot
+	# is a habit (count > 0), which is why the panel only ever offers it then.
+	if _rit_state().state != "available":
+		return
+	print("RITUAL skip day=%d count=%d" % [day, SaveService.ritual_count(Rituals.SOUP_ID) + 1])
+	_rit_finish()
+
+
+func _rit_finish() -> void:
+	if not SaveService.do_ritual(Rituals.SOUP_ID, day):
+		return   # the service refused (already done today); it logged why
+	var count := SaveService.ritual_count(Rituals.SOUP_ID)
+	print("RITUAL done id=harbor_soup day=%d count=%d journal=1" % [day, count])
+	_rit_phase = "choose"
+	_rit_stir = 0
+	ui.close_ritual()
+	_rit_update_props()
+	# The ritual's one line of dialogue, then the toast, exactly as designed. The
+	# dialogue carries the sentence; NEXT retires it (see on_talk_pressed's guard).
+	_rit_line_open = true
+	ui.open_dialogue(tr("res.res_pell.name"), tr(Rituals.soup_line(count)), true)
+	ui.show_toast(tr("ui.toast.ritual"))
+	_vibrate("talk", 25)
+	ui.set_ritual(_rit_near, "done_today")
+
+
+func _ritual_dawn() -> void:
+	if rit_pot == null:
+		return
+	_rit_phase = "choose"
+	_rit_stir = 0
+	_rit_update_props()   # the bowl and glow go dark; availability derives from the day
+	print("RITUAL dawn day=%d available=harbor_soup" % day)
+
+
+# --ritualtest <mode>: the scripted desktop walk. Every action presses the REAL Button
+# the panel just built (Signal.emit, the same signal a thumb raises), with a beat between
+# steps so RITPANEL reports each layout the way the device gate will see it.
+const RIT_TEST_BEAT := 0.45
+
+
+func _rit_test_step(delta: float) -> void:
+	if _rit_test == "":
+		return
+	if not _rit_test_ready:
+		if not is_instance_valid(ui) or ui.rit_btn == null:
+			return
+		_rit_test_ready = true
+		var steps: PackedStringArray = PackedStringArray()
+		match _rit_test:
+			"full":
+				steps = PackedStringArray(
+					["open", "pick.want", "stir", "stir", "stir", "ladle", "line",
+						"journal", "save", "quit"])
+			"wrong":
+				steps = PackedStringArray(
+					["open", "pick.wrong", "pick.want", "stir", "stir", "stir", "ladle",
+						"line", "save", "quit"])
+			"skip":
+				steps = PackedStringArray(["open", "skip", "line", "journal", "save", "quit"])
+			"look":
+				steps = PackedStringArray(["open", "close", "save", "quit"])
+			_:
+				print("RITTEST FAIL unknown mode=%s (known: full wrong skip look)" % _rit_test)
+				_rit_test = ""
+				return
+		_rit_test_steps = steps
+		_rit_test_i = 0
+		_rit_test_t = RIT_TEST_BEAT
+	_rit_test_t -= delta
+	if _rit_test_t > 0.0:
+		return
+	_rit_test_t = RIT_TEST_BEAT
+	if _rit_test_i >= _rit_test_steps.size():
+		return
+	var step := String(_rit_test_steps[_rit_test_i])
+	_rit_test_i += 1
+	_rit_test_act(step)
+
+
+func _rit_test_act(step: String) -> void:
+	var want := Rituals.soup_want(day)
+	match step:
+		"open":
+			on_ritual_pressed()
+			print("RITTEST step=open panel=%d" % int(ui.ritual_open()))
+		"pick.want":
+			_press_rit_button("pick_" + want, step)
+		"pick.wrong":
+			var bad := "kelp"
+			for ing in Rituals.SOUP_INGREDIENTS:
+				if String(ing) != want:
+					bad = String(ing)
+					break
+			_press_rit_button("pick_" + bad, step)
+		"stir":
+			_press_rit_button("stir", step)
+		"ladle":
+			_press_rit_button("ladle", step)
+		"skip":
+			_press_rit_button("skip", step)
+		"line":
+			if ui.dlg_next != null and ui.dialogue_open():
+				ui.dlg_next.pressed.emit()
+				print("RITTEST step=line ok=1")
+			else:
+				print("RITTEST FAIL step=line dialogue was not open")
+		"journal":
+			ui.open_journal()
+			print("RITTEST step=journal open=%d" % int(ui.journal.visible))
+		"close":
+			ui.close_ritual()
+			print("RITTEST step=close open=%d" % int(ui.ritual_open()))
+		"save":
+			SaveService.save_now()
+			print("RITTEST step=save flushed")
+		"quit":
+			print("RITTEST done mode=%s verdict=done_line" % _rit_test)
+			_rit_test = ""
+			get_tree().quit()
+
+
+func _press_rit_button(name: String, step: String) -> void:
+	var b: Button = ui.ritual_button(name)
+	if b == null:
+		print("RITTEST FAIL step=%s button=%s absent (panel state wrong)" % [step, name])
+		return
+	b.pressed.emit()
+	print("RITTEST step=%s button=%s pressed=1" % [step, name])

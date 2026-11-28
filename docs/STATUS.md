@@ -1,5 +1,29 @@
 # Drift Isle: build status
 
+Updated: 2026-11-28, after M11 (slice-of-life framework).
+
+**M11 complete (roadmap 1.0).** The island now has a today. `docs/SLICE-OF-LIFE.md` fixes the
+grammar (one daily action, one line, one note, one object; reset at dawn; no currency, timers,
+fail or buffs). The framework: `Rituals` data class (`game/scripts/rituals.gd`, `day % 3` names
+today's ingredient so the chalk is a fact of the day) + `SaveService.rituals` (additive key,
+schema v2 unchanged; `ritual_state/can_do_ritual/do_ritual/ritual_count` decide availability
+from the day counter, so a relaunch cannot re-spend today - proven, not asserted). The one
+shipped ritual: Pell's harbour soup pot - TEND pill -> parchment sheet -> choose (kelp/potato/
+eel), stir x3, ladle; a wrong pick tips the pot back to step one and is logged as a mistake,
+never a punishment; `skip` appears once the pot is a habit (count > 0) and runs the day in one
+press; `done_today` opens a LOOK sheet and keeps bowl + glow until dawn. The journal's "Today
+on the island" page states each ritual, the warm total and the note; `RITPROP` receipts prove
+the world objects flip. The full log contract (`RITUAL/RITPROMPT/RITPANEL/JOURNALTODAY/
+RITPROP/DAYJUMP`) is in the design doc. i18n: every ritual string EN+ES. Gate: **164 PASS /
+0 FAIL exit 0** (`docs/evidence/m11/gate-verify_adhoc.log`, sha `efe2406c...`), new check
+**[25]** lands 19 real-thumb taps on lane `m11r` (fresh-day do, same-day `done_today`, LOOK
+close, mistake-reset still doable, dayjump reopen + one-press skip to count 2, journal Today
+line, zero script errors); `save_player.json` stable at `b651f589...` through vault, restore
+and the 25 s recheck; battery 54->47%. Headless two-day chain in `docs/evidence/m11/`. `prim_ab.sh`
+gained the `ritwalk` staging arm (base row unchanged). Note for the next agent: M9's acceptance
+checkboxes in the ROADMAP were left unticked at its close (pre-existing, untouched here).
+Full proof: `docs/evidence/m11/acceptance.md`. `Current milestone` is now **M12**.
+
 Updated: 2026-11-28, after M9 (audio director).
 
 **M9 complete (roadmap 1.0).** The island has a voice: five buses (Master, Music, Ambience,

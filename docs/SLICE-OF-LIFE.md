@@ -89,13 +89,20 @@ the done line ("Pell nods. The harbour smells of dinner.").
 
 ```
 RITUAL harbor_soup state=<available|done_today> day=<N> count=<N>   # at boot
-RITUAL open state=<available|done_today> skip=<0|1> day=<N> count=<N>
+RITUAL open state=<available|done_today> want=<kelp|potato|eel> skip=<0|1> day=<N> count=<N>
 RITUAL pick ok=<0|1> want=<kelp|potato|eel> got=<...>
 RITUAL mistake -> reset phase=choose day=<N>
 RITUAL stir n=<1..3>
 RITUAL done id=harbor_soup day=<N> count=<N> journal=1
 RITUAL skip day=<N> count=<N>
+RITUAL panel closed
 RITUAL dawn day=<N> available=harbor_soup
+RITPROP bowl=<0|1> glow=<0|1> worn=<0|1> day=<N>        # world objects, at boot/finish/dawn
+RITPROMPT tend=<x>,<y> state=<s> day=<N> count=<N>     # real screen px, once per day+state
+RITPANEL state=<s> <btn>=<x>,<y> ... close=<x>,<y>     # after two layout frames; every live button
+JOURNALTODAY harbor_soup=<state> count=<N>             # journal Today page drew its row
+AB ritwalk=1 stage=pot prompt=<x>,<y> verdict=prompt_visible
+DAYJUMP day=<N> jumped=<N>
 ```
 
 `scripts/verify_adhoc.sh` check [25] proves, on the tablet, on lane `m11r`: full pass on a

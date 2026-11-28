@@ -87,6 +87,14 @@ var dialogue: PanelContainer
 var dlg_name: Label
 var dlg_line: Label
 var dlg_next: Button
+const RitualPanel := preload("res://scripts/ritual_panel.gd")   # M11 panel content (see its header)
+var rit_btn: Button               # M11: the pot's TEND/LOOK prompt, anchored where TALK anchors
+var _rit_center: CenterContainer = null   # the ritual panel while it is open (freed on close)
+var _rit_open := false
+var _rit_buttons := {}
+var _rit_cbs := {}
+var _rit_close: Button = null
+var _rit_last_st := {}
 var _dlg_open := false
 var hud_settings: Button
 var hud_pause: Button        # M7: the pause pill in the thumb cluster
@@ -609,7 +617,28 @@ func _build_hud() -> void:
 		if world != null:
 			world.on_talk_pressed())
 	root.add_child(talk_btn)
+	# M11: the daily-layer prompt sits on the talk pill's exact anchor, because the two
+	# are mutually exclusive in practice (world suppresses it while a conversation is
+	# open) and a thumb should always find "talk to the person / tend the place" in the
+	# same trusted spot. Same label-pill shape, so set_ritual can write real words.
+	rit_btn = _hud_btn(tr("ui.hud.tend"), "talk")
+	rit_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	rit_btn.position = Vector2(-546 if not classic_hud else -620, -330)
+	rit_btn.visible = false
+	rit_btn.pressed.connect(func() -> void:
+		if world != null:
+			world.on_ritual_pressed())
+	_rit_btn_pass_shim()
+	root.add_child(rit_btn)
 	_build_dialogue()
+
+
+func _rit_btn_pass_shim() -> void:
+	# Same look-drag fall-through the hudpass row shipped for the cluster: the prompt
+	# disc is a sibling of `pad`, so PASS alone is not enough - mirror its events.
+	if _hud_pass and rit_btn != null:
+		rit_btn.mouse_filter = Control.MOUSE_FILTER_PASS
+		rit_btn.gui_input.connect(func(ev): _on_pad_gui(ev))
 
 
 ## A dialogue panel is its own narrow box, not a _panel(): the journal and atlas want a tall
@@ -1705,6 +1734,40 @@ func _rebuild_journal() -> void:
 		if c == _journal_atlas:
 			continue
 		c.queue_free()
+	# M11: "Today on the island" sits at the very top - the daily layer is the first
+	# thing a returning player checks. Rows derive from SaveService.rituals + the clock
+	# (the world's saved `day`, the one counter the HUD also reads), never a stored
+	# availability flag.
+	var today_day: int = int(world.day) if world != null else 1
+	var today := Label.new()
+	today.text = tr("journal.today.title")
+	today.add_theme_font_size_override("font_size", 26)
+	today.add_theme_color_override("font_color", Color(0.45, 0.26, 0.08))
+	journal_box.add_child(today)
+	for d in Rituals.all_rituals():
+		var rid := String(d.id)
+		var st := SaveService.ritual_state(rid, today_day)
+		var row := Label.new()
+		row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var status := tr("journal.today.done") if st == "done_today" else tr("journal.today.available")
+		row.text = "    %s  -  %s, %s" % [tr(Rituals.title_key(rid)), status,
+			tr(Rituals.count_key(rid)) % [SaveService.ritual_count(rid)]]
+		row.add_theme_font_size_override("font_size", 22)
+		row.add_theme_color_override("font_color", Color(0.35, 0.30, 0.24))
+		journal_box.add_child(row)
+		if st == "done_today":
+			# The ritual's one journal note, right under its state line.
+			var note := Label.new()
+			note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			note.text = "        " + tr(Rituals.note_key(rid))
+			note.add_theme_font_size_override("font_size", 20)
+			note.add_theme_color_override("font_color", Color(0.42, 0.36, 0.28))
+			journal_box.add_child(note)
+	# Greppable verdict for the device gate: the Today page really derived its row
+	# from rituals + the clock (not just "the journal drew").
+	print("JOURNALTODAY harbor_soup=%s count=%d" % [
+		SaveService.ritual_state(Rituals.SOUP_ID, today_day),
+		SaveService.ritual_count(Rituals.SOUP_ID)])
 	# Region by region: the journal is a record of where you have been, not just of what the
 	# categories were. A region you have not set foot in still shows its empty columns.
 	for r in Island.REGIONS:
@@ -1764,7 +1827,10 @@ func set_talk(on: bool, who: String) -> void:
 	## reads NEXT, so a thumb never has to move to advance a line.
 	if talk_btn == null:
 		return
-	talk_btn.visible = on or _dlg_open
+	# M11: Pell's pot sits a few steps from his post, so TALK and the ritual prompt share
+	# the anchor; while the pot's sheet is up the talk pill yields (a dialogue still wins
+	# its own NEXT, which is why the guard is on _rit_open, not on dialogue state).
+	talk_btn.visible = (on or _dlg_open) and not _rit_open
 	if _dlg_open:
 		talk_btn.text = tr("ui.btn.next")
 	else:
@@ -1801,6 +1867,109 @@ func close_dialogue() -> void:
 
 func dialogue_open() -> bool:
 	return _dlg_open
+
+
+# ------------------------------------------------------------------- rituals (M11)
+## The HUD half of Pell's soup pot (docs/SLICE-OF-LIFE.md). The world owns the state
+## machine and hands this layer a snapshot; the panel's CONTENT lives in ritual_panel.gd
+## and is rebuilt from that snapshot on every step, so the HUD never decides what is
+## legal - it draws `available`/`done_today` and forwards presses, nothing else.
+
+func ritual_prompt_pt() -> Vector2:
+	return _screen_pt(rit_btn)
+
+
+func set_ritual(on: bool, state: String) -> void:
+	## The contextual TEND/LOOK prompt, same anchor and rules as set_talk above.
+	if rit_btn == null:
+		return
+	# An open dialogue owns the anchor (NEXT); the pot's own sheet keeps its prompt up.
+	rit_btn.visible = (on or _rit_open) and not _dlg_open
+	rit_btn.text = tr("ui.hud.look") if state == "done_today" else tr("ui.hud.tend")
+
+
+func open_ritual(st: Dictionary, cbs: Dictionary) -> void:
+	## Show the pot's panel for one state snapshot. `cbs` carries the world's pick/stir/
+	## ladle/skip callables; every press here goes straight back into them, so there is
+	## exactly one state machine whether the tap came from touch, pad or the harness.
+	if _rit_open:
+		return
+	_rit_cbs = cbs
+	_paint_ritual(st)
+	_rit_open = true
+	_ui_open_sound()
+	_set_cluster_focus(false)
+	_report_ritual_row()
+
+
+func refresh_ritual(st: Dictionary) -> void:
+	## Re-draw an OPEN panel after a step (stir count, phase change). A closed panel
+	## repaints at its next open, so the world may call this whenever it likes.
+	if _rit_open:
+		_paint_ritual(st)
+		_report_ritual_row()
+
+
+func close_ritual() -> void:
+	if not _rit_open:
+		return
+	_rit_open = false
+	print("RITUAL panel closed")   # the device gate's proof the LOOK sheet dismissed
+	if _rit_center != null and is_instance_valid(_rit_center):
+		_rit_center.queue_free()   # children go with it; _rit_buttons drops with the close
+	_rit_center = null
+	_rit_buttons = {}
+	_rit_close = null
+	_rit_cbs = {}
+	_set_cluster_focus(not (fullmap.visible or journal.visible or _settings_open or _pause_open))
+	# The prompt stays up (the pot is still right there); set_ritual keeps it visible
+	# while the panel owns focus, so re-read the truth from the world on the next frame.
+
+
+func ritual_open() -> bool:
+	return _rit_open
+
+
+func ritual_button(name: String) -> Button:
+	## The harness (and nothing shipped) presses these: the same Buttons a thumb taps.
+	return _rit_buttons.get(name, null) as Button
+
+
+func _paint_ritual(st: Dictionary) -> void:
+	_rit_last_st = st
+	if _rit_center != null and is_instance_valid(_rit_center):
+		_rit_center.queue_free()
+	var box := _panel("ritual.panel.title")
+	_rit_center = box.get_parent().get_parent() as CenterContainer
+	_rit_center.mouse_filter = Control.MOUSE_FILTER_STOP   # a modal sheet, like journal
+	_rit_buttons = RitualPanel.build(box, Callable(self, "_btn"), st, _rit_cbs,
+		Callable(self, "tr"), _rit_err)
+	_rit_close = _btn(tr("ui.btn.close"))
+	_rit_close.pressed.connect(close_ritual)
+	box.add_child(_rit_close)
+
+
+func _rit_err(msg: String) -> void:
+	## The panel builder refuses to draw an impossible state instead of guessing; say so
+	## loudly in the log the gates grep, rather than showing the wrong sheet.
+	printerr("FAIL %s" % msg)
+
+
+func _report_ritual_row() -> void:
+	# RITPANEL: where the panel's live buttons sit after two layout frames (the
+	# ATLASPOINT precedent - coordinates before layout lie). The device gate taps these.
+	if not _rit_open or _rit_center == null or not is_instance_valid(_rit_center):
+		return
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not _rit_open or _rit_center == null or not is_instance_valid(_rit_center):
+		return
+	var parts := PackedStringArray()
+	for k in _rit_buttons.keys():
+		var p := _screen_pt(_rit_buttons[k] as Control)
+		parts.append("%s=%d,%d" % [k, int(p.x), int(p.y)])
+	print("RITPANEL state=%s %s close=%d,%d" % [String(_rit_last_st.get("state", "")),
+		" ".join(parts), int(_screen_pt(_rit_close).x), int(_screen_pt(_rit_close).y)])
 
 
 ## Residents get their own journal section rather than a fake discoverable category: the
@@ -2061,6 +2230,17 @@ func refresh_locale() -> void:
 		# the open copy in place so a mid-run language switch cannot leave it in the old
 		# tongue (a closed journal repaints at its next rebuild anyway).
 		_journal_atlas.text = tr("ui.hud.atlas_page")
+	if rit_btn != null:
+		# M11: same labeled-pill rule as talk_btn - the prompt reads LOOK on a shared day.
+		rit_btn.text = tr("ui.hud.look") if String(_rit_last_st.get("state", "")) == "done_today" \
+			else tr("ui.hud.tend")
+	if _rit_open:
+		# A sheet left open across the switch repaints now; closed ones repaint at open.
+		_paint_ritual(_rit_last_st)
+		_report_ritual_row()
+	if journal != null and journal.visible:
+		# M11: the Today page's status words are translated rows; rebuild repaints them.
+		_rebuild_journal()
 	if _fu_row != null:
 		# M10b first-use words: one parchment pill per disc, in the same fixed order, and
 		# the Label is the pill's only child (M8 contrast pass put the ink on a plate).
@@ -2414,7 +2594,7 @@ func region_found(region: String) -> int:
 # --nopad leaves none of this running: every poll starts at world.pad_enabled.
 var PAD_LOOK_RATE := 2.3   # rad/s at full right-stick deflection
 var _journal_scroll: ScrollContainer
-var _journal_close: Button
+var _journal_close: Button = null
 var _atlas_close: Button
 var _settings_close: Button
 var _pad_fi := -1            # flattened focus index into _pad_nav_rows()
@@ -2556,6 +2736,8 @@ func _pad_close_top() -> void:
 	# B closes the topmost thing, innermost first - the same order touch CLOSE buttons sit in.
 	if _pause_open:
 		close_pause()
+	elif _rit_open:
+		close_ritual()   # M11: the pot's sheet sits above the journal, like a dialogue
 	elif _settings_open:
 		toggle_settings()
 	elif fullmap.visible:
@@ -2580,6 +2762,13 @@ func _pad_nav_rows() -> Array:
 			if c is Button:
 				rows.append([c])
 		rows.append([(_panel_close(fullmap))])
+	elif _rit_open:
+		# M11: every live button of the pot's panel is a row (choose offers three at
+		# once), then CLOSE - the same manual-focus model the journal's rows use.
+		for k in _rit_buttons.keys():
+			rows.append([_rit_buttons[k]])
+		if _rit_close != null:
+			rows.append([_rit_close])
 	elif journal.visible:
 		# M10b: the ATLAS row (row 0) joined CLOSE so the book is navigable by pad, not
 		# just closable; the walker phases that count rows see the extra row.

@@ -1,0 +1,12 @@
+SAVE lane=ritw
+RITUAL harbor_soup state=available day=1 count=0
+RITUAL open state=available want=potato skip=0 day=1 count=0
+RITUAL pick ok=1 want=potato got=potato
+RITUAL stir n=1
+RITUAL stir n=2
+RITUAL stir n=3
+RITUAL done id=harbor_soup day=1 count=1
+RITUAL done id=harbor_soup day=1 count=1 journal=1
+RITUAL panel closed
+JOURNALTODAY harbor_soup=done_today count=1
+RITTEST done mode=full verdict=done_line

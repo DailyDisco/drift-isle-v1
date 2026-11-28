@@ -570,3 +570,29 @@ pause.title,PAUSED,EN PAUSA
 pause.resume,RESUME,SEGUIR
 pause.quit,QUIT TO TITLE,VOLVER AL INICIO
 ui.hud.pause,PAUSE,PAUSA
+ui.hud.tend,TEND,ATENDER
+ui.hud.look,LOOK,MIRAR
+ritual.panel.title,RITUAL,RITUAL
+ritual.unknown,Nothing to tend here.,Nada que atender aquí.
+ritual.harbor_soup.title,Pell's Soup Pot,La Olla de Sopa de Pell
+ritual.harbor_soup.state.available,"The pot stands on its hot stones, waiting for someone.","La olla está sobre sus piedras calientes, esperando a alguien."
+ritual.harbor_soup.ask,"A chalk mark on the lid names today's ingredient: %s.","Una marca de tiza en la tapa nombra el ingrediente de hoy: %s."
+ritual.harbor_soup.ing.kelp,KELP,ALGA
+ritual.harbor_soup.ing.potato,POTATO,PATATA
+ritual.harbor_soup.ing.eel,EEL,ANGUILA
+ritual.harbor_soup.stir,"The pot wants three turns of the ladle. Stirred: %d of 3.","La olla quiere tres vueltas del cazo. Removido: %d de 3."
+ritual.harbor_soup.stir.btn,STIR  %d / 3,REMOVER  %d / 3
+ritual.harbor_soup.ladle,It is ready. Ladle it out.,Está listo. Sirve con el cazo.
+ritual.harbor_soup.ladle.btn,LADLE,SERVIR
+ritual.harbor_soup.skip,DO TODAY'S SOUP IN ONE GO,HAZ LA SOPA DE HOY DE UN GOLPE
+ritual.harbor_soup.mistake,Wrong for today. Pell tips the pot back in and starts again.,Equivocado para hoy. Pell vacía la olla y empieza de nuevo.
+ritual.harbor_soup.done,Today's soup is already shared. Pell will start again tomorrow.,La sopa de hoy ya está compartida. Pell empezará otra vez mañana.
+ritual.harbor_soup.note,Pell nods. The harbour smells of dinner.,Pell asiente. El puerto huele a cena.
+ritual.harbor_soup.count,Soups shared: %d,Sopas compartidas: %d
+ritual.harbor_soup.line.1,"Pell says today's line belongs to whoever stirred it.","Pell dice que la frase de hoy es de quien la removió."
+ritual.harbor_soup.line.2,"Pell tips a ladle over the stones and calls it fair.","Pell vierte un cazo sobre las piedras y lo llama justo."
+ritual.harbor_soup.line.3,"Pell hums two notes and calls that the soup's share.","Pell tararea dos notas y llama a eso la parte de la sopa."
+journal.today.title,TODAY ON THE ISLAND,HOY EN LA ISLA
+journal.today.available,not tended today,no atendida hoy
+journal.today.done,shared today,compartida hoy
+ui.toast.ritual,Today's soup is shared.,La sopa de hoy ya está compartida.

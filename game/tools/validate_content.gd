@@ -62,7 +62,7 @@ const GUARDED := [
 	"res://scenes/title.gd",
 ]
 const KEY_ROOTS := ["disc.", "res.", "region.", "ui.", "hint.", "journal.", "atlas.", "settings.",
-	"title.", "pause.", "credits.", "confirm."]   # M7 adds the shell screens' roots
+	"title.", "pause.", "credits.", "confirm.", "ritual."]   # M7 adds the shell screens' roots; M11 the daily layer
 const STRUCTURAL_EXACT := [
 	"wireless controller", "Wireless Controller",
 	"Sony Interactive Entertainment DualSense Wireless Controller",
@@ -74,6 +74,8 @@ const STRUCTURAL_EXACT := [
 	"Master",   # M7: AudioServer's default bus name (set_bus_mute on pause), an engine token
 	# M9: the four added bus names are engine tokens, same contract as "Master".
 	"Music", "Ambience", "SFX", "UI",
+	"ritual pot has no ground; the daily layer stays silent this run",
+	"_btn",   # M11: a method name handed to Callable, not a label
 	"Button",   # M7: Godot class name for find_children filters, not player text
 	"CanvasItem",   # M7: same — class filter for the locale repaint sweep
 	"Places", "Views", "Curios", "Creatures",
@@ -101,6 +103,10 @@ const STRUCTURAL_PREFIX := [
 	# M9: audio harness lines (AUDMUS crossfade, AUDSELF scripted run, FOOT footfalls)
 	# and the autoload node path, which is a scene-tree address, not text.
 	"AUDMUS ", "AUDSELF ", "FOOT ", "/root/AudioDir",
+	# M11: daily-layer harness lines. RIT covers "RIT near"; RITUAL covers the state,
+	# open/pick/stir/skip/done/dawn lines; FAIL heads a gate-visible verdict print.
+	"RITUAL ", "RITPROMPT ", "RITPANEL ", "RIT ", "RITTEST ", "DAYJUMP ",
+	"JOURNALTODAY ", "RITPROP ", "FAIL ",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:

@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M11**.
+Current milestone: **M12**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -806,12 +806,12 @@ that changes because you did it.
 
 **Acceptance.**
 
-- [ ] `docs/SLICE-OF-LIFE.md` committed and specific enough to implement without questions.
-- [ ] The daylight harbour ritual requires no gear. Choose, stir, ladle and mistake-reset
+- [x] `docs/SLICE-OF-LIFE.md` committed and specific enough to implement without questions.
+- [x] The daylight harbour ritual requires no gear. Choose, stir, ladle and mistake-reset
       work; skip unlocks after first completion and availability resets at the day boundary.
       Relaunching on the same day does not reset it.
-- [ ] The journal note appears, the world object changes, and the count survives a relaunch.
-- [ ] Gate exits 0; save md5 unchanged outside the test lane.
+- [x] The journal note appears, the world object changes, and the count survives a relaunch.
+- [x] Gate exits 0; save md5 unchanged outside the test lane.
 
 **Paste as `/goal`.**
 

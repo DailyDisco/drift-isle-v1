@@ -1,0 +1,20 @@
+[25] M11 soup pot: real-tap ritual walk on lane m11r
+  PASS [25] disposable lane m11r active
+  PASS [25] player staged at the pot, prompt visible
+  PASS [25] boot state available on a fresh day
+  PASS [25] engine reported the TEND button (1826,1219)
+  PASS [25] panel open, chalk asks for potato (skip unarmed on soup one)
+  PASS [25] the chalked ingredient was accepted
+  PASS [25] stir step reached under real layout
+  PASS [25] three turns of the ladle counted
+  PASS [25] soup shared: count 1, journal note, autosave requested
+  PASS [25] relaunch same day boots done_today with the count kept
+  PASS [25] LOOK offers the shared day only (no action buttons)
+  PASS [25] LOOK sheet dismissed on its own close button
+  PASS [25] wrong pick resets to step one and is logged
+  PASS [25] the day is still doable after a mistake (count 1, not 2)
+  PASS [25] dayjump lands the next day with the pot available again
+  PASS [25] repeat day offers the skip courtesy (skip=1)
+  PASS [25] skip completes the day in one press (count 2)
+  PASS [25] journal Today page shows the shared day and the warm total
+  PASS [25] no script error anywhere in the M11 legs

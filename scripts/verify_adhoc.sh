@@ -847,6 +847,145 @@ for f in m7_title m7_credits m7_confirm; do
 done
 adb -s "$S" shell "run-as $PKG rm -f files/save_m7gate.json files/save_m7gate.json.bak" >/dev/null 2>&1
 
+# [25] M11 daily layer: Pell's soup pot, end to end under real taps, lane m11r.
+# docs/SLICE-OF-LIFE.md: a fresh day completes (choose -> stir x3 -> ladle), the same
+# lane relaunched stays done_today, a wrong pick logs the mistake-reset and the day is
+# still doable, and --dayjump to the next day reopens the pot with skip armed. Every
+# tap lands on an engine-reported coordinate (RITPROMPT/RITPANEL, the ATLASPOINT
+# channel). These legs run after [17], so they scan their own logs for script errors.
+echo "[25] M11 soup pot: real-tap ritual walk on lane m11r"
+rit_tap() { adb -s "$S" shell input tap ${1%,*} ${1#*,}; sleep 1.3; }
+rit_pt() { grep -o "$1=[0-9]*,[0-9]*" "$2" | tail -1 | grep -oE '[0-9]+,[0-9]+' | tail -1; }
+devargs "--ritwalk --fresh --lane m11r --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.49" 2>/dev/null
+grep -q 'SAVE lane=m11r' "$L.49" && note "PASS [25] disposable lane m11r active" || { note "FAIL [25] engine is not on lane m11r"; fail=1; }
+grep -q 'AB ritwalk=1' "$L.49" && note "PASS [25] player staged at the pot, prompt visible" || { note "FAIL [25] --ritwalk never showed the prompt"; fail=1; }
+grep -q 'RITUAL harbor_soup state=available day=' "$L.49" && note "PASS [25] boot state available on a fresh day" || { note "FAIL [25] boot state line absent"; fail=1; }
+RP=$(rit_pt 'RITPROMPT tend' "$L.49")
+[ -n "$RP" ] && note "PASS [25] engine reported the TEND button ($RP)" || { note "FAIL [25] no RITPROMPT line"; fail=1; }
+adb -s "$S" logcat -c
+rit_tap "$RP"
+adb -s "$S" logcat -d -s godot:V > "$L.50" 2>/dev/null
+WANT=$(grep -o 'RITUAL open state=available want=[a-z]* skip=0' "$L.50" | tail -1 | sed -n 's/.*want=\([a-z]*\).*/\1/p')
+[ -n "$WANT" ] && note "PASS [25] panel open, chalk asks for $WANT (skip unarmed on soup one)" || { note "FAIL [25] open line missing or skip armed too early"; fail=1; }
+PB=$(rit_pt "pick_$WANT" "$L.50")
+[ -n "$PB" ] && rit_tap "$PB" || { note "FAIL [25] the wanted ingredient button was never reported"; fail=1; }
+adb -s "$S" logcat -d -s godot:V > "$L.51" 2>/dev/null
+grep -q "RITUAL pick ok=1 want=$WANT got=$WANT" "$L.51" && note "PASS [25] the chalked ingredient was accepted" || { note "FAIL [25] pick of $WANT was not accepted"; fail=1; }
+SP=$(rit_pt 'stir' "$L.51")
+[ -n "$SP" ] && note "PASS [25] stir step reached under real layout" || { note "FAIL [25] no stir button after a right pick"; fail=1; }
+D="$L.51"
+for i in 1 2 3; do
+	# The stir button re-centres when its label counts up, so every turn is tapped at
+	# the coordinate the engine reported for THAT layout (ATLASPOINT lesson).
+	SP=$(rit_pt 'stir' "$D")
+	[ -n "$SP" ] && rit_tap "$SP" || { note "FAIL [25] stir button lost at turn $i"; fail=1; break; }
+	adb -s "$S" logcat -d -s godot:V > "$L.52" 2>/dev/null
+	D="$L.52"
+done
+grep -q 'RITUAL stir n=3' "$L.52" && note "PASS [25] three turns of the ladle counted" || { note "FAIL [25] stir never reached three"; fail=1; }
+LP=$(rit_pt 'ladle' "$L.52")
+[ -n "$LP" ] && rit_tap "$LP" || { note "FAIL [25] ladle button never reported"; fail=1; }
+sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.53" 2>/dev/null
+grep -q 'RITUAL done id=harbor_soup day=.* count=1 journal=1' "$L.53" \
+	&& note "PASS [25] soup shared: count 1, journal note, autosave requested" \
+	|| { note "FAIL [25] the day never completed"; fail=1; }
+# Leg 2: same lane, relaunched on the same day. The done_today state must reload as
+# done_today (the roadmap's "reloading cannot repeat today's ritual", proven by boot).
+devargs "--ritwalk --lane m11r --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.54" 2>/dev/null
+grep -q 'RITUAL harbor_soup state=done_today day=.* count=1' "$L.54" \
+	&& note "PASS [25] relaunch same day boots done_today with the count kept" \
+	|| { note "FAIL [25] same-day relaunch did not reload done_today"; fail=1; }
+RP2=$(rit_pt 'RITPROMPT tend' "$L.54")
+adb -s "$S" logcat -c
+rit_tap "$RP2"
+adb -s "$S" logcat -d -s godot:V > "$L.55" 2>/dev/null
+grep -q 'RITUAL open state=done_today' "$L.55" && grep -q 'RITPANEL state=done_today' "$L.55" \
+	&& note "PASS [25] LOOK offers the shared day only (no action buttons)" \
+	|| { note "FAIL [25] done_today panel did not open look-only"; fail=1; }
+CL=$(rit_pt 'close' "$L.55")
+if [ -n "$CL" ]; then
+	rit_tap "$CL"
+	adb -s "$S" logcat -d -s godot:V | grep -q 'RITUAL panel closed' \
+		&& note "PASS [25] LOOK sheet dismissed on its own close button" \
+		|| { note "FAIL [25] close tap left the panel up"; fail=1; }
+else
+	note "FAIL [25] no close coordinate reported"; fail=1
+fi
+# Leg 3: a wrong pick resets the ritual and the day is still doable (fresh lane).
+devargs "--ritwalk --fresh --lane m11r --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.56" 2>/dev/null
+RP3=$(rit_pt 'RITPROMPT tend' "$L.56")
+adb -s "$S" logcat -c
+rit_tap "$RP3"
+adb -s "$S" logcat -d -s godot:V > "$L.57" 2>/dev/null
+WANT3=$(grep -o 'RITUAL open state=available want=[a-z]* skip=0' "$L.57" | tail -1 | sed -n 's/.*want=\([a-z]*\).*/\1/p')
+WRONG=""
+for cand in kelp potato eel; do
+	[ "$cand" != "$WANT3" ] && [ -z "$WRONG" ] && WRONG=$cand
+done
+WP=$(rit_pt "pick_$WRONG" "$L.57")
+[ -n "$WP" ] && rit_tap "$WP" || { note "FAIL [25] wrong-ingredient button never reported"; fail=1; }
+sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.58" 2>/dev/null
+grep -q "RITUAL pick ok=0 want=$WANT3 got=$WRONG" "$L.58" && grep -q 'RITUAL mistake -> reset phase=choose' "$L.58" \
+	&& note "PASS [25] wrong pick resets to step one and is logged" \
+	|| { note "FAIL [25] mistake did not log/reset"; fail=1; }
+PB3=$(rit_pt "pick_$WANT3" "$L.58")
+[ -z "$PB3" ] && PB3=$(rit_pt "pick_$WANT3" "$L.57")
+[ -n "$PB3" ] && rit_tap "$PB3" || { note "FAIL [25] wanted button vanished after a mistake"; fail=1; }
+adb -s "$S" logcat -d -s godot:V > "$L.59" 2>/dev/null
+SP3=$(rit_pt 'stir' "$L.59")
+rit_tap "$SP3"; rit_tap "$SP3"; rit_tap "$SP3"
+adb -s "$S" logcat -d -s godot:V > "$L.60" 2>/dev/null
+LP3=$(rit_pt 'ladle' "$L.60")
+[ -n "$LP3" ] && rit_tap "$LP3" || { note "FAIL [25] ladle never reached after the reset"; fail=1; }
+sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.61" 2>/dev/null
+grep -q 'RITUAL done id=harbor_soup day=.* count=1 journal=1' "$L.61" \
+	&& note "PASS [25] the day is still doable after a mistake (count 1, not 2)" \
+	|| { note "FAIL [25] post-mistake completion missing"; fail=1; }
+# Leg 4: --dayjump one day reopens the pot (availability derives from the clock, not
+# from a flag), now with skip armed (count > 0), and one skip press completes the day.
+devargs "--ritwalk --lane m11r --dayjump 1 --hour 12.0"
+adb -s "$S" logcat -d -s godot:V > "$L.62" 2>/dev/null
+grep -q 'DAYJUMP day=' "$L.62" && grep -q 'RITUAL harbor_soup state=available day=.* count=1' "$L.62" \
+	&& note "PASS [25] dayjump lands the next day with the pot available again" \
+	|| { note "FAIL [25] dayjump did not reopen the ritual"; fail=1; }
+RP4=$(rit_pt 'RITPROMPT tend' "$L.62")
+adb -s "$S" logcat -c
+rit_tap "$RP4"
+adb -s "$S" logcat -d -s godot:V > "$L.63" 2>/dev/null
+grep -q 'RITUAL open state=available want=[a-z]* skip=1' "$L.63" \
+	&& note "PASS [25] repeat day offers the skip courtesy (skip=1)" \
+	|| { note "FAIL [25] skip not armed on a day with count>0"; fail=1; }
+SKP=$(rit_pt 'skip' "$L.63")
+[ -n "$SKP" ] && rit_tap "$SKP" || { note "FAIL [25] skip button never reported"; fail=1; }
+sleep 1
+adb -s "$S" logcat -d -s godot:V > "$L.64" 2>/dev/null
+grep -q 'RITUAL skip day=.*' "$L.64" && grep -q 'RITUAL done id=harbor_soup day=.* count=2 journal=1' "$L.64" \
+	&& note "PASS [25] skip completes the day in one press (count 2)" \
+	|| { note "FAIL [25] skip did not complete the day"; fail=1; }
+# The ritual's one line of dialogue is up now; the TALK pill reads FINISH and still
+# reports TALKPOINT. Retire it the way a thumb would before reaching for the book.
+TP25=$(grep -o 'TALKPOINT [0-9]* [0-9]*' "$L.64" | tail -1 | awk '{print $2","$3}')
+[ -n "$TP25" ] && rit_tap "$TP25" || { note "FAIL [25] FINISH pill never reported after the ritual line"; fail=1; }
+# The journal Today page on the same device run: open the book and read its line.
+JP=$(grep -o 'UPOINT .*' "$L.62" | tail -1 | grep -o 'journal=[0-9]*,[0-9]*' | cut -d= -f2)
+adb -s "$S" logcat -c
+rit_tap "$JP"
+adb -s "$S" logcat -d -s godot:V > "$L.65" 2>/dev/null
+grep -q 'JOURNALTODAY harbor_soup=done_today count=2' "$L.65" \
+	&& note "PASS [25] journal Today page shows the shared day and the warm total" \
+	|| { note "FAIL [25] journal Today line missing or wrong"; fail=1; }
+ERR25=$(cat "$L.49" "$L.50" "$L.51" "$L.52" "$L.53" "$L.54" "$L.55" "$L.56" "$L.57" "$L.58" "$L.59" "$L.60" "$L.61" "$L.62" "$L.63" "$L.64" "$L.65" 2>/dev/null | grep -cE 'SCRIPT ERROR|Invalid assignment|Nonexistent function|Attempt to call function .* on a previous instance')
+[ "${ERR25:-1}" -eq 0 ] && note "PASS [25] no script error anywhere in the M11 legs" || { note "FAIL [25] ${ERR25} script-error lines in the M11 legs"; fail=1; }
+adb -s "$S" shell am force-stop "$PKG"
+adb -s "$S" shell "run-as $PKG rm -f files/save_m11r.json files/save_m11r.json.bak" >/dev/null 2>&1
+devargs ""
+
 # Give the human their island back. pm clear wiped the profile; the saves that were in it are
 # only bytes until they are put back, so this is the half of the rescue that counts. Both lanes
 # are restored, and each one is verified by md5: the legacy profile save and the live lane the
