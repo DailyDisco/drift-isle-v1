@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M11**.
+Current milestone: **M10b**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -177,6 +177,8 @@ flowchart LR
   M5 --> M6
   M6 --> M7
   M7 --> M8
+  M8 --> M10b
+  M10b --> M11
   M0 --> M9
   M0 --> M10
   M1 --> M11
@@ -213,6 +215,7 @@ record the decision before advancing past it. M13 requires M12, not the optional
 | M8 UI accessibility | Verify shipped UI; close layout and accessibility gaps | yes |
 | M9 Audio director | Four wav files with no buses or volume | yes |
 | M10 Character and world shapes | Programmer art | yes |
+| M10b HUD rebuild | HUD reads as chrome over pastel art | yes |
 | M11 Slice-of-life framework | No daily rhythm | yes |
 | M12 People and rituals | Empty moor and hollow | yes |
 | M12b Warmth pass | Non-collectible interactions, readable keepsakes, a gull, letters | yes |
@@ -717,6 +720,56 @@ foreground rocks and hero props against the remaining `ART-DIRECTION.md` targets
 verify: eight-shot before/after board, character close-up with face and rim light, perf floor met, primitives <=230k, gate EXIT=0.
 constraints: docs/ROADMAP-1.0.md section 2 and docs/ART-DIRECTION.md anti-goals. No paid assets.
 boundaries: no new regions, no gameplay props, no skeletal rig.
+stop when: two failed corrections, tablet unavailable, or turn 20.
+```
+
+---
+
+## M10b: HUD rebuild
+
+**Why.** The shipped HUD is dark glass over pastel art: a blank beige minimap square with no
+player arrow, a "Found 0 / 125" fraction that reads as a chore list, five identical dark
+circles including an X that means nothing at rest, and a joystick ring that is white on pale
+sand. It also repaints two canvas items every frame whether anything changed or not
+(`ui_layer.gd` lines 604-605). Give the HUD a language that matches the journal parchment and
+stop the waste.
+
+**Work.**
+
+1. Plates become translucent parchment/cream with dark-brown text. No near-black plates.
+   Every text pair clears 4.5:1 against its own worst backdrop, day and night.
+2. Clock and counter: keep day and time, replace `Found 0 / 125` with an icon plus a count.
+3. Minimap: parchment corner map, player arrow that rotates with facing, soft fog edge, north
+   tick, discoveries shown. No empty square at spawn.
+4. Thumb cluster: four buttons (journal, settings, pause, ascend). Drop the X, fold the atlas
+   into journal navigation, one icon weight, labels on first use and pad focus.
+5. Caption bar: constrained to its text, above the cluster.
+6. Joystick: ring with a dark rim so it reads on sand, snow and water; hidden until first
+   touch, faded while held.
+7. Stop the per-frame repaint: `pad` and `preview_fog` redraw only on state change
+   (`Atlas.rev`, fog revision, stick position). Prove it with a redraw counter under a dev
+   flag that stays flat while standing still.
+8. Gate the frame-counter `print()` calls in `world.gd` behind the dev flag.
+
+**Out of scope.** New panels, new systems, touch-control changes, the water shader (M14).
+
+**Acceptance.**
+
+- [ ] Day and night device frames of the new HUD beside the M8 "before" frame.
+- [ ] Every HUD text pair >= 4.5:1 against its own worst backdrop, day and night.
+- [ ] Redraw counter flat while standing still; no `queue_redraw()` in `_process` outside a
+      state-change branch.
+- [ ] Minimap shows a rotating player arrow and a soft fog edge at spawn and after a discovery.
+- [ ] Four thumb buttons, each proven by touch on the tablet.
+- [ ] Gate exits 0; save md5 unchanged outside the test lane.
+
+**Paste as `/goal`.**
+
+```
+/goal M10b of docs/ROADMAP-1.0.md: rebuild the HUD in the journal's own visual language.
+verify: day and night device frames, HUD contrast >=4.5:1 sampled, redraw counter flat while still, minimap arrow and soft fog edge, four working thumb buttons, gate EXIT=0.
+constraints: docs/ROADMAP-1.0.md section 2 and docs/DESIGN-1.0.md tone. No near-black plates.
+boundaries: no new panels or systems, no touch-control changes, no water shader work.
 stop when: two failed corrections, tablet unavailable, or turn 20.
 ```
 
