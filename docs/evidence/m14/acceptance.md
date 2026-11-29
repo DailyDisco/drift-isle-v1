@@ -174,7 +174,8 @@ No optimisation was made: the milestone's boundary is "no unmeasured optimizatio
 - Bugs found by running the tools, all fixed: the missing `--skip-title`; `save_vault.sh restore` reading a
   whole TSV line as a filename (stopped the first restore); `soak.sh` testing `if pipeline` instead of
   `PIPESTATUS` so a vault drift printed and then skipped its own restore; `audit_probe.sh` trusting
-  `seq 1 0` for "no recording", which recorded two clips inside the M14 soak window. The last two are exactly the
+  `seq 1 0` for "no recording", which recorded two clips inside the M14 soak window; no script clearing
+  `files/dev_args.txt`, so a finished batch left test flags in the player's profile. The last two are exactly the
   class of bug the self-tests exist for and did not cover; `save_vault.sh` now reads the index by field.
 
 ## Save safety, as executed
@@ -186,6 +187,14 @@ No optimisation was made: the milestone's boundary is "no unmeasured optimizatio
 - The disposable-lane files my batches created (`save_soak.json`, `save_soak.json.bak`, `save_polish.json`)
   were removed at close and the profile was restored to the baseline four files, re-verified:
   `VAULT INTACT build/save-vault/m14-wade-20261129-123545` (`build/m14-close-baseline.log`).
+- **`files/dev_args.txt` is the other half of save safety.** `verify_adhoc.sh` clears it at gate end, but
+  nothing in this milestone's path did: the last soak launch left
+  `--fresh --lane soak --hour 10 --skip-title --devprint` in the profile, so the owner's next launch would
+  have booted a disposable lane and their island would have looked gone. Cleared and verified absent at
+  close (`run-as ... rm -f files/dev_args.txt`, read back, then `ls files/` shows only the four baseline
+  saves plus the engine's own `profileInstalled`/`shader_cache`/`vulkan`). `soak.sh`, `wade_arms.sh` and
+  `prim_ab.sh` now clear it on every exit path, abort included, and `soak.sh` reports a failure to clear
+  in its exit code.
 - One direct device access occurred outside a batch: the game was left running by the aborted first wade
   attempt (prim_ab died on the title-screen bug before its force-stop), and the guard refuses to admit a
   batch while any instance is alive. It was force-stopped once, by hand, and the trap above was added so
@@ -195,9 +204,12 @@ No optimisation was made: the milestone's boundary is "no unmeasured optimizatio
 
 1. Charge the tablet, then let it sit to cool until `dumpsys thermalservice` reports NONE or LIGHT and the
    battery is above ~50%.
-2. Re-run the 30-minute soak on that device (`./scripts/soak.sh` in a guarded batch) and, if it still
-   misses, repeat once on the same build and conditions before attributing anything.
-3. Run `scripts/verify_adhoc.sh` in a guarded batch (vault, gate, vault re-check in one command) and get
-   exit 0 with the PASS/FAIL counts recorded here.
+2. Run the whole remaining contract as ONE admitted batch:
+   `~/.local/bin/drift-omp-sequence --with-tablet ./scripts/m14_batch.sh`. It vaults the profile, runs the
+   30-minute soak, runs `scripts/verify_adhoc.sh` (which does `pm clear`), re-checks the vault against the
+   copy taken first and restores if anything moved, and fails the batch if either half fails. `SOAK=0` or
+   `GATE=0` runs one half. Soak first on purpose: the soak is the measurement a warm, low battery
+   invalidates, the gate is a pass/fail suite.
+3. If the soak still misses, repeat once on the same build and conditions before attributing anything.
 4. Only then fill in the roadmap checkboxes, advance `Current milestone` to **M15** and rewrite this file
    as an acceptance rather than a handoff.

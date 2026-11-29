@@ -108,9 +108,10 @@ restore)
 			echo "  removed test-created $SV (absent when the vault was taken)"
 		}
 	done < /tmp/vault-now.txt
-	# Android can bring the app back and autosave over the restore; the gate enforces 25 s, and the
+	# Android can bring the app back and autosave over the restore; the gate enforces 25 s (POSTCHECK
+	# overrides it only for the self-test), and the
 	# vault's own re-check runs here so a caller that ignores the drift line cannot miss a bad restore.
-	sleep 25
+	sleep "${POSTCHECK:-25}"
 	adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1 </dev/null
 	exec "$0" check "$D"
 	;;

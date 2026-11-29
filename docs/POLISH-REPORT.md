@@ -2054,3 +2054,42 @@ instead of the wandering walk).
 primitive medians pass (139k-163k <=230k), VRAM pass (199.3 <250 MB), cold start 7702 ms vs 10,448 ms pass,
 `verify_adhoc.sh` EXIT 0 (73/0) pass, board in place, tree clean, no further device sessions spent.
 Reported-only numbers across the four sessions: fps p5 41-44, minimum 39-41, under-55 27.0-36.3%.
+
+## M14 update, 2026-11-29: fixed-camera wade arms, and a soak that ran hot
+
+The close-out's next-goal candidate was "three sessions per side on a paired build, or repeated
+fixed-camera `--wade`-park frame-time measures". M14 ran the second instrument.
+
+Method (`scripts/wade_arms.sh`, evidence `docs/evidence/m14/wade/`): three repeats per arm, `base` against
+`--wateroff`, each a 120 s park at one spot and one heading with the clock pinned, order alternating so
+thermal drift lands on both arms. The park has to be proven, and two traps were found first:
+
+- the phase-4 spot `-60,120` is dry on this build (`AB wade=0 depth=-1.77`), so a wade row parked there
+  measures land; the spot used here is `-66,131` facing `-83,167`, where the engine prints
+  `AB wade=1 depth=0.60`. The archived `wadeab*` tables carry no `AB wade` line at all, so their parked
+  state cannot be re-proven from the logs;
+- `prim_ab.sh` had stopped working when M7 shipped the title screen (no `--skip-title` in
+  `dev_args.txt`, so every launch parked on the title and the lane guard aborted). Fixed and pinned by
+  self-test T38.
+
+| arm | fps median (3 runs) | fps min (3 runs) | prim median | draw median | vram |
+|---|---|---|---|---|---|
+| base | 59-60 | 52-56 | 115,970 | 73 | 221.2 MB |
+| `--wateroff` | 60-60 | 59-60 | 107,520 | 72 | 221.2 MB |
+
+- **The median does not move.** The ranges overlap, so the level difference is inside this instrument's
+  run-to-run spread; the water path is not demonstrated to cost the median.
+- **The tail separates in all three pairs.** base's minimum sat 3-8 fps below wateroff's. fps_min is not
+  a gate, three repeats are a small sample, and this is a direction with a measured range, not a cause
+  established.
+- Removing water removes 8,450 in-frame primitives and one draw call: a budget fact, not a frame-rate one.
+
+The 30-minute soak that ran the same session (`scripts/soak.sh`, `docs/evidence/m14/soak/`) is **not
+usable as a frame contract**: fps median 44 and 43 against the `>= 58` floor, with primitives and VRAM
+inside their limits, on a tablet that was at Thermal Status MODERATE in all 27 samples, unplugged, and
+down to 13% battery - immediately after 13 minutes of full-load wade arms. Two further problems make the
+run invalid as evidence either way: the game tree is byte-identical to the M13 gate commit, yet minute 0
+read 49 fps median against 59 on the committed M12 session at the same primitive count and draw median,
+and the harness recorded two 120 s clips inside the window because BSD `seq 1 0` prints `1 0`
+(`audit_probe.sh` now guards the count). The repeat has to run on a cooled, charged tablet; until then
+the floor's status is exactly what the close-out said: unmet on a valid sample, cause unestablished.

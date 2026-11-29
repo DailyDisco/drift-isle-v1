@@ -43,6 +43,21 @@ mkdir -p "$D" "$W" || exit 2
 TS=$(date '+%Y%m%d-%H%M%S')
 PROV=$D/provenance.txt
 
+# Test flags must not outlive the batch. audit_probe leaves files/dev_args.txt behind, and the next
+# normal launch would boot a fresh test lane, where the owner's island looks gone. Clear it and stop the
+# app on every exit path, abort included, and report whether the clear verified.
+leave_clean() {
+	adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1 </dev/null
+	adb -s "$S" shell "run-as $PKG rm -f files/dev_args.txt" >/dev/null 2>&1 </dev/null
+	if adb -s "$S" shell "run-as $PKG ls files/dev_args.txt" >/dev/null 2>&1 </dev/null; then
+		echo "  WARN files/dev_args.txt survived cleanup - the next launch would boot a test lane"
+		return 1
+	fi
+	echo "  files/dev_args.txt cleared and verified absent; the next launch is the player's own game"
+	return 0
+}
+trap 'leave_clean >/dev/null 2>&1' EXIT
+
 battery() { adb -s "$S" shell dumpsys battery 2>/dev/null </dev/null | grep -E "level:|temperature:" | tr -s ' ' | tr '\n' ' '; }
 
 # Section 2.1: verified bytes on this machine before the app is launched, re-checked at the end.
@@ -158,5 +173,8 @@ for line in lines:
     print(line)
 open(os.path.join(d, "verdict.txt"), "w").write("\n".join(lines) + "\n")
 MERGEPY
+echo "== leave the profile launchable =="
+leave_clean | sed 's/^/  /'
+
 echo "evidence: $D/ (probe.log, run*-{base,wateroff}.log, arms.tsv, battery.tsv, provenance.txt)"
 echo "WADE ARMS DONE"

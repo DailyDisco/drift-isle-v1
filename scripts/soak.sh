@@ -39,6 +39,21 @@ sample() {
 	} >> "$D/dumps.txt"
 }
 
+# Test flags must not outlive the batch. audit_probe leaves files/dev_args.txt behind, and the next
+# normal launch would boot a fresh test lane, where the owner's island looks gone. Clear it and stop the
+# app on every exit path, abort included, and report whether the clear verified.
+leave_clean() {
+	adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1 </dev/null
+	adb -s "$S" shell "run-as $PKG rm -f files/dev_args.txt" >/dev/null 2>&1 </dev/null
+	if adb -s "$S" shell "run-as $PKG ls files/dev_args.txt" >/dev/null 2>&1 </dev/null; then
+		echo "  WARN files/dev_args.txt survived cleanup - the next launch would boot a test lane"
+		return 1
+	fi
+	echo "  files/dev_args.txt cleared and verified absent; the next launch is the player's own game"
+	return 0
+}
+trap 'leave_clean >/dev/null 2>&1' EXIT
+
 say "== soak: $MIN min, lane $LANE, $S, $(date '+%Y-%m-%d %H:%M:%S') =="
 say "build $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty), apk $([ -f build/game-debug.apk ] && echo "$(stat -f %z build/game-debug.apk) bytes md5 $(md5 -q build/game-debug.apk)" || echo 'missing')"
 echo "log $LOG" > "$D/run-context.txt"
@@ -114,10 +129,15 @@ STATS=${PIPESTATUS[0]}
 sed 's/^/  /' "$D/soak-report.txt" | tee -a "$LOG" >/dev/null
 
 # 7. The local size figure M15 needs, measured on the same build this soak ran on.
+say "[7] size estimate"
 python3 scripts/size_estimate.py 2>&1 | tee "$D/size-estimate.txt" >/dev/null
 
+say "[8] leave the profile launchable"
+leave_clean | tee -a "$LOG"
+LEAVE=${PIPESTATUS[0]}
 rc=0
 [ "$STATS" -eq 0 ] || { say "  SOAK: frame report did not pass (soak_stats exit $STATS)"; rc=1; }
+[ "$LEAVE" -eq 0 ] || { say "  SOAK: files/dev_args.txt was not cleared"; rc=1; }
 [ "$CRASH" -eq 0 ] && [ "${ANRS:-0}" -eq 0 ] || { say "  SOAK: crash or ANR present"; rc=1; }
 [ "$HARNESS" -eq 0 ] || { say "  SOAK: the harness itself exited $HARNESS"; rc=2; }
 say "evidence: $D/soak-report.txt, $D/dumps.txt, $OUT/session/engine.log, $D/crash.log"

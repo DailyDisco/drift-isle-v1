@@ -48,7 +48,9 @@ mkdir -p "$W" "$OUT/ab"
 # An abort must not leave the game running: a parked instance is the difference between the next
 # admitted batch starting and the device guard refusing it ("game still running on tablet"), which
 # costs a full idle cycle to clear by hand. One force-stop on every exit path, success or die.
-trap 'adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1 </dev/null' EXIT
+# ...and clear files/dev_args.txt: test flags that outlive their run boot the next normal launch into a
+# disposable lane, and to the owner their island then looks gone.
+trap 'adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1 </dev/null; adb -s "$S" shell "run-as $PKG rm -f files/dev_args.txt" >/dev/null 2>&1 </dev/null' EXIT
 die() { echo "AB ABORT: $1"; exit 1; }
 player_md5() { adb -s "$S" exec-out "run-as $PKG cat files/save_player.json" 2>/dev/null | md5 | tr -d ' '; }
 wake() {

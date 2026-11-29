@@ -14,6 +14,7 @@ assembled procedurally at load from a fixed seed in `game/scenes/world.gd`.
 | Version bump + changelog entry (M4) | `NOTE="..." ./scripts/version.sh bump patch\|minor\|major` |
 | Release-signed AAB + full verification (needs keystore env; `docs/RELEASE.md`) | `./scripts/build_aab.sh` |
 | Self-test the frame-budget tools (no tablet needed) | `python3 scripts/tools_selftest.py` |
+| The whole M14 device contract in one guarded batch (soak, gate, vault) | `./scripts/m14_batch.sh` |
 | 30-min soak on shipping settings (device, inside a guarded batch) | `OUT=docs/evidence/m14 ./scripts/soak.sh` |
 | Judge a soak log: 5-min buckets + section 2.2 floor per 15-min half | `scripts/soak_stats.py docs/evidence/m14/session/engine.log --thermal docs/evidence/m14/soak/dumps.txt` |
 | Repeated fixed-camera wade arms, base vs `--wateroff` | `REPEATS=3 DUR=120 ./scripts/wade_arms.sh` |

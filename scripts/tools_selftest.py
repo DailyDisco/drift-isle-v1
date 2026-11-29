@@ -4,7 +4,7 @@ adb in a temporary bin dir, and the parsers run on synthetic logs plus the commi
 device suite (that is scripts/verify_adhoc.sh, which needs the tablet and the save rescue) and it is not
 scripts/validate.sh either.
 
-    scripts/tools_selftest.py            # 44 checks, under a minute, no tablet
+    scripts/tools_selftest.py            # 45 checks, under a minute, no tablet
 
 It exists because the frame-budget work leans on these tools for every number in
 docs/POLISH-REPORT.md, and each of them was rewritten under time pressure at least once, twice with
@@ -310,10 +310,16 @@ try:
             '#!/bin/bash\ncase "$*" in\n'
             '  *"&& ls"*) ls "$PROFILE" | grep "^save" ;;\n'
             '  *"exec-out"*) cat "$PROFILE/$(echo "$*" | sed "s#.*cat files/##")" ;;\n'
+            # restore path: push stages the bytes, the quoted cp lands them, md5sum reads back
+            '  *"cp /data/local/tmp/vault.json"*)\n'
+            '    N=$(echo "$*" | sed "s#.*cp /data/local/tmp/vault.json files/##; s#[^A-Za-z0-9._-].*##")\n'
+            '    cp "$STAGE" "$PROFILE/$N"; md5 -q "$PROFILE/$N" ;;\n'
+            '  *"push "*) set -- $*; while [ "$1" != "push" ]; do shift; done; cp "$2" "$STAGE" ;;\n'
             '  *"md5sum"*) md5 -q "$PROFILE/$(echo "$*" | sed "s#.*md5sum files/##")" ;;\n'
             'esac\nexit 0\n')
         os.chmod(stub, 0o755)
-        env = dict(os.environ, PATH=vbin + ":" + os.environ["PATH"], DEVICE="STUB", PROFILE=dev)
+        env = dict(os.environ, PATH=vbin + ":" + os.environ["PATH"], DEVICE="STUB", PROFILE=dev,
+                   STAGE=os.path.join(W, "staged.json"), POSTCHECK="0")
         return subprocess.run(["bash", VAULT, cmd, os.path.join(W, "vault-" + tag)],
                               cwd=REPO, env=env, capture_output=True, text=True)
     r = vault("a", "backup")
@@ -334,6 +340,14 @@ try:
     check("T43 a save file the run created is LITTER, not a silent pass",
           r.returncode == 1 and "LITTER save_new.json" in r.stdout, r.stdout.strip().splitlines()[0][:52])
     os.remove(os.path.join(dev, "save_new.json"))
+    # The restore path had two real bugs in one run: the index line read whole as a filename, and a
+    # post-restore settle that no test could reach. A deleted save must come back byte-identical.
+    os.remove(os.path.join(dev, "save_player.json"))
+    r = vault("a", "restore")
+    check("T45 restore puts a deleted save back and re-verifies the profile, exit 0",
+          r.returncode == 0 and "restored save_player.json" in r.stdout and "VAULT INTACT" in r.stdout
+          and os.path.exists(os.path.join(dev, "save_player.json")),
+          r.stdout.strip().splitlines()[-1][:52])
 
     # ---- edge_scan.py: a panel touching the rim is a FAIL, world art at the rim is not --------
     EDGE = os.path.join(REPO, "scripts/edge_scan.py")
