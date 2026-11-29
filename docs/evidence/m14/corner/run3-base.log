@@ -1,0 +1,5 @@
+== prim/draw attribution, lane m14corner, 120s per config ==
+  base       fps 56/52  draw 86/89  prim 118626/119208  vram 221.2  n=54
+player save md5 pre=f3a44787a2f1b3860440ec4a0ffc869e post=f3a44787a2f1b3860440ec4a0ffc869e
+table: docs/evidence/m14/corner/run3-base/ab/attribution.tsv
+AB DONE

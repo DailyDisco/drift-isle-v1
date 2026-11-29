@@ -1,0 +1,2 @@
+median NOT ATTRIBUTED: the medians overlap (base 56-60, wateroff 60-60), so the level is inside this instrument's run-to-run spread
+low tail, report-only (fps_min is not a gate): base's minimum sat below wateroff's in all 3 paired repeats (base 52-58, wateroff 57-59), a gap of 1-5 fps
