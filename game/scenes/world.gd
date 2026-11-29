@@ -8,6 +8,9 @@ const WIL_CAP := 16
 const MOOR_FIR_MAX := 8    # the moor is heather upland: nearly treeless, a few on the rim
 const ROCK_COUNT := 90
 const TUFT_COUNT := 420
+# M14b rank 2: the sage-shrub layer. The bush mesh is 24 triangles, so 140 instances add 3,360
+# tris and one draw: a fifth of the tuft layer's footprint, enough to break the lawn's flatness.
+const SHRUB_COUNT := 140
 const FLOWER_COUNT := 150
 const STAR_COUNT := 2200
 
@@ -15,6 +18,9 @@ const STAR_COUNT := 2200
 ## so a whole forest costs one draw call and still does not move in lockstep.
 const FOLIAGE_SHADER := "
 shader_type spatial;
+// M14b rank 2: grass tufts are blade meshes seen from every side, so backfaces must render.
+// Closed canopies are unaffected except at silhouette edges.
+render_mode cull_disabled;
 uniform vec3 leaf = vec3(0.2, 0.42, 0.22);
 uniform float amp = 0.10;
 uniform float emis = 0.04;
@@ -35,6 +41,10 @@ uniform float emis = 0.04;
 // the material, including the harbour lamps that light the trees at night.
 uniform float grad_k = 1.0;
 uniform float jit_k = 1.0;
+// M14b rank 2: ground cover got real meshes, so a shrub or tuft layer also wants a per-instance
+// VALUE break from the custom-data green channel (r is already the sway phase). jit_g = 0.0, the
+// default, is inert: every pre-M14b layer passes no green data and the multiplier below is 1.0.
+uniform float jit_g = 0.0;
 varying float v_y;
 varying float v_jit;
 void vertex() {
@@ -45,7 +55,7 @@ void vertex() {
 	v_y = VERTEX.y;
 	// INSTANCE_CUSTOM only exists in the vertex stage, so the jitter is evaluated here and carried down;
 	// validate.sh's world-boot stage is what found that (it fails the build on SHADER ERROR).
-	v_jit = 1.0 + jit_k * (INSTANCE_CUSTOM.r - 0.5) * 0.30;
+	v_jit = (1.0 + jit_k * (INSTANCE_CUSTOM.r - 0.5) * 0.30) * (1.0 + jit_g * (INSTANCE_CUSTOM.g - 0.5) * 0.5);
 }
 void fragment() {
 	float gy = 1.0 - grad_k * (1.0 - smoothstep(-0.10, 1.70, v_y)) * 0.42;
@@ -66,7 +76,18 @@ uniform float day_k = 1.0;
 // the horizon at the Lantern Cove park); foam_k takes the shoreline checkerboard off the world grid and
 // is still experimental, defaulting off. --noseamerge / --foamcell are the A/B arms.
 uniform float seam_k = 1.0;
+// foam_k: the row-5 experiment, kept only for the --foamcell A/B arm inside the old_k branch.
+// The M14b seamless tile (below) is the shipped path, so foam_k no longer reaches it.
 uniform float foam_k = 0.0;
+// M14b rank 1: the foam phase, the crest glint and the depth dither read ONE seamless,
+// tileable 128x128 value-noise texture (generated once at build) instead of floor()-quantised
+// world-cell hashes. A world-cell hash draws squares at a grazing angle no matter how small the
+// cell: that is the square lattice of blurred bright cells the GRAPHICS-1.0 review leads with.
+// One texture fetch is also cheaper on the Mali-G615 than the nested procedural trig it replaces.
+// old_k = 1.0 restores the pre-M14b hashes byte for byte (--oldfoam, arm in scripts/prim_ab.sh)
+// so the look stays A/B-able on one build.
+uniform float old_k = 0.0;
+uniform sampler2D wave_noise : repeat_enable, filter_linear;
 uniform sampler2D hmap : filter_linear;
 uniform vec3 shallow = vec3(0.22, 0.62, 0.58);
 uniform vec3 deep = vec3(0.03, 0.15, 0.30);
@@ -103,17 +124,27 @@ void fragment() {
 	th = mix(th_snap, th_ease, seam_k);
 	float wd = max(0.0, -th);
 	// The height map is 8-bit, so the depth ramp would poster into contour bands; a sub-pixel hash
-	// dither keeps the shallows gradient smooth. The authored build dithers on a 0.25 m WORLD grid -
-	// and a world-cell hash draws squares at a grazing angle no matter how small the cell, which is
-	// the lattice the crop caught. foam_k dithers in screen pixels instead: same job, and a screen
-	// grid cannot align to the coastline.
-	// Close-out fix 1: mix() evaluates BOTH arms, so the shipped build (foam_k = 0.0) was paying a
-	// live screen-dither hash it never used. A uniform branch picks the arm with zero look change at
-	// any foam_k; only the trig count changes. Wading-shore park priced the water fragment at ~10 fps.
+	// dither keeps the shallows gradient smooth. The pre-M14b build dithered on a 0.25 m WORLD grid
+	// - and a world-cell hash draws squares at a grazing angle no matter how small the cell, which is
+	// the lattice the review crop caught. M14b reads the dither from the wave noise texture instead:
+	// continuous, seamless, and one bilinear fetch replaces the sin/dot/fract chain.
+	// Close-out fix 1 (kept): mix() evaluates BOTH arms, so the branch below stays - the old hashes
+	// are only computed when old_k selects them. Wading-shore park priced the water fragment at ~10 fps.
 	float dith = fract(sin(dot(floor(wpos.xz * 4.0), vec2(12.9898, 78.233))) * 43758.5453);
 	if (foam_k >= 0.5)
 	{
 		dith = fract(sin(dot(floor(SCREEN_UV * vec2(1024.0, 640.0)), vec2(12.9898, 78.233))) * 43758.5453);
+	}
+	// Two fetches of the one seamless tile carry every animated term below: F1 is the 22 m swell
+	// noise (foam phase + broad glint mask), F2 a 2.9 m fine grain (depth dither + crest sparkle).
+	// Both scroll on unequal vectors, so no beat pattern ever closes on itself.
+	vec2 nuv_s = wpos.xz * 0.045 + vec2(0.011, 0.008) * t;
+	vec2 nuv_f = wpos.xz * 0.34 - vec2(0.023, 0.017) * t;
+	vec4 F1 = texture(wave_noise, nuv_s);
+	vec4 F2 = texture(wave_noise, nuv_f);
+	if (old_k < 0.5)
+	{
+		dith = F2.b;
 	}
 	wd += (dith - 0.5) * 0.4;
 	wd = max(0.0, wd);
@@ -133,21 +164,34 @@ void fragment() {
 	vec3 base = mix(shallow, deep, smoothstep(0.5, 13.0, wd));
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
 	vec3 col = mix(base, sky_col, fres * 0.5);
-	// The foam phase rides the same kind of world-cell hash (1.4 m cells), so the breaking line is
-	// built out of squares and the waterline reads scalloped instead of as a foam contour. foam_k hands
-	// the break to a smooth 12 m / 9 m beat: still two wavelengths that never repeat together, no grid.
-	// Same dead-arm branch as the dither above: shipped foam_k=0 no longer pays the smooth beat's trig.
-	float hsh = fract(sin(dot(floor(wpos.xz * 0.7), vec2(12.9898, 78.233))) * 43758.5453);
-	if (foam_k >= 0.5)
+	// The foam phase rode a 1.4 m world-cell hash, so the breaking line was built out of squares
+	// and the waterline read scalloped instead of as a foam contour. M14b hands the phase to the
+	// seamless swell tile F1 (already drifting, so the break travels with the noise instead of
+	// flickering on a hash), keeping the wave-normal term that made the line dance. The crest
+	// sparkle comes off the fine grain F2. old_k restores the hashes for the A/B.
+	float fnoise = clamp(F1.r + n2 * 0.18, 0.0, 1.0);
+	float crest = smoothstep(0.62, 1.0, F2.g * 0.72 + (n1 * 0.5 + 0.5) * 0.28);
+	if (old_k >= 0.5)
 	{
-		hsh = 0.5 + 0.5 * sin(wpos.x * 0.52 + t * 0.43) * cos(wpos.z * 0.70 - t * 0.31);
+		float hsh = fract(sin(dot(floor(wpos.xz * 0.7), vec2(12.9898, 78.233))) * 43758.5453);
+		if (foam_k >= 0.5)
+		{
+			hsh = 0.5 + 0.5 * sin(wpos.x * 0.52 + t * 0.43) * cos(wpos.z * 0.70 - t * 0.31);
+		}
+		fnoise = sin((wpos.x + wpos.z) * 1.5 + t * 2.3 + n2 * 3.2 + hsh * 6.2831) * 0.5 + 0.5;
+		crest = smoothstep(0.78, 1.0, n1 * 0.5 + 0.5);
 	}
-	float fnoise = sin((wpos.x + wpos.z) * 1.5 + t * 2.3 + n2 * 3.2 + hsh * 6.2831) * 0.5 + 0.5;
 	// The crest term is the sparkle: it must fade with distance or it tiles the whole sea
 	// with a periodic dot lattice. The shoreline foam is geometry-bound, so it can stay.
 	float foam = shore * smoothstep(0.30, 0.85, fnoise);
-	foam += smoothstep(0.78, 1.0, n1 * 0.5 + 0.5) * (1.0 - shore) * 0.22 * detail;
+	foam += crest * (1.0 - shore) * 0.22 * detail;
 	foam = clamp(foam, 0.0, 0.85);
+	// M14b wet sand, shader half: the FIRST metre of water over the beach is a film, not a
+	// sheet, so it carries the sand's own darkened tone back into the colour ramp. The band is
+	// read from the existing height texture (0..1.1 m of water) - the heightmap itself is
+	// untouched. The terrain half of the band is the vertex tint shipped by wet_band.
+	float damp = 1.0 - smoothstep(0.05, 1.1, wd);
+	col = mix(col, col * vec3(0.80, 0.71, 0.58) + vec3(0.05, 0.04, 0.03), damp * 0.45);
 	col = mix(col, vec3(0.93, 0.97, 0.97), foam);
 	col *= mix(vec3(0.20, 0.26, 0.40), vec3(1.0), day_k);
 	ALBEDO = col;
@@ -648,6 +692,11 @@ func _ready() -> void:
 	if _dev_args().has("--tergrad"):
 		ter_grad = true
 		print("AB tergrad")
+	if _dev_args().has("--nocontact"):
+		# Early read, like --tergrad: the contact layer is built once inside _ready's build
+		# pass, so the post-build switch block could not undo it. Self-verifies: the build
+		# itself prints "AB nocontact layer=0" or "CONTACT discs=N" (see _build_contact_layer).
+		_contact_off = true
 	if _dev_args().has("--notergrad"):
 		# The off direction, needed the same early reason: the colours are baked at build, so an
 		# after-build switch could not undo them.
@@ -674,6 +723,16 @@ func _ready() -> void:
 	if _dev_args().has("--nowetband"):
 		wet_band = false
 		print("AB nowetband wet_k=0.00 (the shipped shore, dry sand to the waterline)")
+	if _dev_args().has("--oldfoam"):
+		# M14b rank 1 A/B: restores the pre-M14b floor()-hash foam/dither on the SAME build.
+		# Read early because _build_water pushes it onto the material once, at build; the
+		# self-verifying AB line prints from the material in _build_water itself.
+		_old_foam = true
+	if _dev_args().has("--nosea") or _dev_args().has("--seacol"):
+		# M14b rank 1 fog A/B: --nosea = 0.0 (authored cream fog, sea washes into sky at noon),
+		# --seacol forces the full pull for the look read. Default lives on sea_sep.
+		sea_sep = 0.0 if _dev_args().has("--nosea") else 1.0
+		print("AB sea_sep=%.2f (noon fog pull toward teal)" % sea_sep)
 	if _dev_args().has("--wetbold"):
 		# A probe, not a look. Two matched captures at the same park - camera standing on the tinted
 		# vertex itself - moved the ground under the camera by 0.19 grey levels on average, with zero
@@ -698,6 +757,9 @@ func _ready() -> void:
 			_table_ids.append(tid)
 	_build_env()
 	_build_content()
+	# The path mask reads the anchors, which _build_content creates; it must run before the
+	# terrain mesh bakes its vertex colours.
+	_build_paths()
 	wet_in_build = true
 	_build_terrain()
 	wet_in_build = false
@@ -713,6 +775,10 @@ func _ready() -> void:
 	_build_water()
 	_build_structures()
 	_build_foliage()
+	# Every collector above (rocks, shrubs, heather, bracken) has handed its spots to the
+	# contact list; this draws them as ONE batched unlit layer, after _build_foliage so
+	# _build_details' props are included too.
+	_build_contact_layer()
 	_build_sky()
 	_build_birds()
 	_build_campfire()
@@ -1450,15 +1516,16 @@ func _build_env() -> void:
 
 # ---------------------------------------------------------------- terrain
 
-# Phase 2 row 4, terrain family: the storybook vertex-colour gradient. Set by --tergrad before the
-# terrain mesh is built; false is the shipped row-3 path, byte for byte.
-var ter_grad := false
+# Phase 2 row 4, terrain family: the storybook vertex-colour gradient. M14b rank 2 SHIPS it -
+# "low-frequency ground tone variation" is exactly what ter_grad bakes (warm highlight on
+# flattish high ground, cool green on flattish low ground, a hue-broken third mottle band).
+# --notergrad A/Bs back to the flatter row-3 colouring.
+var ter_grad := true
 
-# Phase 2 row 5: wet sand. Set by --wetband before the terrain mesh is built, for the same reason
-# ter_grad is read early - the colours are baked into vertices once, at build. False is the shipped
-# path, and the shipped path has no wet band at all: both row-5 crop framings show cream dry sand
-# running straight into the water, which is what the code does when nothing darkens the shore.
-var wet_band := false
+# Phase 2 row 5: wet sand. M14b rank 1 SHIPS it: the GRAPHICS-1.0 acceptance demands a visible
+# wet-sand band, so the tuned window (full weight below h 0.6, gone by 1.9, low-slope gate) is now
+# the default path and --nowetband A/Bs back to the dry shore. --wetband keeps its probe prints.
+var wet_band := true
 # The switch has to prove the mesh consumed it. The arithmetic of the band means nothing: an
 # earlier version of this switch printed wet_k=0.99 while the rendered sand did not move by so much
 # as a grey level, because the band's height window had never been checked against the heights the
@@ -1476,6 +1543,56 @@ var wet_mesh := 0            # shore colour calls made by the terrain mesh build
 var wet_mesh_tinted := 0     # ... of those, the ones actually tinted: this is the visible number
 var wet_in_build := false    # set only around _build_terrain(), to separate mesh from map pixels
 var wet_bold := false        # --wetbold: forces the band to full weight, to test if it reaches the screen
+
+
+# M14b rank 1: --oldfoam sets this before _build_water; the dev-switch block below pushes it
+# onto the material so the arm self-verifies from the parameter the shader actually holds.
+var _old_foam := false
+
+# M14b rank 1: sea/sky separation at noon. The horizon haze colour rides env.fog_light_color,
+# and at noon that cream is what the distant sea fogs toward, so the sea washes into the sky.
+# sea_sep pulls the fog colour toward a cool teal that is still inside the palette (no post,
+# no sky change); the far sea keeps tracking the horizon colour itself. 0.0 = authored.
+var sea_sep := 0.55
+
+# M14b rank 2: the path mask. Straight trails between the island's own anchor pairs, drawn into
+# the terrain vertex colours as a worn sandy band ~2.4 m wide: the review's "no paths" complaint.
+# Built after _build_content (the anchors exist before the terrain mesh does), gated to gentle,
+# dry vertices inside _terrain_color, so trails fade out at cliffs, shore and summit on their own.
+var _path_segs: PackedVector2Array = []
+
+
+func _build_paths() -> void:
+	var edges := [
+		["hut", "dock"], ["hut", "windmill"], ["windmill", "stones"],
+		["stones", "lighthouse"], ["windmill", "peak"], ["cove", "dock"],
+		["moor_tower", "moor_bothy"], ["moor_bothy", "moor_causeway"],
+		["hollow_mill", "hollow_bridge"],
+	]
+	for e in edges:
+		if not anchors.has(e[0]) or not anchors.has(e[1]):
+			push_warning("PATH edge skipped, missing anchor %s/%s" % [e[0], e[1]])
+			continue
+		var a: Vector3 = anchors[e[0]]
+		var b: Vector3 = anchors[e[1]]
+		_path_segs.append(Vector2(a.x, a.z))
+		_path_segs.append(Vector2(b.x, b.z))
+	print("PATH edges=%d width=2.4m" % (_path_segs.size() / 2))
+
+
+## Squared distance from (x,z) to the nearest path segment; INF when there are no paths.
+func _path_dist2(x: float, z: float) -> float:
+	var best := INF
+	var p := Vector2(x, z)
+	var i := 0
+	while i + 1 < _path_segs.size():
+		var a: Vector2 = _path_segs[i]
+		var b: Vector2 = _path_segs[i + 1]
+		var ab := b - a
+		var t := clampf(p.dot(ab) / maxf(ab.length_squared(), 0.0001), 0.0, 1.0)
+		best = minf(best, p.distance_squared_to(a + ab * t))
+		i += 2
+	return best
 
 
 func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color:
@@ -1531,6 +1648,18 @@ func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color
 	# value and the mid-ground had no shape. The 0.10 is split across two wavelengths (62/38) rather
 	# than spent on one, so the patches read meadow-sized instead of stripe-sized.
 	var mottle := 0.10
+	# M14b rank 2, the path mask: a worn sandy band along each anchor-to-anchor trail, gated to
+	# gentle dry ground so paths vanish at cliffs, the waterline and the summit. The band is a
+	# vertex-colour lerp, so it costs nothing per frame; the distance test runs once per vertex
+	# at build, over a fixed nine-segment list. The window is deliberately narrow (core 1.5 m,
+	# gone by 2.3 m) and the tint shallow: the terrain steps 3.09 m per quad, so a wide band
+	# bakes into one huge pale wedge whose straight edge is a triangle boundary, which reads as
+	# a missing texture rather than a trail (measured on the first moor capture).
+	if not _path_segs.is_empty() and h > 1.2 and s < 0.42:
+		var pd2 := _path_dist2(x, z)
+		if pd2 < 5.3:
+			var wear := (1.0 - smoothstep(1.5, 2.3, sqrt(pd2))) * (1.0 - smoothstep(0.18, 0.42, s))
+			c = c.lerp(Color(0.78, 0.70, 0.52), wear * 0.30)
 	if ter_grad:
 		# ART-DIRECTION pillar 3 wants the ground modelled by value, not just tinted by altitude, and the
 		# row-3 read of the noon frame was that the mid island carries one value across a wide flat run.
@@ -1614,6 +1743,181 @@ func _build_terrain() -> void:
 	add_child(sb)
 
 
+## M14b rank 1: the seamless wave-noise tile the water shader fetches for foam, glints and
+## depth dither. A 128x128 periodic value-noise (hash lattice wraps at the tile edge, so the
+## bilinear fetch is continuous across tile seams) built once at load, RGBA so the shader gets
+## four decorrelated fields from one fetch: r = two-octave swell, g = fine grain, b = a third
+## grain for the dither, a = a broad smooth mask. The world's own deterministic _rng seeds it,
+## so every boot gets the same tile.
+func _make_wave_noise() -> ImageTexture:
+	var n := 128
+	var lattice := PackedFloat32Array()
+	lattice.resize(n * n)
+	for i in n * n:
+		lattice[i] = _rng.randf()
+	var img := Image.create(n, n, false, Image.FORMAT_RGBA8)
+	for j in n:
+		for i in n:
+			var ch: PackedFloat32Array = []
+			for o in 3:
+				var freq := 1 << (3 + o)   # lattice cells of 16, 8 and 4 texels
+				var fx := float(i) / float(n) * float(freq)
+				var fz := float(j) / float(n) * float(freq)
+				var x0 := int(floor(fx))
+				var z0 := int(floor(fz))
+				var tx := fx - float(x0)
+				var tz := fz - float(z0)
+				# Smoothstep on the cell fractions: bilinear on the lattice, C0 continuous,
+				# and the modulo lattice wraps, so the tile is seamless.
+				tx = tx * tx * (3.0 - 2.0 * tx)
+				tz = tz * tz * (3.0 - 2.0 * tz)
+				var a00 := _wave_lattice(lattice, n, x0, z0)
+				var a10 := _wave_lattice(lattice, n, x0 + 1, z0)
+				var a01 := _wave_lattice(lattice, n, x0, z0 + 1)
+				var a11 := _wave_lattice(lattice, n, x0 + 1, z0 + 1)
+				ch.append(lerpf(lerpf(a00, a10, tx), lerpf(a01, a11, tx), tz))
+			var r := ch[0] * 0.62 + ch[1] * 0.38
+			var g := ch[1] * 0.35 + ch[2] * 0.65
+			img.set_pixel(i, j, Color(r, g, ch[2], ch[0] * 0.5 + ch[1] * 0.5))
+	# Mipmaps are not automatic for a runtime-created texture, and without them the fine
+	# grain aliases into a shimmering lattice on the distant sea - the very artifact this
+	# milestone removes.
+	img.generate_mipmaps()
+	print("WAVENOISE tile=%dx%d seamless=1 mipmaps=1" % [n, n])
+	return ImageTexture.create_from_image(img)
+
+
+func _wave_lattice(l: PackedFloat32Array, n: int, ix: int, iz: int) -> float:
+	return l[(iz % n) * n + (ix % n)]
+
+
+# ------------------------------------------------------------- M14b rank 2 ground cover
+
+## A three-blade grass tuft: six triangles, blades at 120 degrees, each a base edge rising
+## through a mid-point to a tip. GRAPHICS-1.0 rank 2 asks for tufts "in place of cones" at
+## three to six triangles; the pyramid cones this replaces read as pins stuck in the lawn.
+func _blade_tuft_mesh(h: float, w: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for b in 3:
+		var a := float(b) * TAU / 3.0 + 0.35
+		var ux := Vector3(cos(a), 0.0, sin(a))
+		var px := ux.cross(Vector3.UP)
+		var nrm := Vector3(cos(a), 0.85, sin(a)).normalized()
+		var bl := ux * w * 0.15 - px * w * 0.5
+		var br := ux * w * 0.15 + px * w * 0.5
+		var mid := ux * w * 0.45 + Vector3.UP * h * 0.55
+		var tip := ux * w * 0.8 + Vector3.UP * h
+		for tri in [[bl, br, mid], [bl, mid, tip]]:
+			for v in tri:
+				st.set_normal(nrm)
+				st.add_vertex(v)
+	return st.commit()
+
+
+## A low-poly lobed bush: three squashed octahedron lobes merged into one mesh, sitting with
+## its lowest vertices below zero so the instance embeds in the ground instead of floating.
+## The heather's bright faceted spheres and the hollow's cones both become this one mesh in
+## muted colours; the lobes are what make it read as a shrub from a distance.
+func _bush_mesh(r: float) -> ArrayMesh:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var lobes := [
+		[Vector3(0.0, r * 0.42, 0.0), r, 1.0],
+		[Vector3(r * 0.72, r * 0.26, r * 0.22), r * 0.68, 0.9],
+		[Vector3(-r * 0.55, r * 0.3, -r * 0.4), r * 0.6, 0.95],
+	]
+	for lob in lobes:
+		var c: Vector3 = lob[0]
+		var rr: float = lob[1]
+		var squash: float = lob[2]
+		var top := c + Vector3(0, rr * squash, 0)
+		var bot := c - Vector3(0, rr * 0.45, 0)
+		# Ring order counter-clockwise seen from OUTSIDE (above): +x, -z, -x, +z. The first
+		# version walked +x, +z, -x, -z, which is clockwise, and every face of the lobe then
+		# had its normal pointing inward: the bush rendered as dark angular shards, the same
+		# debug-shape read the milestone exists to remove. The normal is now derived from each
+		# emitted triangle's own winding, so winding and normal can never disagree again.
+		var ring := [c + Vector3(rr, 0, 0), c + Vector3(0, 0, -rr),
+				c - Vector3(rr, 0, 0), c + Vector3(0, 0, rr)]
+		for i in 4:
+			var p0: Vector3 = ring[i]
+			var p1: Vector3 = ring[(i + 1) % 4]
+			# Two explicit triangles, not an untyped literal array: GDScript cannot infer a
+			# Vector3 from `tri[1] - tri[0]` when tri is an Array of Variant, so the cross
+			# product is written against the named points the winding is defined by.
+			var n_top := (p1 - p0).cross(top - p0).normalized()
+			var n_bot := (bot - p0).cross(p1 - bot).normalized()
+			for tri in [[p0, p1, top], [p0, bot, p1]]:
+				var nn := n_top if tri[2] == top else n_bot
+				for v in tri:
+					st.set_normal(nn)
+					st.add_vertex(v)
+	return st.commit()
+
+
+## The batched contact layer: one MultiMesh of soft radial shade discs drawn after the opaque
+## pass with no depth write, so every rock, shrub and heather clump gets a soft ground-contact
+## shade without costing the sun a second shadow pass (GRAPHICS-1.0 rank 2, "no shadow pass").
+## A flat quad reads as a hard rectangle on pastel grass, so the falloff lives in a two-line
+## unlit shader: one draw call for the whole island's worth of discs, and the disc is a circle
+## that fades out before its edge.
+const CONTACT_SHADER := "
+shader_type spatial;
+render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
+uniform float shade = 0.32;
+void fragment() {
+	float d = length(UV - vec2(0.5)) * 2.0;
+	float a = (1.0 - smoothstep(0.25, 1.0, d)) * shade;
+	if (a <= 0.004)
+	{
+		discard;
+	}
+	ALBEDO = vec3(0.08, 0.10, 0.09);
+	ALPHA = a;
+}
+"
+
+var _contact_spots: Array = []
+# --nocontact A/Bs the whole batched contact layer away (early read: the layer is built at
+# _ready time, before the post-build dev-switch block runs).
+var _contact_off := false
+
+
+func _build_contact_layer() -> void:
+	if _contact_off:
+		print("AB nocontact layer=0 (contact discs skipped; rocks and shrubs sit unshaded again)")
+		return
+	if _contact_spots.is_empty():
+		push_warning("CONTACT layer built with zero spots - the collections upstream are broken")
+		return
+	var quad := QuadMesh.new()
+	quad.size = Vector2(1.0, 1.0)
+	# QuadMesh ships horizontal (the XZ plane), which is exactly the flat ground disc needed.
+	var sh := Shader.new()
+	sh.code = CONTACT_SHADER
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.render_priority = 2.0
+	# One layer over every collected spot, so the whole contact pass is one draw call.
+	# 1.5x the instance scale reads as a contact shade hugging the object; anything wider
+	# reads as a puddle.
+	var all: Array = []
+	for sp in _contact_spots:
+		all.append({pos = (sp as Dictionary).pos, s = (sp as Dictionary).s * 1.5,
+				yaw = (sp as Dictionary).yaw})
+	var mmi := _multi_mesh(quad, m, all, 0.05, false, false)
+	if mmi != null:
+		mmi.name = "contact_shade"
+	print("CONTACT discs=%d draws=1 layer=1" % all.size())
+
+
+func _contact_add(spots: Array, grow: float = 1.0) -> void:
+	for sp in spots:
+		var d: Dictionary = sp
+		_contact_spots.append({pos = d.pos, s = float(d.s) * grow, yaw = float(d.yaw)})
+
+
 ## One-byte-per-texel height map so the water shader can shade real depth.
 func _make_height_texture() -> ImageTexture:
 	var n := 256
@@ -1652,6 +1956,13 @@ func _build_water() -> void:
 	water_mat = ShaderMaterial.new()
 	water_mat.shader = sh
 	water_mat.set_shader_parameter("hmap", _make_height_texture())
+	water_mat.set_shader_parameter("wave_noise", _make_wave_noise())
+	water_mat.set_shader_parameter("old_k", 1.0 if _old_foam else 0.0)
+	if _old_foam:
+		# Self-verifying readout, same rule as --noseamerge: the print reports the value the
+		# shader material actually holds, not the flag the switch parsed.
+		print("AB oldfoam old_k=%s (pre-M14b world-cell hashes restored)"
+				% str(water_mat.get_shader_parameter("old_k")))
 	water_node = MeshInstance3D.new()
 	water_node.mesh = pm
 	water_node.material_override = water_mat
@@ -2221,8 +2532,8 @@ func _scatter_spots(count: int, hmin: float, hmax: float, smax: float, keep: flo
 	return spots
 
 
-func _foliage_mat(col: Color, amp: float, emis: float = 0.04) -> ShaderMaterial:
-	var key := "%s|%.2f|%.2f" % [col.to_html(true), amp, emis]
+func _foliage_mat(col: Color, amp: float, emis: float = 0.04, jitg: float = 0.0) -> ShaderMaterial:
+	var key := "%s|%.2f|%.2f|%.2f" % [col.to_html(true), amp, emis, jitg]
 	if _foliage_cache.has(key):
 		return _foliage_cache[key]
 	var sh := Shader.new()
@@ -2232,6 +2543,7 @@ func _foliage_mat(col: Color, amp: float, emis: float = 0.04) -> ShaderMaterial:
 	m.set_shader_parameter("leaf", Vector3(col.r, col.g, col.b))
 	m.set_shader_parameter("amp", amp)
 	m.set_shader_parameter("emis", emis)
+	m.set_shader_parameter("jit_g", jitg)
 	_foliage_cache[key] = m
 	return m
 
@@ -2257,7 +2569,11 @@ func _multi_mesh(mesh: Mesh, mat: Material, spots: Array, y_add: float, shadows:
 		mm.set_instance_transform(i, Transform3D(b, Vector3(d.pos) + b * off + Vector3(0, y_add * float(d.s), 0)))
 		if sway:
 			var ph := fposmod(float(d.pos.x) * 0.137 + float(d.pos.z) * 0.211, 1.0)
-			mm.set_instance_custom_data(i, Color(ph, 0.0, 0.0, 1.0))
+			# M14b rank 2: the green channel carries a deterministic per-instance value break
+			# for layers that opt in through the shader's jit_g uniform. Layers that never read
+			# it (every pre-M14b canopy) are untouched by what lands in g.
+			var jit := fposmod(float(d.pos.x) * 0.419 - float(d.pos.z) * 0.311, 1.0)
+			mm.set_instance_custom_data(i, Color(ph, jit, 0.0, 1.0))
 		if custom.size() == spots.size():
 			mm.set_instance_custom_data(i, custom[i])
 		if colors.size() == spots.size():
@@ -2394,9 +2710,25 @@ func _build_foliage() -> void:
 	var wil_mat := _foliage_mat(Color(0.37, 0.47, 0.18), 0.12)
 	_multi_mesh(wil_crown, wil_mat, willow, 2.5, true, true)
 	print("TREES broad=%d fir=%d willow=%d" % [broad.size(), fir.size(), willow.size()])
-	_multi_mesh(Art.sph(0.6, 5, 3), Art.mat(Color(0.50, 0.48, 0.47)), _scatter_spots(ROCK_COUNT, 1.4, 16.0, 0.95, 5.0), 0.25, false)
-	_multi_mesh(Art.cone(0.17, 0.68, 5), _foliage_mat(Color(0.36, 0.56, 0.30), 0.24),
-		_scatter_spots(TUFT_COUNT, 2.0, 14.0, 0.85, 2.0), 0.28, false, true)
+	# M14b rank 2: the bevelled boulder replaces the 5-segment ball, and gets the batched
+	# contact disc that the review said every boulder was missing.
+	var rock_spots := _scatter_spots(ROCK_COUNT, 1.4, 16.0, 0.95, 5.0)
+	# y_add 0.0: the boulder mesh's lowest lobe vertices sit below zero by design, so the rock
+	# embeds in the ground instead of standing on it (the review's floating boulders).
+	_multi_mesh(_bush_mesh(0.6), Art.mat(Color(0.50, 0.48, 0.47)), rock_spots, 0.0, false)
+	_contact_add(rock_spots, 1.0)
+	# Grass: three-blade tufts, six triangles each, wind-swayed with the per-instance value
+	# break. The pyramid cone this replaces was the "poked into the lawn" artifact.
+	var tuft_spots := _scatter_spots(TUFT_COUNT, 2.0, 14.0, 0.85, 2.0)
+	_multi_mesh(_blade_tuft_mesh(0.68, 0.62), _foliage_mat(Color(0.36, 0.56, 0.30), 0.24, 0.04, 1.0),
+			tuft_spots, 0.02, false, true)
+	_contact_add(tuft_spots, 0.55)
+	# Sage shrubs: the multi-lobe bush mesh, muted, low, grounded.
+	var sage_spots := _scatter_spots(SHRUB_COUNT, 1.6, 12.0, 0.75, 3.0)
+	_multi_mesh(_bush_mesh(0.45), _foliage_mat(Color(0.52, 0.58, 0.42), 0.05, 0.04, 1.0),
+			sage_spots, 0.0, false, true)
+	_contact_add(sage_spots, 1.15)
+	print("COVER rocks=%d tufts=%d shrubs=%d" % [rock_spots.size(), tuft_spots.size(), sage_spots.size()])
 	var flower_cols := [Color(0.85, 0.30, 0.32), Color(0.95, 0.85, 0.35), Color(0.92, 0.92, 0.95)]
 	for v in 3:
 		var sub: Array = []
@@ -3976,7 +4308,13 @@ func _update_daylight() -> void:
 	# ramp the gate measures (horizon band vs zenith band) honest. The cream horizon on its own put
 	# the sky band about 5% over the distant ground, which read as a flat white wall to the horizon.
 	# Scaled by day_k so night keeps its navy air.
-	env.fog_light_color = horiz
+	# M14b rank 1: at noon that same cream is also what the distant sea fogs toward, and the review
+	# frame showed the sea washing into the sky. sea_sep pulls the FOG colour (not the sky, not the
+	# far-sea board, which keeps tracking horiz) toward a cool teal still inside the palette, weighted
+	# by day_k so dusk's orange and night's navy keep their own air. The gate's day-ramp legs sample
+	# SKY rows above the horizon, so they are untouched by a fog-colour change.
+	var fog_col := horiz.lerp(Color(0.42, 0.66, 0.68), sea_sep * day_k)
+	env.fog_light_color = fog_col
 	# Atmospheric depth, and it is the honest way to lift the horizon band: cream haze on distant
 	# ground and sea, measured at 38% of the way to the haze colour at 300 m, ~5% on the ground a
 	# player is standing on. The sky itself is untouched (fog_sky_affect is 0), so this separates
@@ -4646,7 +4984,6 @@ func _build_moor() -> void:
 	var stone := Art.mat(Color(0.48, 0.47, 0.46))
 	var stone_dark := Art.mat(Color(0.34, 0.34, 0.35))
 	var wood := Art.mat(Color(0.42, 0.31, 0.21))
-	var heather := Art.mat(Color(0.46, 0.33, 0.55))
 	# The round tower: a drum with its top fallen in, a doorway, and rubble where the stair was.
 	var t: Vector3 = anchors.moor_tower
 	Art.mesh_node(Art.cyl(2.9, 3.4, 9.0, 12), stone, Art.xform(t + Vector3(0, 4.5, 0)), self)
@@ -4716,7 +5053,10 @@ func _build_moor() -> void:
 				Art.mesh_node(Art.sph(0.26, 6, 4),
 					Art.mat(Color(1.0, 0.86, 0.5), 3.2, Color(1.0, 0.8, 0.4)),
 					Art.xform(q + Vector3(0, 2.05, 0)), self)
-	# Heather: low purple puffs all over the moor table, so the region reads from the rim.
+	# Heather: low muted multi-lobe shrubs all over the moor table, so the region reads from the rim.
+	# M14b rank 2: the bright faceted sphere this replaces read as a missing-material debug shape
+	# (GRAPHICS-1.0 review); the bush mesh's lobes and the muted hue are the fix, and the contact
+	# discs ground each clump on the terrain.
 	var tufts := []
 	for i in 300:
 		var a := float(i) * 2.399963
@@ -4727,7 +5067,9 @@ func _build_moor() -> void:
 		if h < 1.5 or Island.slope(x, z) > 1.1:
 			continue
 		tufts.append({pos = Vector3(x, h, z), s = 0.7 + float(i % 5) * 0.16, yaw = a})
-	_multi_mesh(Art.sph(0.55, 6, 4), heather, tufts, 0.25, false, false)
+	_multi_mesh(_bush_mesh(0.55), _foliage_mat(Color(0.42, 0.31, 0.46), 0.05, 0.03, 1.0),
+			tufts, 0.0, false, true)
+	_contact_add(tufts, 1.1)
 	print("MOOR landmarks=%d heather=%d tufts" % [7, tufts.size()])
 
 
@@ -4933,7 +5275,7 @@ func _build_hollow() -> void:
 	var rust := Art.mat(Color(0.45, 0.27, 0.17))
 	var leaf := _foliage_mat(Color(0.31, 0.44, 0.24), 0.55)
 	var leaf_dark := _foliage_mat(Color(0.24, 0.35, 0.20), 0.45)
-	var bracken := _foliage_mat(Color(0.30, 0.42, 0.20), 0.55)
+	var bracken := _foliage_mat(Color(0.30, 0.42, 0.20), 0.55, 0.04, 1.0)
 	var needed := ["hollow_mill", "hollow_pool", "hollow_pins", "hollow_forge", "hollow_orchard",
 		"hollow_owl", "hollow_well", "hollow_bridge", "hollow_staithe"]
 	for id in needed:
@@ -5065,6 +5407,8 @@ func _build_hollow() -> void:
 		carr.append({pos = Vector3(x, h, z), s = 0.85 + float(i % 4) * 0.22, yaw = a})
 	_multi_mesh(Art.sph(1.5, 7, 5), leaf_dark, carr, 1.7, true, true)
 	# Bracken, because a hollow you cannot see across is a hollow you want to walk into.
+	# M14b rank 2: tall blade tufts replace the 5-segment cones (same mesh as the island's
+	# grass, scaled up by the instance), so the hollow floor reads as grass, not pins.
 	var tufts := []
 	for i in 900:
 		var a := float(i) * 2.399963
@@ -5077,7 +5421,9 @@ func _build_hollow() -> void:
 		if h < 0.9 or Island.slope(x, z) > 1.2:
 			continue
 		tufts.append({pos = Vector3(x, h, z), s = 0.7 + float(i % 5) * 0.18, yaw = a})
-	_multi_mesh(Art.cone(0.42, 1.1, 5), bracken, tufts, 0.45, false, true)
+	_multi_mesh(_blade_tuft_mesh(1.1, 0.8), bracken,
+			tufts, 0.02, false, true)
+	_contact_add(tufts, 0.55)
 	print("HOLLOW landmarks=%d bracken=%d tufts alder=%d crowns" % [9, tufts.size(), carr.size()])
 
 

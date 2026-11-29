@@ -122,6 +122,9 @@ const STRUCTURAL_PREFIX := [
 	# M13: onboarding funnel lines. ONBOARD heads the three first_* rows; OBNOTE names
 	# each diegetic beat as it fades up; OBDEMO carries the headless demo verdict.
 	"ONBOARD ", "OBNOTE ", "OBDEMO ",
+	# M14b: graphics harness lines. PATH reports the path-mask build; WAVENOISE the water
+	# noise tile; CONTACT the batched contact layer; COVER the ground-cover counts.
+	"PATH ", "WAVENOISE ", "CONTACT ", "COVER ",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:

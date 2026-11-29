@@ -166,6 +166,11 @@ for c in $CONFIGS; do
 		seamerge)  run seamerge "--seamerge" ;;   # phase 2 row 5: ease the sea-line instead of snapping it
 		noseamerge) run noseamerge "--noseamerge" ;;  # row 5 shipped the merge; this A/Bs back to the snap
 		foamcell)  run foamcell "--foamcell" ;;    # phase 2 row 5: foam phase + depth dither off the world grid
+		oldfoam)   run oldfoam "--oldfoam" ;;      # M14b rank 1 shipped the seamless noise tile; this A/Bs back to the pre-M14b world-cell hashes (the square lattice)
+		nosea)     run nosea "--nosea" ;;          # M14b rank 1: authored cream noon fog back, prices the teal sea/sky separation
+		seacol)    run seacol "--seacol" ;;        # M14b rank 1: full-strength fog pull, the look-read extreme
+		nowetband) run nowetband "--nowetband" ;;  # M14b rank 1 shipped the wet-sand vertex band; this A/Bs back to dry sand to the waterline
+		nocontact) run nocontact "--nocontact" ;;    # M14b rank 2 shipped the batched contact layer; this removes it to price the layer
 		wetband)   run wetband "--wetband" ;;      # phase 2 row 5: wet sand band, baked into terrain vertices
 		row5look)  run row5look "--seamerge --foamcell --wetband" ;;  # all three row-5 changes together, same build
 		hudpass)   die "arm 'hudpass' is shipped default since row 1; use notouchfix to A/B it back" ;;
@@ -190,7 +195,7 @@ for c in $CONFIGS; do
 		zenith)    run zenith "--zenith 0.6" ;;
 		nohud)     run nohud "--nohud" ;;
 		noscene)   run noscene "--noscene" ;;
-		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look seamerge noseamerge foamcell wetband row5look notouchfix nofeel nopad)" ;;
+		*)         die "unknown config '$c' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look seamerge noseamerge foamcell wetband nowetband nocontact oldfoam nosea seacol row5look notouchfix nofeel nopad)" ;;
 	esac
 done
 

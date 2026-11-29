@@ -1,0 +1,1 @@
+side=after at dfae3aa-dirty via run_desktop.sh SNAPSHOT (desktop frames, 1280x720)

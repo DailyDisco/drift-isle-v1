@@ -1,0 +1,1 @@
+side=before at f2f4f56-dirty via run_desktop.sh SNAPSHOT (desktop frames, 1280x720)
