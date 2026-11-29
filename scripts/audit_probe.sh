@@ -581,13 +581,16 @@ phase_session() {
 		echo "-- session funnel walk (no clip: the ONBOARD lines are the evidence)"
 		creep_talky 118 "$FUNNEL_EARLY"
 	else
-	for seg in $(seq 1 "$SEGS"); do
+	# `seq 1 0` is "1 0" on BSD seq and empty on GNU seq, so SEGS=0 recorded two clips on this Mac and
+	# spent four minutes of a soak the caller asked to run without recording (M14: an encoder load in
+	# the middle of the measured window). Guard the count explicitly instead of trusting seq with 0.
+	if [ "${SEGS:-0}" -gt 0 ]; then for seg in $(seq 1 "$SEGS"); do
 		echo "-- session segment $seg (2 min, 720p/4 Mbps)"
 		rec session "session/seg$seg" 120 &
 		RECPID=$!
 		creep_talky 118 "${FUNNEL_EARLY:-}"
 		wait $RECPID
-	done
+	done; fi
 	fi
 	# keep walking to reach the brief's 15 minutes of play after spawn
 	local left=$(( SESSION_MIN*60 - ($(date +%s) - t0) ))

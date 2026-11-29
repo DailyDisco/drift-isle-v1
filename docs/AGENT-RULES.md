@@ -14,6 +14,11 @@ assembled procedurally at load from a fixed seed in `game/scenes/world.gd`.
 | Version bump + changelog entry (M4) | `NOTE="..." ./scripts/version.sh bump patch\|minor\|major` |
 | Release-signed AAB + full verification (needs keystore env; `docs/RELEASE.md`) | `./scripts/build_aab.sh` |
 | Self-test the frame-budget tools (no tablet needed) | `python3 scripts/tools_selftest.py` |
+| 30-min soak on shipping settings (device, inside a guarded batch) | `OUT=docs/evidence/m14 ./scripts/soak.sh` |
+| Judge a soak log: 5-min buckets + section 2.2 floor per 15-min half | `scripts/soak_stats.py docs/evidence/m14/session/engine.log --thermal docs/evidence/m14/soak/dumps.txt` |
+| Repeated fixed-camera wade arms, base vs `--wateroff` | `REPEATS=3 DUR=120 ./scripts/wade_arms.sh` |
+| Independent save* vault (backup / check / restore) | `./scripts/save_vault.sh backup build/save-vault/<tag>` |
+| Local download-size estimate from the built package | `python3 scripts/size_estimate.py build/game-debug.apk` |
 | Watch the game's paging while a run is in flight | `DEVICE=TABLET_SERIAL SECONDS=600 scripts/mem_watch.sh out.tsv` |
 | Build debug APK | `./scripts/build_android.sh` |
 | Install + launch on tablet + screenshot | `./scripts/deploy_tablet.sh` |

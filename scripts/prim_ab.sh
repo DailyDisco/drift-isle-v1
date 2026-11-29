@@ -35,10 +35,20 @@ HOUR=${HOUR:-12.0}   # engine clock to pin. The 15-min session runs at hour 10, 
 HOURF=$(printf '%.2f' "$HOUR")   # one value for the args, the guard and the table
 CONFIGS=${CONFIGS:-"base skioff wateroff grassoff shadowoff noadjust"}
 ROUTE=${ROUTE:-demo}      # demo = walk the scripted route; at = stand still on one spot
+# M7 made the app boot into a title screen, and dev_args.txt has to say so or every run here parks on
+# the title and the lane guard aborts (measured: a 2026-11-29 probe died with "engine is not in lane
+# 'polish'" on a build where the world never assembled). Every route below is world-side, so the skip
+# is the default; SKIPTITLE=0 exists for the M13 onboarding arms, which need the title.
+SKIP=""
+[ "${SKIPTITLE:-1}" = "1" ] && SKIP=" --skip-title"
 AT=${AT:--60,120}         # where to stand for ROUTE=at (Lantern Cove, the measured dip spot)
 ATFACE=${ATFACE:--60,170} # and which way to look from there (out to sea)
 mkdir -p "$W" "$OUT/ab"
 
+# An abort must not leave the game running: a parked instance is the difference between the next
+# admitted batch starting and the device guard refusing it ("game still running on tablet"), which
+# costs a full idle cycle to clear by hand. One force-stop on every exit path, success or die.
+trap 'adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1 </dev/null' EXIT
 die() { echo "AB ABORT: $1"; exit 1; }
 player_md5() { adb -s "$S" exec-out "run-as $PKG cat files/save_player.json" 2>/dev/null | md5 | tr -d ' '; }
 wake() {
@@ -55,7 +65,12 @@ case "$ROUTE" in
 	*)    die "unknown ROUTE '$ROUTE' (demo at wade)" ;;
 esac
 TSV=$OUT/ab/attribution.tsv
-HDR="# Frame-budget attribution ($S, commit $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty), hour pinned $HOURF, route $ROUTE$( [ "$ROUTE" = at ] && echo " parked at $AT facing $ATFACE"), ${DUR}s per run, medians of the engine PERF line, one system hidden per run)"
+# The parked spot belongs in the provenance line for BOTH parked routes. A wade row without its
+# coordinates and heading cannot be reproduced, and a wade table that does not say where it stood
+# was exactly what the phase-4 close-out had to discard.
+SPOT=""
+case "$ROUTE" in at|wade) SPOT=" parked at $AT facing $ATFACE";; esac
+HDR="# Frame-budget attribution ($S, commit $(git rev-parse --short HEAD)$(git diff --quiet || echo -dirty), hour pinned $HOURF, route $ROUTE$SPOT, ${DUR}s per run, medians of the engine PERF line, one system hidden per run)"
 # The provenance line belongs IN the table: it is what tells a reader next month which build, hour and
 # route a row came from. It had been computed and quietly dropped, which is why no table in
 # docs/evidence/polish/ carries one. Written only when the table is created, so a second invocation
@@ -66,7 +81,7 @@ run() {
 	local label="$1"; shift
 	local flags="$*"
 	adb -s "$S" shell am force-stop $PKG >/dev/null 2>&1
-	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour $HOURF $ROUTEFLAGS --abilities $flags --devprint\" > files/dev_args.txt'" \
+	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--fresh --lane $LANE --hour $HOURF $ROUTEFLAGS$SKIP --abilities $flags --devprint\" > files/dev_args.txt'" \
 		|| die "$label: could not write dev args"
 	adb -s "$S" logcat -c >/dev/null 2>&1
 	adb -s "$S" shell am start -S -n "$ACTIVITY" >/dev/null 2>&1 || die "$label: launch failed"
@@ -93,6 +108,14 @@ run() {
 		grep -q "DEVAT player=" "$W/$label.log" \
 			|| die "$label: no DEVAT line, the parked player never landed at $AT"
 		grep "PERF " "$W/$label.log" | tail -1 > "$W/$label.park.txt" 2>/dev/null
+		# ROUTE=wade parks IN the wading band, and the engine says whether it managed it:
+		# `AB wade=1 depth=` versus `AB wade=0 ... falling back to land`. Without this guard a
+		# point that is not actually wading bills dry ground while the table says "route wade",
+		# which is the exact failure the phase-4 close-out had to throw a run away for.
+		if [ "$ROUTE" = wade ]; then
+			grep -q "AB wade=1 depth=" "$W/$label.log" \
+				|| die "$label: the --wade park did not land in the wading band ($(grep -o 'AB wade=0[^)]*' "$W/$label.log" | head -1)); a dry park cannot bill the wading state"
+		fi
 	fi
 	local n; n=$(grep -c "PERF " "$W/$label.log")
 	[ "$n" -ge 15 ] || die "$label: only $n PERF samples, too few to take a median"

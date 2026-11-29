@@ -1,5 +1,31 @@
 # Drift Isle: build status
 
+Updated: 2026-11-29, M14 in progress (soak ran and missed fps; gate blocked on tablet power).
+
+**M14 is NOT complete; `Current milestone` stays M14.** The 30-minute soak ran on lane `soak`
+(`scripts/soak.sh`) and missed the fps floor in both halves: median 44 then 43 against `>= 58`, with
+primitives median 199,120 / 197,704 (pass, `<= 230k`) and VRAM peak 223.9 / 223.8 MB (pass, `< 250`).
+Report-only: fps p5 41/40, minimum 40/38, under-55 96.2% / 94.8%, draw median 299/256 and max 586/609.
+No crash and no ANR (crash buffer cleared first, 0 package entries). Thermal: the platform reported
+`Thermal Status: 2` MODERATE in all 27 samples (never NONE), CPU/SOC up to 73.4 C, SKIN 43.7 C, battery
+21% -> 13% and unplugged for the whole run. This is not a build regression: the game tree is
+byte-identical to the M13 gate commit, and minute 0 of this soak reads 49 fps median against 59 on the
+committed M12 session at the same primitive count and draw median (128.6k / 149 against 128.8k / 160).
+The soak's own environment - a throttled, unplugged tablet that had just spent 13 minutes at full load in
+the wade arms - is the leading explanation and is labelled unmeasured; the milestone's rule is to repeat
+any miss on the same build and conditions, and the honest repeat needs a cooled, charged device. The
+device gate was deliberately not run: `verify_adhoc.sh` does `pm clear` early and restores at the end, so
+a shutdown at 13% would leave the player's profile empty on device, which section 2.1 forbids.
+Saves: `save_player.json` md5 `f3a44787...` verified before, after and at close, and the profile was
+restored to its baseline four files with the disposable-lane litter removed. The water question was
+attacked with three paired fixed-camera 120 s parks (`AB wade=1 depth=0.60` at `-66,131` facing `-83,167`,
+arms `base` vs `--wateroff`): medians overlap (59-60 against 60-60) so the water path is not shown to cost
+the median, base's minimum sat 3-8 fps below wateroff's in all three pairs (report-only), and hiding water
+removes 8,450 primitives and one draw. New tools this session: `scripts/save_vault.sh`, `scripts/soak.sh`,
+`scripts/soak_stats.py`, `scripts/size_estimate.py` (81.9 MB arm64 estimate against the 200 MB bar,
+`soak/size-estimate.txt`), `scripts/wade_arms.sh`, plus `--skip-title` and a `ROUTE=wade` guard in
+`prim_ab.sh`. Full handoff: `docs/evidence/m14/acceptance.md`.
+
 Updated: 2026-11-29, after M13 (onboarding and the first five minutes).
 
 **M13 complete (roadmap 1.0).** The first five minutes are measured, not assumed. Three
