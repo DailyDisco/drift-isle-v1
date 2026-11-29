@@ -4,7 +4,7 @@ adb in a temporary bin dir, and the parsers run on synthetic logs plus the commi
 device suite (that is scripts/verify_adhoc.sh, which needs the tablet and the save rescue) and it is not
 scripts/validate.sh either.
 
-    scripts/tools_selftest.py            # 45 checks, under a minute, no tablet
+    scripts/tools_selftest.py            # 46 checks, under a minute, no tablet
 
 It exists because the frame-budget work leans on these tools for every number in
 docs/POLISH-REPORT.md, and each of them was rewritten under time pressure at least once, twice with
@@ -347,6 +347,17 @@ try:
     check("T45 restore puts a deleted save back and re-verifies the profile, exit 0",
           r.returncode == 0 and "restored save_player.json" in r.stdout and "VAULT INTACT" in r.stdout
           and os.path.exists(os.path.join(dev, "save_player.json")),
+          r.stdout.strip().splitlines()[-1][:52])
+
+    # The one-shot resume script is the thing the next session will trust with a soak AND a `pm clear`
+    # gate in a single admitted batch, so its plumbing (statuses read from files, not from pipelines)
+    # is exercised here with both halves switched off: vault, check, summary, exit code.
+    BATCH = os.path.join(REPO, "scripts/m14_batch.sh")
+    env = dict(os.environ, PATH=os.path.join(W, "vbin") + ":" + os.environ["PATH"], DEVICE="STUB",
+               PROFILE=dev, STAGE=os.path.join(W, "staged.json"), POSTCHECK="0", SOAK="0", GATE="0")
+    r = subprocess.run(["bash", BATCH], cwd=REPO, env=env, capture_output=True, text=True)
+    check("T46 the M14 batch runner vaults, checks and reports its exit code with both halves off",
+          r.returncode == 0 and "M14 BATCH DONE (exit 0)" in r.stdout and "VAULT OK" in r.stdout,
           r.stdout.strip().splitlines()[-1][:52])
 
     # ---- edge_scan.py: a panel touching the rim is a FAIL, world art at the rim is not --------
