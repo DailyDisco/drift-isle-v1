@@ -11,7 +11,7 @@ before the first frame). `./scripts/validate.sh` is `VALIDATE OK` with the M12b 
 harnesses are green headless: `--warmthtest done spots=15 bad=0 verdict=PASS` (gull `dist=7.3`),
 `--lettertest ... verdict=PASS` with ten `LETTER restore` and fourteen `KEEPSAKE restore` lines on
 relaunch. Evidence: `docs/evidence/m12b/` + `acceptance.md` (per-bar map). **Open:** the device
-gate never ran - `drift-omp-sequence --with-tablet` refused 14 admissions 15:07-17:26
+gate never ran - `drift-omp-sequence --with-tablet` refused ~50 admissions 15:07-20:27
 (`DRIFT WAIT: game still running on tablet`; the player session was never touched, saves never
 read). Gate leg [27] (warmth verdict walk + real-thumb shelf READ across a process restart, lane
 `m12b`, desktop-emulated end to end) ships with this commit. Next session: idle tablet ->

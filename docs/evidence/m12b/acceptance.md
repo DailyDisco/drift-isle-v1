@@ -2,8 +2,9 @@
 Date: 2026-11-28. Device: Lenovo Idea Tab Pro (TB373FU), Android 16, Mali-G615,
 serial TABLET_SERIAL. Engine: Godot 4.7.2. Branch: `release/1.0`.
 STATUS: **desktop complete and proven; device gate PENDING** - the tablet held a player
-session through 14 guarded admission attempts (`DRIFT WAIT: game still running on tablet;
-will not stop a player session`, 15:07-17:26; see `tablet-admission-*.log`). Gate leg [27]
+session through ~50 guarded admission attempts 15:07-20:27 (`DRIFT WAIT: game still running
+on tablet; will not stop a player session`; the retry loop breaks on the first non-75 exit,
+and the player session was never touched; see `tablet-admission-*.log`). Gate leg [27]
 is written, desktop-emulated end to end, and ready to run:
 `DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh`.
 
