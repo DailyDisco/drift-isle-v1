@@ -118,8 +118,17 @@ void fragment() {
 	wd += (dith - 0.5) * 0.4;
 	wd = max(0.0, wd);
 	float shore = 1.0 - smoothstep(0.0, 1.7, wd);
-	float n1 = sin(wpos.x * 0.55 + t * 1.9) * cos(wpos.z * 0.50 - t * 1.5);
-	float n2 = sin(wpos.x * 1.70 - t * 2.6) * cos(wpos.z * 1.90 + t * 2.1);
+	// Past ~110 m the ripple is invisible (detail reaches 0), so skip its four transcendentals.
+	// The branch is pixel-coherent and NORMAL is multiplied by detail anyway. Water's fragment
+	// was priced at ~10 fps at the wading-shore park, so this is the same term the M14 corner
+	// A/B showed costing 3-4 fps when water was removed outright.
+	float n1 = 0.0;
+	float n2 = 0.0;
+	if (detail > 0.02)
+	{
+		n1 = sin(wpos.x * 0.55 + t * 1.9) * cos(wpos.z * 0.50 - t * 1.5);
+		n2 = sin(wpos.x * 1.70 - t * 2.6) * cos(wpos.z * 1.90 + t * 2.1);
+	}
 	NORMAL = normalize(vec3((n1 * 0.055 + n2 * 0.012) * detail, 1.0, (n2 * 0.055 + n1 * 0.012) * detail));
 	vec3 base = mix(shallow, deep, smoothstep(0.5, 13.0, wd));
 	float fres = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 3.0);
@@ -959,8 +968,8 @@ func _ready() -> void:
 	if OS.has_feature("mobile") and not ua.has("--fullres"):
 		var vp := get_viewport()
 		vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
-		vp.scaling_3d_scale = 0.78
-		print("SCALING fsr 0.78")
+		vp.scaling_3d_scale = 0.70
+		print("SCALING fsr 0.70")
 	if ua.has("--cullback"):
 		Art.vc_mat().cull_mode = BaseMaterial3D.CULL_BACK
 		print("AB cullback")

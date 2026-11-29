@@ -1,0 +1,6 @@
+== prim/draw attribution, lane m14inland, 90s per config ==
+  base       fps 60/55  draw 741/744  prim 232858/233452  vram 221.2  n=39
+  wateroff   fps 60/57  draw 740/743  prim 224408/224990  vram 221.2  n=39
+  shadowoff  fps 59/54  draw 710/713  prim 195992/196574  vram 211.2  n=38
+  grassoff   fps 54/51  draw 711/714  prim 103602/104190  vram 221.2  n=38
+AB ABORT: unknown config 'skinoff' (base skioff wateroff grassoff shadowoff noadjust norim novig fov nofog ramp zenith nohud noscene terwrap propwrap folgrad foljit tergrad row3look seamerge noseamerge foamcell wetband row5look notouchfix nofeel nopad)

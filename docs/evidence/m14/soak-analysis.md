@@ -59,13 +59,38 @@ the walk, and the frame cost arrives with them. That points at what a moving, sw
 view (and at the wading state) rather than at the corner's static geometry or at the water shader alone.
 It is still a hypothesis: nothing here counts objects entering the frustum, and the park is one heading.
 
+## The dominant term is camera motion, and the shadow pass is part of it
+
+Parks at the slow cell read 59-60 at noon (`inland/`) and 57 at night (`night/corner/`), so neither the
+place nor the hour reproduces the walk's 48. What the walk has that no park has is a camera being dragged
+- `creep_talky` swipes the look every 1-3 s. One spot, one build, hour pinned, one logcat collector:
+60 s with the camera held, then 60 s dragging it every 1.2 s (`sweep/sweep.log`).
+
+| run | still | sweeping | under-55 still -> sweep | draw median still -> sweep |
+|---|---|---|---|---|
+| base | 57 | **50** (min 40) | 10% -> 90% | 637 -> 101 |
+| `--shadowoff` | 59 | **54** (min 45) | 0% -> 52% | 599 -> 83 |
+
+The drop arrives with camera motion and with *fewer* draw calls and primitives in frame, so it is not what
+the camera ends up looking at. Shadows are a measured share of it: with the shadow pass off the sweep
+holds 54 instead of 50 and the under-55 share halves, which is consistent with the project's standing
+note that the shadow pass bills ~64% of in-frame primitives. About 3 fps of the ~7 fps motion cost remains
+when shadows are off and is not attributed here.
+
+This reframes the carried question. The session's sub-55 share is dominated by a cost that every player
+pays continuously (moving the camera), not by the water path, the time of day, or one bad corner; the
+corner only made it visible because the walker sat there. The water arms and the corner arms both read
+56-60 because both hold the camera still.
+
 ## What this means for the frame contract
 
 - The floor is not met over a 30-minute walk, because 10 of those minutes are spent in the south-west
   corner. This is a real gap in the shipped experience, not a harness artefact: a player can walk there.
 - Both water instruments (`wade/` at the cove and `corner/` here) move primitives by 8,450 and the median
-  by nothing, so the water path is not implicated by either. The remaining question is view composition
-  under a moving camera: parks at the slow cell read 56-60, the walk through it reads 46-53 with 40-80%
-  more draw calls.
+  by nothing, so the water path is not implicated by either.
+- The motion cost has one measured component (the shadow pass, ~4 of ~7 fps) and one unattributed
+  remainder (~3 fps). Every lever on the shadow pass is a look decision - shadow distance, atlas quality,
+  which casters survive at range - so it belongs to the owner, not to an agent acting under "no art
+  changes". Until that decision is made the 30-minute floor stays unmet and M14 stays open.
 - No optimisation was made in M14, and none should be made from this file alone: the milestone boundary
   is "fix only a demonstrated cause", and the cause here is located but not identified.

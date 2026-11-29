@@ -1,0 +1,449 @@
+--------- beginning of main
+11-29 15:22:22.587 I/godot   (12700): Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-29 15:22:22.634 I/godot   (12700): Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-29 15:22:22.785 I/godot   (12700): 
+11-29 15:22:23.241 I/godot   (12700): SETTINGS language=system
+11-29 15:22:23.241 I/godot   (12700): I18N en rows=817 locale=en fallback=en
+11-29 15:22:23.241 I/godot   (12700): I18N es rows=817 language=system active=en
+11-29 15:22:23.241 I/godot   (12700): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 15:22:23.242 I/godot   (12700): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 15:22:23.242 I/godot   (12700): AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-29 15:22:23.253 I/godot   (12700): TITLE fresh=1
+11-29 15:22:23.253 I/godot   (12700): TITLE boot lane=m14sweep continue=0 locale=en
+11-29 15:22:23.253 I/godot   (12700): TITLE skip=1 lane=m14sweep
+11-29 15:22:23.571 I/godot   (12700): DEVARGS ["--fresh", "--lane", "m14sweep", "--hour", "12", "--at", "-150,-90", "--skip-title", "--devprint", "--shadowoff"]
+11-29 15:22:23.571 I/godot   (12700): DEVARGS ["--fresh", "--lane", "m14sweep", "--hour", "12", "--at", "-150,-90", "--skip-title", "--devprint", "--shadowoff"]
+11-29 15:22:23.571 I/godot   (12700): DEVARGS ["--fresh", "--lane", "m14sweep", "--hour", "12", "--at", "-150,-90", "--skip-title", "--devprint", "--shadowoff"]
+11-29 15:22:23.571 I/godot   (12700): DEVARGS ["--fresh", "--lane", "m14sweep", "--hour", "12", "--at", "-150,-90", "--skip-title", "--devprint", "--shadowoff"]
+11-29 15:22:23.571 I/godot   (12700): DEVARGS ["--fresh", "--lane", "m14sweep", "--hour", "12", "--at", "-150,-90", "--skip-title", "--devprint", "--shadowoff"]
+11-29 15:22:23.571 I/godot   (12700): DEVARGS ["--fresh", "--lane", "m14sweep", "--hour", "12", "--at", "-150,-90", "--skip-title", "--devprint", "--shadowoff"]
+11-29 15:22:25.279 I/godot   (12700): MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-29 15:22:25.280 I/godot   (12700): MOOR landmarks=7 heather=281 tufts
+11-29 15:22:25.349 I/godot   (12700): MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-29 15:22:25.362 I/godot   (12700): MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-29 15:22:25.362 I/godot   (12700): HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-29 15:22:25.422 I/godot   (12700): MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-29 15:22:25.423 I/godot   (12700): MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-29 15:22:25.423 I/godot   (12700): LAKE landmarks=8 reeds=760 lily=120
+11-29 15:22:25.426 I/godot   (12700): PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-29 15:22:25.426 I/godot   (12700): REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-29 15:22:25.427 I/godot   (12700): HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-29 15:22:25.430 I/godot   (12700): WARMTH built=15 regions=15
+11-29 15:22:25.431 I/godot   (12700): GULL built at=(109.2058, 4.396883, 96.28099)
+11-29 15:22:25.585 I/godot   (12700): MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-29 15:22:25.607 I/godot   (12700): MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-29 15:22:25.607 I/godot   (12700): MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-29 15:22:25.608 I/godot   (12700): MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-29 15:22:25.608 I/godot   (12700): MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-29 15:22:25.630 I/godot   (12700): MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-29 15:22:25.630 I/godot   (12700): MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-29 15:22:25.630 I/godot   (12700): MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-29 15:22:25.630 I/godot   (12700): MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-29 15:22:25.652 I/godot   (12700): MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-29 15:22:25.652 I/godot   (12700): TREES broad=64 fir=50 willow=5
+11-29 15:22:25.658 I/godot   (12700): MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-29 15:22:25.702 I/godot   (12700): MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-29 15:22:25.727 I/godot   (12700): MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 15:22:25.752 I/godot   (12700): MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 15:22:25.776 I/godot   (12700): MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 15:22:25.778 I/godot   (12700): MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-29 15:22:25.779 I/godot   (12700): MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-29 15:22:25.779 I/godot   (12700): MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-29 15:22:25.779 I/godot   (12700): MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-29 15:22:25.834 I/godot   (12700): MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 15:22:25.843 I/godot   (12700): MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 15:22:25.843 I/godot   (12700): MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-29 15:22:25.843 I/godot   (12700): MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-29 15:22:25.869 I/godot   (12700): DEVARGS ["--fresh", "--lane", "m14sweep", "--hour", "12", "--at", "-150,-90", "--skip-title", "--devprint", "--shadowoff"]
+11-29 15:22:25.869 I/godot   (12700): AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-29 15:22:25.869 I/godot   (12700): AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-29 15:22:25.869 I/godot   (12700): AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-29 15:22:25.869 I/godot   (12700): AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-29 15:22:25.869 I/godot   (12700): DEVARGS ["--fresh", "--lane", "m14sweep", "--hour", "12", "--at", "-150,-90", "--skip-title", "--devprint", "--shadowoff"]
+11-29 15:22:25.910 I/godot   (12700): ATLAS fit base_height=800 map=402
+11-29 15:22:25.911 I/godot   (12700): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 15:22:25.914 I/godot   (12700): AB hudpass=1 controls=9
+11-29 15:22:25.919 I/godot   (12700): AUDMUS READY beds=1 loop=FORWARD
+11-29 15:22:25.922 I/godot   (12700): AUDMUS READY beds=2 loop=FORWARD
+11-29 15:22:25.924 I/godot   (12700): AUDMUS READY beds=3 loop=FORWARD
+11-29 15:22:25.924 I/godot   (12700): DEVARGS ["--fresh", "--lane", "m14sweep", "--hour", "12", "--at", "-150,-90", "--skip-title", "--devprint", "--shadowoff"]
+11-29 15:22:25.924 I/godot   (12700): NEW new game from title lane=m14sweep (the old save stays on disk until this run first writes)
+11-29 15:22:25.924 I/godot   (12700): SAVE lane=m14sweep
+11-29 15:22:25.924 I/godot   (12700): FRESH save ignored by --fresh: this run cannot read the player's progress
+11-29 15:22:29.011 I/godot   (12700): AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-29 15:22:29.132 I/godot   (12700): PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-29 15:22:29.132 E/godot   (12700): WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-29 15:22:29.132 E/godot   (12700):    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-29 15:22:29.132 E/godot   (12700):    GDScript backtrace (most recent call first):
+11-29 15:22:29.132 E/godot   (12700):        [0] _ready (res://scenes/world.gd:961)
+11-29 15:22:29.132 I/godot   (12700): SCALING fsr 0.78
+11-29 15:22:29.132 I/godot   (12700): AB shadowoff
+11-29 15:22:29.134 I/godot   (12700): MOTION reduced=false k=1.0
+11-29 15:22:29.149 I/godot   (12700): NPCS built=14 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned,res_callum,res_rowan,res_mael,res_odla
+11-29 15:22:29.149 I/godot   (12700): STORIES residents=14 with_story=14 pending=14 keepsakes=0
+11-29 15:22:29.151 I/godot   (12700): RITPROP id=moor_peat_fire today=0 worn=0 day=1
+11-29 15:22:29.151 I/godot   (12700): RITPROP id=hollow_mill_loaf today=0 worn=0 day=1
+11-29 15:22:29.151 I/godot   (12700): RITPROP id=lake_dusk_count today=0 worn=0 day=1
+11-29 15:22:29.152 I/godot   (12700): RITPROP id=peak_observatory_log today=0 worn=0 day=1
+11-29 15:22:29.152 I/godot   (12700): RITUAL harbor_soup state=available day=1 count=0
+11-29 15:22:29.152 I/godot   (12700): RITPROP bowl=0 glow=0 worn=0 day=1
+11-29 15:22:29.152 I/godot   (12700): RITUAL moor_peat_fire state=available day=1 count=0
+11-29 15:22:29.152 I/godot   (12700): RITUAL hollow_mill_loaf state=available day=1 count=0
+11-29 15:22:29.152 I/godot   (12700): RITUAL lake_dusk_count state=available day=1 count=0
+11-29 15:22:29.152 I/godot   (12700): RITUAL peak_observatory_log state=available day=1 count=0
+11-29 15:22:29.152 I/godot   (12700): DEVAT player=(-132.0345, 4.125603, -95.53915)
+11-29 15:22:29.152 I/godot   (12700): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(-132.0345, 4.125603, -95.53915)
+11-29 15:22:29.152 I/godot   (12700): TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-29 15:22:29.294 I/godot   (12700): GATE need=climb missing=1 at=(-132.0345, 4.105603, -95.53915)
+11-29 15:22:29.295 I/godot   (12700): FOUND peak_wind_grass total=1/125
+11-29 15:22:29.295 I/godot   (12700): ONBOARD first_find=peak_wind_grass t=6.80
+11-29 15:22:29.300 I/godot   (12700): VIBRATE ms=30 reason=discover
+11-29 15:22:29.324 I/godot   (12700): CLOCK pinned hour=12.00
+11-29 15:22:29.325 I/godot   (12700): ACTPROMPT id=w_wind_grass pt=1826,1219
+11-29 15:22:29.325 I/godot   (12700): ATLAS footer="Old Peak  -  1 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-29 15:22:29.325 I/godot   (12700): REGION here=peak name=Old Peak found=1/30
+11-29 15:22:29.325 I/godot   (12700): AUDMUS cur=day target=day hour=12.00
+11-29 15:22:31.151 I/godot   (12700): PERF fps=61 draw=642 prim=194554 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:31.649 I/godot   (12700): UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+11-29 15:22:31.849 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:33.167 I/godot   (12700): PERF fps=60 draw=630 prim=193924 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:34.348 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:35.183 I/godot   (12700): PERF fps=60 draw=617 prim=188680 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:36.848 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:37.199 I/godot   (12700): PERF fps=60 draw=612 prim=188306 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:39.216 I/godot   (12700): PERF fps=60 draw=605 prim=187966 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:39.349 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:41.233 I/godot   (12700): PERF fps=60 draw=605 prim=187966 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:41.848 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:43.251 I/godot   (12700): PERF fps=60 draw=603 prim=187882 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:44.348 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:45.265 I/godot   (12700): PERF fps=60 draw=601 prim=187810 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:46.848 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:47.283 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:49.299 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:49.347 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:51.317 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:51.848 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:53.340 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:54.356 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:55.355 I/godot   (12700): PERF fps=61 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:56.851 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:57.354 I/godot   (12700): PERF fps=61 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:22:59.356 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:22:59.370 I/godot   (12700): PERF fps=59 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:01.388 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:01.851 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:02.508 I/godot   (12700): OBNOTE hint=talk t=40.01
+11-29 15:23:03.422 I/godot   (12700): PERF fps=60 draw=602 prim=188296 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:04.361 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:05.427 I/godot   (12700): PERF fps=59 draw=602 prim=188296 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:06.892 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:07.444 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:09.448 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:09.468 I/godot   (12700): PERF fps=59 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:11.475 I/godot   (12700): PERF fps=59 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:11.960 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:13.499 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:14.473 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:15.526 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:16.971 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:17.505 I/godot   (12700): PERF fps=61 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:19.489 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:19.519 I/godot   (12700): PERF fps=59 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:21.535 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:21.995 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:23.575 I/godot   (12700): PERF fps=56 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:24.548 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:25.576 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:27.056 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:27.585 I/godot   (12700): PERF fps=60 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:29.556 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:29.613 I/godot   (12700): PERF fps=59 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:31.628 I/godot   (12700): PERF fps=59 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:32.053 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:33.643 I/godot   (12700): PERF fps=59 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:34.602 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:35.660 I/godot   (12700): PERF fps=58 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:37.129 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:37.662 I/godot   (12700): PERF fps=58 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:39.690 I/godot   (12700): PERF fps=58 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:39.706 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:41.699 I/godot   (12700): PERF fps=59 draw=599 prim=187714 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:42.271 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:42.948 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:23:43.690 I/godot   (12700): PERF fps=59 draw=191 prim=111294 vram=211.2 found=1 pos=-132,4,-96 stam=100 climb=0 glide=0
+11-29 15:23:43.769 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:23:43.769 I/godot   (12700): FLAG set=hud_labels_seen
+11-29 15:23:43.855 I/godot   (12700): FOOT kind=grass plays=1 y=3.85 slope=0.83
+11-29 15:23:44.223 I/godot   (12700): FOOT kind=grass plays=2 y=4.89 slope=0.87
+11-29 15:23:44.777 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:45.720 I/godot   (12700): PERF fps=60 draw=146 prim=108818 vram=211.2 found=1 pos=-130,6,-93 stam=100 climb=0 glide=0
+11-29 15:23:45.818 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:23:46.647 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:23:46.722 I/godot   (12700): FOOT kind=rock plays=1 y=5.87 slope=0.90
+11-29 15:23:47.090 I/godot   (12700): FOOT kind=rock plays=2 y=6.97 slope=0.93
+11-29 15:23:47.357 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:47.748 I/godot   (12700): PERF fps=56 draw=75 prim=85102 vram=211.2 found=1 pos=-127,8,-93 stam=100 climb=0 glide=0
+11-29 15:23:48.646 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:23:49.519 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:23:49.755 I/godot   (12700): PERF fps=59 draw=77 prim=71440 vram=211.2 found=1 pos=-127,8,-94 stam=98 climb=0 glide=0
+11-29 15:23:49.904 I/godot   (12700): FOUND peak_clock_lichen total=2/125
+11-29 15:23:49.906 I/godot   (12700): VIBRATE ms=30 reason=discover
+11-29 15:23:49.964 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:50.128 I/godot   (12700): FOUND peak_night_slate total=3/125
+11-29 15:23:50.129 I/godot   (12700): VIBRATE ms=30 reason=discover
+11-29 15:23:51.753 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:23:51.764 I/godot   (12700): PERF fps=56 draw=62 prim=70496 vram=211.2 found=3 pos=-126,8,-98 stam=100 climb=0 glide=0
+11-29 15:23:52.666 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:23:52.713 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:23:52.981 I/godot   (12700): GATE need=climb missing=1 at=(-127.2006, 7.68244, -98.1599)
+11-29 15:23:53.771 I/godot   (12700): PERF fps=55 draw=70 prim=78106 vram=211.2 found=3 pos=-130,5,-101 stam=100 climb=0 glide=0
+11-29 15:23:54.562 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:23:55.399 I/godot   (12700): MARK near=8 of=109 r=46
+11-29 15:23:55.473 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:23:55.761 I/godot   (12700): PERF fps=54 draw=507 prim=166786 vram=211.2 found=3 pos=-131,4,-100 stam=97 climb=0 glide=0
+11-29 15:23:57.376 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:23:57.785 I/godot   (12700): PERF fps=48 draw=645 prim=188752 vram=211.2 found=3 pos=-134,2,-99 stam=100 climb=0 glide=0
+11-29 15:23:58.347 I/godot   (12700): MARK near=8 of=109 r=46
+11-29 15:23:58.401 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:23:59.788 I/godot   (12700): PERF fps=56 draw=351 prim=119686 vram=211.2 found=3 pos=-134,2,-94 stam=100 climb=0 glide=0
+11-29 15:24:00.284 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:24:00.951 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:24:01.134 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:24:01.793 I/godot   (12700): PERF fps=61 draw=98 prim=91332 vram=211.2 found=3 pos=-132,4,-93 stam=92 climb=0 glide=0
+11-29 15:24:03.043 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:24:03.488 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:24:03.796 I/godot   (12700): PERF fps=61 draw=70 prim=78378 vram=211.2 found=3 pos=-132,4,-93 stam=100 climb=0 glide=0
+11-29 15:24:03.881 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:24:05.779 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:24:05.808 I/godot   (12700): PERF fps=52 draw=70 prim=78378 vram=211.2 found=3 pos=-129,6,-95 stam=100 climb=0 glide=0
+11-29 15:24:06.196 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:24:06.721 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:24:07.823 I/godot   (12700): PERF fps=55 draw=67 prim=73114 vram=211.2 found=3 pos=-130,5,-99 stam=100 climb=0 glide=0
+11-29 15:24:08.866 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:24:08.930 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:09.834 I/godot   (12700): PERF fps=56 draw=172 prim=128170 vram=211.2 found=3 pos=-130,5,-99 stam=100 climb=0 glide=0
+11-29 15:24:09.884 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:11.480 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:11.835 I/godot   (12700): PERF fps=57 draw=161 prim=127858 vram=211.2 found=3 pos=-134,2,-101 stam=100 climb=0 glide=0
+11-29 15:24:11.855 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:12.772 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:13.221 I/godot   (12700): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 15:24:13.222 I/godot   (12700): REGION here=isle name=Drift Isle found=0/21
+11-29 15:24:13.222 I/godot   (12700): FOOT kind=sand plays=1 y=0.53 slope=0.72
+11-29 15:24:13.851 I/godot   (12700): PERF fps=50 draw=599 prim=187418 vram=211.2 found=3 pos=-137,-0,-98 stam=100 climb=0 glide=0
+11-29 15:24:14.395 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:14.695 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:15.628 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:15.738 I/godot   (12700): FOOT kind=water plays=1 y=-0.02 slope=0.71
+11-29 15:24:15.872 I/godot   (12700): PERF fps=52 draw=236 prim=113562 vram=211.2 found=3 pos=-137,0,-98 stam=98 climb=0 glide=0
+11-29 15:24:17.242 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:24:17.537 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:17.883 I/godot   (12700): PERF fps=53 draw=124 prim=105498 vram=211.2 found=3 pos=-136,1,-96 stam=100 climb=0 glide=0
+11-29 15:24:18.437 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:18.509 I/godot   (12700): FOOT kind=sand plays=2 y=0.57 slope=0.74
+11-29 15:24:18.611 I/godot   (12700): ATLAS footer="Old Peak  -  3 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-29 15:24:18.611 I/godot   (12700): REGION here=peak name=Old Peak found=3/30
+11-29 15:24:19.885 I/godot   (12700): PERF fps=53 draw=84 prim=84052 vram=211.2 found=3 pos=-133,3,-95 stam=100 climb=0 glide=0
+11-29 15:24:19.917 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:24:20.351 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:24:21.190 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=1 mf=1 rect=734,470 120x120
+11-29 15:24:21.893 I/godot   (12700): PERF fps=58 draw=80 prim=74558 vram=211.2 found=3 pos=-131,4,-98 stam=92 climb=0 glide=0
+11-29 15:24:22.576 I/godot   (12700): MARK near=9 of=109 r=46
+11-29 15:24:23.075 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:23.904 I/godot   (12700): PERF fps=56 draw=68 prim=78406 vram=211.2 found=3 pos=-131,4,-99 stam=100 climb=0 glide=0
+11-29 15:24:24.008 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:25.300 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:25.914 I/godot   (12700): PERF fps=54 draw=67 prim=78046 vram=211.2 found=3 pos=-133,2,-103 stam=100 climb=0 glide=0
+11-29 15:24:25.974 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:26.857 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:27.322 I/godot   (12700): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 15:24:27.322 I/godot   (12700): REGION here=isle name=Drift Isle found=0/21
+11-29 15:24:27.910 I/godot   (12700): PERF fps=56 draw=379 prim=157154 vram=211.2 found=3 pos=-137,-0,-102 stam=100 climb=0 glide=0
+11-29 15:24:27.993 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:28.956 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:29.871 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:29.888 I/godot   (12700): PERF fps=52 draw=578 prim=187038 vram=211.2 found=3 pos=-137,-0,-102 stam=100 climb=0 glide=0
+11-29 15:24:29.992 I/godot   (12700): FOOT kind=water plays=2 y=-0.29 slope=0.69
+11-29 15:24:30.973 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:31.911 I/godot   (12700): PERF fps=46 draw=566 prim=186182 vram=211.2 found=3 pos=-137,-1,-101 stam=100 climb=0 glide=0
+11-29 15:24:32.042 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:33.030 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:33.253 I/godot   (12700): GATE need=climb missing=1 at=(-137.3116, -0.551434, -100.4137)
+11-29 15:24:33.920 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:33.922 I/godot   (12700): PERF fps=53 draw=126 prim=106558 vram=211.2 found=3 pos=-136,0,-99 stam=96 climb=0 glide=0
+11-29 15:24:35.071 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:35.926 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:35.937 I/godot   (12700): PERF fps=57 draw=69 prim=70856 vram=211.2 found=3 pos=-136,0,-99 stam=100 climb=0 glide=0
+11-29 15:24:36.288 I/godot   (12700): ATLAS footer="Old Peak  -  3 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-29 15:24:36.288 I/godot   (12700): REGION here=peak name=Old Peak found=3/30
+11-29 15:24:36.637 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:37.836 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:37.942 I/godot   (12700): PERF fps=52 draw=67 prim=78046 vram=211.2 found=3 pos=-134,2,-100 stam=100 climb=0 glide=0
+11-29 15:24:38.811 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:39.426 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:39.961 I/godot   (12700): PERF fps=53 draw=62 prim=70234 vram=211.2 found=3 pos=-133,2,-104 stam=100 climb=0 glide=0
+11-29 15:24:40.668 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:41.538 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:41.994 I/godot   (12700): PERF fps=60 draw=78 prim=76732 vram=211.2 found=3 pos=-135,1,-106 stam=95 climb=0 glide=0
+11-29 15:24:42.008 I/godot   (12700): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 15:24:42.009 I/godot   (12700): REGION here=isle name=Drift Isle found=0/21
+11-29 15:24:42.070 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:43.968 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:44.002 I/godot   (12700): PERF fps=58 draw=72 prim=76120 vram=211.2 found=3 pos=-136,-0,-106 stam=100 climb=0 glide=0
+11-29 15:24:44.806 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:24:44.817 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:45.281 I/godot   (12700): TRAVERSE deep-block at=(-136.6475, -0.766648, -106.0434)
+11-29 15:24:46.009 I/godot   (12700): PERF fps=48 draw=492 prim=165536 vram=211.2 found=3 pos=-137,-1,-106 stam=100 climb=0 glide=0
+11-29 15:24:46.969 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:47.859 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:48.018 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:48.022 I/godot   (12700): PERF fps=48 draw=331 prim=118710 vram=211.2 found=3 pos=-137,-1,-106 stam=99 climb=0 glide=0
+11-29 15:24:49.817 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:50.023 I/godot   (12700): PERF fps=48 draw=221 prim=112038 vram=211.2 found=3 pos=-137,-1,-104 stam=100 climb=0 glide=0
+11-29 15:24:50.665 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:50.916 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:52.022 I/godot   (12700): PERF fps=56 draw=73 prim=81406 vram=211.2 found=3 pos=-136,0,-103 stam=100 climb=0 glide=0
+11-29 15:24:52.582 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:53.506 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:53.524 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:53.698 I/godot   (12700): ATLAS footer="Old Peak  -  3 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-29 15:24:53.698 I/godot   (12700): REGION here=peak name=Old Peak found=3/30
+11-29 15:24:54.050 I/godot   (12700): PERF fps=57 draw=75 prim=79346 vram=211.2 found=3 pos=-133,2,-105 stam=94 climb=0 glide=0
+11-29 15:24:55.556 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:56.043 I/godot   (12700): PERF fps=53 draw=65 prim=70640 vram=211.2 found=3 pos=-133,2,-105 stam=100 climb=0 glide=0
+11-29 15:24:56.242 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:24:56.513 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:58.057 I/godot   (12700): PERF fps=57 draw=63 prim=70594 vram=211.2 found=3 pos=-133,1,-110 stam=100 climb=0 glide=0
+11-29 15:24:58.497 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:58.894 I/godot   (12700): MARK near=5 of=109 r=46
+11-29 15:24:59.387 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:24:59.589 I/godot   (12700): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 15:24:59.589 I/godot   (12700): REGION here=isle name=Drift Isle found=0/21
+11-29 15:25:00.079 I/godot   (12700): PERF fps=57 draw=177 prim=127234 vram=211.2 found=3 pos=-135,-1,-111 stam=92 climb=0 glide=0
+11-29 15:25:00.089 I/godot   (12700): TRAVERSE deep-block at=(-135.2438, -0.736594, -110.6957)
+11-29 15:25:01.387 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:01.699 I/godot   (12700): MARK near=5 of=109 r=46
+11-29 15:25:02.078 I/godot   (12700): PERF fps=54 draw=549 prim=184902 vram=211.2 found=3 pos=-135,-1,-111 stam=100 climb=0 glide=0
+11-29 15:25:02.286 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:02.464 I/godot   (12700): TRAVERSE deep-block at=(-135.3082, -0.764337, -110.6326)
+11-29 15:25:04.103 I/godot   (12700): PERF fps=45 draw=608 prim=187440 vram=211.2 found=3 pos=-135,-1,-111 stam=100 climb=0 glide=0
+11-29 15:25:04.160 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:04.934 I/godot   (12700): MARK near=5 of=109 r=46
+11-29 15:25:05.048 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:06.112 I/godot   (12700): PERF fps=51 draw=215 prim=111864 vram=211.2 found=3 pos=-135,-0,-109 stam=100 climb=0 glide=0
+11-29 15:25:07.026 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:07.682 I/godot   (12700): MARK near=5 of=109 r=46
+11-29 15:25:07.883 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:08.110 I/godot   (12700): PERF fps=55 draw=73 prim=74020 vram=211.2 found=3 pos=-135,0,-109 stam=98 climb=0 glide=0
+11-29 15:25:08.394 I/godot   (12700): ATLAS footer="Old Peak  -  3 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-29 15:25:08.394 I/godot   (12700): REGION here=peak name=Old Peak found=3/30
+11-29 15:25:09.793 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:10.117 I/godot   (12700): PERF fps=52 draw=65 prim=70640 vram=211.2 found=3 pos=-133,1,-109 stam=100 climb=0 glide=0
+11-29 15:25:10.457 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:10.667 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:12.099 I/godot   (12700): PERF fps=57 draw=62 prim=70234 vram=211.2 found=3 pos=-130,2,-112 stam=100 climb=0 glide=0
+11-29 15:25:12.549 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:13.067 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:25:13.766 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:14.130 I/godot   (12700): PERF fps=58 draw=76 prim=79072 vram=211.2 found=3 pos=-131,1,-114 stam=96 climb=0 glide=0
+11-29 15:25:14.306 I/godot   (12700): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 15:25:14.306 I/godot   (12700): REGION here=isle name=Drift Isle found=0/21
+11-29 15:25:15.648 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:15.838 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:25:16.126 I/godot   (12700): PERF fps=52 draw=92 prim=122848 vram=211.2 found=3 pos=-132,0,-116 stam=100 climb=0 glide=0
+11-29 15:25:16.529 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:17.109 I/godot   (12700): TRAVERSE deep-block at=(-133.2932, -0.766045, -115.572)
+11-29 15:25:18.124 I/godot   (12700): PERF fps=54 draw=381 prim=156936 vram=211.2 found=3 pos=-133,-1,-116 stam=100 climb=0 glide=0
+11-29 15:25:18.421 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:18.618 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:19.247 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:19.398 I/godot   (12700): TRAVERSE deep-block at=(-133.3242, -0.771862, -115.5257)
+11-29 15:25:20.151 I/godot   (12700): PERF fps=47 draw=554 prim=186382 vram=211.2 found=3 pos=-133,-1,-116 stam=96 climb=0 glide=0
+11-29 15:25:21.321 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:21.861 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:22.146 I/godot   (12700): PERF fps=45 draw=99 prim=102718 vram=211.2 found=3 pos=-133,-1,-116 stam=100 climb=0 glide=0
+11-29 15:25:22.203 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:24.121 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:24.157 I/godot   (12700): PERF fps=57 draw=83 prim=100544 vram=211.2 found=3 pos=-132,0,-114 stam=100 climb=0 glide=0
+11-29 15:25:24.528 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:24.996 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:25.410 I/godot   (12700): ATLAS footer="Old Peak  -  3 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-29 15:25:25.410 I/godot   (12700): REGION here=peak name=Old Peak found=3/30
+11-29 15:25:26.178 I/godot   (12700): PERF fps=54 draw=65 prim=70640 vram=211.2 found=3 pos=-130,2,-115 stam=100 climb=0 glide=0
+11-29 15:25:26.920 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:27.276 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:25:27.779 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:28.187 I/godot   (12700): PERF fps=54 draw=74 prim=71666 vram=211.2 found=3 pos=-129,1,-117 stam=96 climb=0 glide=0
+11-29 15:25:29.634 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:29.883 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:25:30.192 I/godot   (12700): PERF fps=56 draw=66 prim=77998 vram=211.2 found=3 pos=-128,1,-119 stam=100 climb=0 glide=0
+11-29 15:25:30.499 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:30.699 I/godot   (12700): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 15:25:30.700 I/godot   (12700): REGION here=isle name=Drift Isle found=0/21
+11-29 15:25:31.216 I/godot   (12700): TRAVERSE deep-block at=(-130.2694, -0.763918, -120.9928)
+11-29 15:25:32.188 I/godot   (12700): PERF fps=54 draw=71 prim=76172 vram=211.2 found=3 pos=-130,-1,-121 stam=100 climb=0 glide=0
+11-29 15:25:32.392 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:32.636 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:33.285 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:33.361 I/godot   (12700): TRAVERSE deep-block at=(-130.2808, -0.769094, -120.9884)
+11-29 15:25:34.207 I/godot   (12700): PERF fps=50 draw=511 prim=184016 vram=211.2 found=3 pos=-130,-1,-121 stam=98 climb=0 glide=0
+11-29 15:25:35.107 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:35.832 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:36.016 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:36.223 I/godot   (12700): PERF fps=47 draw=332 prim=119336 vram=211.2 found=3 pos=-130,-1,-121 stam=98 climb=0 glide=0
+11-29 15:25:38.024 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:38.237 I/godot   (12700): PERF fps=47 draw=218 prim=111918 vram=211.2 found=3 pos=-130,-0,-119 stam=100 climb=0 glide=0
+11-29 15:25:38.850 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:25:38.934 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:39.480 I/godot   (12700): ATLAS footer="Old Peak  -  3 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-29 15:25:39.481 I/godot   (12700): REGION here=peak name=Old Peak found=3/30
+11-29 15:25:40.244 I/godot   (12700): PERF fps=55 draw=79 prim=81896 vram=211.2 found=3 pos=-129,1,-118 stam=100 climb=0 glide=0
+11-29 15:25:40.904 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:41.609 I/godot   (12700): MARK near=7 of=109 r=46
+11-29 15:25:41.774 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:42.249 I/godot   (12700): PERF fps=56 draw=75 prim=79346 vram=211.2 found=3 pos=-127,2,-120 stam=95 climb=0 glide=0
+11-29 15:25:43.707 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:44.250 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:44.252 I/godot   (12700): PERF fps=57 draw=63 prim=77914 vram=211.2 found=3 pos=-125,2,-120 stam=100 climb=0 glide=0
+11-29 15:25:44.554 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:45.248 I/godot   (12700): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 15:25:45.249 I/godot   (12700): REGION here=isle name=Drift Isle found=0/21
+11-29 15:25:46.251 I/godot   (12700): PERF fps=55 draw=66 prim=71008 vram=211.2 found=3 pos=-126,0,-125 stam=100 climb=0 glide=0
+11-29 15:25:46.496 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:46.926 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:47.360 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:47.993 I/godot   (12700): TRAVERSE deep-block at=(-127.091, -0.764087, -125.357)
+11-29 15:25:48.272 I/godot   (12700): PERF fps=54 draw=199 prim=128104 vram=211.2 found=3 pos=-127,-1,-125 stam=96 climb=0 glide=0
+11-29 15:25:49.237 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:49.866 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:50.110 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:50.253 I/godot   (12700): TRAVERSE deep-block at=(-127.1202, -0.767641, -125.3289)
+11-29 15:25:50.285 I/godot   (12700): PERF fps=52 draw=626 prim=188000 vram=211.2 found=3 pos=-127,-1,-125 stam=99 climb=0 glide=0
+11-29 15:25:52.110 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:52.298 I/godot   (12700): PERF fps=47 draw=630 prim=187828 vram=211.2 found=3 pos=-127,-1,-125 stam=100 climb=0 glide=0
+11-29 15:25:52.955 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:53.000 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:54.318 I/godot   (12700): PERF fps=55 draw=193 prim=111102 vram=211.2 found=3 pos=-127,0,-124 stam=100 climb=0 glide=0
+11-29 15:25:54.885 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:55.702 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:55.768 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:56.127 I/godot   (12700): ATLAS footer="Old Peak  -  3 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-29 15:25:56.127 I/godot   (12700): REGION here=peak name=Old Peak found=3/30
+11-29 15:25:56.300 I/godot   (12700): PERF fps=58 draw=75 prim=72026 vram=211.2 found=3 pos=-125,1,-124 stam=94 climb=0 glide=0
+11-29 15:25:57.692 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:25:58.319 I/godot   (12700): PERF fps=54 draw=66 prim=78320 vram=211.2 found=3 pos=-124,2,-123 stam=100 climb=0 glide=0
+11-29 15:25:58.484 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:25:58.566 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:26:00.317 I/godot   (12700): PERF fps=58 draw=63 prim=77914 vram=211.2 found=3 pos=-121,1,-127 stam=100 climb=0 glide=0
+11-29 15:26:00.509 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:26:01.022 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:26:01.375 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:26:01.687 I/godot   (12700): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 15:26:01.687 I/godot   (12700): REGION here=isle name=Drift Isle found=0/21
+11-29 15:26:02.338 I/godot   (12700): PERF fps=58 draw=76 prim=79230 vram=211.2 found=3 pos=-123,-1,-130 stam=99 climb=0 glide=0
+11-29 15:26:03.270 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:26:03.746 I/godot   (12700): MARK near=6 of=109 r=46
+11-29 15:26:04.165 I/godot   (12700): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 15:26:04.333 I/godot   (12700): PERF fps=56 draw=402 prim=159650 vram=211.2 found=3 pos=-123,-1,-130 stam=99 climb=0 glide=0
+11-29 15:26:04.459 I/godot   (12700): TRAVERSE deep-block at=(-123.0782, -0.760004, -129.6784)

@@ -15,8 +15,11 @@ cell (`base` vs `--wateroff`, `docs/evidence/m14/corner/`) read 56-60 and 60-60 
 walk through it reads 46-53 at draw 117-155 with 138 of its 216 samples wading: the cost arrives with
 what a sweeping camera pulls into view, not with the corner's static view and not with the water plane
 (its median effect is nil in both water instruments, and its primitive cost is 8,450 and one draw). That
-is a located cause with an unmeasured mechanism, so no optimisation was made: the boundary is "fix only a
-demonstrated cause". The device gate was not run: `verify_adhoc.sh` begins with `pm clear`, and a green
+is a located cause whose mechanism is now measured: one spot reads 57 with the camera held and 50 while the
+camera is dragged (draw calls fall 637 -> 101), and with `--shadowoff` the same sweep holds 54 with the
+under-55 share halved, so the per-frame shadow pass is ~4 of the ~7 fps motion cost and ~3 fps remains
+unattributed (`docs/evidence/m14/sweep/`). Every lever on that cost is a look decision, so no optimisation
+was made under this milestone's "no art changes" boundary. The device gate was not run: `verify_adhoc.sh` begins with `pm clear`, and a green
 suite could not make the milestone pass while half 2 fails. Saves stayed md5-verified through every batch
 (`save_player.json` at `f3a44787...`) and the disposable lanes were restored and swept. Analysis:
 `docs/evidence/m14/soak-analysis.md`; handoff: `docs/evidence/m14/acceptance.md`.

@@ -1,0 +1,16 @@
+== soak: 30 min, lane soak, TABLET_IP:5555, 2026-11-29 15:30:35 ==
+build 14c6404-dirty, apk 81910635 bytes md5 f070868a0feb28bf421c61a1b29f4107
+[1] save vault
+  vault: save_audit.json 5375 bytes, md5 774e06c5a2e8be2a8fd6e2f57e6a9aab (device md5 matches)
+  vault: save_audit.json.bak 4727 bytes, md5 b71b738de4b391602e0dd21e095189e6 (device md5 matches)
+  vault: save_player.json 6361 bytes, md5 f3a44787a2f1b3860440ec4a0ffc869e (device md5 matches)
+  vault: save_player.json.bak 6361 bytes, md5 f3a44787a2f1b3860440ec4a0ffc869e (device md5 matches)
+  vault: save_soakpre.json 3787 bytes, md5 feeced5125a3c11ff89bf767902601cd (device md5 matches)
+  vault: save_soakpre.json.bak 3742 bytes, md5 3dbbde84ea9606f150361d51ce4f4e32 (device md5 matches)
+VAULT OK build/save-vault/m14-soak-20261129-153035 (6 file(s))
+[2] thermal sampling every 60 s
+[3] 30-minute scripted play in lane soak
+phase session: lane=soak save md5 f3a44787a2f1b3860440ec4a0ffc869e
+-- session: 1800s more play, no recording
+  creep_talky: reacting to res_odla at 15:36:36
+  creep_talky met res_odla

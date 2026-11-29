@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M14**.
+Current milestone: **M14b**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -194,7 +194,9 @@ flowchart LR
   M10 --> M14
   M13 --> M14
   M4 --> M15
-  M14 --> M15
+  M14 --> M14b
+  M14b --> M14c
+  M14c --> M15
   M15 --> M16
 ```
 
@@ -221,6 +223,8 @@ record the decision before advancing past it. M13 requires M12, not the optional
 | M12b Warmth pass | Non-collectible interactions, readable keepsakes, a gull, letters | yes |
 | M13 Onboarding | A cold, unguided first five minutes | yes |
 | M14 Performance and thermal | 12.3% under 55 fps, no soak | yes |
+| M14b Graphics I: water, terrain, foliage | Bare billiard-table ground, square water lattice, neon shrub spheres | yes |
+| M14c Graphics II: landmarks, characters, sky, UI | Naked box buildings, mannequin residents, clipped journal text | yes |
 | M15 Store and closed test | No installable, signed, listed build | yes (plus owner) |
 | M16 Production launch | Not shipped | yes (plus owner) |
 
@@ -981,6 +985,13 @@ Measure sustained performance and investigate against repeatable evidence.
 
 **Out of scope.** New optimizations outside the measured cause; art changes.
 
+> **Status 2026-11-29.** The instrument is built (`soak.sh`, `soak_stats.py`, `wade_arms.sh`)
+> and the first 30-minute soak ran: half 1 passed (median 58, prims 202k, VRAM 223.9 MB),
+> half 2 failed (median 49 to 50) **with fewer primitives in the failing half**, so the cause is
+> not scene load. The fix measured that sitting landed too: FSR scale 0.78 to 0.70, and the
+> water ripple's four transcendentals gated by distance. Because M14b and M14c replace the art,
+> the frame contract is proven there on the shipping look, not here on art about to change.
+
 **Acceptance.**
 
 - [ ] Both halves: fps median >= 58, primitives median <= 230k, max VRAM < 250 MB.
@@ -995,6 +1006,101 @@ Measure sustained performance and investigate against repeatable evidence.
 verify: Both halves of a 30-minute soak meet section 2.2 hard gates; thermals and low-fps stats reported; device gate exits 0.
 constraints: No under-55, p5, minimum-fps or draw-count gate.
 boundaries: no art changes, no unmeasured optimizations.
+stop when: two failed corrections, tablet unavailable, or turn 20.
+```
+
+---
+
+## M14b: Graphics I, water and ground
+
+**Why.** The frames read as programmer art exactly where a player spends their time: the
+ground is flat pastel facets with no grain or paths, ground cover is cones and neon spheres,
+and the water shows a square lattice of blurred cells that washes into the sky at noon.
+`docs/GRAPHICS-1.0.md` ranks these two first because they cover most of the screen, cost the
+least, and prove the fill-rate budget before any new geometry lands.
+
+**Work.**
+
+1. Water: replace the quantised hashes with one seamless 128x128 tileable noise texture for
+   foam and glints, add a wet-sand band above the waterline from the existing height texture,
+   and separate sea from sky by tuning the fog colour. No heightmap reshaping.
+2. Ground: three-blade wind-swayed grass tufts, muted multi-lobe heather and sage shrubs in
+   place of cones and magenta spheres, three to five lobe tree canopies, one batched
+   multiplied contact layer under rocks and shrubs, and low-frequency ground tone plus a path
+   mask in the terrain shader.
+3. Budget: grass at three to six triangles, shadow casting limited to trunks and primary
+   canopies, total primitives under 230k.
+
+**Out of scope.** Buildings, characters, clouds and HUD (M14c). No new post effects, no
+photoreal textures, no heightmap change, no save change.
+
+**Acceptance.**
+
+- [ ] Matched-camera before/after frames, harbour noon, dusk and night, plus hollow and moor
+      noon, from the same pose and hour.
+- [ ] No square lattice; continuous foam; visible wet-sand band; sea distinct from sky at noon.
+- [ ] Grass and shrubs are meshes, not cones and spheres; rocks and shrubs are grounded.
+- [ ] `validate.sh` and `verify_adhoc.sh` exit 0.
+- [ ] Frame contract closed on the new art: both halves of the 30-minute soak at median >= 58,
+      primitives <= 230k, VRAM < 250 MB.
+- [ ] `wade_arms.sh` shows no median or minimum regression against the pre-graphics build.
+- [ ] Player save md5 unchanged.
+
+**Paste as `/goal`.**
+
+```
+/goal M14b of docs/ROADMAP-1.0.md: water, wet sand and ground, ranks 1 and 2 of docs/GRAPHICS-1.0.md.
+verify: matched-camera before/after frames at noon, dusk and night; no square water lattice; grounded foliage and rocks; both soak halves median >= 58; wade_arms no regression; gate EXIT=0; save md5 unchanged.
+constraints: docs/GRAPHICS-1.0.md "What not to change". No post effects, no heightmap change.
+boundaries: no buildings, characters, clouds or HUD work; no new art packs.
+stop when: two failed corrections, tablet unavailable, or turn 20.
+```
+
+---
+
+## M14c: Graphics II, landmarks, people and sky
+
+**Why.** With water and ground fixed, the eye lands on the built things: the hollow mill is a
+blank grey box, the moor lighthouse a cream tube, the dock a yellow plank, the residents
+faceless mannequins, the clouds faceted blobs, and the journal still clips its text. This is
+rank 3 to 5 of `docs/GRAPHICS-1.0.md`.
+
+**Work.**
+
+1. Hero architecture and props: gabled mill with eaves, framing, plinths and warm windows;
+   tapered stonework and a lantern gallery on the lighthouse; planked dock with pilings and a
+   curved-hull boat; arched gull wings; glowing cairns instead of translucent beacons.
+2. Materials: baked vertex-colour AO under eaves, bases and seams, one shared paper grain
+   texture, roughness varied 0.65 to 0.90, rim light kept.
+3. Characters: rounded proportions, flared tunics, sculpted boots and satchels, a simple face
+   with two oval eyes and a cheek tint, distinct hats, hoods, aprons and vests across the 14
+   residents, and a clean proximity cue instead of the floating orb.
+4. Sky and UI: soft pastel cloud cards, HUD buttons about 20 percent smaller but never below
+   48 dp, `TEND`/`NEXT` overlaps fixed, corner buttons hidden behind modals, journal text
+   wrapped, darker minimap ink.
+
+**Out of scope.** Water, terrain and foliage (M14b). No new post effects, no save or gameplay
+changes. Collision footprints and interaction anchors must match current bounds.
+
+**Acceptance.**
+
+- [ ] Matched-camera before/after frames for hollow noon, moor noon, harbour noon, dusk and
+      night, plus the journal, dialogue and minimap.
+- [ ] No hat or body clipping into walls; boulders and shrubs grounded.
+- [ ] Journal has no clipped lines or horizontal scrollbar; `NEXT` legible on sand; corner HUD
+      hidden behind modals.
+- [ ] Touch targets >= 48 dp and text contrast >= 4.5:1 day and night.
+- [ ] `validate.sh` and `verify_adhoc.sh` exit 0; both soak halves still median >= 58.
+- [ ] Existing saves load at their coordinates without falling through terrain or clipping
+      inside a remodeled building; player md5 unchanged.
+
+**Paste as `/goal`.**
+
+```
+/goal M14c of docs/ROADMAP-1.0.md: landmarks, characters, sky and UI, ranks 3 to 5 of docs/GRAPHICS-1.0.md.
+verify: before/after frames for hollow, moor, harbour day/dusk/night and the three panels; no clipping; journal not clipped; soak halves median >= 58; saves load at their coordinates; gate EXIT=0.
+constraints: docs/GRAPHICS-1.0.md "What not to change". Keep collision footprints and interaction anchors.
+boundaries: no water or terrain work, no post effects, no save or gameplay changes.
 stop when: two failed corrections, tablet unavailable, or turn 20.
 ```
 

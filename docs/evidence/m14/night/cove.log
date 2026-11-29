@@ -1,0 +1,5 @@
+== prim/draw attribution, lane m14night, 90s per config ==
+  base       fps 58/52  draw 72/75  prim 134268/134850  vram 221.2  n=38
+player save md5 pre=f3a44787a2f1b3860440ec4a0ffc869e post=f3a44787a2f1b3860440ec4a0ffc869e
+table: docs/evidence/m14/night/cove/ab/attribution.tsv
+AB DONE
