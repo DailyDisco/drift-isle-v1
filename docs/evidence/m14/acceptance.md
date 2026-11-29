@@ -1,9 +1,15 @@
 # M14 acceptance: performance, thermal, and the shipping frame contract
 
-**Status: INCOMPLETE, blocked on tablet power.** The 30-minute soak ran and missed the fps gate in both
-halves on a thermally throttled, 21%-to-13%-battery, unplugged tablet. The device gate was NOT run: it
-starts with `pm clear`, and a power loss mid-gate would leave the player's profile empty on device, which
-section 2.1 forbids. `Current milestone` stays **M14**.
+**Status: INCOMPLETE. The frame contract is not met over 30 minutes.** Two 30-minute soaks ran on this
+build: the first (unplugged, throttled, 21%->13%) read fps median 44 then 43 and is invalid as a reading
+for the reasons below; the second (charging, cooled start, `../m14-soak2/`) met the floor in its first
+half (58) and missed it in the second (51). `soak-analysis.md` places that miss in one place on the
+island: cells around `(-150,-90)`, 90% under 55 at fps median 48 with 138k primitives and 134 draw
+calls while the same build holds 58-60 at 200-250k primitives elsewhere, so the remaining hypothesis is
+per-pixel cost, not geometry. The device gate was NOT run: `verify_adhoc.sh` starts with `pm clear`, and
+a power loss between the clear and its restore would leave the player's profile empty on device, which
+section 2.1 forbids; it also cannot make this milestone pass while the soak's second half fails.
+`Current milestone` stays **M14**.
 
 Date: 2026-11-29. Branch `release/1.0`. Build `05f745b` (the APK's game code is byte-identical to that
 commit: `git diff --stat -- game/` is empty for the whole milestone, every change here is under
