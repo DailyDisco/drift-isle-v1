@@ -1,0 +1,674 @@
+--------- beginning of main
+11-29 13:57:18.469 I/godot   (15868): Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-29 13:57:18.522 I/godot   (15868): Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-29 13:57:18.691 I/godot   (15868): 
+11-29 13:57:19.156 I/godot   (15868): SETTINGS language=system
+11-29 13:57:19.156 I/godot   (15868): I18N en rows=817 locale=en fallback=en
+11-29 13:57:19.156 I/godot   (15868): I18N es rows=817 language=system active=en
+11-29 13:57:19.156 I/godot   (15868): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 13:57:19.157 I/godot   (15868): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 13:57:19.157 I/godot   (15868): AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-29 13:57:19.167 I/godot   (15868): TITLE fresh=1
+11-29 13:57:19.168 I/godot   (15868): TITLE boot lane=soakpre continue=0 locale=en
+11-29 13:57:19.168 I/godot   (15868): TITLE skip=1 lane=soakpre
+11-29 13:57:19.474 I/godot   (15868): DEVARGS ["--fresh", "--lane", "soakpre", "--hour", "10", "--skip-title", "--devprint"]
+11-29 13:57:19.474 I/godot   (15868): DEVARGS ["--fresh", "--lane", "soakpre", "--hour", "10", "--skip-title", "--devprint"]
+11-29 13:57:19.474 I/godot   (15868): DEVARGS ["--fresh", "--lane", "soakpre", "--hour", "10", "--skip-title", "--devprint"]
+11-29 13:57:19.474 I/godot   (15868): DEVARGS ["--fresh", "--lane", "soakpre", "--hour", "10", "--skip-title", "--devprint"]
+11-29 13:57:19.474 I/godot   (15868): DEVARGS ["--fresh", "--lane", "soakpre", "--hour", "10", "--skip-title", "--devprint"]
+11-29 13:57:19.474 I/godot   (15868): DEVARGS ["--fresh", "--lane", "soakpre", "--hour", "10", "--skip-title", "--devprint"]
+11-29 13:57:21.114 I/godot   (15868): MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-29 13:57:21.114 I/godot   (15868): MOOR landmarks=7 heather=281 tufts
+11-29 13:57:21.180 I/godot   (15868): MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-29 13:57:21.193 I/godot   (15868): MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-29 13:57:21.193 I/godot   (15868): HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-29 13:57:21.250 I/godot   (15868): MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-29 13:57:21.251 I/godot   (15868): MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-29 13:57:21.251 I/godot   (15868): LAKE landmarks=8 reeds=760 lily=120
+11-29 13:57:21.254 I/godot   (15868): PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-29 13:57:21.254 I/godot   (15868): REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-29 13:57:21.256 I/godot   (15868): HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-29 13:57:21.258 I/godot   (15868): WARMTH built=15 regions=15
+11-29 13:57:21.259 I/godot   (15868): GULL built at=(109.2058, 4.396883, 96.28099)
+11-29 13:57:21.404 I/godot   (15868): MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-29 13:57:21.425 I/godot   (15868): MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-29 13:57:21.425 I/godot   (15868): MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-29 13:57:21.425 I/godot   (15868): MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-29 13:57:21.426 I/godot   (15868): MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-29 13:57:21.446 I/godot   (15868): MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-29 13:57:21.446 I/godot   (15868): MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-29 13:57:21.446 I/godot   (15868): MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-29 13:57:21.447 I/godot   (15868): MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-29 13:57:21.468 I/godot   (15868): MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-29 13:57:21.468 I/godot   (15868): TREES broad=64 fir=50 willow=5
+11-29 13:57:21.473 I/godot   (15868): MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-29 13:57:21.517 I/godot   (15868): MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-29 13:57:21.540 I/godot   (15868): MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 13:57:21.564 I/godot   (15868): MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 13:57:21.588 I/godot   (15868): MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 13:57:21.590 I/godot   (15868): MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-29 13:57:21.590 I/godot   (15868): MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-29 13:57:21.591 I/godot   (15868): MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-29 13:57:21.591 I/godot   (15868): MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-29 13:57:21.644 I/godot   (15868): MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 13:57:21.653 I/godot   (15868): MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 13:57:21.653 I/godot   (15868): MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-29 13:57:21.653 I/godot   (15868): MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-29 13:57:21.678 I/godot   (15868): DEVARGS ["--fresh", "--lane", "soakpre", "--hour", "10", "--skip-title", "--devprint"]
+11-29 13:57:21.678 I/godot   (15868): AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-29 13:57:21.678 I/godot   (15868): AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-29 13:57:21.678 I/godot   (15868): AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-29 13:57:21.678 I/godot   (15868): AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-29 13:57:21.678 I/godot   (15868): DEVARGS ["--fresh", "--lane", "soakpre", "--hour", "10", "--skip-title", "--devprint"]
+11-29 13:57:21.717 I/godot   (15868): ATLAS fit base_height=800 map=402
+11-29 13:57:21.719 I/godot   (15868): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 13:57:21.721 I/godot   (15868): AB hudpass=1 controls=9
+11-29 13:57:21.726 I/godot   (15868): AUDMUS READY beds=1 loop=FORWARD
+11-29 13:57:21.728 I/godot   (15868): AUDMUS READY beds=2 loop=FORWARD
+11-29 13:57:21.731 I/godot   (15868): AUDMUS READY beds=3 loop=FORWARD
+11-29 13:57:21.731 I/godot   (15868): DEVARGS ["--fresh", "--lane", "soakpre", "--hour", "10", "--skip-title", "--devprint"]
+11-29 13:57:21.731 I/godot   (15868): NEW new game from title lane=soakpre (the old save stays on disk until this run first writes)
+11-29 13:57:21.731 I/godot   (15868): SAVE lane=soakpre
+11-29 13:57:21.731 I/godot   (15868): FRESH save ignored by --fresh: this run cannot read the player's progress
+11-29 13:57:24.612 I/godot   (15868): AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-29 13:57:24.717 I/godot   (15868): PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-29 13:57:24.717 E/godot   (15868): WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-29 13:57:24.717 E/godot   (15868):    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-29 13:57:24.717 E/godot   (15868):    GDScript backtrace (most recent call first):
+11-29 13:57:24.717 E/godot   (15868):        [0] _ready (res://scenes/world.gd:961)
+11-29 13:57:24.717 I/godot   (15868): SCALING fsr 0.78
+11-29 13:57:24.719 I/godot   (15868): MOTION reduced=false k=1.0
+11-29 13:57:24.730 I/godot   (15868): NPCS built=14 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned,res_callum,res_rowan,res_mael,res_odla
+11-29 13:57:24.730 I/godot   (15868): STORIES residents=14 with_story=14 pending=14 keepsakes=0
+11-29 13:57:24.731 I/godot   (15868): RITPROP id=moor_peat_fire today=0 worn=0 day=1
+11-29 13:57:24.732 I/godot   (15868): RITPROP id=hollow_mill_loaf today=0 worn=0 day=1
+11-29 13:57:24.732 I/godot   (15868): RITPROP id=lake_dusk_count today=0 worn=0 day=1
+11-29 13:57:24.733 I/godot   (15868): RITPROP id=peak_observatory_log today=0 worn=0 day=1
+11-29 13:57:24.733 I/godot   (15868): RITUAL harbor_soup state=available day=1 count=0
+11-29 13:57:24.733 I/godot   (15868): RITPROP bowl=0 glow=0 worn=0 day=1
+11-29 13:57:24.733 I/godot   (15868): RITUAL moor_peat_fire state=available day=1 count=0
+11-29 13:57:24.733 I/godot   (15868): RITUAL hollow_mill_loaf state=available day=1 count=0
+11-29 13:57:24.733 I/godot   (15868): RITUAL lake_dusk_count state=available day=1 count=0
+11-29 13:57:24.733 I/godot   (15868): RITUAL peak_observatory_log state=available day=1 count=0
+11-29 13:57:24.733 I/godot   (15868): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-29 13:57:24.733 I/godot   (15868): TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-29 13:57:24.856 I/godot   (15868): CLOCK pinned hour=10.00
+11-29 13:57:24.857 I/godot   (15868): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 13:57:24.857 I/godot   (15868): REGION here=isle name=Drift Isle found=0/21
+11-29 13:57:24.857 I/godot   (15868): AUDMUS cur=day target=day hour=10.00
+11-29 13:57:24.857 I/godot   (15868): AUDCUE gull=1 bus=SFX
+11-29 13:57:26.729 I/godot   (15868): PERF fps=60 draw=135 prim=133202 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:27.229 I/godot   (15868): UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+11-29 13:57:27.411 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:28.745 I/godot   (15868): PERF fps=60 draw=131 prim=128180 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:29.911 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:30.395 I/godot   (15868): OBNOTE hint=walk t=12.01
+11-29 13:57:30.745 I/godot   (15868): PERF fps=60 draw=138 prim=128944 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:32.412 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:32.762 I/godot   (15868): PERF fps=60 draw=139 prim=128980 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:34.779 I/godot   (15868): PERF fps=60 draw=137 prim=128450 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:34.911 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:36.796 I/godot   (15868): PERF fps=60 draw=138 prim=128610 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:37.410 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:38.813 I/godot   (15868): PERF fps=60 draw=138 prim=128610 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:39.912 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:40.829 I/godot   (15868): PERF fps=60 draw=138 prim=128610 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:42.411 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:42.848 I/godot   (15868): PERF fps=60 draw=136 prim=128406 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:43.158 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:57:44.863 I/godot   (15868): PERF fps=60 draw=148 prim=125788 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:44.911 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:46.879 I/godot   (15868): PERF fps=60 draw=148 prim=125788 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:47.410 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:48.903 I/godot   (15868): PERF fps=60 draw=148 prim=125788 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:49.922 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:50.862 I/godot   (15868): AUDCUE gull=2 bus=SFX
+11-29 13:57:50.930 I/godot   (15868): PERF fps=60 draw=148 prim=125788 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:52.421 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:52.934 I/godot   (15868): PERF fps=60 draw=148 prim=125788 vram=221.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 13:57:53.009 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:57:53.009 I/godot   (15868): FLAG set=hud_labels_seen
+11-29 13:57:53.410 I/godot   (15868): FOOT kind=grass plays=1 y=2.40 slope=0.00
+11-29 13:57:53.874 I/godot   (15868): FOOT kind=grass plays=2 y=2.40 slope=0.00
+11-29 13:57:53.934 I/godot   (15868): FOUND dock total=1/125
+11-29 13:57:53.934 I/godot   (15868): ONBOARD first_find=dock t=35.55
+11-29 13:57:53.938 I/godot   (15868): VIBRATE ms=30 reason=discover
+11-29 13:57:54.922 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:54.958 I/godot   (15868): PERF fps=60 draw=163 prim=127404 vram=221.2 found=1 pos=104,2,97 stam=85 climb=0 glide=0
+11-29 13:57:55.367 I/godot   (15868): FOUND bottle total=2/125
+11-29 13:57:55.370 I/godot   (15868): VIBRATE ms=30 reason=discover
+11-29 13:57:55.701 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:57:56.954 I/godot   (15868): PERF fps=58 draw=173 prim=129166 vram=221.2 found=2 pos=104,2,101 stam=100 climb=0 glide=0
+11-29 13:57:57.031 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:57:57.454 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:57:58.387 I/godot   (15868): OBNOTE hint=talk t=40.00
+11-29 13:57:58.981 I/godot   (15868): PERF fps=59 draw=161 prim=122890 vram=221.2 found=2 pos=106,1,109 stam=85 climb=0 glide=0
+11-29 13:57:59.387 I/godot   (15868): FOOT kind=sand plays=1 y=0.64 slope=0.32
+11-29 13:57:59.696 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:57:59.993 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:00.905 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:00.998 I/godot   (15868): PERF fps=59 draw=202 prim=150472 vram=221.2 found=2 pos=107,0,114 stam=100 climb=0 glide=0
+11-29 13:58:01.452 I/godot   (15868): FOOT kind=water plays=1 y=0.19 slope=0.35
+11-29 13:58:01.965 I/godot   (15868): FOOT kind=water plays=2 y=-0.14 slope=0.37
+11-29 13:58:02.502 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:02.539 I/godot   (15868): TRAVERSE deep-block at=(108.9749, -0.817565, 115.797)
+11-29 13:58:03.017 I/godot   (15868): PERF fps=60 draw=201 prim=149982 vram=221.2 found=2 pos=109,-1,116 stam=82 climb=0 glide=0
+11-29 13:58:03.598 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:04.988 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:05.031 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:05.033 I/godot   (15868): PERF fps=59 draw=219 prim=138942 vram=221.2 found=2 pos=109,-1,116 stam=100 climb=0 glide=0
+11-29 13:58:05.400 I/godot   (15868): TRAVERSE deep-block at=(108.9945, -0.82604, 115.8101)
+11-29 13:58:07.037 I/godot   (15868): PERF fps=60 draw=220 prim=139102 vram=221.2 found=2 pos=109,-1,116 stam=83 climb=0 glide=0
+11-29 13:58:07.532 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:07.636 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:08.971 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:09.063 I/godot   (15868): PERF fps=60 draw=213 prim=130240 vram=221.2 found=2 pos=109,-1,116 stam=100 climb=0 glide=0
+11-29 13:58:09.244 I/godot   (15868): TRAVERSE deep-block at=(108.9936, -0.825081, 115.8087)
+11-29 13:58:10.040 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:11.073 I/godot   (15868): PERF fps=60 draw=219 prim=130914 vram=221.2 found=2 pos=109,-1,116 stam=83 climb=0 glide=0
+11-29 13:58:11.706 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:12.547 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:12.984 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:13.082 I/godot   (15868): PERF fps=58 draw=192 prim=117096 vram=221.2 found=2 pos=109,-1,116 stam=100 climb=0 glide=0
+11-29 13:58:13.143 I/godot   (15868): TRAVERSE deep-block at=(108.9928, -0.824348, 115.8087)
+11-29 13:58:15.050 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:15.100 I/godot   (15868): PERF fps=60 draw=198 prim=117866 vram=221.2 found=2 pos=109,-1,116 stam=82 climb=0 glide=0
+11-29 13:58:15.659 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:16.864 I/godot   (15868): AUDCUE gull=3 bus=SFX
+11-29 13:58:16.906 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:17.059 I/godot   (15868): TRAVERSE deep-block at=(108.9928, -0.824331, 115.8087)
+11-29 13:58:17.116 I/godot   (15868): PERF fps=61 draw=181 prim=125888 vram=221.2 found=2 pos=109,-1,116 stam=100 climb=0 glide=0
+11-29 13:58:17.600 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:18.125 I/godot   (15868): TRAVERSE deep-block at=(109.5994, -0.821318, 115.425)
+11-29 13:58:19.142 I/godot   (15868): TRAVERSE deep-block at=(111.14, -0.822611, 114.4125)
+11-29 13:58:19.150 I/godot   (15868): PERF fps=59 draw=188 prim=126766 vram=221.2 found=2 pos=111,-1,114 stam=81 climb=0 glide=0
+11-29 13:58:19.591 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:20.156 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:21.165 I/godot   (15868): PERF fps=59 draw=167 prim=126930 vram=221.2 found=2 pos=111,-1,114 stam=100 climb=0 glide=0
+11-29 13:58:21.206 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:22.656 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:23.179 I/godot   (15868): PERF fps=60 draw=186 prim=128624 vram=221.2 found=2 pos=114,-1,111 stam=84 climb=0 glide=0
+11-29 13:58:23.887 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:25.185 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:25.203 I/godot   (15868): PERF fps=60 draw=184 prim=127732 vram=221.2 found=2 pos=115,-1,110 stam=100 climb=0 glide=0
+11-29 13:58:25.338 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:27.213 I/godot   (15868): PERF fps=60 draw=212 prim=129916 vram=221.2 found=2 pos=117,-0,107 stam=85 climb=0 glide=0
+11-29 13:58:27.676 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:27.953 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:29.228 I/godot   (15868): PERF fps=60 draw=194 prim=136548 vram=221.2 found=2 pos=118,0,105 stam=100 climb=0 glide=0
+11-29 13:58:29.303 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:30.174 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:30.726 I/godot   (15868): FOOT kind=sand plays=2 y=0.41 slope=0.33
+11-29 13:58:31.242 I/godot   (15868): PERF fps=60 draw=183 prim=135112 vram=221.2 found=2 pos=118,1,99 stam=85 climb=0 glide=0
+11-29 13:58:32.019 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:32.675 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:33.259 I/godot   (15868): PERF fps=60 draw=151 prim=129854 vram=221.2 found=2 pos=118,1,99 stam=100 climb=0 glide=0
+11-29 13:58:33.403 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:35.179 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:35.287 I/godot   (15868): PERF fps=60 draw=160 prim=130880 vram=221.2 found=2 pos=118,1,99 stam=85 climb=0 glide=0
+11-29 13:58:36.086 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:37.292 I/godot   (15868): PERF fps=60 draw=114 prim=124640 vram=221.2 found=2 pos=119,1,99 stam=100 climb=0 glide=0
+11-29 13:58:37.469 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:37.678 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:39.315 I/godot   (15868): PERF fps=60 draw=122 prim=125630 vram=221.2 found=2 pos=119,1,99 stam=86 climb=0 glide=0
+11-29 13:58:40.136 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:40.177 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:41.337 I/godot   (15868): PERF fps=60 draw=76 prim=115872 vram=221.2 found=2 pos=119,1,99 stam=100 climb=0 glide=0
+11-29 13:58:41.558 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:42.681 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:43.339 I/godot   (15868): PERF fps=60 draw=86 prim=116994 vram=221.2 found=2 pos=119,1,99 stam=87 climb=0 glide=0
+11-29 13:58:44.224 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:45.182 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:45.357 I/godot   (15868): PERF fps=60 draw=71 prim=114650 vram=221.2 found=2 pos=119,1,99 stam=100 climb=0 glide=0
+11-29 13:58:45.474 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:47.373 I/godot   (15868): PERF fps=60 draw=80 prim=115652 vram=221.2 found=2 pos=119,1,99 stam=85 climb=0 glide=0
+11-29 13:58:47.684 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:48.107 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:49.384 I/godot   (15868): PERF fps=60 draw=70 prim=114578 vram=221.2 found=2 pos=119,1,99 stam=100 climb=0 glide=0
+11-29 13:58:49.474 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:50.182 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:51.400 I/godot   (15868): PERF fps=60 draw=79 prim=115336 vram=221.2 found=2 pos=119,1,99 stam=85 climb=0 glide=0
+11-29 13:58:52.157 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:52.684 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:53.412 I/godot   (15868): PERF fps=60 draw=71 prim=114590 vram=221.2 found=2 pos=118,1,99 stam=100 climb=0 glide=0
+11-29 13:58:53.624 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:55.184 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:55.435 I/godot   (15868): PERF fps=60 draw=80 prim=115508 vram=221.2 found=2 pos=118,1,99 stam=86 climb=0 glide=0
+11-29 13:58:56.273 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:57.448 I/godot   (15868): PERF fps=60 draw=70 prim=114590 vram=221.2 found=2 pos=118,1,99 stam=100 climb=0 glide=0
+11-29 13:58:57.523 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:58:57.680 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:58:59.465 I/godot   (15868): PERF fps=60 draw=79 prim=115472 vram=221.2 found=2 pos=118,1,99 stam=85 climb=0 glide=0
+11-29 13:59:00.140 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:00.184 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:01.482 I/godot   (15868): PERF fps=60 draw=74 prim=114722 vram=221.2 found=2 pos=118,1,100 stam=100 climb=0 glide=0
+11-29 13:59:01.490 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:02.685 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:03.496 I/godot   (15868): PERF fps=60 draw=118 prim=116392 vram=221.2 found=2 pos=114,0,108 stam=84 climb=0 glide=0
+11-29 13:59:04.173 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:05.200 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:05.518 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:05.527 I/godot   (15868): PERF fps=59 draw=134 prim=120522 vram=221.2 found=2 pos=113,0,109 stam=100 climb=0 glide=0
+11-29 13:59:07.376 I/godot   (15868): TRAVERSE deep-block at=(113.1449, -0.816679, 112.9114)
+11-29 13:59:07.549 I/godot   (15868): PERF fps=60 draw=133 prim=119346 vram=221.2 found=2 pos=113,-1,113 stam=83 climb=0 glide=0
+11-29 13:59:07.697 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:08.235 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:09.575 I/godot   (15868): PERF fps=60 draw=142 prim=121252 vram=221.2 found=2 pos=113,-1,113 stam=100 climb=0 glide=0
+11-29 13:59:09.617 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:09.899 I/godot   (15868): TRAVERSE deep-block at=(113.135, -0.824158, 112.9459)
+11-29 13:59:10.205 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:11.575 I/godot   (15868): PERF fps=59 draw=148 prim=122044 vram=221.2 found=2 pos=113,-1,113 stam=85 climb=0 glide=0
+11-29 13:59:12.241 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:12.704 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:13.604 I/godot   (15868): PERF fps=59 draw=157 prim=124500 vram=221.2 found=2 pos=113,-1,113 stam=100 climb=0 glide=0
+11-29 13:59:13.665 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:13.874 I/godot   (15868): TRAVERSE deep-block at=(113.1351, -0.824986, 112.9453)
+11-29 13:59:15.252 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:15.586 I/godot   (15868): PERF fps=60 draw=166 prim=125794 vram=221.2 found=2 pos=113,-1,113 stam=85 climb=0 glide=0
+11-29 13:59:16.434 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:17.631 I/godot   (15868): PERF fps=60 draw=151 prim=125750 vram=221.2 found=2 pos=113,-1,113 stam=100 climb=0 glide=0
+11-29 13:59:17.761 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:17.781 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:17.954 I/godot   (15868): TRAVERSE deep-block at=(113.1353, -0.824186, 112.9454)
+11-29 13:59:19.620 I/godot   (15868): PERF fps=60 draw=160 prim=126776 vram=221.2 found=2 pos=113,-1,113 stam=86 climb=0 glide=0
+11-29 13:59:20.286 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:20.450 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:21.645 I/godot   (15868): PERF fps=60 draw=169 prim=134128 vram=221.2 found=2 pos=113,-1,113 stam=100 climb=0 glide=0
+11-29 13:59:21.950 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:22.111 I/godot   (15868): TRAVERSE deep-block at=(113.1352, -0.824121, 112.9453)
+11-29 13:59:22.799 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:23.654 I/godot   (15868): PERF fps=60 draw=181 prim=135924 vram=221.2 found=2 pos=113,-1,113 stam=88 climb=0 glide=0
+11-29 13:59:24.617 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:25.304 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:25.678 I/godot   (15868): PERF fps=61 draw=152 prim=121188 vram=221.2 found=2 pos=113,-1,113 stam=100 climb=0 glide=0
+11-29 13:59:26.139 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:26.310 I/godot   (15868): TRAVERSE deep-block at=(113.1352, -0.824081, 112.9453)
+11-29 13:59:27.690 I/godot   (15868): PERF fps=61 draw=161 prim=122238 vram=221.2 found=2 pos=113,-1,113 stam=90 climb=0 glide=0
+11-29 13:59:27.813 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:28.818 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:29.712 I/godot   (15868): PERF fps=59 draw=150 prim=121462 vram=221.2 found=2 pos=113,-1,113 stam=100 climb=0 glide=0
+11-29 13:59:30.320 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:30.462 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:30.630 I/godot   (15868): TRAVERSE deep-block at=(113.1352, -0.824055, 112.9452)
+11-29 13:59:31.650 I/godot   (15868): TRAVERSE deep-block at=(113.4427, -0.824231, 112.6949)
+11-29 13:59:31.715 I/godot   (15868): PERF fps=60 draw=161 prim=122536 vram=221.2 found=2 pos=114,-1,113 stam=93 climb=0 glide=0
+11-29 13:59:32.699 I/godot   (15868): TRAVERSE deep-block at=(114.2866, -0.823862, 111.9946)
+11-29 13:59:32.842 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:33.082 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:33.738 I/godot   (15868): PERF fps=61 draw=166 prim=122752 vram=221.2 found=2 pos=114,-1,112 stam=96 climb=0 glide=0
+11-29 13:59:34.632 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:35.345 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:35.756 I/godot   (15868): PERF fps=61 draw=173 prim=123212 vram=221.2 found=2 pos=115,-1,111 stam=95 climb=0 glide=0
+11-29 13:59:36.216 I/godot   (15868): TRAVERSE deep-block at=(116.3788, -0.824857, 110.0446)
+11-29 13:59:37.287 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:37.776 I/godot   (15868): PERF fps=59 draw=178 prim=126478 vram=221.2 found=2 pos=116,-1,110 stam=93 climb=0 glide=0
+11-29 13:59:37.844 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:38.710 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:38.873 I/godot   (15868): TRAVERSE deep-block at=(116.486, -0.825331, 109.9378)
+11-29 13:59:39.797 I/godot   (15868): PERF fps=59 draw=185 prim=128324 vram=221.2 found=2 pos=117,-1,109 stam=96 climb=0 glide=0
+11-29 13:59:40.356 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:41.413 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:41.792 I/godot   (15868): PERF fps=59 draw=185 prim=128104 vram=221.2 found=2 pos=119,-0,105 stam=92 climb=0 glide=0
+11-29 13:59:42.857 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:42.951 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:43.813 I/godot   (15868): PERF fps=60 draw=193 prim=130258 vram=221.2 found=2 pos=119,-0,105 stam=99 climb=0 glide=0
+11-29 13:59:45.357 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:45.591 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:45.825 I/godot   (15868): PERF fps=60 draw=214 prim=143538 vram=221.2 found=2 pos=120,0,99 stam=87 climb=0 glide=0
+11-29 13:59:47.118 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:47.847 I/godot   (15868): PERF fps=60 draw=192 prim=141088 vram=221.2 found=2 pos=120,0,99 stam=100 climb=0 glide=0
+11-29 13:59:47.864 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:49.802 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:49.858 I/godot   (15868): PERF fps=60 draw=218 prim=147282 vram=221.2 found=2 pos=117,2,86 stam=83 climb=0 glide=0
+11-29 13:59:50.362 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 13:59:51.224 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:51.867 I/godot   (15868): PERF fps=60 draw=200 prim=145388 vram=221.2 found=2 pos=117,2,86 stam=100 climb=0 glide=0
+11-29 13:59:52.864 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 13:59:53.880 I/godot   (15868): PERF fps=60 draw=210 prim=147934 vram=221.2 found=2 pos=110,2,75 stam=81 climb=0 glide=0
+11-29 13:59:53.924 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:55.311 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:55.362 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 13:59:55.900 I/godot   (15868): PERF fps=60 draw=194 prim=145836 vram=221.2 found=2 pos=110,2,75 stam=100 climb=0 glide=0
+11-29 13:59:57.862 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 13:59:57.921 I/godot   (15868): PERF fps=60 draw=186 prim=146448 vram=221.2 found=2 pos=100,2,67 stam=80 climb=0 glide=0
+11-29 13:59:58.040 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:59.690 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 13:59:59.935 I/godot   (15868): PERF fps=60 draw=177 prim=145598 vram=221.2 found=2 pos=100,2,67 stam=100 climb=0 glide=0
+11-29 14:00:00.364 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 14:00:01.953 I/godot   (15868): PERF fps=60 draw=171 prim=145394 vram=221.2 found=2 pos=89,2,64 stam=80 climb=0 glide=0
+11-29 14:00:02.357 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:02.866 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 14:00:03.907 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:03.967 I/godot   (15868): PERF fps=60 draw=174 prim=144456 vram=221.2 found=2 pos=87,2,63 stam=100 climb=0 glide=0
+11-29 14:00:05.361 I/godot   (15868): MARK near=2 of=109 r=46
+11-29 14:00:05.980 I/godot   (15868): PERF fps=60 draw=170 prim=144990 vram=221.2 found=2 pos=78,2,63 stam=83 climb=0 glide=0
+11-29 14:00:06.543 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:07.862 I/godot   (15868): MARK near=2 of=109 r=46
+11-29 14:00:08.000 I/godot   (15868): PERF fps=60 draw=166 prim=144368 vram=221.2 found=2 pos=74,2,63 stam=100 climb=0 glide=0
+11-29 14:00:08.190 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:10.018 I/godot   (15868): PERF fps=60 draw=175 prim=145182 vram=221.2 found=2 pos=67,3,66 stam=86 climb=0 glide=0
+11-29 14:00:10.362 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 14:00:10.856 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:12.043 I/godot   (15868): PERF fps=60 draw=159 prim=143172 vram=221.2 found=2 pos=62,4,68 stam=100 climb=0 glide=0
+11-29 14:00:12.406 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:12.864 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 14:00:14.046 I/godot   (15868): PERF fps=60 draw=163 prim=143998 vram=221.2 found=2 pos=58,5,72 stam=89 climb=0 glide=0
+11-29 14:00:15.056 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:15.361 I/godot   (15868): MARK near=7 of=109 r=46
+11-29 14:00:16.063 I/godot   (15868): PERF fps=60 draw=149 prim=141416 vram=221.2 found=2 pos=53,5,77 stam=100 climb=0 glide=0
+11-29 14:00:16.723 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:17.867 I/godot   (15868): MARK near=7 of=109 r=46
+11-29 14:00:18.082 I/godot   (15868): PERF fps=60 draw=156 prim=142418 vram=221.2 found=2 pos=50,5,81 stam=92 climb=0 glide=0
+11-29 14:00:19.343 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:20.104 I/godot   (15868): PERF fps=60 draw=138 prim=140364 vram=221.2 found=2 pos=47,8,87 stam=99 climb=0 glide=0
+11-29 14:00:20.367 I/godot   (15868): MARK near=12 of=109 r=46
+11-29 14:00:20.960 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:22.122 I/godot   (15868): PERF fps=60 draw=141 prim=140620 vram=221.2 found=2 pos=46,9,89 stam=95 climb=0 glide=0
+11-29 14:00:22.868 I/godot   (15868): MARK near=13 of=109 r=46
+11-29 14:00:23.610 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:24.134 I/godot   (15868): PERF fps=60 draw=134 prim=140316 vram=221.2 found=2 pos=45,10,100 stam=93 climb=0 glide=0
+11-29 14:00:25.126 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:25.366 I/godot   (15868): MARK near=11 of=109 r=46
+11-29 14:00:26.153 I/godot   (15868): PERF fps=60 draw=125 prim=139926 vram=221.2 found=2 pos=45,10,101 stam=96 climb=0 glide=0
+11-29 14:00:27.770 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:27.865 I/godot   (15868): MARK near=8 of=109 r=46
+11-29 14:00:28.173 I/godot   (15868): PERF fps=60 draw=106 prim=139176 vram=221.2 found=2 pos=47,6,113 stam=90 climb=0 glide=0
+11-29 14:00:29.211 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:30.193 I/godot   (15868): PERF fps=60 draw=113 prim=139600 vram=221.2 found=2 pos=48,6,114 stam=97 climb=0 glide=0
+11-29 14:00:30.366 I/godot   (15868): MARK near=6 of=109 r=46
+11-29 14:00:31.894 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:32.204 I/godot   (15868): PERF fps=60 draw=101 prim=138748 vram=221.2 found=2 pos=54,1,124 stam=90 climb=0 glide=0
+11-29 14:00:32.866 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 14:00:33.711 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:34.224 I/godot   (15868): PERF fps=60 draw=105 prim=138770 vram=221.2 found=2 pos=54,1,124 stam=100 climb=0 glide=0
+11-29 14:00:35.366 I/godot   (15868): MARK near=3 of=109 r=46
+11-29 14:00:36.240 I/godot   (15868): PERF fps=60 draw=106 prim=135348 vram=221.2 found=2 pos=59,-1,128 stam=79 climb=0 glide=0
+11-29 14:00:36.394 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:37.873 I/godot   (15868): MARK near=3 of=109 r=46
+11-29 14:00:37.968 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:38.246 I/godot   (15868): PERF fps=60 draw=108 prim=128734 vram=221.2 found=2 pos=59,-1,128 stam=100 climb=0 glide=0
+11-29 14:00:39.291 I/godot   (15868): TRAVERSE deep-block at=(60.26677, -0.852845, 128.5468)
+11-29 14:00:40.273 I/godot   (15868): PERF fps=60 draw=116 prim=128194 vram=221.2 found=2 pos=60,-1,129 stam=80 climb=0 glide=0
+11-29 14:00:40.408 I/godot   (15868): MARK near=3 of=109 r=46
+11-29 14:00:40.745 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:42.288 I/godot   (15868): PERF fps=60 draw=125 prim=93324 vram=221.2 found=2 pos=60,-1,129 stam=100 climb=0 glide=0
+11-29 14:00:42.328 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:42.614 I/godot   (15868): TRAVERSE deep-block at=(60.25451, -0.84887, 128.5315)
+11-29 14:00:42.926 I/godot   (15868): MARK near=3 of=109 r=46
+11-29 14:00:44.295 I/godot   (15868): PERF fps=59 draw=131 prim=93848 vram=221.2 found=2 pos=60,-1,129 stam=85 climb=0 glide=0
+11-29 14:00:45.012 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:45.427 I/godot   (15868): MARK near=3 of=109 r=46
+11-29 14:00:46.323 I/godot   (15868): PERF fps=60 draw=134 prim=123388 vram=221.2 found=2 pos=60,-1,129 stam=100 climb=0 glide=0
+11-29 14:00:46.886 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:47.147 I/godot   (15868): TRAVERSE deep-block at=(60.25513, -0.847747, 128.5309)
+11-29 14:00:48.027 I/godot   (15868): MARK near=3 of=109 r=46
+11-29 14:00:48.165 I/godot   (15868): TRAVERSE deep-block at=(60.60615, -0.846312, 128.2663)
+11-29 14:00:48.335 I/godot   (15868): PERF fps=56 draw=144 prim=124456 vram=221.2 found=2 pos=61,-1,128 stam=91 climb=0 glide=0
+11-29 14:00:49.151 I/godot   (15868): TRAVERSE deep-block at=(61.43292, -0.841717, 127.6417)
+11-29 14:00:49.544 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:50.323 I/godot   (15868): PERF fps=59 draw=104 prim=132606 vram=221.2 found=2 pos=62,-1,127 stam=100 climb=0 glide=0
+11-29 14:00:50.623 I/godot   (15868): MARK near=3 of=109 r=46
+11-29 14:00:51.220 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:52.347 I/godot   (15868): PERF fps=59 draw=114 prim=133668 vram=221.2 found=2 pos=63,-1,127 stam=95 climb=0 glide=0
+11-29 14:00:53.240 I/godot   (15868): MARK near=2 of=109 r=46
+11-29 14:00:53.926 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:54.367 I/godot   (15868): PERF fps=56 draw=111 prim=135212 vram=221.2 found=2 pos=66,-0,124 stam=92 climb=0 glide=0
+11-29 14:00:55.460 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:55.758 I/godot   (15868): MARK near=3 of=109 r=46
+11-29 14:00:56.368 I/godot   (15868): PERF fps=60 draw=114 prim=135468 vram=221.2 found=2 pos=66,-0,123 stam=98 climb=0 glide=0
+11-29 14:00:58.266 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:00:58.288 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 14:00:58.397 I/godot   (15868): PERF fps=60 draw=128 prim=139932 vram=221.2 found=2 pos=70,2,117 stam=88 climb=0 glide=0
+11-29 14:01:00.151 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:00.414 I/godot   (15868): PERF fps=59 draw=111 prim=138908 vram=221.2 found=2 pos=70,2,117 stam=100 climb=0 glide=0
+11-29 14:01:00.775 I/godot   (15868): MARK near=4 of=109 r=46
+11-29 14:01:02.431 I/godot   (15868): PERF fps=60 draw=129 prim=140926 vram=221.2 found=2 pos=73,3,106 stam=80 climb=0 glide=0
+11-29 14:01:02.884 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:03.274 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 14:01:04.401 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:04.447 I/godot   (15868): PERF fps=60 draw=109 prim=137752 vram=221.2 found=2 pos=73,3,104 stam=100 climb=0 glide=0
+11-29 14:01:05.778 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 14:01:06.460 I/godot   (15868): PERF fps=60 draw=113 prim=140298 vram=221.2 found=2 pos=72,3,95 stam=83 climb=0 glide=0
+11-29 14:01:07.067 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:08.274 I/godot   (15868): MARK near=6 of=109 r=46
+11-29 14:01:08.475 I/godot   (15868): PERF fps=60 draw=106 prim=139296 vram=221.2 found=2 pos=71,3,91 stam=100 climb=0 glide=0
+11-29 14:01:08.800 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:10.495 I/godot   (15868): PERF fps=61 draw=122 prim=140764 vram=221.2 found=2 pos=68,3,85 stam=88 climb=0 glide=0
+11-29 14:01:10.774 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 14:01:11.701 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:12.509 I/godot   (15868): PERF fps=60 draw=118 prim=139796 vram=221.2 found=2 pos=65,3,79 stam=100 climb=0 glide=0
+11-29 14:01:13.274 I/godot   (15868): MARK near=5 of=109 r=46
+11-29 14:01:13.367 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:14.529 I/godot   (15868): PERF fps=61 draw=129 prim=140894 vram=221.2 found=2 pos=63,3,78 stam=95 climb=0 glide=0
+11-29 14:01:15.774 I/godot   (15868): MARK near=7 of=109 r=46
+11-29 14:01:16.033 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:16.543 I/godot   (15868): PERF fps=60 draw=162 prim=141178 vram=221.2 found=2 pos=56,5,71 stam=93 climb=0 glide=0
+11-29 14:01:17.650 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:18.273 I/godot   (15868): MARK near=7 of=109 r=46
+11-29 14:01:18.566 I/godot   (15868): PERF fps=60 draw=178 prim=166646 vram=221.2 found=2 pos=55,5,71 stam=98 climb=0 glide=0
+11-29 14:01:20.367 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:20.581 I/godot   (15868): PERF fps=59 draw=168 prim=164900 vram=221.2 found=2 pos=43,4,66 stam=88 climb=0 glide=0
+11-29 14:01:20.773 I/godot   (15868): MARK near=8 of=109 r=46
+11-29 14:01:21.917 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:22.598 I/godot   (15868): PERF fps=60 draw=188 prim=161064 vram=221.2 found=2 pos=43,4,66 stam=100 climb=0 glide=0
+11-29 14:01:23.279 I/godot   (15868): MARK near=10 of=109 r=46
+11-29 14:01:24.611 I/godot   (15868): PERF fps=61 draw=186 prim=165968 vram=221.2 found=2 pos=32,8,66 stam=82 climb=0 glide=0
+11-29 14:01:24.633 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:25.773 I/godot   (15868): MARK near=11 of=109 r=46
+11-29 14:01:26.300 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:26.632 I/godot   (15868): PERF fps=60 draw=185 prim=143402 vram=221.2 found=2 pos=32,8,66 stam=100 climb=0 glide=0
+11-29 14:01:27.967 I/godot   (15868): FOUND stamina_6 total=3/125
+11-29 14:01:27.968 I/godot   (15868): VIBRATE ms=30 reason=discover
+11-29 14:01:27.968 I/godot   (15868): PLAYER flask=1 stamina_max=112
+11-29 14:01:27.968 I/godot   (15868): ABIL grant=stamina_6 total=1
+11-29 14:01:28.007 I/godot   (15868): FOUND lake_locksmith total=4/125
+11-29 14:01:28.008 I/godot   (15868): VIBRATE ms=30 reason=discover
+11-29 14:01:28.281 I/godot   (15868): MARK near=15 of=109 r=46
+11-29 14:01:28.644 I/godot   (15868): PERF fps=60 draw=217 prim=168194 vram=221.2 found=4 pos=21,9,69 stam=80 climb=0 glide=0
+11-29 14:01:28.949 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:30.650 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:30.658 I/godot   (15868): PERF fps=60 draw=214 prim=166968 vram=221.2 found=4 pos=20,9,70 stam=112 climb=0 glide=0
+11-29 14:01:30.777 I/godot   (15868): MARK near=16 of=109 r=46
+11-29 14:01:31.143 I/godot   (15868): ATLAS footer="Lantern Lake  -  1 of 29 found.  Fresh water, reed channels, and everything on the island comes here to drink at dusk."
+11-29 14:01:31.143 I/godot   (15868): REGION here=lake name=Lantern Lake found=1/29
+11-29 14:01:32.676 I/godot   (15868): PERF fps=59 draw=223 prim=167092 vram=221.2 found=4 pos=12,9,75 stam=96 climb=0 glide=0
+11-29 14:01:32.717 I/godot   (15868): GATE need=night missing=1 at=(12.23423, 9.203508, 75.38613)
+11-29 14:01:32.754 I/godot   (15868): GATE need=climb missing=1 at=(12.03736, 9.09218, 75.53544)
+11-29 14:01:32.995 I/godot   (15868): FOOT kind=rock plays=1 y=8.18 slope=0.94
+11-29 14:01:33.278 I/godot   (15868): MARK near=26 of=109 r=46
+11-29 14:01:33.318 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:34.691 I/godot   (15868): PERF fps=60 draw=209 prim=165986 vram=221.2 found=4 pos=9,6,78 stam=112 climb=0 glide=0
+11-29 14:01:35.116 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:35.510 I/godot   (15868): FOOT kind=rock plays=2 y=5.72 slope=0.97
+11-29 14:01:35.771 I/godot   (15868): MARK near=27 of=109 r=46
+11-29 14:01:36.383 I/godot   (15868): GATE need=swim missing=1 at=(7.030185, 3.287702, 81.39158)
+11-29 14:01:36.707 I/godot   (15868): PERF fps=60 draw=191 prim=165760 vram=221.2 found=4 pos=6,-0,83 stam=112 climb=0 glide=0
+11-29 14:01:36.870 I/godot   (15868): TRAVERSE deep-block at=(5.505171, -0.751956, 83.78384)
+11-29 14:01:37.832 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:38.272 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:01:38.727 I/godot   (15868): PERF fps=60 draw=186 prim=165808 vram=221.2 found=4 pos=6,-1,84 stam=112 climb=0 glide=0
+11-29 14:01:39.809 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:40.202 I/godot   (15868): TRAVERSE deep-block at=(5.50087, -0.763087, 83.80246)
+11-29 14:01:40.720 I/godot   (15868): PERF fps=60 draw=184 prim=165526 vram=221.2 found=4 pos=5,-1,84 stam=110 climb=0 glide=0
+11-29 14:01:40.808 I/godot   (15868): MARK near=30 of=109 r=46
+11-29 14:01:42.519 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:42.741 I/godot   (15868): PERF fps=58 draw=188 prim=165932 vram=221.2 found=4 pos=6,-1,84 stam=99 climb=0 glide=0
+11-29 14:01:43.380 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:01:44.450 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:44.692 I/godot   (15868): TRAVERSE deep-block at=(5.501762, -0.761604, 83.8008)
+11-29 14:01:44.760 I/godot   (15868): PERF fps=59 draw=176 prim=165648 vram=221.2 found=4 pos=6,-1,84 stam=112 climb=0 glide=0
+11-29 14:01:45.926 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:01:46.775 I/godot   (15868): PERF fps=59 draw=182 prim=166358 vram=221.2 found=4 pos=6,-1,84 stam=92 climb=0 glide=0
+11-29 14:01:47.182 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:48.502 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:01:48.781 I/godot   (15868): PERF fps=58 draw=180 prim=178960 vram=221.2 found=4 pos=6,-1,84 stam=112 climb=0 glide=0
+11-29 14:01:48.906 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:49.075 I/godot   (15868): TRAVERSE deep-block at=(5.501518, -0.761049, 83.80027)
+11-29 14:01:50.776 I/godot   (15868): PERF fps=59 draw=194 prim=180206 vram=221.2 found=4 pos=6,-1,84 stam=97 climb=0 glide=0
+11-29 14:01:51.054 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:01:51.571 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:52.789 I/godot   (15868): PERF fps=57 draw=192 prim=167004 vram=221.2 found=4 pos=6,-1,84 stam=112 climb=0 glide=0
+11-29 14:01:53.318 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:53.471 I/godot   (15868): TRAVERSE deep-block at=(5.501482, -0.761003, 83.80025)
+11-29 14:01:53.667 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:01:54.807 I/godot   (15868): PERF fps=58 draw=193 prim=166770 vram=221.2 found=4 pos=6,-1,84 stam=103 climb=0 glide=0
+11-29 14:01:55.989 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:56.301 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:01:56.810 I/godot   (15868): PERF fps=56 draw=219 prim=167608 vram=221.2 found=4 pos=6,-1,84 stam=112 climb=0 glide=0
+11-29 14:01:57.744 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:01:57.920 I/godot   (15868): TRAVERSE deep-block at=(5.502431, -0.761099, 83.80103)
+11-29 14:01:58.803 I/godot   (15868): PERF fps=58 draw=224 prim=168234 vram=221.2 found=4 pos=6,-1,84 stam=108 climb=0 glide=0
+11-29 14:01:58.849 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:02:00.409 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:00.811 I/godot   (15868): PERF fps=60 draw=226 prim=168114 vram=221.2 found=4 pos=11,1,86 stam=103 climb=0 glide=0
+11-29 14:02:01.360 I/godot   (15868): MARK near=25 of=109 r=46
+11-29 14:02:02.137 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:02.828 I/godot   (15868): PERF fps=59 draw=246 prim=205208 vram=221.2 found=4 pos=11,1,86 stam=112 climb=0 glide=0
+11-29 14:02:03.914 I/godot   (15868): MARK near=24 of=109 r=46
+11-29 14:02:04.810 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:04.819 I/godot   (15868): PERF fps=59 draw=243 prim=204630 vram=221.2 found=4 pos=13,1,88 stam=112 climb=0 glide=0
+11-29 14:02:06.464 I/godot   (15868): MARK near=24 of=109 r=46
+11-29 14:02:06.483 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:06.852 I/godot   (15868): PERF fps=59 draw=262 prim=217008 vram=221.2 found=4 pos=13,1,88 stam=112 climb=0 glide=0
+11-29 14:02:08.866 I/godot   (15868): PERF fps=59 draw=278 prim=230974 vram=221.2 found=4 pos=13,2,86 stam=91 climb=0 glide=0
+11-29 14:02:08.970 I/godot   (15868): MARK near=24 of=109 r=46
+11-29 14:02:09.232 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:10.890 I/godot   (15868): PERF fps=58 draw=259 prim=180956 vram=221.2 found=4 pos=12,2,86 stam=112 climb=0 glide=0
+11-29 14:02:10.989 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:11.562 I/godot   (15868): MARK near=24 of=109 r=46
+11-29 14:02:12.903 I/godot   (15868): PERF fps=56 draw=268 prim=181982 vram=221.2 found=4 pos=12,2,86 stam=97 climb=0 glide=0
+11-29 14:02:13.638 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:14.135 I/godot   (15868): MARK near=24 of=109 r=46
+11-29 14:02:14.907 I/godot   (15868): PERF fps=60 draw=251 prim=169006 vram=221.2 found=4 pos=12,2,86 stam=112 climb=0 glide=0
+11-29 14:02:15.388 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:16.659 I/godot   (15868): MARK near=24 of=109 r=46
+11-29 14:02:16.929 I/godot   (15868): PERF fps=60 draw=248 prim=168530 vram=221.2 found=4 pos=11,1,85 stam=111 climb=0 glide=0
+11-29 14:02:18.112 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:18.930 I/godot   (15868): PERF fps=59 draw=253 prim=168970 vram=221.2 found=4 pos=11,2,84 stam=112 climb=0 glide=0
+11-29 14:02:19.217 I/godot   (15868): MARK near=26 of=109 r=46
+11-29 14:02:19.917 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:20.935 I/godot   (15868): PERF fps=59 draw=256 prim=169226 vram=221.2 found=4 pos=11,2,84 stam=108 climb=0 glide=0
+11-29 14:02:21.731 I/godot   (15868): MARK near=26 of=109 r=46
+11-29 14:02:22.594 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:22.952 I/godot   (15868): PERF fps=60 draw=253 prim=168698 vram=221.2 found=4 pos=11,2,84 stam=102 climb=0 glide=0
+11-29 14:02:24.247 I/godot   (15868): MARK near=26 of=109 r=46
+11-29 14:02:24.302 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:24.957 I/godot   (15868): PERF fps=60 draw=264 prim=181980 vram=221.2 found=4 pos=10,1,84 stam=112 climb=0 glide=0
+11-29 14:02:26.811 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:02:27.001 I/godot   (15868): PERF fps=60 draw=253 prim=181510 vram=221.2 found=4 pos=7,1,82 stam=112 climb=0 glide=0
+11-29 14:02:27.007 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:28.908 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:28.994 I/godot   (15868): PERF fps=60 draw=256 prim=229474 vram=221.2 found=4 pos=7,1,82 stam=112 climb=0 glide=0
+11-29 14:02:29.380 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:02:31.011 I/godot   (15868): PERF fps=60 draw=274 prim=230728 vram=221.2 found=4 pos=2,1,80 stam=111 climb=0 glide=0
+11-29 14:02:31.649 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:31.916 I/godot   (15868): MARK near=30 of=109 r=46
+11-29 14:02:33.015 I/godot   (15868): PERF fps=58 draw=239 prim=229192 vram=221.2 found=4 pos=1,0,80 stam=112 climb=0 glide=0
+11-29 14:02:33.356 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:34.464 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:02:35.024 I/godot   (15868): PERF fps=59 draw=263 prim=230244 vram=221.2 found=4 pos=-3,1,78 stam=107 climb=0 glide=0
+11-29 14:02:35.126 I/godot   (15868): GATE need=night missing=1 at=(-3.468819, 1.205796, 78.29485)
+11-29 14:02:35.239 I/godot   (15868): FOUND lake_ferry total=5/125
+11-29 14:02:35.241 I/godot   (15868): VIBRATE ms=30 reason=discover
+11-29 14:02:36.007 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:37.023 I/godot   (15868): PERF fps=59 draw=242 prim=230250 vram=221.2 found=5 pos=-7,2,76 stam=112 climb=0 glide=0
+11-29 14:02:37.039 I/godot   (15868): MARK near=31 of=109 r=46
+11-29 14:02:37.839 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 14:02:38.986 I/godot   (15868): RITPROMPT id=lake_dusk_count tend=1850,1219 state=available day=1 count=0
+11-29 14:02:39.071 I/godot   (15868): PERF fps=59 draw=246 prim=230904 vram=221.2 found=5 pos=-10,3,75 stam=106 climb=0 glide=0
+11-29 14:02:39.586 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:02:39.991 I/godot   (15868): FOUND lake_spring_holes total=6/125
+11-29 14:02:39.992 I/godot   (15868): VIBRATE ms=30 reason=discover
+11-29 14:02:40.443 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 141x120
+11-29 14:02:41.069 I/godot   (15868): PERF fps=59 draw=250 prim=244126 vram=221.2 found=6 pos=-18,6,71 stam=108 climb=0 glide=0
+11-29 14:02:42.101 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:02:42.230 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 141x120
+11-29 14:02:43.007 I/godot   (15868): FOUND rabbit_pip total=7/125
+11-29 14:02:43.009 I/godot   (15868): VIBRATE ms=30 reason=discover
+11-29 14:02:43.074 I/godot   (15868): PERF fps=60 draw=257 prim=232098 vram=221.2 found=7 pos=-19,6,71 stam=111 climb=0 glide=0
+11-29 14:02:43.986 I/godot   (15868): FOUND hollow_dye total=8/125
+11-29 14:02:43.987 I/godot   (15868): VIBRATE ms=30 reason=discover
+11-29 14:02:43.999 I/godot   (15868): ATLAS footer="Drift Isle  -  4 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 14:02:43.999 I/godot   (15868): REGION here=isle name=Drift Isle found=4/21
+11-29 14:02:44.618 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:02:44.767 I/godot   (15868): ATLAS footer="Wren Hollow  -  1 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains."
+11-29 14:02:44.767 I/godot   (15868): REGION here=hollow name=Wren Hollow found=1/23
+11-29 14:02:44.898 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 141x120
+11-29 14:02:45.092 I/godot   (15868): PERF fps=60 draw=277 prim=260460 vram=221.2 found=8 pos=-31,7,70 stam=98 climb=0 glide=0
+11-29 14:02:46.719 I/godot   (15868): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 141x120
+11-29 14:02:47.107 I/godot   (15868): MARK near=29 of=109 r=46
+11-29 14:02:47.110 I/godot   (15868): PERF fps=60 draw=252 prim=259288 vram=221.2 found=8 pos=-31,7,70 stam=112 climb=0 glide=0
+11-29 14:02:48.120 I/godot   (15868): FOUND hollow_orchard total=9/125
+11-29 14:02:48.121 I/godot   (15868): VIBRATE ms=30 reason=discover
+11-29 14:02:48.942 I/godot   (15868): NPC near res_odla dist=4.2
+11-29 14:02:48.946 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:02:49.132 I/godot   (15868): PERF fps=60 draw=214 prim=259046 vram=221.3 found=9 pos=-42,2,73 stam=90 climb=0 glide=0
+11-29 14:02:49.469 I/godot   (15868): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 141x120
+11-29 14:02:49.607 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:02:49.949 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:02:50.946 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:02:51.142 I/godot   (15868): PERF fps=60 draw=215 prim=253824 vram=221.2 found=9 pos=-43,2,73 stam=112 climb=0 glide=0
+11-29 14:02:51.152 I/godot   (15868): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 141x120
+11-29 14:02:51.946 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:02:52.107 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:02:52.961 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:02:53.159 I/godot   (15868): PERF fps=60 draw=208 prim=253556 vram=221.2 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:02:53.944 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:02:54.613 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:02:54.945 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:02:55.177 I/godot   (15868): PERF fps=60 draw=208 prim=253556 vram=221.2 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:02:55.569 I/godot   (15868): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 141x120
+11-29 14:02:55.569 I/godot   (15868): TALK press dlg=false target=res_odla
+11-29 14:02:55.570 I/godot   (15868): AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-29 14:02:55.570 I/godot   (15868): NPC open res_odla lines=4 step=res_odla/blossom_count ready=1
+11-29 14:02:55.572 I/godot   (15868): VIBRATE ms=25 reason=talk
+11-29 14:02:55.975 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:02:56.963 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:02:57.131 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:02:57.198 I/godot   (15868): PERF fps=59 draw=212 prim=259350 vram=223.8 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:02:57.962 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:02:58.966 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:02:59.225 I/godot   (15868): PERF fps=60 draw=208 prim=258970 vram=223.8 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:02:59.325 I/godot   (15868): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 141x120
+11-29 14:02:59.325 I/godot   (15868): TALK press dlg=true target=res_odla
+11-29 14:02:59.325 I/godot   (15868): NPC line res_odla 2/4
+11-29 14:02:59.637 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:02:59.963 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:00.965 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:01.233 I/godot   (15868): PERF fps=60 draw=229 prim=259146 vram=223.8 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:03:01.965 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:02.130 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:03:03.187 I/godot   (15868): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 141x120
+11-29 14:03:03.209 I/godot   (15868): TALK press dlg=true target=res_odla
+11-29 14:03:03.210 I/godot   (15868): NPC line res_odla 3/4
+11-29 14:03:03.257 I/godot   (15868): PERF fps=61 draw=284 prim=261280 vram=223.8 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:03:04.005 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:04.675 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:03:04.986 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:05.249 I/godot   (15868): PERF fps=59 draw=345 prim=259794 vram=223.8 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:03:05.997 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:07.006 I/godot   (15868): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 141x120
+11-29 14:03:07.007 I/godot   (15868): TALK press dlg=true target=res_odla
+11-29 14:03:07.007 I/godot   (15868): NPC line res_odla 4/4
+11-29 14:03:07.015 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:07.169 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:03:07.268 I/godot   (15868): PERF fps=61 draw=352 prim=245956 vram=223.8 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:03:08.028 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:09.035 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:09.276 I/godot   (15868): PERF fps=60 draw=354 prim=246196 vram=223.8 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:03:09.672 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:03:10.027 I/godot   (15868): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 14:03:10.619 I/godot   (15868): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 141x120
+11-29 14:03:10.619 I/godot   (15868): TALK press dlg=true target=res_odla
+11-29 14:03:10.620 I/godot   (15868): QUEST step=res_odla/blossom_count total=1
+11-29 14:03:10.620 I/godot   (15868): AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-29 14:03:10.620 I/godot   (15868): NPC met res_odla total=1/14
+11-29 14:03:10.620 I/godot   (15868): ONBOARD first_resident=res_odla t=352.24
+11-29 14:03:10.628 I/godot   (15868): NPC near res_odla dist=1.6
+11-29 14:03:10.628 I/godot   (15868): OBNOTE hint=pot t=352.24
+11-29 14:03:11.040 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:03:11.299 I/godot   (15868): PERF fps=60 draw=352 prim=248022 vram=223.8 found=9 pos=-44,2,73 stam=112 climb=0 glide=0
+11-29 14:03:12.044 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:03:12.179 I/godot   (15868): MARK near=28 of=109 r=46
+11-29 14:03:13.050 I/godot   (15868): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 14:03:13.319 I/godot   (15868): PERF fps=60 draw=353 prim=248034 vram=223.8 found=9 pos=-44,2,73 stam=112 climb=0 glide=0

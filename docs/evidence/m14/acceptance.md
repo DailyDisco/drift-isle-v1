@@ -46,6 +46,11 @@ Report-only, both halves: fps p5 41 / 40, minimum 40 / 38, under-55 96.2% / 94.8
 draw max 586 / 609. Whole run: 905 samples over 1827 s, fps p5 41, median 44, min 38, under-55 95.4%,
 prim median 197,710, draw 270/609, VRAM peak 223.9 MB.
 
+The half boundaries and the three medians were re-derived independently from `session/engine.log` (a
+separate parser, own timestamp arithmetic, own medians) and agree exactly: 44 / 199,120 / 223.9 and
+43 / 197,704 / 223.8, p5 41 / 40, min 40 / 38, draw medians 299 / 256 and max 586 / 609, so the judge is
+not mis-slicing the log.
+
 Five-minute buckets (`soak-report.txt`, verbatim), which show the shape rather than the average:
 
 | bucket | n | fps p5/med/min | under-55 | prim med | draw med/max | vram peak |
