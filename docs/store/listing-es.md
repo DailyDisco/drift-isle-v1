@@ -47,10 +47,10 @@ SIN PRESIÓN
 Sin combate. Sin moneda. Sin rachas. Sin energía. Nada caduca. Déjalo un mes y la isla seguirá
 igual que la dejaste.
 
-PRUÉBALO ANTES
-El puerto, el páramo y el primer ritual son gratis. Una compra desbloquea el resto de la isla:
-las cinco regiones, los catorce isleños, todos los rituales y todos los recuerdos. Sin anuncios,
-sin suscripción y nada más que comprar.
+GRATIS PARA JUGAR
+Las cinco regiones, los catorce isleños, todos los rituales y todos los recuerdos, sin anuncios,
+sin suscripción y sin nada que comprar. Las islas futuras se venderán aparte; esta está
+completa.
 
 Pensado para tabletas primero, y funciona también en teléfonos.
 
@@ -62,9 +62,8 @@ partida que aguanta todo menos desinstalar.
 
 ## Notas para el dueño
 
-- La prueba gratuita es el puerto, el páramo y el primer ritual. Esa frase debe coincidir con
-  lo que el juego bloquea de verdad.
-- El precio se fija una vez; mover el muro después del lanzamiento exige una nota en
-  "Novedades".
+- La 1.0 es gratis y completa. No añadir lenguaje de "prueba gratuita"; no hay muro.
+- Si más adelante sale un paquete de pago, esa versión añade Play Billing, cambia Data safety y
+  lo anota en "Novedades", y no puede bloquear nada que la 1.0 ya regaló.
 - La palabra de la tercera sección debe coincidir con la que usa el juego para esa región en
   `strings.csv`; si allí dice otra, copiar esa.

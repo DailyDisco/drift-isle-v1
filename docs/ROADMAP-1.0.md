@@ -155,7 +155,7 @@ affected acceptance and dependencies before running them. None of these decision
 
 | # | Decision | Recommended default | Impact if changed |
 |---|---|---|---|
-| D1 | Business model | **Decided 2026-11-29: free to try, one-time unlock** of the full island; the wall sits after the first ritual, never inside the first five minutes. No ads, no subscription, nothing else to buy. | Any move of the wall or the price after launch needs a What's new note and both listings updated |
+| D1 | Business model | **Decided 2026-11-29: 1.0 is free and complete.** All five regions, 14 residents, 5 rituals and the letters ship free. Anything added after 1.0 is sold as its own paid release (new regions or a new island); fixes and polish to shipped content stay free. | A paid pack adds Play Billing, internet, a Data safety change and a rating resubmission on that release, and may not lock anything 1.0 gave away |
 | D2 | Upload keystore | Owner creates and backs it up outside the repo, passes the path and passwords through environment variables | Without it, M15 cannot produce an uploadable AAB. |
 | D3 | Spanish | Ship EN and ES; agent drafts ES, owner reviews the flagged lines | Skip M3 and its ES checks, keep M2. The game ships EN only. |
 | D4 | Phones | Support phones in landscape (`screen/support_small=true` is already on) | Tablet-only requires explicitly updating the supported-device and store-asset checklist. |
@@ -1115,22 +1115,17 @@ release candidate and hand Console actions to the owner.
 
 1. Owner: create and back up the upload key outside the repo; complete Console setup;
    check the name and recruit testers. Distinguish the upload key from Play's signing key.
-2. Free-to-try unlock (D1, decided): Play Billing one-time purchase, an entitlement stored
-   additively in the save, restore-on-launch, and the wall placed after the first ritual. The
-   manifest then carries `com.android.vending.BILLING` and internet, which is the only network
-   use in the game. License testers prove buy, restart and restore before the closed test opens.
-   `docs/store/` already holds the matching Data safety, rating, privacy and listing text.
-3. Build version 1.0 with a version code higher than any uploaded version. Run M4's AAB
+2. Build version 1.0 with a version code higher than any uploaded version. Run M4's AAB
    and generated-APK checks. Inspect the final manifest for unexpected permissions,
    especially network and billing. Record SHA-256 and signer fingerprints.
-4. Assets: eight tablet screenshots and four supported-phone screenshots, 1024x500 feature
+3. Assets: eight tablet screenshots and four supported-phone screenshots, 1024x500 feature
    graphic, 512 icon, descriptions, `docs/store/privacy.html`, Data safety and rating
    answers, tester kit and feedback channel, trailer script and capture.
-5. Owner does the internal smoke test, supplies the pre-launch report and opens closed
+4. Owner does the internal smoke test, supplies the pre-launch report and opens closed
    testing. Check clean install on a supported 4 GB tablet, Play-delivered size, physical
    controller if still pending, and Android Auto Backup restore on a throwaway profile.
    Do not uninstall or test signed installs over the developer's live save.
-6. Use uncoached testers for the first-five-minutes walkthrough and record the opt-in
+5. Use uncoached testers for the first-five-minutes walkthrough and record the opt-in
    start. M16 starts after the required test interval, not while its clock runs.
 
 **Out of scope.** Production release, pricing changes after D1, paid promotion.

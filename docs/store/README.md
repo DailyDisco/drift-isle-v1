@@ -19,9 +19,8 @@ Console entries themselves stay with the owner, as does anything that touches th
 - Package `com.craftdigital.driftisle`; version name 0.2.1, code 3 in the current build; the
   shipping build is 1.0 with a code above any uploaded version.
 - `minSdk 24`, `targetSdk 36`, Godot 4.7.2, Mobile renderer, FSR at 0.70.
-- Permissions in the built manifest today: **`VIBRATE` only**. The 1.0 build adds Play Billing,
-  which brings `com.android.vending.BILLING` and the internet permission; that is the only
-  network use the game will ever make and it exists solely to complete and restore a purchase.
+- Permissions in the built manifest: **`VIBRATE` only**. 1.0 stays that way: no billing, no
+  internet, nothing to restore.
 - Saves are local files under the app's own storage. There is no account, no cloud save, no
   telemetry, no ads, no in-app purchases, no third-party SDK that phones home.
 - Languages: English and Spanish in-game.
@@ -30,11 +29,13 @@ Console entries themselves stay with the owner, as does anything that touches th
 
 ## Owner decisions
 
-1. **D1, price: decided 2026-11-29. Free to try, one-time unlock of the full island.** The wall
-   sits after the first ritual, never inside the first five minutes. That decision changes four
-   things and they are already reflected here: the app gains Play Billing and therefore the
-   internet permission, Data safety must declare purchase history, the IARC form answers
-   Purchases: yes, and the privacy page has a purchases section.
-2. **App name.** `Drift Isle` is assumed; the Console name must match the listing exactly.
-3. **Tester list.** Twelve testers, opt-in email addresses, or a Google Group.
-4. **Reviewer contact.** An address that is monitored, because Play shows it publicly.
+1. **D1, price: decided 2026-11-29 (second call). 1.0 is free and complete. Anything added
+   after 1.0 is paid content.** No in-app purchase, no wall and no billing permission ship in
+   1.0, so Data safety stays "nothing collected" and the IARC form answers Purchases: no. A
+   future content pack is what would introduce Play Billing, in its own release, with its own
+   compliance update.
+2. **What counts as "new".** A paid pack after 1.0 means new regions or a new island, sold as
+   its own release; fixes and polish to shipped content are free, always.
+3. **App name.** `Drift Isle` is assumed; the Console name must match the listing exactly.
+4. **Tester list.** Twelve testers, opt-in email addresses, or a Google Group.
+5. **Reviewer contact.** An address that is monitored, because Play shows it publicly.

@@ -25,11 +25,7 @@ when the build is live in the track, not when it is uploaded.
    tending the soup pot. Say if any of those did not work.
 5. When you stop, close the app completely and open it again. Your progress should be exactly
    where you left it.
-6. When you reach the unlock prompt, buy it once with the test card Play gives license testers
-   (you are charged nothing), then close the game completely, reopen it, and check the content
-   is still unlocked. If you have a second device or a fresh install, use "restore purchase"
-   and check it comes back.
-7. Send the answers below. A sentence each is plenty.
+6. Send the answers below. A sentence each is plenty.
 
 ## Feedback template
 
@@ -40,7 +36,7 @@ Device and Android version:
 3. Did the journal, the atlas and the pause menu all open? Any text cut off or overlapping?
 4. After reopening, was your progress intact? Anything missing?
 5. Would you play another session? Why or why not:
-6. Did the unlock work, and did it survive a restart and a restore? Any confusion about the price or what it includes:
+6. Did anything ask you to pay for something? It should not: this build is the complete game.
 ```
 
 ## What to watch in the answers

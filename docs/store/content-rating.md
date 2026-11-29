@@ -17,13 +17,13 @@ interaction.
 | User-generated content | No | single player, no chat, no sharing |
 | Users can interact online | No | no network permission |
 | Shares location | No | no location permission |
-| Purchases | **Yes**, one-time unlock | Play Billing; the free trial is harbour, moor and the first ritual |
+| Purchases | No | no billing permission in 1.0 |
 | Advertising | No | no ad SDK |
 | Miscellaneous: other | No free-form text, no data collection | see data-safety.md |
 
 ## Notes
 
-- Purchases is yes as of the 2026-11-29 decision. The rating band should not move, since a
-  one-time unlock is not gambling and shows no storefront inside the game.
+- Purchases is no: 1.0 is free and complete. A later paid pack would resubmit this form with
+  Purchases: yes on its own release.
 - The game does contain letters written by characters, which is narrative content, not
   user-generated content. Answer UGC as no.
