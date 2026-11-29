@@ -5,7 +5,7 @@ Two 30-minute soaks were measured on `05f745b` (game code unchanged from the M13
 | run | environment | half 1 fps median | half 2 fps median | evidence |
 |---|---|---|---|---|
 | 1 | unplugged, 21% -> 13%, thermally throttled before the start | 44 | 43 | `soak/soak-report.txt` |
-| 2 | charging (AC), 21% -> 25%, pre-soak sanity run first at 60 fps | **58 (PASS)** | **51 (FAIL)** | `../m14-soak2/soak/soak-report.txt` |
+| 2 | charging (AC), 21% -> 25%, pre-soak sanity run first at 60 fps | **58 (PASS)** | **51 (FAIL)** | `soak2/soak/soak-report.txt` |
 
 Run 1 is unusable as a frame reading for reasons recorded in `acceptance.md` (throttled start, and two
 120 s clips recorded inside its window by the `seq` bug). Run 2 is the measurement to reason from: it ran
