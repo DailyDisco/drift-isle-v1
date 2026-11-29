@@ -4,3 +4,5 @@ build 14c6404-dirty
 apk bytes=81910635 md5=f070868a0feb28bf421c61a1b29f4107
 lane=soak minutes=30 device=TABLET_IP:5555
 player save md5 before=f3a44787a2f1b3860440ec4a0ffc869e
+soak end 2026-11-29 16:01:38 -0600
+player save md5 after=f3a44787a2f1b3860440ec4a0ffc869e

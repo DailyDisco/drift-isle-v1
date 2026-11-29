@@ -823,3 +823,1578 @@ Temperature static thresholds from HAL:
 	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
 Temperature headroom thresholds:
 [NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795988502 15:41:42
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5100000
+  status: 2
+  health: 2
+  present: true
+  level: 50
+  scale: 100
+  voltage: 3932
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d18h47m19s743ms
+ The last voltage value sent via the battery changed broadcast: 3936
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.501, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=70.475, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=70.475, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.501, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=54.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.605, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.605, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.605, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795988562 15:42:42
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5100000
+  status: 2
+  health: 2
+  present: true
+  level: 50
+  scale: 100
+  voltage: 3942
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d18h47m19s743ms
+ The last voltage value sent via the battery changed broadcast: 3936
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.565, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.399, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.399, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.572, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.399, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.399, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.399, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795988623 15:43:43
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5202000
+  status: 2
+  health: 2
+  present: true
+  level: 51
+  scale: 100
+  voltage: 3942
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d18h55m18s965ms
+ The last voltage value sent via the battery changed broadcast: 3946
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.501, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=70.27, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=70.27, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.479, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.868, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.868, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.868, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795988683 15:44:43
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5202000
+  status: 2
+  health: 2
+  present: true
+  level: 51
+  scale: 100
+  voltage: 3945
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d18h55m18s965ms
+ The last voltage value sent via the battery changed broadcast: 3946
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.494, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=65.743, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=65.743, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.475, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=56.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=65.743, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=65.743, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=65.743, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795988744 15:45:44
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5202000
+  status: 2
+  health: 2
+  present: true
+  level: 51
+  scale: 100
+  voltage: 3947
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d18h55m18s965ms
+ The last voltage value sent via the battery changed broadcast: 3946
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.546, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=67.762, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=67.762, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.542, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=68.79, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=68.79, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=68.79, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795988804 15:46:44
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5304000
+  status: 2
+  health: 2
+  present: true
+  level: 52
+  scale: 100
+  voltage: 3949
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d18h58m47s852ms
+ The last voltage value sent via the battery changed broadcast: 3951
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.494, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.512, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.512, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.501, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.718, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.718, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.718, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795988864 15:47:44
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5304000
+  status: 2
+  health: 2
+  present: true
+  level: 52
+  scale: 100
+  voltage: 3957
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d18h58m47s852ms
+ The last voltage value sent via the battery changed broadcast: 3951
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.479, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=70.037, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=66.276, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.46, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=56.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=68.727, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=68.727, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=68.727, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795988925 15:48:45
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5304000
+  status: 2
+  health: 2
+  present: true
+  level: 52
+  scale: 100
+  voltage: 3956
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d18h58m47s852ms
+ The last voltage value sent via the battery changed broadcast: 3951
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.46, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=70.433, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=70.433, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.487, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=70.508, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=70.508, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=70.508, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795988985 15:49:45
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5304000
+  status: 2
+  health: 2
+  present: true
+  level: 52
+  scale: 100
+  voltage: 3958
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d18h58m47s852ms
+ The last voltage value sent via the battery changed broadcast: 3951
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.46, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.629, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.629, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.49, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.418, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.418, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.418, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989045 15:50:45
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5406000
+  status: 2
+  health: 2
+  present: true
+  level: 53
+  scale: 100
+  voltage: 3959
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h2m38s256ms
+ The last voltage value sent via the battery changed broadcast: 3960
+  temperature: 341
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.494, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.063, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.063, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.513, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=56.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=67.353, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=67.353, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=67.353, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989106 15:51:46
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5406000
+  status: 2
+  health: 2
+  present: true
+  level: 53
+  scale: 100
+  voltage: 3955
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h2m38s256ms
+ The last voltage value sent via the battery changed broadcast: 3960
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.442, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=68.764, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=68.764, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.438, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=50.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=68.764, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=68.764, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=68.764, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989166 15:52:46
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5406000
+  status: 2
+  health: 2
+  present: true
+  level: 53
+  scale: 100
+  voltage: 3966
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h2m38s256ms
+ The last voltage value sent via the battery changed broadcast: 3960
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.501, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.737, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.737, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.513, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.512, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.512, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.512, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989227 15:53:47
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5406000
+  status: 2
+  health: 2
+  present: true
+  level: 53
+  scale: 100
+  voltage: 3960
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h2m38s256ms
+ The last voltage value sent via the battery changed broadcast: 3960
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.468, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.063, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.063, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.509, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=54.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=68.895, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=68.895, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=68.895, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989287 15:54:47
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5508000
+  status: 2
+  health: 2
+  present: true
+  level: 54
+  scale: 100
+  voltage: 3967
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h6m28s648ms
+ The last voltage value sent via the battery changed broadcast: 3965
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.565, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=68.709, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=68.709, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.557, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=65.486, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=65.486, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=65.486, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989348 15:55:48
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5508000
+  status: 2
+  health: 2
+  present: true
+  level: 54
+  scale: 100
+  voltage: 3966
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h6m28s648ms
+ The last voltage value sent via the battery changed broadcast: 3965
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.568, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.25, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.25, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.579, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=54.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.287, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.287, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.287, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989408 15:56:48
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5508000
+  status: 2
+  health: 2
+  present: true
+  level: 54
+  scale: 100
+  voltage: 3964
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h6m28s648ms
+ The last voltage value sent via the battery changed broadcast: 3965
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.49, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.437, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.437, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.505, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=54.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.437, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.437, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.437, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989469 15:57:49
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5508000
+  status: 2
+  health: 2
+  present: true
+  level: 54
+  scale: 100
+  voltage: 3968
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h6m28s648ms
+ The last voltage value sent via the battery changed broadcast: 3965
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.442, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.868, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.868, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.423, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=70.019, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=70.019, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=70.019, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 69.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989529 15:58:49
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5610000
+  status: 2
+  health: 2
+  present: true
+  level: 55
+  scale: 100
+  voltage: 3976
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h10m34s412ms
+ The last voltage value sent via the battery changed broadcast: 3974
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.587, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.381, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.381, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.587, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=56.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.381, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.381, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.381, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989589 15:59:49
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5610000
+  status: 2
+  health: 2
+  present: true
+  level: 55
+  scale: 100
+  voltage: 3972
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h10m34s412ms
+ The last voltage value sent via the battery changed broadcast: 3974
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.319, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=68.019, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=68.019, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.315, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=50.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=68.019, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=68.019, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=68.019, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 70.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 70.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 70.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989654 16:00:54
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5610000
+  status: 2
+  health: 2
+  present: true
+  level: 55
+  scale: 100
+  voltage: 3980
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h10m34s412ms
+ The last voltage value sent via the battery changed broadcast: 3974
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.438, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.362, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.362, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.438, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.362, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.362, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.362, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]
+=== SAMPLE 1795989697 16:01:37
+Current Battery Service state:
+  AC powered: true
+  USB powered: false
+  Wireless powered: false
+  Dock powered: false
+  Max charging current: 3225000
+ Time when the latest updated value of the Max charging current was sent via battery changed broadcast: +7d16h52m47s445ms
+  Max charging voltage: 22000000
+  Charge counter: 5610000
+  status: 2
+  health: 2
+  present: true
+  level: 55
+  scale: 100
+  voltage: 3982
+ Time when the latest updated value of the voltage was sent via battery changed broadcast: +7d19h10m34s412ms
+ The last voltage value sent via the battery changed broadcast: 3974
+  temperature: 343
+  technology: Li-ion
+  Charging state: 0
+  Charging policy: 0
+  Capacity level: 3
+  Charging Current Mode: 1
+  [shouldUsed, UsedFake]: [false, false]
+
+IsStatusOverride: false
+ThermalEventListeners:
+	callbacks: 4
+	killed: false
+	broadcasts count: -1
+ThermalStatusListeners:
+	callbacks: 11
+	killed: false
+	broadcasts count: -1
+Thermal Status: 2
+Cached temperatures:
+	Temperature{mValue=82.253, mType=0, mName=CPU, mStatus=0}
+	Temperature{mValue=82.253, mType=1, mName=GPU, mStatus=0}
+	Temperature{mValue=82.425, mType=9, mName=NPU, mStatus=0}
+	Temperature{mValue=82.425, mType=13, mName=SOC, mStatus=0}
+	Temperature{mValue=82.425, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=47.416, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=24.1, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=27.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+HAL Ready: true
+HAL connection:
+	ThermalHAL AIDL 3  connected: yes
+Current temperatures from HAL:
+	Temperature{mValue=69.138, mType=0, mName=CPU, mStatus=3}
+	Temperature{mValue=69.138, mType=1, mName=GPU, mStatus=3}
+	Temperature{mValue=34.3, mType=2, mName=BATTERY, mStatus=0}
+	Temperature{mValue=47.401, mType=3, mName=SKIN, mStatus=2}
+	Temperature{mValue=55.0, mType=4, mName=USB_PORT, mStatus=0}
+	Temperature{mValue=-40.0, mType=5, mName=POWER_AMPLIFIER, mStatus=0}
+	Temperature{mValue=69.549, mType=9, mName=NPU, mStatus=3}
+	Temperature{mValue=69.549, mType=10, mName=TPU, mStatus=0}
+	Temperature{mValue=69.549, mType=13, mName=SOC, mStatus=0}
+Current cooling devices from HAL:
+	CoolingDevice{mValue=0, mType=3, mName=devfreq-13000000.mali}
+	CoolingDevice{mValue=0, mType=6, mName=charger-cooler}
+	CoolingDevice{mValue=0, mType=6, mName=lcd-backlight}
+Temperature static thresholds from HAL:
+	TemperatureThreshold{mType=0, mName=CPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=1, mName=GPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=2, mName=BATTERY, mHotThrottlingThresholds=[NaN, NaN, NaN, 50.0, 55.0, 59.0, 60.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=3, mName=SKIN, mHotThrottlingThresholds=[NaN, 43.0, 45.0, 48.0, 53.0, 58.0, 80.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=4, mName=USB_PORT, mHotThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=5, mName=POWER_AMPLIFIER, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 110.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=9, mName=NPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 68.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=10, mName=TPU, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+	TemperatureThreshold{mType=13, mName=SOC, mHotThrottlingThresholds=[NaN, NaN, NaN, 85.0, 90.0, 100.0, 117.0], mColdThrottlingThresholds=[NaN, NaN, NaN, NaN, NaN, NaN, NaN]}
+Temperature headroom thresholds:
+[NaN, 0.8333333, 0.9, 1.0, 1.1666666, 1.3333334, 2.0666666]

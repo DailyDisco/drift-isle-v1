@@ -1,0 +1,32 @@
+docs/evidence/m14-fix/session/engine.log: 913 samples over 1837 s, 289 under-55 (report-only)
+
+bucket  window       n   fps p5/med/min   under-55   prim med   draw med/max   vram peak
+ 0       0:00- 0:05   149    54/ 60/ 51       5.4%     132898    161/ 264       217.1
+ 1       0:05- 0:10   150    49/ 59/ 48      22.0%     233619    216/ 426       219.7
+ 2       0:10- 0:15   149    48/ 55/ 46      48.3%     200766    158/ 257       219.7
+ 3       0:15- 0:20   148    47/ 56/ 45      43.9%     140442    115/ 210       219.6
+ 4       0:20- 0:25   149    49/ 56/ 47      32.9%     140160    141/ 194       219.6
+ 5       0:25- 0:30   149    49/ 56/ 46      39.6%     139732    135/ 205       219.6
+ 6       0:30- 0:35    19    48/ 58/ 48      15.8%     141472    172/ 211       219.7
+
+half 1  0-15 min: PASS
+  report-only      fps p5 49, min 46, max 61, under-55 25.2%, draw 171/426
+  fps median          59.0  >= 58     PASS
+  prims median      180924  <= 230k   PASS
+  VRAM peak          219.7  < 250 MB  PASS
+half 2  15-30 min: FAIL
+  report-only      fps p5 48, min 45, max 61, under-55 38.8%, draw 133/210
+  fps median          56.0  >= 58     FAIL
+  prims median      140148  <= 230k   PASS
+  VRAM peak          219.6  < 250 MB  PASS
+tail: 19 samples past 1800 s were not judged (outside the 30-minute contract)
+
+whole run: fps p5 49 / median 58 / min 45, under-55 31.7%, prim median 141514, draw 150/426, VRAM peak 219.7 MB (not a gate, for the record)
+thermal            32 samples, 32 with a temperature status
+  battery          48% -> 55% (+7), max battery temp 34.3 C, powered: ac
+  worst status     3 SEVERE (NPU 82.425), reached at 15:32:39
+  hottest sensor   NPU 82.4 C
+  sustained severe longest run at SEVERE or worse: 1 samples (limit 5, sampler 60 s)
+  series written   docs/evidence/m14-fix/soak/thermal-series.tsv (32 samples)
+
+VERDICT FAIL

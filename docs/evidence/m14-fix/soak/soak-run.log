@@ -14,3 +14,73 @@ phase session: lane=soak save md5 f3a44787a2f1b3860440ec4a0ffc869e
 -- session: 1800s more play, no recording
   creep_talky: reacting to res_odla at 15:36:36
   creep_talky met res_odla
+./scripts/audit_probe.sh: line 541: 52302 Terminated: 15          ( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2> /dev/null )
+session start epoch 1795987890
+ONBOARD lines: ONBOARD first_find=dock t=45.06 ONBOARD first_resident=res_odla t=370.03 
+OBNOTE lines : OBNOTE hint=walk t=12.00 OBNOTE hint=talk t=45.08 OBNOTE hint=pot t=370.03 
+first FOUND   : 11-29 15:31:34.000 I/godot   (15207): FOUND dock total=1/125
+first NPC open: 11-29 15:36:42.502 I/godot   (15207): NPC open res_odla lines=4 step=res_odla/blossom_count ready=1
+first NPC met : 11-29 15:36:58.962 I/godot   (15207): NPC met res_odla total=1/14
+distinct met  : 1 res_odla 
+found total   : found=39
+wall minutes  : 30
+  11-29 15:30:55.649 I/godot   (15207): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-29 15:30:58.658 I/godot   (15207): UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+  player save md5 unchanged (f3a44787a2f1b3860440ec4a0ffc869e)
+phase session done
+  harness exit 0
+[4] crash and ANR
+  crash buffer FATAL EXCEPTION lines: 0; ANR/FATAL logcat lines: 0; engine script errors: 0
+[5] save vault re-check
+  LITTER save_soak.json was not on the device when the vault was taken
+  LITTER save_soak.json.bak was not on the device when the vault was taken
+VAULT DRIFT build/save-vault/m14-soak-20261129-153035 - restore before launching the game (scripts/save_vault.sh restore build/save-vault/m14-soak-20261129-153035)
+  vault drifted: restoring the verified bytes
+  restored save_audit.json (md5 774e06c5a2e8be2a8fd6e2f57e6a9aab)
+  restored save_audit.json.bak (md5 b71b738de4b391602e0dd21e095189e6)
+  restored save_player.json (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+  restored save_player.json.bak (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+  restored save_soakpre.json (md5 feeced5125a3c11ff89bf767902601cd)
+  restored save_soakpre.json.bak (md5 3dbbde84ea9606f150361d51ce4f4e32)
+  removed test-created save_soak.json (absent when the vault was taken)
+  removed test-created save_soak.json.bak (absent when the vault was taken)
+VAULT INTACT build/save-vault/m14-soak-20261129-153035 (every save* md5 matches, no new save* files)
+[6] frame report
+  docs/evidence/m14-fix/session/engine.log: 913 samples over 1837 s, 289 under-55 (report-only)
+  
+  bucket  window       n   fps p5/med/min   under-55   prim med   draw med/max   vram peak
+   0       0:00- 0:05   149    54/ 60/ 51       5.4%     132898    161/ 264       217.1
+   1       0:05- 0:10   150    49/ 59/ 48      22.0%     233619    216/ 426       219.7
+   2       0:10- 0:15   149    48/ 55/ 46      48.3%     200766    158/ 257       219.7
+   3       0:15- 0:20   148    47/ 56/ 45      43.9%     140442    115/ 210       219.6
+   4       0:20- 0:25   149    49/ 56/ 47      32.9%     140160    141/ 194       219.6
+   5       0:25- 0:30   149    49/ 56/ 46      39.6%     139732    135/ 205       219.6
+   6       0:30- 0:35    19    48/ 58/ 48      15.8%     141472    172/ 211       219.7
+  
+  half 1  0-15 min: PASS
+    report-only      fps p5 49, min 46, max 61, under-55 25.2%, draw 171/426
+    fps median          59.0  >= 58     PASS
+    prims median      180924  <= 230k   PASS
+    VRAM peak          219.7  < 250 MB  PASS
+  half 2  15-30 min: FAIL
+    report-only      fps p5 48, min 45, max 61, under-55 38.8%, draw 133/210
+    fps median          56.0  >= 58     FAIL
+    prims median      140148  <= 230k   PASS
+    VRAM peak          219.6  < 250 MB  PASS
+  tail: 19 samples past 1800 s were not judged (outside the 30-minute contract)
+  
+  whole run: fps p5 49 / median 58 / min 45, under-55 31.7%, prim median 141514, draw 150/426, VRAM peak 219.7 MB (not a gate, for the record)
+  thermal            32 samples, 32 with a temperature status
+    battery          48% -> 55% (+7), max battery temp 34.3 C, powered: ac
+    worst status     3 SEVERE (NPU 82.425), reached at 15:32:39
+    hottest sensor   NPU 82.4 C
+    sustained severe longest run at SEVERE or worse: 1 samples (limit 5, sampler 60 s)
+    series written   docs/evidence/m14-fix/soak/thermal-series.tsv (32 samples)
+  
+  VERDICT FAIL
+[7] size estimate
+[8] leave the profile launchable
+  files/dev_args.txt cleared and verified absent; the next launch is the player's own game
+  SOAK: frame report did not pass (soak_stats exit 1)
+evidence: docs/evidence/m14-fix/soak/soak-report.txt, docs/evidence/m14-fix/soak/dumps.txt, docs/evidence/m14-fix/session/engine.log, docs/evidence/m14-fix/soak/crash.log
+SOAK DONE (exit 1)

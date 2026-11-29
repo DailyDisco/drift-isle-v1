@@ -1,0 +1,10 @@
+build/game-debug.apk: 81910635 bytes on disk (81.9 MB), 204 entries, 85.9 MB uncompressed
+group          compressed   unpacked
+arm64 libs         77.56 MB     77.56 MB
+dex                 2.35 MB      6.09 MB
+assets              1.79 MB      2.04 MB
+res                 0.16 MB      0.17 MB
+other               0.02 MB      0.04 MB
+
+one arm64 device, estimated download: 81.9 MB (package 81.9 MB minus 0.0 MB of other-ABI native libraries)
+ceiling, not an install size: every density and both locales are still counted, and this is the debug package. The M15 number comes from the signed AAB through bundletool.
