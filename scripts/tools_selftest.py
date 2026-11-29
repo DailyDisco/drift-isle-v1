@@ -4,7 +4,7 @@ adb in a temporary bin dir, and the parsers run on synthetic logs plus the commi
 device suite (that is scripts/verify_adhoc.sh, which needs the tablet and the save rescue) and it is not
 scripts/validate.sh either.
 
-    scripts/tools_selftest.py            # 46 checks, under a minute, no tablet
+    scripts/tools_selftest.py            # 47 checks, under a minute, no tablet
 
 It exists because the frame-budget work leans on these tools for every number in
 docs/POLISH-REPORT.md, and each of them was rewritten under time pressure at least once, twice with
@@ -255,11 +255,17 @@ try:
         "\tTemperature{mValue=99.9, mType=9, mName=SKIN, mStatus=0}\nCurrent temperatures:\n"
         "\tTemperature{mValue=61.5, mType=0, mName=CPU, mStatus=0}\n"
         "\tTemperature{mValue=48.0, mType=1, mName=GPU, mStatus=0}\nCooling Devices: size=0\n")
-    r = soak(steady, "--thermal", real)
+    series = os.path.join(W, "series.tsv")
+    r = soak(steady, "--thermal", real, "--series", series)
+    rows = open(series).read().splitlines() if os.path.exists(series) else []
     check("T44 the platform Thermal Status wins over per-sensor status, and cached temperatures are ignored",
           "worst status     2 MODERATE" in r.stdout and "CPU 61.5 C" in r.stdout
           and "99.9" not in r.stdout and "powered: battery" in r.stdout,
           [l for l in r.stdout.splitlines() if "worst status" in l][-1].strip()[:46])
+    check("T45 the per-sample series is written by the tool, one row per dump, with the live status",
+          len(rows) == 4 and rows[2].startswith("clock\tlevel\tstatus\tstatus_name\t")
+          and rows[3].split("\t")[3] == "MODERATE" and "61.500" in rows[3],
+          rows[3][:46] if len(rows) > 3 else "no series")
 
     # ---- prim_ab.sh: a wade arm that fell back to dry land bills nothing ------------------------
     rc, out, rows, args = go("wadedry", canned(12.0) + "I/godot: AB wade=0 depth=1.4 --at point is not a wading spot; falling back to land\n",
@@ -291,7 +297,7 @@ try:
         z.writestr("lib/x86_64/libgodot.so", b"c" * 40000)
         z.writestr("assets/game.pck", b"d" * 40000)
     r = subprocess.run([sys.executable, SIZE, apk], capture_output=True, text=True)
-    check("T39 the size estimate bills arm64 libs and assets and drops the other-ABI libraries",
+    check("T40 the size estimate bills arm64 libs and assets and drops the other-ABI libraries",
           r.returncode == 0 and "arm64 libs" in r.stdout and "one arm64 device" in r.stdout
           and "minus" in r.stdout, r.stdout.strip().splitlines()[-1][:52])
 
@@ -323,28 +329,28 @@ try:
         return subprocess.run(["bash", VAULT, cmd, os.path.join(W, "vault-" + tag)],
                               cwd=REPO, env=env, capture_output=True, text=True)
     r = vault("a", "backup")
-    check("T40 the vault copies every save* including .bak and verifies the device md5",
+    check("T41 the vault copies every save* including .bak and verifies the device md5",
           r.returncode == 0 and "VAULT OK" in r.stdout and r.stdout.count("device md5 matches") == 2,
           r.stdout.strip().splitlines()[-1][:48])
     r = vault("a", "check")
-    check("T41 an untouched profile reads back INTACT", r.returncode == 0 and "VAULT INTACT" in r.stdout,
+    check("T42 an untouched profile reads back INTACT", r.returncode == 0 and "VAULT INTACT" in r.stdout,
           r.stdout.strip()[:48])
     open(os.path.join(dev, "save_player.json"), "w").write('{"v":3,"moved":true}')
     r = vault("a", "check")
-    check("T42 a rewritten save is DRIFT with the two md5s named, exit 1",
+    check("T43 a rewritten save is DRIFT with the two md5s named, exit 1",
           r.returncode == 1 and "DRIFT save_player.json" in r.stdout and "VAULT DRIFT" in r.stdout,
           r.stdout.strip().splitlines()[0][:52])
     open(os.path.join(dev, "save_player.json"), "w").write('{"v":3}')
     open(os.path.join(dev, "save_new.json"), "w").write('{"v":1}')
     r = vault("a", "check")
-    check("T43 a save file the run created is LITTER, not a silent pass",
+    check("T44 a save file the run created is LITTER, not a silent pass",
           r.returncode == 1 and "LITTER save_new.json" in r.stdout, r.stdout.strip().splitlines()[0][:52])
     os.remove(os.path.join(dev, "save_new.json"))
     # The restore path had two real bugs in one run: the index line read whole as a filename, and a
     # post-restore settle that no test could reach. A deleted save must come back byte-identical.
     os.remove(os.path.join(dev, "save_player.json"))
     r = vault("a", "restore")
-    check("T45 restore puts a deleted save back and re-verifies the profile, exit 0",
+    check("T46 restore puts a deleted save back and re-verifies the profile, exit 0",
           r.returncode == 0 and "restored save_player.json" in r.stdout and "VAULT INTACT" in r.stdout
           and os.path.exists(os.path.join(dev, "save_player.json")),
           r.stdout.strip().splitlines()[-1][:52])
@@ -356,7 +362,7 @@ try:
     env = dict(os.environ, PATH=os.path.join(W, "vbin") + ":" + os.environ["PATH"], DEVICE="STUB",
                PROFILE=dev, STAGE=os.path.join(W, "staged.json"), POSTCHECK="0", SOAK="0", GATE="0")
     r = subprocess.run(["bash", BATCH], cwd=REPO, env=env, capture_output=True, text=True)
-    check("T46 the M14 batch runner vaults, checks and reports its exit code with both halves off",
+    check("T47 the M14 batch runner vaults, checks and reports its exit code with both halves off",
           r.returncode == 0 and "M14 BATCH DONE (exit 0)" in r.stdout and "VAULT OK" in r.stdout,
           r.stdout.strip().splitlines()[-1][:52])
 

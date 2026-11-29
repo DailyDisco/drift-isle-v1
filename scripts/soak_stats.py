@@ -125,6 +125,9 @@ def parse_dumps(text):
         c["sensor"] = max((t[2] for t in temps), default=None)
         c["hottest"] = max(((t[0], t[1]) for t in temps), key=lambda t: t[1], default=None)
         c["status"] = c["plat"] if c["plat"] is not None else c["sensor"]
+        c["named"] = {}
+        for name, val, _ in temps:   # last value per sensor name wins, which is the fresh one
+            c["named"][name] = val
         return c
 
     for line in text.splitlines():
@@ -171,6 +174,34 @@ def parse_dumps(text):
     return rows
 
 
+SERIES_COLS = ("CPU", "SOC", "SKIN", "BATTERY")
+
+
+def write_series(path, rows, names):
+    """The per-sample record, written by the tool so the table in the report is reproducible.
+
+    Columns: clock, battery %, live Thermal Status, and the sensor values the dump carried (last value
+    per name). The thermalservice temperature block is HAL-pushed and holds its last value between
+    pushes, so a flat column means no threshold crossing, not a frozen sensor; say so in the header.
+    """
+    with open(path, "w") as fh:
+        fh.write("# Per-sample thermal and battery series written by scripts/soak_stats.py --series.\n")
+        fh.write("# Thermal Status is the platform's live global status; sensor columns are the "
+                 "Temperature lines the dumpsys carried.\n")
+        fh.write("clock\tlevel\tstatus\tstatus_name\t"
+                 + "\t".join(SERIES_COLS) + "\tbatt_C\tpowered\n")
+        for r in rows:
+            cells = ["%s" % (r["named"].get(n, "-") if isinstance(r["named"].get(n), str)
+                             else ("%.3f" % r["named"][n] if n in r["named"] else "-"))
+                     for n in SERIES_COLS]
+            fh.write("\t".join([r["clock"], "" if r["batt"] is None else str(r["batt"]),
+                                "" if r["status"] is None else str(r["status"]),
+                                names.get(r["status"], "NOT READ") if r["status"] is not None else "NOT READ"]
+                               + cells
+                               + ["" if r.get("batt_temp") is None else "%.1f" % r["batt_temp"],
+                                  r["powered"] or "battery"]) + "\n")
+
+
 def thermal_report(rows):
     if not rows:
         print("thermal            no samples: the run has no battery or thermal record")
@@ -206,12 +237,15 @@ def thermal_report(rows):
 
 
 def main(argv):
-    path, thermal_path = None, None
+    path, thermal_path, series_path = None, None, None
     i = 0
     while i < len(argv):
         if argv[i] == "--thermal":
             i += 1
             thermal_path = argv[i]
+        elif argv[i] == "--series":
+            i += 1
+            series_path = argv[i]
         elif argv[i].startswith("--"):
             sys.exit("unknown option %s (usage: soak_stats.py ENGINE.log [--thermal DUMPS.txt])" % argv[i])
         else:
@@ -279,8 +313,13 @@ def main(argv):
               allc["fps_p5"], allc["fps_med"], allc["fps_min"], allc["under"], allc["prim_med"],
               allc["draw_med"], allc["draw_max"], allc["vram_peak"]))
     if thermal_path and os.path.exists(thermal_path):
-        fine, _ = thermal_report(parse_dumps(open(thermal_path, errors="replace").read()))
+        dumps = parse_dumps(open(thermal_path, errors="replace").read())
+        fine, _ = thermal_report(dumps)
         ok = ok and fine
+        if series_path and dumps:
+            write_series(series_path, dumps, {0: "NONE", 1: "LIGHT", 2: "MODERATE", 3: "SEVERE",
+                                              4: "CRITICAL", 5: "EMERGENCY", 6: "SHUTDOWN"})
+            print("  series written   %s (%d samples)" % (series_path, len(dumps)))
     print()
     print("VERDICT %s" % ("PASS" if ok else "FAIL"))
     return 0 if ok else 1

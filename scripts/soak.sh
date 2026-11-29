@@ -124,7 +124,8 @@ echo "player save md5 after=$(adb -s "$S" exec-out "run-as $PKG cat files/save_p
 
 # 6. The judgement. Buckets and halves come from the engine log; thermal comes from the dumps.
 say "[6] frame report"
-python3 scripts/soak_stats.py "$OUT/session/engine.log" --thermal "$D/dumps.txt" 2>&1 | tee "$D/soak-report.txt"
+python3 scripts/soak_stats.py "$OUT/session/engine.log" --thermal "$D/dumps.txt" \
+	--series "$D/thermal-series.tsv" 2>&1 | tee "$D/soak-report.txt"
 STATS=${PIPESTATUS[0]}
 sed 's/^/  /' "$D/soak-report.txt" | tee -a "$LOG" >/dev/null
 
