@@ -1,0 +1,568 @@
+--------- beginning of main
+11-29 01:45:10.676 I/godot   (20951): Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-29 01:45:10.741 I/godot   (20951): Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-29 01:45:10.907 I/godot   (20951): 
+11-29 01:45:11.374 I/godot   (20951): SETTINGS language=system
+11-29 01:45:11.374 I/godot   (20951): I18N en rows=817 locale=en fallback=en
+11-29 01:45:11.374 I/godot   (20951): I18N es rows=817 language=system active=en
+11-29 01:45:11.374 I/godot   (20951): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 01:45:11.374 I/godot   (20951): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 01:45:11.374 I/godot   (20951): AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-29 01:45:11.386 I/godot   (20951): TITLE fresh=1
+11-29 01:45:11.386 I/godot   (20951): TITLE boot lane=onboard1 continue=0 locale=en
+11-29 01:45:11.423 I/godot   (20951): TITLE frame t=0.84
+11-29 01:45:11.423 I/godot   (20951): TPOINT continue=1209,400 new=1472,759 settings=1472,915 credits=1472,1071 quit=1472,1228 scale=2.300
+11-29 01:45:33.952 I/godot   (20951): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 01:45:33.952 I/godot   (20951): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 01:45:33.952 I/godot   (20951): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 01:45:33.953 I/godot   (20951): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 01:45:33.953 I/godot   (20951): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 01:45:33.953 I/godot   (20951): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 01:45:35.615 I/godot   (20951): MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-29 01:45:35.615 I/godot   (20951): MOOR landmarks=7 heather=281 tufts
+11-29 01:45:35.683 I/godot   (20951): MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-29 01:45:35.696 I/godot   (20951): MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-29 01:45:35.696 I/godot   (20951): HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-29 01:45:35.756 I/godot   (20951): MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-29 01:45:35.757 I/godot   (20951): MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-29 01:45:35.757 I/godot   (20951): LAKE landmarks=8 reeds=760 lily=120
+11-29 01:45:35.760 I/godot   (20951): PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-29 01:45:35.760 I/godot   (20951): REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-29 01:45:35.761 I/godot   (20951): HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-29 01:45:35.764 I/godot   (20951): WARMTH built=15 regions=15
+11-29 01:45:35.765 I/godot   (20951): GULL built at=(109.2058, 4.396883, 96.28099)
+11-29 01:45:35.912 I/godot   (20951): MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-29 01:45:35.934 I/godot   (20951): MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-29 01:45:35.934 I/godot   (20951): MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-29 01:45:35.934 I/godot   (20951): MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-29 01:45:35.934 I/godot   (20951): MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-29 01:45:35.956 I/godot   (20951): MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-29 01:45:35.956 I/godot   (20951): MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-29 01:45:35.956 I/godot   (20951): MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-29 01:45:35.956 I/godot   (20951): MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-29 01:45:35.977 I/godot   (20951): MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-29 01:45:35.978 I/godot   (20951): TREES broad=64 fir=50 willow=5
+11-29 01:45:35.983 I/godot   (20951): MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-29 01:45:36.027 I/godot   (20951): MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-29 01:45:36.052 I/godot   (20951): MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 01:45:36.076 I/godot   (20951): MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 01:45:36.101 I/godot   (20951): MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 01:45:36.103 I/godot   (20951): MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-29 01:45:36.103 I/godot   (20951): MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-29 01:45:36.104 I/godot   (20951): MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-29 01:45:36.104 I/godot   (20951): MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-29 01:45:36.159 I/godot   (20951): MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 01:45:36.168 I/godot   (20951): MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 01:45:36.168 I/godot   (20951): MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-29 01:45:36.169 I/godot   (20951): MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-29 01:45:36.195 I/godot   (20951): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 01:45:36.195 I/godot   (20951): AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-29 01:45:36.195 I/godot   (20951): AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-29 01:45:36.195 I/godot   (20951): AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-29 01:45:36.195 I/godot   (20951): AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-29 01:45:36.196 I/godot   (20951): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 01:45:36.236 I/godot   (20951): ATLAS fit base_height=800 map=402
+11-29 01:45:36.238 I/godot   (20951): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 01:45:36.244 I/godot   (20951): AB hudpass=1 controls=9
+11-29 01:45:36.249 I/godot   (20951): AUDMUS READY beds=1 loop=FORWARD
+11-29 01:45:36.252 I/godot   (20951): AUDMUS READY beds=2 loop=FORWARD
+11-29 01:45:36.254 I/godot   (20951): AUDMUS READY beds=3 loop=FORWARD
+11-29 01:45:36.255 I/godot   (20951): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 01:45:36.255 I/godot   (20951): NEW new game from title lane=onboard1 (the old save stays on disk until this run first writes)
+11-29 01:45:36.255 I/godot   (20951): SAVE lane=onboard1
+11-29 01:45:36.255 I/godot   (20951): FRESH save ignored by --fresh: this run cannot read the player's progress
+11-29 01:45:39.184 I/godot   (20951): AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-29 01:45:39.299 I/godot   (20951): PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-29 01:45:39.299 E/godot   (20951): WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-29 01:45:39.299 E/godot   (20951):    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-29 01:45:39.299 E/godot   (20951):    GDScript backtrace (most recent call first):
+11-29 01:45:39.299 E/godot   (20951):        [0] _ready (res://scenes/world.gd:961)
+11-29 01:45:39.299 I/godot   (20951): SCALING fsr 0.78
+11-29 01:45:39.301 I/godot   (20951): MOTION reduced=false k=1.0
+11-29 01:45:39.312 I/godot   (20951): NPCS built=14 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned,res_callum,res_rowan,res_mael,res_odla
+11-29 01:45:39.312 I/godot   (20951): STORIES residents=14 with_story=14 pending=14 keepsakes=0
+11-29 01:45:39.313 I/godot   (20951): RITPROP id=moor_peat_fire today=0 worn=0 day=1
+11-29 01:45:39.314 I/godot   (20951): RITPROP id=hollow_mill_loaf today=0 worn=0 day=1
+11-29 01:45:39.314 I/godot   (20951): RITPROP id=lake_dusk_count today=0 worn=0 day=1
+11-29 01:45:39.315 I/godot   (20951): RITPROP id=peak_observatory_log today=0 worn=0 day=1
+11-29 01:45:39.315 I/godot   (20951): RITUAL harbor_soup state=available day=1 count=0
+11-29 01:45:39.315 I/godot   (20951): RITPROP bowl=0 glow=0 worn=0 day=1
+11-29 01:45:39.315 I/godot   (20951): RITUAL moor_peat_fire state=available day=1 count=0
+11-29 01:45:39.315 I/godot   (20951): RITUAL hollow_mill_loaf state=available day=1 count=0
+11-29 01:45:39.315 I/godot   (20951): RITUAL lake_dusk_count state=available day=1 count=0
+11-29 01:45:39.315 I/godot   (20951): RITUAL peak_observatory_log state=available day=1 count=0
+11-29 01:45:39.315 I/godot   (20951): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-29 01:45:39.315 I/godot   (20951): TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-29 01:45:39.454 I/godot   (20951): CLOCK pinned hour=10.00
+11-29 01:45:39.455 I/godot   (20951): OBNOTE hint=walk t=28.87
+11-29 01:45:39.456 I/godot   (20951): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 01:45:39.456 I/godot   (20951): REGION here=isle name=Drift Isle found=0/21
+11-29 01:45:39.456 I/godot   (20951): AUDMUS cur=day target=day hour=10.00
+11-29 01:45:39.456 I/godot   (20951): AUDCUE gull=1 bus=SFX
+11-29 01:45:39.727 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:45:41.299 I/godot   (20951): PERF fps=61 draw=135 prim=133202 vram=206.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 01:45:41.800 I/godot   (20951): UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+11-29 01:45:42.239 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:45:43.316 I/godot   (20951): PERF fps=61 draw=131 prim=128180 vram=206.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 01:45:44.572 I/godot   (20951): FLAG set=hud_labels_seen
+11-29 01:45:44.741 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:45:44.844 I/godot   (20951): FOOT kind=grass plays=1 y=2.40 slope=0.00
+11-29 01:45:45.198 I/godot   (20951): FOUND dock total=1/125
+11-29 01:45:45.198 I/godot   (20951): ONBOARD first_find=dock t=34.62
+11-29 01:45:45.202 I/godot   (20951): VIBRATE ms=30 reason=discover
+11-29 01:45:45.270 I/godot   (20951): FOOT kind=grass plays=2 y=2.40 slope=0.00
+11-29 01:45:45.344 I/godot   (20951): PERF fps=59 draw=128 prim=129092 vram=206.2 found=1 pos=106,2,89 stam=97 climb=0 glide=0
+11-29 01:45:45.452 I/godot   (20951): NPC near res_maren dist=4.1
+11-29 01:45:45.454 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:45:46.458 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:45:47.281 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:45:47.331 I/godot   (20951): PERF fps=60 draw=118 prim=125814 vram=206.2 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:45:47.469 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:45:48.494 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:45:49.364 I/godot   (20951): PERF fps=58 draw=115 prim=125428 vram=206.2 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:45:49.512 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:45:49.621 I/godot   (20951): TALK press dlg=false target=res_maren
+11-29 01:45:49.621 I/godot   (20951): AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-29 01:45:49.621 I/godot   (20951): NPC open res_maren lines=5 step=res_maren/harbor_light ready=1
+11-29 01:45:49.623 I/godot   (20951): VIBRATE ms=25 reason=talk
+11-29 01:45:49.844 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:45:50.522 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:51.353 I/godot   (20951): PERF fps=59 draw=120 prim=126250 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:45:51.504 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:51.819 I/godot   (20951): TALK press dlg=true target=res_maren
+11-29 01:45:51.819 I/godot   (20951): NPC line res_maren 2/5
+11-29 01:45:52.388 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:45:52.519 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:53.368 I/godot   (20951): PERF fps=59 draw=120 prim=126260 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:45:53.521 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:53.870 I/godot   (20951): TALK press dlg=true target=res_maren
+11-29 01:45:53.871 I/godot   (20951): NPC line res_maren 3/5
+11-29 01:45:54.513 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:54.892 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:45:55.395 I/godot   (20951): PERF fps=60 draw=120 prim=126332 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:45:55.519 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:56.108 I/godot   (20951): TALK press dlg=true target=res_maren
+11-29 01:45:56.109 I/godot   (20951): NPC line res_maren 4/5
+11-29 01:45:56.537 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:57.409 I/godot   (20951): PERF fps=59 draw=120 prim=126234 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:45:57.422 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:45:57.536 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:58.429 I/godot   (20951): TALK press dlg=true target=res_maren
+11-29 01:45:58.429 I/godot   (20951): NPC line res_maren 5/5
+11-29 01:45:58.536 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:59.434 I/godot   (20951): PERF fps=60 draw=120 prim=126256 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:45:59.564 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:45:59.970 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:00.551 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:46:00.659 I/godot   (20951): TALK press dlg=true target=res_maren
+11-29 01:46:00.659 I/godot   (20951): QUEST step=res_maren/harbor_light total=1
+11-29 01:46:00.660 I/godot   (20951): AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-29 01:46:00.660 I/godot   (20951): NPC met res_maren total=1/14
+11-29 01:46:00.660 I/godot   (20951): ONBOARD first_resident=res_maren t=50.08
+11-29 01:46:00.673 I/godot   (20951): NPC near res_maren dist=1.6
+11-29 01:46:01.448 I/godot   (20951): PERF fps=59 draw=117 prim=125730 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:01.563 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:02.467 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:02.560 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:03.444 I/godot   (20951): PERF fps=61 draw=117 prim=125730 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:03.574 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:04.587 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:05.008 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:05.477 I/godot   (20951): AUDCUE gull=2 bus=SFX
+11-29 01:46:05.478 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:05.592 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:06.591 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:07.483 I/godot   (20951): PERF fps=61 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:07.519 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:07.613 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:08.617 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:09.516 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:09.636 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:10.114 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:10.640 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:11.521 I/godot   (20951): PERF fps=58 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:11.639 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:12.612 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:12.638 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:13.544 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:13.646 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:14.645 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:15.133 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:15.552 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:15.646 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:16.667 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:17.582 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:17.664 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:17.680 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:18.695 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:19.596 I/godot   (20951): PERF fps=58 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:19.689 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:20.194 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:20.691 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:21.608 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:21.692 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:22.709 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:22.721 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:23.635 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:23.726 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:24.728 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:25.232 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:25.644 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:25.728 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:26.729 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:27.653 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:27.719 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:27.740 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:28.716 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:29.668 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:29.737 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:30.255 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:30.745 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:31.489 I/godot   (20951): AUDCUE gull=3 bus=SFX
+11-29 01:46:31.694 I/godot   (20951): PERF fps=56 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:31.765 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:32.755 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:32.842 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:33.682 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:33.769 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:34.791 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:35.386 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:35.714 I/godot   (20951): PERF fps=58 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:35.821 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:36.816 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:37.716 I/godot   (20951): PERF fps=58 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:37.844 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:37.904 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:38.835 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:39.751 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:39.848 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:40.405 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:40.837 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:41.762 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:41.871 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:42.861 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:42.927 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:43.770 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:43.860 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:44.863 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:45.425 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:45.781 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:45.870 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:46.877 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:47.800 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:47.864 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:47.928 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:48.866 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:49.823 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:49.887 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:50.466 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:50.594 I/godot   (20951): OBNOTE hint=pot t=100.01
+11-29 01:46:50.890 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:51.836 I/godot   (20951): PERF fps=60 draw=117 prim=125914 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:51.888 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:52.903 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:52.994 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:53.847 I/godot   (20951): PERF fps=60 draw=117 prim=125914 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:53.900 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:54.920 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:55.512 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:55.875 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:55.925 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:56.923 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:57.884 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:57.922 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:58.018 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:46:58.926 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:46:59.907 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:46:59.925 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:00.533 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:00.934 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:01.922 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:01.935 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:02.937 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:03.029 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:03.931 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:03.931 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:04.929 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:05.533 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:05.932 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:05.948 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:06.936 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:07.944 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:07.979 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:08.038 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:08.949 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:09.967 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:10.003 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:10.551 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:10.953 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:11.957 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:12.007 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:12.952 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:13.050 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:13.979 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:14.030 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:14.993 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:15.581 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:16.007 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:16.039 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:17.005 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:18.034 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:18.048 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:18.150 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:19.038 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:20.037 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:20.038 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:20.696 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:21.045 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:22.047 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:22.068 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:23.076 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:23.201 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:24.059 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:24.093 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:25.107 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:25.689 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:26.072 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:26.126 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:27.142 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:28.103 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:28.169 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:28.203 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:29.177 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:30.114 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:30.194 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:30.706 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:31.219 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:32.121 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:32.209 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:33.206 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:33.209 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:34.135 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:34.201 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:35.203 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:35.700 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:36.154 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:36.205 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:37.209 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:38.190 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:38.222 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:38.224 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:39.209 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:40.209 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:40.235 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:40.733 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:41.237 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:42.206 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:42.242 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:43.244 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:43.247 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:44.219 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:44.268 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:45.274 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:45.794 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:46.203 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:46.283 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:47.284 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:48.220 I/godot   (20951): PERF fps=58 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:48.312 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:48.324 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:49.310 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:50.228 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:50.315 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:50.853 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:51.330 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:52.269 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:52.326 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:53.327 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:53.390 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:54.275 I/godot   (20951): PERF fps=58 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:54.356 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:55.355 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:55.913 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:56.267 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:56.349 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:57.367 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:58.283 I/godot   (20951): PERF fps=58 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:47:58.375 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:47:58.445 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:47:59.375 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:00.308 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:00.374 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:00.955 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:01.371 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:02.319 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:02.373 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:03.375 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:03.465 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:04.337 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:04.383 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:05.392 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:05.979 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:06.361 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:06.400 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:07.399 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:08.354 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:08.396 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:08.484 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:09.418 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:10.384 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:10.419 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:11.016 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:11.433 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:12.399 I/godot   (20951): PERF fps=61 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:12.443 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:13.445 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:13.520 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:14.407 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:14.443 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:15.436 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:16.023 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:16.426 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:16.442 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:17.473 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:18.442 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:18.465 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:18.544 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:19.475 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:20.473 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:20.489 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:21.076 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:21.492 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:22.477 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:22.517 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:23.513 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:23.631 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:24.491 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:24.545 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:25.548 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:26.171 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:26.516 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:26.557 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:27.547 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:28.544 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:28.556 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:28.676 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:29.580 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:30.547 I/godot   (20951): PERF fps=58 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:30.574 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:31.210 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:31.579 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:32.568 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:32.618 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:33.619 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:33.760 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:34.556 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:34.622 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:35.618 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:36.292 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:36.577 I/godot   (20951): PERF fps=59 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:36.642 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:37.640 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:38.593 I/godot   (20951): PERF fps=60 draw=114 prim=125316 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:38.643 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:38.806 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:39.651 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:40.608 I/godot   (20951): PERF fps=59 draw=117 prim=125608 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 01:48:40.643 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:41.326 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:41.661 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:42.606 I/godot   (20951): PERF fps=60 draw=136 prim=127324 vram=208.8 found=1 pos=111,2,89 stam=95 climb=0 glide=0
+11-29 01:48:42.649 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:43.813 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:43.966 I/godot   (20951): NPC near res_maren dist=4.2
+11-29 01:48:44.633 I/godot   (20951): PERF fps=61 draw=160 prim=144570 vram=208.8 found=1 pos=113,2,88 stam=100 climb=0 glide=0
+11-29 01:48:44.685 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:48:46.332 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:46.650 I/godot   (20951): PERF fps=60 draw=154 prim=149106 vram=208.8 found=1 pos=113,2,82 stam=91 climb=0 glide=0
+11-29 01:48:48.666 I/godot   (20951): PERF fps=60 draw=227 prim=194942 vram=208.8 found=1 pos=113,2,82 stam=100 climb=0 glide=0
+11-29 01:48:48.832 I/godot   (20951): MARK near=5 of=109 r=46
+11-29 01:48:50.682 I/godot   (20951): PERF fps=60 draw=220 prim=204600 vram=208.8 found=1 pos=108,2,78 stam=92 climb=0 glide=0
+11-29 01:48:51.342 I/godot   (20951): MARK near=5 of=109 r=46
+11-29 01:48:52.700 I/godot   (20951): PERF fps=60 draw=205 prim=139610 vram=208.8 found=1 pos=108,2,78 stam=100 climb=0 glide=0
+11-29 01:48:53.831 I/godot   (20951): MARK near=5 of=109 r=46
+11-29 01:48:54.714 I/godot   (20951): PERF fps=60 draw=201 prim=152544 vram=208.8 found=1 pos=103,2,79 stam=90 climb=0 glide=0
+11-29 01:48:56.337 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:48:56.732 I/godot   (20951): PERF fps=60 draw=179 prim=169808 vram=208.8 found=1 pos=100,2,80 stam=100 climb=0 glide=0
+11-29 01:48:58.752 I/godot   (20951): PERF fps=60 draw=182 prim=146364 vram=208.8 found=1 pos=100,2,82 stam=96 climb=0 glide=0
+11-29 01:48:58.831 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:00.769 I/godot   (20951): PERF fps=60 draw=112 prim=142414 vram=208.8 found=1 pos=98,2,89 stam=100 climb=0 glide=0
+11-29 01:49:01.328 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:02.784 I/godot   (20951): PERF fps=60 draw=159 prim=143074 vram=208.8 found=1 pos=98,2,89 stam=100 climb=0 glide=0
+11-29 01:49:03.832 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:04.798 I/godot   (20951): PERF fps=60 draw=135 prim=140266 vram=208.8 found=1 pos=104,2,96 stam=89 climb=0 glide=0
+11-29 01:49:06.330 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:06.815 I/godot   (20951): PERF fps=60 draw=148 prim=143508 vram=208.8 found=1 pos=104,2,97 stam=100 climb=0 glide=0
+11-29 01:49:08.830 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:08.832 I/godot   (20951): PERF fps=60 draw=133 prim=142734 vram=208.8 found=1 pos=109,2,96 stam=90 climb=0 glide=0
+11-29 01:49:09.043 I/godot   (20951): NPC near res_osric dist=4.1
+11-29 01:49:09.114 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:10.106 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:10.849 I/godot   (20951): PERF fps=60 draw=109 prim=138710 vram=208.8 found=1 pos=114,2,97 stam=100 climb=0 glide=0
+11-29 01:49:11.115 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:11.340 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:12.099 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:12.873 I/godot   (20951): PERF fps=59 draw=202 prim=143738 vram=208.8 found=1 pos=114,2,97 stam=100 climb=0 glide=0
+11-29 01:49:13.106 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:13.842 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:14.114 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:14.890 I/godot   (20951): PERF fps=60 draw=199 prim=144048 vram=208.8 found=1 pos=114,2,97 stam=81 climb=0 glide=0
+11-29 01:49:15.107 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:16.110 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:16.335 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:16.911 I/godot   (20951): PERF fps=60 draw=222 prim=135878 vram=208.8 found=1 pos=114,2,97 stam=100 climb=0 glide=0
+11-29 01:49:17.108 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:18.108 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:18.842 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:18.925 I/godot   (20951): PERF fps=61 draw=243 prim=138486 vram=208.8 found=1 pos=114,2,97 stam=98 climb=0 glide=0
+11-29 01:49:19.110 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:20.107 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:20.925 I/godot   (20951): PERF fps=60 draw=233 prim=137746 vram=208.8 found=1 pos=114,2,97 stam=89 climb=0 glide=0
+11-29 01:49:21.111 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:21.340 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:22.110 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:22.942 I/godot   (20951): PERF fps=60 draw=224 prim=133784 vram=208.8 found=1 pos=114,2,97 stam=100 climb=0 glide=0
+11-29 01:49:23.122 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:23.842 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:24.112 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:24.961 I/godot   (20951): PERF fps=60 draw=229 prim=137300 vram=208.8 found=1 pos=110,2,96 stam=94 climb=0 glide=0
+11-29 01:49:26.132 I/godot   (20951): RIT near pot dist=3.3
+11-29 01:49:26.132 I/godot   (20951): RITPROMPT tend=1850,1219 state=available day=1 count=0
+11-29 01:49:26.345 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:26.392 I/godot   (20951): NPC near res_pell dist=4.2
+11-29 01:49:26.563 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:26.979 I/godot   (20951): PERF fps=60 draw=225 prim=146690 vram=208.8 found=1 pos=100,2,95 stam=91 climb=0 glide=0
+11-29 01:49:27.566 I/godot   (20951): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 01:49:28.004 I/godot   (20951): RITUAL open state=available want=potato skip=0 day=1 count=0
+11-29 01:49:28.035 I/godot   (20951): RITPANEL state=available pick_kelp=815,726 pick_potato=1086,726 pick_eel=1337,726 close=1472,906
+11-29 01:49:28.846 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:29.000 I/godot   (20951): PERF fps=60 draw=228 prim=146606 vram=208.9 found=1 pos=100,2,95 stam=100 climb=0 glide=0
+11-29 01:49:30.903 I/godot   (20951): RITUAL pick ok=1 want=potato got=potato
+11-29 01:49:30.924 I/godot   (20951): RITPANEL state=available stir=1472,641 close=1472,821
+11-29 01:49:31.015 I/godot   (20951): PERF fps=60 draw=209 prim=143190 vram=208.8 found=1 pos=100,2,95 stam=100 climb=0 glide=0
+11-29 01:49:31.342 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:33.034 I/godot   (20951): PERF fps=60 draw=212 prim=163664 vram=208.8 found=1 pos=100,2,95 stam=100 climb=0 glide=0
+11-29 01:49:33.235 I/godot   (20951): RITUAL stir n=1
+11-29 01:49:33.254 I/godot   (20951): RITPANEL state=available stir=1472,641 close=1472,821
+11-29 01:49:33.886 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:35.055 I/godot   (20951): PERF fps=61 draw=297 prim=196598 vram=208.8 found=1 pos=100,2,95 stam=100 climb=0 glide=0
+11-29 01:49:35.582 I/godot   (20951): RITUAL stir n=2
+11-29 01:49:35.612 I/godot   (20951): RITPANEL state=available stir=1472,641 close=1472,821
+11-29 01:49:36.502 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:37.099 I/godot   (20951): PERF fps=55 draw=481 prim=194376 vram=208.8 found=1 pos=100,2,95 stam=100 climb=0 glide=0
+11-29 01:49:38.398 I/godot   (20951): RITUAL stir n=3
+11-29 01:49:38.426 I/godot   (20951): RITPANEL state=available ladle=1472,641 close=1472,821
+11-29 01:49:39.072 I/godot   (20951): PERF fps=55 draw=522 prim=197366 vram=208.8 found=1 pos=100,2,95 stam=100 climb=0 glide=0
+11-29 01:49:39.172 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:41.074 I/godot   (20951): PERF fps=56 draw=539 prim=202282 vram=208.8 found=1 pos=100,2,95 stam=100 climb=0 glide=0
+11-29 01:49:41.907 I/godot   (20951): MARK near=4 of=109 r=46
+11-29 01:49:42.382 I/godot   (20951): RITUAL done id=harbor_soup day=1 count=1
+11-29 01:49:42.382 I/godot   (20951): RITUAL done id=harbor_soup day=1 count=1 journal=1
+11-29 01:49:42.382 I/godot   (20951): ONBOARD first_ritual=harbor_soup t=271.80
+11-29 01:49:42.383 I/godot   (20951): RITUAL panel closed
+11-29 01:49:42.383 I/godot   (20951): RITPROP bowl=1 glow=1 worn=1 day=1
+11-29 01:49:42.383 I/godot   (20951): AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-29 01:49:42.384 I/godot   (20951): VIBRATE ms=25 reason=talk
+11-29 01:49:42.974 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 01:49:43.070 I/godot   (20951): PERF fps=54 draw=563 prim=205852 vram=208.8 found=1 pos=100,2,95 stam=100 climb=0 glide=0
+11-29 01:49:43.973 I/godot   (20951): TALKPOINT 1846 1219 scale=2.300 size=317x276

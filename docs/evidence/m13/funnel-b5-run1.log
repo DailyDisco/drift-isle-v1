@@ -1,0 +1,9 @@
+phase session: lane=onboard1 save md5 f3a44787a2f1b3860440ec4a0ffc869e
+  tapped NEW at 1472,759; waiting for WORLD READY
+-- session segment 1 (2 min, 720p/4 Mbps)
+  creep_talky: reacting to res_maren at 07:37:36
+  creep_talky met res_maren
+  creep_talky: early exit on 'NPC met res_' at 07:37:52
+  clip docs/evidence/m13/run1/session/seg1.mp4 26655530 B / 120s
+-- session: pot walk (funnel mode)
+  pot_walk: pot in reach, opening the panel (step 11)

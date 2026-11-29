@@ -1,0 +1,21 @@
+  save rescue: save_audit.json     5375 bytes -> build/save-vault/pre-gate-save_audit.json (md5 774e06c5a2e8be2a8fd6e2f57e6a9aab)
+  save rescue: save_audit.json.bak     4727 bytes -> build/save-vault/pre-gate-save_audit.json.bak (md5 b71b738de4b391602e0dd21e095189e6)
+  save rescue: save_player.json     6361 bytes -> build/save-vault/pre-gate-save_player.json (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+  save rescue: save_player.json.bak     6361 bytes -> build/save-vault/pre-gate-save_player.json.bak (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+[1] content + script parse validation
+  PASS validate.sh
+[2] traversal: climb a cliff, then glide (desktop demo)
+  PASS climb gained 14.1 m (DEMO climb y0=10.2 y1=24.3)
+  PASS glide fall rate 2.40 m/s (free fall would be ~45)
+  PASS demo completed
+[3] clean APK build
+  PASS build  80M
+  PASS Android Auto Backup enabled in the built manifest
+[4] 16 KB page alignment
+  PASS zipalign -P 16
+[5] install + cold launch + perf
+  FAIL install
+adb: device 'TABLET_IP:5555' not found
+adb: device 'TABLET_IP:5555' not found
+- waiting for device -
+GATE EXIT 143

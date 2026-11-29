@@ -1,0 +1,3 @@
+run1,first_frame_s=1.03,world_ready_s=7.36,process_start=yes,title_marker=yes
+run2,first_frame_s=1.03,world_ready_s=7.71,process_start=yes,title_marker=yes
+run3,first_frame_s=1.08,world_ready_s=7.57,process_start=yes,title_marker=yes

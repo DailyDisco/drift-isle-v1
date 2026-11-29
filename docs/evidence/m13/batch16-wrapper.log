@@ -1,0 +1,28 @@
+== batch16 start 2026-11-29 10:59:49 -0600  device TABLET_IP:5555
+  battery   level: 57
+== independent backup -> build/save-vault/m13-batch16-20261129-105949
+  backed save_audit.json md5 774e06c5a2e8be2a8fd6e2f57e6a9aab
+  backed save_audit.json.bak md5 b71b738de4b391602e0dd21e095189e6
+  backed save_player.json md5 f3a44787a2f1b3860440ec4a0ffc869e
+  backed save_player.json.bak md5 f3a44787a2f1b3860440ec4a0ffc869e
+  wiped any surviving save_onboard* probe lanes
+== boot timings 10:59:51
+  boot run1,first_frame_s=1.03,world_ready_s=7.36,process_start=yes,title_marker=yes
+  boot run2,first_frame_s=1.03,world_ready_s=7.71,process_start=yes,title_marker=yes
+  boot run3,first_frame_s=1.08,world_ready_s=7.57,process_start=yes,title_marker=yes
+== funnel runs 11:00:24
+  funnel run=1,first_find=33.98,first_find_event=11-29 11:01:09.818 I/godot   (23829): FOUND dock total=1/125,first_resident=49.26,first_resident_event=11-29 11:01:25.095 I/godot   (23829): NPC met res_maren tota,first_ritual=119.01,first_ritual_event=11-29 11:02:34.844 I/godot   (23829): RITUAL done id=harbor_
+  funnel run=2,first_find=33.94,first_find_event=11-29 11:03:38.861 I/godot   (25170): FOUND dock total=1/125,first_resident=49.11,first_resident_event=11-29 11:03:54.035 I/godot   (25170): NPC met res_maren tota,first_ritual=114.70,first_ritual_event=11-29 11:04:59.623 I/godot   (25170): RITUAL done id=harbor_
+  funnel run=3,first_find=34.23,first_find_event=11-29 11:05:59.514 I/godot   (26408): FOUND dock total=1/125,first_resident=49.91,first_resident_event=11-29 11:06:15.195 I/godot   (26408): NPC met res_maren tota,first_ritual=116.18,first_ritual_event=11-29 11:07:21.459 I/godot   (26408): RITUAL done id=harbor_
+ANR lines over the probe window: 0
+0
+== sweep probe lanes 11:07:49
+  swept probe lane save_onboard1.json
+  swept probe lane save_onboard1.json.bak
+  swept probe lane save_onboard2.json
+  swept probe lane save_onboard2.json.bak
+  swept probe lane save_onboard3.json
+  swept probe lane save_onboard3.json.bak
+== batch16 end 2026-11-29 11:07:55 -0600; profile holds exactly the backed-up files
+BOOT_EXIT=0 FUNNEL_EXIT=0
+BATCH EXIT 0

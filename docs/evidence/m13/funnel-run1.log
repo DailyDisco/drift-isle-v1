@@ -1,0 +1,19 @@
+onboard runs: 3 boot launches, then 3 x 6 min walks; player md5 f3a44787a2f1b3860440ec4a0ffc869e
+-- funnel
+-- funnel run 1: 6 min in lane onboard1
+anr lines: 0
+0
+run=1,first_find=missing,first_find_event=none,first_resident=95.23,first_resident_event=11-28 23:48:21.316 I/godot   (13166): NPC met res_pell total,first_ritual=missing,first_ritual_event=none
+player save md5 unchanged (f3a44787a2f1b3860440ec4a0ffc869e)
+-- funnel run 2: 6 min in lane onboard2
+anr lines: 0
+0
+run=2,first_find=missing,first_find_event=none,first_resident=93.93,first_resident_event=11-28 23:51:29.246 I/godot   (14568): NPC met res_pell total,first_ritual=missing,first_ritual_event=none
+player save md5 unchanged (f3a44787a2f1b3860440ec4a0ffc869e)
+-- funnel run 3: 6 min in lane onboard3
+anr lines: 0
+0
+run=3,first_find=missing,first_find_event=none,first_resident=110.79,first_resident_event=11-28 23:54:57.188 I/godot   (16007): NPC met res_pell total,first_ritual=missing,first_ritual_event=none
+player save md5 unchanged (f3a44787a2f1b3860440ec4a0ffc869e)
+./scripts/onboard_runs.sh: line 146: syntax error near unexpected token `do'
+./scripts/onboard_runs.sh: line 146: ` do'

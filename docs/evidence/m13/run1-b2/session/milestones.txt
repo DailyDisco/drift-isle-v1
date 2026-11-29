@@ -1,0 +1,9 @@
+session start epoch 1795934403
+ONBOARD lines: ONBOARD first_find=bell t=412.25 
+OBNOTE lines : OBNOTE hint=walk t=28.52 OBNOTE hint=talk t=412.27 
+first FOUND   : 11-29 00:46:34.762 I/godot   ( 2287): FOUND bottle total=2/125
+first NPC open: none
+first NPC met : none
+distinct met  : 0 
+found total   : found=3
+wall minutes  : 7

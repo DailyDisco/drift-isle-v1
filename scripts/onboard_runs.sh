@@ -6,7 +6,7 @@
 #
 # Two phases, because they measure different things:
 #   boot     three cold launches into the title, no play. From the ActivityManager process start
-#            to `TITLE boot` (first frame with the title) and to `WORLD READY`.
+#            to `TITLE frame` (first settled title frame) and to `WORLD READY` after a NEW tap.
 #   funnel   three 6-minute scripted walks in fresh disposable lanes, played by
 #            scripts/audit_probe.sh session so there is one walker, not two. Parses the
 #            `ONBOARD` lines M13 adds, plus first FOUND / first NPC met / first ritual.
@@ -42,13 +42,59 @@ echo "onboard runs: $RUNS boot launches, then $RUNS x ${MINUTES} min walks; play
 boot_once() {
 	local i=$1 log="$W/boot-$i.log" args="--fresh --lane onboardb$i --hour 10 --devprint"
 	adb -s "$S" shell am force-stop "$PKG" >/dev/null 2>&1
-	adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$args\" > files/dev_args.txt'" >/dev/null 2>&1
+	# write-verify like audit_probe.sh devargs: a silent failure runs the boot on the
+	# previous launch's args (wrong lane, wrong fresh state) with no other witness
+	local _try _got
+	for _try in 1 2 3; do
+		adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"$args\" > files/dev_args.txt'" >/dev/null 2>&1
+		_got=$(adb -s "$S" shell "run-as $PKG cat files/dev_args.txt" 2>/dev/null | tr -d '\r')
+		[ "$_got" = "$args" ] && break
+		sleep 1
+	done
+	[ "$_got" = "$args" ] || { echo "onboard ABORT: boot $i could not stage dev_args (got '$_got')"; exit 1; }
 	adb -s "$S" logcat -c >/dev/null 2>&1
 	( timeout 70 adb -s "$S" logcat -v time -s godot:V ActivityManager:I > "$log" 2>/dev/null ) &
 	sleep 1
-	adb -s "$S" shell am start -n "$PKG/com.godot.game.GodotAppLauncher" >/dev/null 2>&1
-	for _ in $(seq 1 40); do grep -q 'WORLD READY' "$log" 2>/dev/null && break; sleep 1; done
-	sleep 1
+	# batch 6 boot run 1: the screen had slept since the previous launch and the NEW tap
+	# fell on a dark panel (world_ready missing). Wake first, like every other phase does.
+	adb -s "$S" shell input keyevent KEYCODE_WAKEUP >/dev/null 2>&1
+	adb -s "$S" shell wm dismiss-keyguard >/dev/null 2>&1
+	# Android 16 refuses `am start` on the non-exported Godot activity (audit_probe.sh
+	# learned this the hard way); the launcher intent is the only channel that works.
+	adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+	# The launch stops on the title (no --skip-title): that is where the first frame is.
+	# Wait for it, then enter through NEW at the title's own reported spot so WORLD READY
+	# (the empty-lane cold start half of the bar) rides the same process.
+	local j np
+	for j in $(seq 1 30); do
+		np=$(adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -o 'TPOINT .*' | tail -1 | grep -o 'new=[0-9]*,[0-9]*')
+		[ -n "$np" ] && break
+		sleep 1
+	done
+	# `adb input tap` wants two space-separated args: tapping the raw "x,y" string is a
+	# no-op (the first boot pass printed the title in 1.0 s but never left it).
+	np=${np#new=}
+	# The tap is fire-and-forget over the radio: batch 11 boot runs 2/3 printed the title
+	# and never left it, because the single NEW tap was dropped in transit (no CONFIRM
+	# dialog and no WORLD READY ever followed). Re-tap while nothing acks the press: the
+	# guard dialog or WORLD READY is the engine's own receipt.
+	local _sent
+	for _sent in 1 2 3; do
+		[ -n "$np" ] && adb -s "$S" shell input tap ${np%,*} ${np#*,} >/dev/null 2>&1
+		for _ in 1 2 3 4 5 6; do
+			grep -qE 'CONFIRM open=1|WORLD READY' "$log" 2>/dev/null && break
+			sleep 1
+		done
+		grep -qE 'CONFIRM open=1|WORLD READY' "$log" 2>/dev/null && break
+		[ "$_sent" -lt 3 ] && echo " boot $i: NEW tap unacked, re-tapping"
+	done
+	# NEW raises the overwrite-guard dialog when the profile holds the player lane
+	# (audit_probe.sh tap_title_new: same answer); poll for it while waiting.
+	local cp
+	for _ in $(seq 1 45); do grep -q 'WORLD READY' "$log" 2>/dev/null && break; sleep 1
+		cp=$(adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -o 'CONFIRMPOINT keep=[0-9]*,[0-9]* go=[0-9]*,[0-9]*' | tail -1 | grep -o 'go=[0-9]*,[0-9]*')
+		[ -n "${cp:-}" ] && { cp=${cp#go=}; adb -s "$S" shell input tap ${cp%,*} ${cp#*,} >/dev/null 2>&1; }
+	done
 	python3 - "$log" "$i" <<'PY'
 import re, sys, datetime as dt
 log, i = sys.argv[1], sys.argv[2]
@@ -65,7 +111,7 @@ for line in text.splitlines():
         continue
     if start is None and 'Start proc' in line and 'com.craftdigital.driftisle' in line:
         start = t
-    if title is None and 'TITLE boot' in line:
+    if title is None and 'TITLE frame' in line:
         title = t
     if world is None and 'WORLD READY' in line:
         world = t
@@ -82,47 +128,46 @@ funnel_once() {
 	local i=$1 dir="$OUT/run$i"
 	mkdir -p "$dir"
 	echo "-- funnel run $i: ${MINUTES} min in lane onboard$i"
-	TITLE=0 LANE="onboard$i" OUT="$dir" SEGS=1 SESSION_MIN="$MINUTES" \
+	# Every funnel lane shares the harbour, and the soup pot's day state is shared, so
+	# the funnel logcat starts clean: an old "RITUAL done" or panel line would poison
+	# this run's parser (batch 2). The gate already proved the full-buffer boot lines
+	# are recoverable; TPOINT is re-printed by this very launch.
+	adb -s "$S" logcat -c >/dev/null 2>&1
+	# LOOK=0: walk the spawn heading straight (see audit_probe.sh creep_talky). The
+	# arrival beat is a player walking toward the dock; the M12 spin-around walker
+	# parks at Pell and never trips a crystal, which measured as a find miss.
+	TITLE=0 LOOK=0 LANE="onboard$i" OUT="$dir" SEGS=1 SESSION_MIN="$MINUTES" \
 		./scripts/audit_probe.sh session > "$W/funnel-$i.log" 2>&1 \
 		|| echo "  WARN audit_probe session exited non-zero (see $W/funnel-$i.log)"
 	grep -q "SAVE lane=onboard$i" "$dir/session/engine.log" 2>/dev/null \
 		|| die "run $i did not stay in its disposable lane"
+	# "No ANR in logcat during any run": the engine.log is godot-tag only, so ask
+	# the system tags directly for this package before it rolls out of the buffer.
+	adb -s "$S" logcat -d 2>/dev/null | grep -i "ANR in $PKG" > "$dir/anr.txt" || true
+	echo "anr lines: $(grep -c . "$dir/anr.txt" 2>/dev/null || echo 0)"
 	python3 - "$dir/session/engine.log" "$i" <<'PY'
-import re, sys, datetime as dt
+import re, sys
 log, i = sys.argv[1], sys.argv[2]
 lines = open(log, errors='replace').read().splitlines()
 
-def stamp(line):
-    m = re.match(r'(\d\d-\d\d \d\d:\d\d:\d\d\.\d\d\d)', line)
-    return dt.datetime.strptime(m.group(1), '%m-%d %H:%M:%S.%f') if m else None
-
-def first(pattern):
-    for line in lines:
-        if re.search(pattern, line):
-            return stamp(line), line
-    return None, ''
-
-rows = {}
-for key, pat in (('find', r'\bFOUND '), ('resident', r'NPC met res_'),
-                 ('ritual', r'\bRITUAL \w+ state=done')):
-    t, line = first(pat)
-    rows[key] = (t, line)
-
+# The ONBOARD lines carry t from the process-launch clock, which is the clock the
+# M13 bar counts on: they are the only source for a time. A missing print is a
+# miss; the raw event line is recorded beside it so the miss can be diagnosed.
 announced = {}
 for line in lines:
-    m = re.search(r'ONBOARD (first_find|first_resident|first_ritual)=\S+ t=([0-9.]+)', line)
+    m = re.search(r'ONBOARD (first_find|first_resident|first_ritual)=(\S+) t=([0-9.]+)', line)
     if m:
-        announced.setdefault(m.group(1), m.group(2))
+        announced.setdefault(m.group(1), m.group(3))
 
-base = next((stamp(l) for l in lines if 'WORLD READY' in l), None)
-if base is None:
-    base = next((stamp(l) for l in lines if stamp(l)), None)
+events = {}
+for key, pat in (('first_find', r'\bFOUND '), ('first_resident', r'NPC met res_'),
+                 ('first_ritual', r'\bRITUAL done')):
+    events[key] = next((l.strip() for l in lines if re.search(pat, l)), 'none')
+
 out = {'run': i}
-for key in ('find', 'resident', 'ritual'):
-    t, _ = rows[key]
-    out[key] = f'{(t-base).total_seconds():.1f}' if (t and base) else 'missing'
 for key in ('first_find', 'first_resident', 'first_ritual'):
-    out[key + '_print'] = announced.get(key, 'missing')
+    out[key] = announced.get(key, 'missing')
+    out[key + '_event'] = events[key][:60].replace(',', ';')
 print(','.join(f'{k}={v}' for k, v in out.items()), file=sys.stderr)
 print(','.join(f'{k}={v}' for k, v in out.items()), file=open(sys.argv[1].rsplit('/', 2)[0] + '/funnel.csv', 'a'))
 PY

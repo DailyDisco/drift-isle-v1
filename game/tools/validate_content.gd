@@ -119,6 +119,9 @@ const STRUCTURAL_PREFIX := [
 	# M12b: warmth-pass harness lines. ACT covers ACTPROMPT; LETTER covers LETTERS and
 	# the delivered/read/restore rows; SHELF covers SHELFPOINT; WARMTH covers WARMTHTEST.
 	"ACT", "LETTER", "SHELF", "WARMTH", "GULL ",
+	# M13: onboarding funnel lines. ONBOARD heads the three first_* rows; OBNOTE names
+	# each diegetic beat as it fades up; OBDEMO carries the headless demo verdict.
+	"ONBOARD ", "OBNOTE ", "OBDEMO ",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:

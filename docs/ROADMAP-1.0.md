@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M13**.
+Current milestone: **M14**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -941,10 +941,10 @@ Maren. Neither proves the full first-visit loop from title to the soup ritual.
 
 **Acceptance.**
 
-- [ ] Three runs, median first resident <= 3 min and first ritual <= 5 min.
-- [ ] First find <= 60 s in all three runs.
-- [ ] Empty-lane cold start under 10 s, first frame under 3 s; no ANR in logcat.
-- [ ] Gate exits 0; perf floor met.
+- [x] Three runs, median first resident <= 3 min and first ritual <= 5 min.
+- [x] First find <= 60 s in all three runs.
+- [x] Empty-lane cold start under 10 s, first frame under 3 s; no ANR in logcat.
+- [x] Gate exits 0; perf floor met.
 
 **Paste as `/goal`.**
 

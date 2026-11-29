@@ -1,0 +1,9 @@
+session start epoch 1795931426
+ONBOARD lines: ONBOARD first_resident=res_pell t=93.93 
+OBNOTE lines : OBNOTE hint=walk t=28.67 OBNOTE hint=pot t=100.00 
+first FOUND   : none
+first NPC open: 11-28 23:51:18.783 I/godot   (14568): NPC open res_pell lines=5 step=res_pell/pot_always_on ready=1
+first NPC met : 11-28 23:51:29.246 I/godot   (14568): NPC met res_pell total=1/14
+distinct met  : 1 res_pell 
+found total   : found=0
+wall minutes  : 2

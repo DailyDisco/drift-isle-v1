@@ -1,0 +1,330 @@
+--------- beginning of system
+11-29 11:00:15.064 W/ActivityManager( 1105): pid 1105 system sent binder code 7 with flags 1 to frozen apps and got error -32
+11-29 11:00:17.028 W/ActivityManager( 1105): registerReceiverWithFeature: no app for null
+11-29 11:00:17.048 W/ActivityManager( 1105): notifyProcessStarted!
+11-29 11:00:17.060 W/ActivityManager( 1105): notifyProcessStarted!
+11-29 11:00:17.063 I/ActivityManager( 1105): Start proc 23558:com.craftdigital.driftisle/u0a316 for next-top-activity {com.craftdigital.driftisle/com.godot.game.GodotAppLauncher}
+11-29 11:00:17.067 I/ActivityManager( 1105): ProcessObserver broadcast disabled
+11-29 11:00:17.113 E/ActivityManager( 1105): setAppsFreezeState frozen = false isJank false
+--------- beginning of main
+11-29 11:00:17.409 I/godot   (23558): Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-29 11:00:17.437 W/ActivityManager( 1105): notifyProcessStarted!
+11-29 11:00:17.438 E/ActivityManager( 1105): setAppsFreezeState frozen = false isJank false
+11-29 11:00:17.446 E/ActivityManager( 1105): setAppsFreezeState frozen = false isJank false
+11-29 11:00:17.448 E/ActivityManager( 1105): setAppsFreezeState frozen = true isJank true
+11-29 11:00:17.458 I/godot   (23558): Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-29 11:00:17.612 E/ActivityManager( 1105): Sending non-protected broadcast com.android.action.RELEVANT_VOLUME_CONFIGURATION_CHANGED_ACTION from system 1822:com.android.systemui/u0a211 pkg com.android.systemui
+11-29 11:00:17.612 E/ActivityManager( 1105): java.lang.Throwable
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2178)
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1683)
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:835)
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at com.android.server.am.BroadcastController.broadcastIntentWithFeature(BroadcastController.java:757)
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15212)
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at android.app.IActivityManager$Stub.onTransact$broadcastIntentWithFeature$(IActivityManager.java:11667)
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2995)
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2991)
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at android.os.Binder.execTransactInternal(Binder.java:1431)
+11-29 11:00:17.612 E/ActivityManager( 1105): 	at android.os.Binder.execTransact(Binder.java:1375)
+11-29 11:00:17.615 I/godot   (23558): 
+11-29 11:00:18.004 W/ActivityManager( 1105): Unable to start service Intent { act=com.zui.game.service.action.GAME_MODE_START_SERVICE xflg=0x4 cmp=com.zui.game.service/.GameHelperService } U=0: not found, callingPackage android, callingPid 1105, callingUid 1000
+11-29 11:00:18.096 I/godot   (23558): SETTINGS language=system
+11-29 11:00:18.096 I/godot   (23558): I18N en rows=817 locale=en fallback=en
+11-29 11:00:18.096 I/godot   (23558): I18N es rows=817 language=system active=en
+11-29 11:00:18.096 I/godot   (23558): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 11:00:18.096 I/godot   (23558): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 11:00:18.097 I/godot   (23558): AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-29 11:00:18.108 I/godot   (23558): TITLE fresh=1
+11-29 11:00:18.108 I/godot   (23558): TITLE boot lane=onboardb3 continue=0 locale=en
+11-29 11:00:18.147 I/godot   (23558): TITLE frame t=0.83
+11-29 11:00:18.147 I/godot   (23558): TPOINT continue=1209,400 new=1472,759 settings=1472,915 credits=1472,1071 quit=1472,1228 scale=2.300
+11-29 11:00:18.980 I/godot   (23558): DEVARGS ["--fresh", "--lane", "onboardb3", "--hour", "10", "--devprint"]
+11-29 11:00:18.980 I/godot   (23558): DEVARGS ["--fresh", "--lane", "onboardb3", "--hour", "10", "--devprint"]
+11-29 11:00:18.980 I/godot   (23558): DEVARGS ["--fresh", "--lane", "onboardb3", "--hour", "10", "--devprint"]
+11-29 11:00:18.980 I/godot   (23558): DEVARGS ["--fresh", "--lane", "onboardb3", "--hour", "10", "--devprint"]
+11-29 11:00:18.980 I/godot   (23558): DEVARGS ["--fresh", "--lane", "onboardb3", "--hour", "10", "--devprint"]
+11-29 11:00:18.980 I/godot   (23558): DEVARGS ["--fresh", "--lane", "onboardb3", "--hour", "10", "--devprint"]
+11-29 11:00:20.746 I/godot   (23558): MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-29 11:00:20.746 I/godot   (23558): MOOR landmarks=7 heather=281 tufts
+11-29 11:00:20.815 I/godot   (23558): MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-29 11:00:20.828 I/godot   (23558): MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-29 11:00:20.828 I/godot   (23558): HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-29 11:00:20.888 I/godot   (23558): MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-29 11:00:20.889 I/godot   (23558): MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-29 11:00:20.889 I/godot   (23558): LAKE landmarks=8 reeds=760 lily=120
+11-29 11:00:20.892 I/godot   (23558): PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-29 11:00:20.892 I/godot   (23558): REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-29 11:00:20.894 I/godot   (23558): HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-29 11:00:20.896 I/godot   (23558): WARMTH built=15 regions=15
+11-29 11:00:20.897 I/godot   (23558): GULL built at=(109.2058, 4.396883, 96.28099)
+11-29 11:00:21.051 I/godot   (23558): MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-29 11:00:21.073 I/godot   (23558): MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-29 11:00:21.074 I/godot   (23558): MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-29 11:00:21.074 I/godot   (23558): MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-29 11:00:21.074 I/godot   (23558): MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-29 11:00:21.095 I/godot   (23558): MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-29 11:00:21.095 I/godot   (23558): MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-29 11:00:21.096 I/godot   (23558): MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-29 11:00:21.096 I/godot   (23558): MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-29 11:00:21.117 I/godot   (23558): MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-29 11:00:21.117 I/godot   (23558): TREES broad=64 fir=50 willow=5
+11-29 11:00:21.123 I/godot   (23558): MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-29 11:00:21.170 I/godot   (23558): MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-29 11:00:21.194 I/godot   (23558): MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 11:00:21.219 I/godot   (23558): MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 11:00:21.244 I/godot   (23558): MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 11:00:21.246 I/godot   (23558): MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-29 11:00:21.247 I/godot   (23558): MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-29 11:00:21.247 I/godot   (23558): MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-29 11:00:21.247 I/godot   (23558): MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-29 11:00:21.302 I/godot   (23558): MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 11:00:21.312 I/godot   (23558): MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 11:00:21.312 I/godot   (23558): MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-29 11:00:21.312 I/godot   (23558): MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-29 11:00:21.337 I/godot   (23558): DEVARGS ["--fresh", "--lane", "onboardb3", "--hour", "10", "--devprint"]
+11-29 11:00:21.337 I/godot   (23558): AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-29 11:00:21.337 I/godot   (23558): AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-29 11:00:21.337 I/godot   (23558): AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-29 11:00:21.338 I/godot   (23558): AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-29 11:00:21.338 I/godot   (23558): DEVARGS ["--fresh", "--lane", "onboardb3", "--hour", "10", "--devprint"]
+11-29 11:00:21.379 I/godot   (23558): ATLAS fit base_height=800 map=402
+11-29 11:00:21.380 I/godot   (23558): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 11:00:21.384 I/godot   (23558): AB hudpass=1 controls=9
+11-29 11:00:21.390 I/godot   (23558): AUDMUS READY beds=1 loop=FORWARD
+11-29 11:00:21.392 I/godot   (23558): AUDMUS READY beds=2 loop=FORWARD
+11-29 11:00:21.395 I/godot   (23558): AUDMUS READY beds=3 loop=FORWARD
+11-29 11:00:21.395 I/godot   (23558): DEVARGS ["--fresh", "--lane", "onboardb3", "--hour", "10", "--devprint"]
+11-29 11:00:21.395 I/godot   (23558): NEW new game from title lane=onboardb3 (the old save stays on disk until this run first writes)
+11-29 11:00:21.395 I/godot   (23558): SAVE lane=onboardb3
+11-29 11:00:21.395 I/godot   (23558): FRESH save ignored by --fresh: this run cannot read the player's progress
+11-29 11:00:24.505 I/godot   (23558): AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-29 11:00:24.618 I/godot   (23558): PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-29 11:00:24.618 E/godot   (23558): WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-29 11:00:24.618 E/godot   (23558):    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-29 11:00:24.618 E/godot   (23558):    GDScript backtrace (most recent call first):
+11-29 11:00:24.618 E/godot   (23558):        [0] _ready (res://scenes/world.gd:961)
+11-29 11:00:24.618 I/godot   (23558): SCALING fsr 0.78
+11-29 11:00:24.620 I/godot   (23558): MOTION reduced=false k=1.0
+11-29 11:00:24.631 I/godot   (23558): NPCS built=14 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned,res_callum,res_rowan,res_mael,res_odla
+11-29 11:00:24.631 I/godot   (23558): STORIES residents=14 with_story=14 pending=14 keepsakes=0
+11-29 11:00:24.633 I/godot   (23558): RITPROP id=moor_peat_fire today=0 worn=0 day=1
+11-29 11:00:24.633 I/godot   (23558): RITPROP id=hollow_mill_loaf today=0 worn=0 day=1
+11-29 11:00:24.634 I/godot   (23558): RITPROP id=lake_dusk_count today=0 worn=0 day=1
+11-29 11:00:24.634 I/godot   (23558): RITPROP id=peak_observatory_log today=0 worn=0 day=1
+11-29 11:00:24.634 I/godot   (23558): RITUAL harbor_soup state=available day=1 count=0
+11-29 11:00:24.634 I/godot   (23558): RITPROP bowl=0 glow=0 worn=0 day=1
+11-29 11:00:24.634 I/godot   (23558): RITUAL moor_peat_fire state=available day=1 count=0
+11-29 11:00:24.634 I/godot   (23558): RITUAL hollow_mill_loaf state=available day=1 count=0
+11-29 11:00:24.634 I/godot   (23558): RITUAL lake_dusk_count state=available day=1 count=0
+11-29 11:00:24.634 I/godot   (23558): RITUAL peak_observatory_log state=available day=1 count=0
+11-29 11:00:24.634 I/godot   (23558): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-29 11:00:24.634 I/godot   (23558): TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-29 11:00:24.762 I/godot   (23558): CLOCK pinned hour=10.00
+11-29 11:00:24.763 I/godot   (23558): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 11:00:24.763 I/godot   (23558): REGION here=isle name=Drift Isle found=0/21
+11-29 11:00:24.763 I/godot   (23558): AUDMUS cur=day target=day hour=10.00
+11-29 11:00:24.763 I/godot   (23558): AUDCUE gull=1 bus=SFX
+11-29 11:00:25.361 I/ActivityManager( 1105): Force stopping com.craftdigital.driftisle appid=10316 user=0: from pid 23670
+11-29 11:00:25.363 I/ActivityManager( 1105): Killing 23558:com.craftdigital.driftisle/u0a316 (adj 0): stop com.craftdigital.driftisle due to from pid 23670
+11-29 11:00:25.377 W/ActivityManager( 1105): notifyProcessStarted!
+11-29 11:00:25.386 E/ActivityManager( 1105): setAppsFreezeState frozen = false isJank false
+11-29 11:00:25.424 W/ActivityManager( 1105): notifyProcessStarted!
+11-29 11:00:25.426 E/ActivityManager( 1105): setAppsFreezeState frozen = false isJank false
+11-29 11:00:25.443 W/ActivityManager( 1105): pid 1105 system sent binder code 6 with flags 1 to frozen apps and got error -32
+11-29 11:00:25.443 W/ActivityManager( 1105): pid 1105 system sent binder code 4 with flags 1 to frozen apps and got error -32
+11-29 11:00:25.469 W/ActivityManager( 1105): setHasOverlayUi called on unknown pid: 23558
+11-29 11:00:25.972 W/ActivityManager( 1105): pid 1105 system sent binder code 7 with flags 1 to frozen apps and got error -32
+11-29 11:00:32.776 I/ActivityManager( 1105): Force stopping com.craftdigital.driftisle appid=10316 user=0: from pid 23793
+11-29 11:00:32.779 W/ActivityManager( 1105): notifyProcessStarted!
+11-29 11:00:35.396 W/ActivityManager( 1105): registerReceiverWithFeature: no app for null
+11-29 11:00:35.417 W/ActivityManager( 1105): notifyProcessStarted!
+11-29 11:00:35.429 W/ActivityManager( 1105): notifyProcessStarted!
+11-29 11:00:35.435 I/ActivityManager( 1105): Start proc 23829:com.craftdigital.driftisle/u0a316 for next-top-activity {com.craftdigital.driftisle/com.godot.game.GodotAppLauncher}
+11-29 11:00:35.437 E/ActivityManager( 1105): setAppsFreezeState frozen = true isJank true
+11-29 11:00:35.512 I/ActivityManager( 1105): ProcessObserver broadcast disabled
+11-29 11:00:35.512 W/ActivityManager( 1105): Slow operation: 88ms so far, now at startProcess: done updating pids map
+11-29 11:00:35.525 E/ActivityManager( 1105): setAppsFreezeState frozen = false isJank false
+11-29 11:00:35.930 I/godot   (23829): Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-29 11:00:35.953 W/ActivityManager( 1105): notifyProcessStarted!
+11-29 11:00:35.954 E/ActivityManager( 1105): setAppsFreezeState frozen = false isJank false
+11-29 11:00:35.981 I/godot   (23829): Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-29 11:00:36.134 E/ActivityManager( 1105): Sending non-protected broadcast com.android.action.RELEVANT_VOLUME_CONFIGURATION_CHANGED_ACTION from system 1822:com.android.systemui/u0a211 pkg com.android.systemui
+11-29 11:00:36.134 E/ActivityManager( 1105): java.lang.Throwable
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at com.android.server.am.BroadcastController.checkBroadcastFromSystem(BroadcastController.java:2178)
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at com.android.server.am.BroadcastController.broadcastIntentLockedTraced(BroadcastController.java:1683)
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at com.android.server.am.BroadcastController.broadcastIntentLocked(BroadcastController.java:835)
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at com.android.server.am.BroadcastController.broadcastIntentWithFeature(BroadcastController.java:757)
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at com.android.server.am.ActivityManagerService.broadcastIntentWithFeature(ActivityManagerService.java:15212)
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at android.app.IActivityManager$Stub.onTransact$broadcastIntentWithFeature$(IActivityManager.java:11667)
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at android.app.IActivityManager$Stub.onTransact(IActivityManager.java:2995)
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at com.android.server.am.ActivityManagerService.onTransact(ActivityManagerService.java:2991)
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at android.os.Binder.execTransactInternal(Binder.java:1431)
+11-29 11:00:36.134 E/ActivityManager( 1105): 	at android.os.Binder.execTransact(Binder.java:1375)
+11-29 11:00:36.137 I/godot   (23829): 
+11-29 11:00:36.156 E/ActivityManager( 1105): setAppsFreezeState frozen = false isJank false
+11-29 11:00:36.522 W/ActivityManager( 1105): Unable to start service Intent { act=com.zui.game.service.action.GAME_MODE_START_SERVICE xflg=0x4 cmp=com.zui.game.service/.GameHelperService } U=0: not found, callingPackage android, callingPid 1105, callingUid 1000
+11-29 11:00:36.604 I/godot   (23829): SETTINGS language=system
+11-29 11:00:36.604 I/godot   (23829): I18N en rows=817 locale=en fallback=en
+11-29 11:00:36.604 I/godot   (23829): I18N es rows=817 language=system active=en
+11-29 11:00:36.604 I/godot   (23829): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 11:00:36.605 I/godot   (23829): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 11:00:36.605 I/godot   (23829): AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-29 11:00:36.617 I/godot   (23829): TITLE fresh=1
+11-29 11:00:36.617 I/godot   (23829): TITLE boot lane=onboard1 continue=0 locale=en
+11-29 11:00:36.653 I/godot   (23829): TITLE frame t=0.82
+11-29 11:00:36.653 I/godot   (23829): TPOINT continue=1209,400 new=1472,759 settings=1472,915 credits=1472,1071 quit=1472,1228 scale=2.300
+11-29 11:00:59.145 I/godot   (23829): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 11:00:59.145 I/godot   (23829): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 11:00:59.146 I/godot   (23829): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 11:00:59.146 I/godot   (23829): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 11:00:59.146 I/godot   (23829): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 11:00:59.146 I/godot   (23829): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 11:01:00.809 I/godot   (23829): MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-29 11:01:00.809 I/godot   (23829): MOOR landmarks=7 heather=281 tufts
+11-29 11:01:00.877 I/godot   (23829): MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-29 11:01:00.890 I/godot   (23829): MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-29 11:01:00.890 I/godot   (23829): HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-29 11:01:00.949 I/godot   (23829): MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-29 11:01:00.950 I/godot   (23829): MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-29 11:01:00.950 I/godot   (23829): LAKE landmarks=8 reeds=760 lily=120
+11-29 11:01:00.953 I/godot   (23829): PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-29 11:01:00.953 I/godot   (23829): REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-29 11:01:00.955 I/godot   (23829): HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-29 11:01:00.958 I/godot   (23829): WARMTH built=15 regions=15
+11-29 11:01:00.958 I/godot   (23829): GULL built at=(109.2058, 4.396883, 96.28099)
+11-29 11:01:01.108 I/godot   (23829): MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-29 11:01:01.130 I/godot   (23829): MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-29 11:01:01.130 I/godot   (23829): MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-29 11:01:01.130 I/godot   (23829): MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-29 11:01:01.131 I/godot   (23829): MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-29 11:01:01.151 I/godot   (23829): MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-29 11:01:01.152 I/godot   (23829): MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-29 11:01:01.152 I/godot   (23829): MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-29 11:01:01.152 I/godot   (23829): MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-29 11:01:01.173 I/godot   (23829): MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-29 11:01:01.173 I/godot   (23829): TREES broad=64 fir=50 willow=5
+11-29 11:01:01.178 I/godot   (23829): MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-29 11:01:01.222 I/godot   (23829): MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-29 11:01:01.247 I/godot   (23829): MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 11:01:01.271 I/godot   (23829): MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 11:01:01.295 I/godot   (23829): MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-29 11:01:01.297 I/godot   (23829): MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-29 11:01:01.298 I/godot   (23829): MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-29 11:01:01.298 I/godot   (23829): MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-29 11:01:01.298 I/godot   (23829): MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-29 11:01:01.351 I/godot   (23829): MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 11:01:01.360 I/godot   (23829): MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-29 11:01:01.360 I/godot   (23829): MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-29 11:01:01.361 I/godot   (23829): MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-29 11:01:01.388 I/godot   (23829): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 11:01:01.388 I/godot   (23829): AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-29 11:01:01.388 I/godot   (23829): AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-29 11:01:01.388 I/godot   (23829): AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-29 11:01:01.388 I/godot   (23829): AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-29 11:01:01.388 I/godot   (23829): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 11:01:01.429 I/godot   (23829): ATLAS fit base_height=800 map=402
+11-29 11:01:01.431 I/godot   (23829): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 11:01:01.435 I/godot   (23829): AB hudpass=1 controls=9
+11-29 11:01:01.441 I/godot   (23829): AUDMUS READY beds=1 loop=FORWARD
+11-29 11:01:01.444 I/godot   (23829): AUDMUS READY beds=2 loop=FORWARD
+11-29 11:01:01.446 I/godot   (23829): AUDMUS READY beds=3 loop=FORWARD
+11-29 11:01:01.446 I/godot   (23829): DEVARGS ["--fresh", "--lane", "onboard1", "--hour", "10", "--devprint"]
+11-29 11:01:01.446 I/godot   (23829): NEW new game from title lane=onboard1 (the old save stays on disk until this run first writes)
+11-29 11:01:01.446 I/godot   (23829): SAVE lane=onboard1
+11-29 11:01:01.446 I/godot   (23829): FRESH save ignored by --fresh: this run cannot read the player's progress
+11-29 11:01:04.454 I/godot   (23829): AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-29 11:01:04.566 I/godot   (23829): PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-29 11:01:04.566 E/godot   (23829): WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-29 11:01:04.566 E/godot   (23829):    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-29 11:01:04.566 E/godot   (23829):    GDScript backtrace (most recent call first):
+11-29 11:01:04.566 E/godot   (23829):        [0] _ready (res://scenes/world.gd:961)
+11-29 11:01:04.566 I/godot   (23829): SCALING fsr 0.78
+11-29 11:01:04.567 I/godot   (23829): MOTION reduced=false k=1.0
+11-29 11:01:04.585 I/godot   (23829): NPCS built=14 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned,res_callum,res_rowan,res_mael,res_odla
+11-29 11:01:04.586 I/godot   (23829): STORIES residents=14 with_story=14 pending=14 keepsakes=0
+11-29 11:01:04.589 I/godot   (23829): RITPROP id=moor_peat_fire today=0 worn=0 day=1
+11-29 11:01:04.589 I/godot   (23829): RITPROP id=hollow_mill_loaf today=0 worn=0 day=1
+11-29 11:01:04.590 I/godot   (23829): RITPROP id=lake_dusk_count today=0 worn=0 day=1
+11-29 11:01:04.590 I/godot   (23829): RITPROP id=peak_observatory_log today=0 worn=0 day=1
+11-29 11:01:04.590 I/godot   (23829): RITUAL harbor_soup state=available day=1 count=0
+11-29 11:01:04.590 I/godot   (23829): RITPROP bowl=0 glow=0 worn=0 day=1
+11-29 11:01:04.590 I/godot   (23829): RITUAL moor_peat_fire state=available day=1 count=0
+11-29 11:01:04.590 I/godot   (23829): RITUAL hollow_mill_loaf state=available day=1 count=0
+11-29 11:01:04.590 I/godot   (23829): RITUAL lake_dusk_count state=available day=1 count=0
+11-29 11:01:04.590 I/godot   (23829): RITUAL peak_observatory_log state=available day=1 count=0
+11-29 11:01:04.590 I/godot   (23829): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-29 11:01:04.590 I/godot   (23829): TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-29 11:01:04.707 I/godot   (23829): CLOCK pinned hour=10.00
+11-29 11:01:04.708 I/godot   (23829): OBNOTE hint=walk t=28.87
+11-29 11:01:04.708 I/godot   (23829): ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-29 11:01:04.709 I/godot   (23829): REGION here=isle name=Drift Isle found=0/21
+11-29 11:01:04.709 I/godot   (23829): AUDMUS cur=day target=day hour=10.00
+11-29 11:01:04.709 I/godot   (23829): AUDCUE gull=1 bus=SFX
+11-29 11:01:05.011 I/godot   (23829): MARK near=4 of=109 r=46
+11-29 11:01:06.551 I/godot   (23829): PERF fps=60 draw=135 prim=133202 vram=206.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 11:01:07.051 I/godot   (23829): UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+11-29 11:01:07.514 I/godot   (23829): MARK near=4 of=109 r=46
+11-29 11:01:08.569 I/godot   (23829): PERF fps=60 draw=131 prim=128180 vram=206.2 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-29 11:01:09.176 I/godot   (23829): TOUCHLOG pill rit=0 talk=0 act=0 mf=1 rect=734,470 120x120
+11-29 11:01:09.176 I/godot   (23829): FLAG set=hud_labels_seen
+11-29 11:01:09.474 I/godot   (23829): FOOT kind=grass plays=1 y=2.40 slope=0.00
+11-29 11:01:09.818 I/godot   (23829): FOUND dock total=1/125
+11-29 11:01:09.818 I/godot   (23829): ONBOARD first_find=dock t=33.98
+11-29 11:01:09.822 I/godot   (23829): VIBRATE ms=30 reason=discover
+11-29 11:01:09.884 I/godot   (23829): FOOT kind=grass plays=2 y=2.40 slope=0.00
+11-29 11:01:10.094 I/godot   (23829): MARK near=4 of=109 r=46
+11-29 11:01:10.094 I/godot   (23829): NPC near res_maren dist=4.1
+11-29 11:01:10.096 I/godot   (23829): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 11:01:10.564 I/godot   (23829): PERF fps=59 draw=117 prim=126060 vram=206.2 found=1 pos=109,2,90 stam=96 climb=0 glide=0
+11-29 11:01:10.946 I/godot   (23829): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 120x120
+11-29 11:01:11.074 I/godot   (23829): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 11:01:12.063 I/godot   (23829): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 11:01:12.566 I/godot   (23829): PERF fps=61 draw=118 prim=126070 vram=206.2 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 11:01:12.581 I/godot   (23829): MARK near=4 of=109 r=46
+11-29 11:01:13.072 I/godot   (23829): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 11:01:14.101 I/godot   (23829): TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-29 11:01:14.430 I/godot   (23829): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 120x120
+11-29 11:01:14.430 I/godot   (23829): TALK press dlg=false target=res_maren
+11-29 11:01:14.431 I/godot   (23829): AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-29 11:01:14.431 I/godot   (23829): NPC open res_maren lines=5 step=res_maren/harbor_light ready=1
+11-29 11:01:14.433 I/godot   (23829): VIBRATE ms=25 reason=talk
+11-29 11:01:14.592 I/godot   (23829): PERF fps=60 draw=120 prim=126250 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 11:01:15.101 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:15.114 I/godot   (23829): MARK near=4 of=109 r=46
+11-29 11:01:16.107 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:16.530 I/godot   (23829): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 120x120
+11-29 11:01:16.530 I/godot   (23829): TALK press dlg=true target=res_maren
+11-29 11:01:16.531 I/godot   (23829): NPC line res_maren 2/5
+11-29 11:01:16.598 I/godot   (23829): PERF fps=60 draw=120 prim=126260 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 11:01:17.107 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:17.113 E/ActivityManager( 1105): setAppsFreezeState frozen = true isJank false
+11-29 11:01:17.113 E/ActivityManager( 1105): setAppsFreezeState frozen = true isJank false
+11-29 11:01:17.645 I/godot   (23829): MARK near=4 of=109 r=46
+11-29 11:01:18.119 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:18.462 I/godot   (23829): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 120x120
+11-29 11:01:18.462 I/godot   (23829): TALK press dlg=true target=res_maren
+11-29 11:01:18.463 I/godot   (23829): NPC line res_maren 3/5
+11-29 11:01:18.596 I/godot   (23829): PERF fps=59 draw=120 prim=126332 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 11:01:19.122 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:20.139 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:20.175 I/godot   (23829): MARK near=4 of=109 r=46
+11-29 11:01:20.590 I/godot   (23829): PERF fps=60 draw=120 prim=126332 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 11:01:20.614 I/godot   (23829): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 120x120
+11-29 11:01:20.614 I/godot   (23829): TALK press dlg=true target=res_maren
+11-29 11:01:20.614 I/godot   (23829): NPC line res_maren 4/5
+11-29 11:01:21.159 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:22.161 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:22.600 I/godot   (23829): PERF fps=59 draw=120 prim=126234 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 11:01:22.663 I/godot   (23829): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 120x120
+11-29 11:01:22.663 I/godot   (23829): TALK press dlg=true target=res_maren
+11-29 11:01:22.663 I/godot   (23829): NPC line res_maren 5/5
+11-29 11:01:22.682 I/godot   (23829): MARK near=4 of=109 r=46
+11-29 11:01:23.175 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:24.157 I/godot   (23829): TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-29 11:01:24.592 I/godot   (23829): PERF fps=59 draw=120 prim=126256 vram=208.8 found=1 pos=109,2,90 stam=100 climb=0 glide=0
+11-29 11:01:25.094 I/godot   (23829): TOUCHLOG pill rit=0 talk=1 act=0 mf=1 rect=734,470 120x120
+11-29 11:01:25.094 I/godot   (23829): TALK press dlg=true target=res_maren
+11-29 11:01:25.094 I/godot   (23829): QUEST step=res_maren/harbor_light total=1
+11-29 11:01:25.095 I/godot   (23829): AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-29 11:01:25.095 I/godot   (23829): NPC met res_maren total=1/14
+11-29 11:01:25.095 I/godot   (23829): ONBOARD first_resident=res_maren t=49.26
+11-29 11:01:25.104 I/godot   (23829): NPC near res_maren dist=1.5

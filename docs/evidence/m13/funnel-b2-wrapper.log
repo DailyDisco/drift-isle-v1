@@ -1,0 +1,5 @@
+onboard runs: 3 boot launches, then 3 x 6 min walks; player md5 f3a44787a2f1b3860440ec4a0ffc869e
+-- funnel
+-- funnel run 1: 6 min in lane onboard1
+  WARN audit_probe session exited non-zero (see build/onboard/funnel-1.log)
+ONBOARD ABORT: run 1 did not stay in its disposable lane

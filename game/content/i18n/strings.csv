@@ -813,3 +813,6 @@ ui.shelf.letters,Letters,Cartas
 ui.shelf.empty,"Nothing yet. The island gives things back at the end of stories.","Todavía nada. La isla devuelve las cosas al final de las historias."
 ui.shelf.no_letters,"No letters yet. People write when a story is done.","Aún no hay cartas. La gente escribe cuando una historia termina."
 ui.toast.letter,A letter is waiting at the hut door,Hay una carta esperando en la puerta de la cabaña
+hint.onboard_walk,The lamp by the dock is lit for whoever arrives. Walk toward it and see who greets you.,La lámpara del muelle está encendida para quien llega. Camina hacia ella y mira quién te recibe.
+hint.onboard_talk,Someone at the dock head has been waiting a while. They will talk to a stranger.,Alguien en el extremo del muelle lleva rato esperando. Hablará con cualquier recién llegado.
+hint.onboard_pot,"The harbour soup pot wants its daily tending. Pell keeps it, a few steps up the path.","La olla de sopa del puerto pide su cuidado diario. Pell la guarda, a unos pasos del camino."

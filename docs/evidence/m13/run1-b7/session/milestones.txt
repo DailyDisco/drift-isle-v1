@@ -1,0 +1,9 @@
+session start epoch 1795962564
+ONBOARD lines: ONBOARD first_find=dock t=35.75 ONBOARD first_resident=res_maren t=52.45 
+OBNOTE lines : OBNOTE hint=walk t=29.75 OBNOTE hint=talk t=40.00 OBNOTE hint=pot t=100.01 
+first FOUND   : 11-29 08:29:27.680 I/godot   (31600): FOUND dock total=1/125
+first NPC open: 11-29 08:29:31.996 I/godot   (31600): NPC open res_maren lines=5 step=res_maren/harbor_light ready=1
+first NPC met : 11-29 08:29:44.385 I/godot   (31600): NPC met res_maren total=1/14
+distinct met  : 1 res_maren 
+found total   : found=2
+wall minutes  : 2

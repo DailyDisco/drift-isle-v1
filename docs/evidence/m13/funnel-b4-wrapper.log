@@ -1,0 +1,9 @@
+onboard runs: 3 boot launches, then 3 x 6 min walks; player md5 f3a44787a2f1b3860440ec4a0ffc869e
+-- funnel
+-- funnel run 1: 6 min in lane onboard1
+anr lines: 0
+0
+run=1,first_find=34.62,first_find_event=11-29 01:45:45.198 I/godot   (20951): FOUND dock total=1/125,first_resident=50.08,first_resident_event=11-29 01:46:00.660 I/godot   (20951): NPC met res_maren tota,first_ritual=271.80,first_ritual_event=11-29 01:49:42.382 I/godot   (20951): RITUAL done id=harbor_
+player save md5 unchanged (f3a44787a2f1b3860440ec4a0ffc869e)
+-- funnel run 2: 6 min in lane onboard2
+ONBOARD ABORT: run 2 did not stay in its disposable lane

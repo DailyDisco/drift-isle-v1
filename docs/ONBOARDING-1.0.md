@@ -1,8 +1,9 @@
 # Onboarding: the first five minutes
 
-Status: spec for M13, written ahead of it (2026-11-28) while M12 ran. The M13 lane executes
-this and may amend it, but every number below comes from the roadmap's M13 acceptance, so an
-amendment that softens one is a scope change, not a tuning change.
+Status: executed by M13 (2026-11-29, `docs/evidence/m13/acceptance.md`). Written ahead of it
+(2026-11-28) while M12 ran. The M13 lane executed this and amended two build-detail rows
+(the first-frame measurement is the `TITLE frame` line; `WORLD READY` moved to world.gd:1324);
+no number was softened.
 
 ## The bar
 
@@ -10,8 +11,8 @@ All times are measured from process launch, not from `WORLD READY`.
 
 | event | target | counted when |
 |---|---|---|
-| first rendered title frame | < 3 s | the engine draws a frame with the title visible |
-| `WORLD READY` on an empty lane | < 10 s | the world's own ready line (world.gd:1277) |
+| first rendered title frame | < 3 s | the `TITLE frame t=` line the title prints once its button layout settles (title.gd `_report_points`; same settle rule TPOINT reports under, so "the title is on screen" is provable, not assumed) |
+| `WORLD READY` on an empty lane | < 10 s | the world's own ready line (world.gd:1324) |
 | first discovery | <= 60 s in all three runs | the find is recorded and its toast shown |
 | first resident met | median <= 3 min | the conversation with that resident closes on its last line |
 | first ritual completed | median <= 5 min | the ritual's done state is set, not when its prompt opens |
@@ -59,6 +60,10 @@ ONBOARD first_ritual=<id> t=<seconds since process launch>
 Rules:
 
 - `t` is measured from process launch, from the same clock on every line, so the three compare.
+  (Built: `t` is Godot's tick clock, `Time.get_ticks_msec()`/1000. It starts when the process
+  starts and the engine's own init is <1 s behind the ActivityManager `Start proc` stamp, so the
+  ONBOARD clock and the boot CSV's proc-anchored deltas agree to under a second. The tick clock
+  is what makes all three lines comparable.)
 - Printed exactly once per lane. A relaunch on a used lane prints nothing, because the events
   are already in the save; the run that matters is a fresh lane.
 - A conversation counts when its last line is dismissed, not when it opens. A ritual counts

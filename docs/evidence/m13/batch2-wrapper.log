@@ -1,0 +1,17 @@
+== batch start 2026-11-29 00:15:31 -0600  device TABLET_SERIAL
+  battery   level: 48
+  low_power 0
+== independent backup -> build/save-vault/m13-batch-20261129-001531
+  backed save_audit.json 5375 B md5 774e06c5a2e8be2a8fd6e2f57e6a9aab
+  backed save_audit.json.bak 4727 B md5 b71b738de4b391602e0dd21e095189e6
+  backed save_player.json 6361 B md5 f3a44787a2f1b3860440ec4a0ffc869e
+  backed save_player.json.bak 6361 B md5 f3a44787a2f1b3860440ec4a0ffc869e
+== device gate 00:15:33
+AD-HOC VERIFICATION PASSED
+gate exit 0
+  gate PASS rows: 185
+== boot timings 00:38:56
+  boot run1,first_frame_s=1.01,world_ready_s=7.18,process_start=yes,title_marker=yes
+  boot run2,first_frame_s=1.09,world_ready_s=7.51,process_start=yes,title_marker=yes
+  boot run3,first_frame_s=1.08,world_ready_s=7.54,process_start=yes,title_marker=yes
+== funnel runs 00:39:24

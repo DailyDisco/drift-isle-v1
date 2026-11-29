@@ -78,6 +78,7 @@ var classic_hud := false   # --hudclassic: old text pills + detached band
 var _stam_k := 1.0
 var completion: Label
 var _toast_tw: Tween
+var _toast_key := ""   # M13: which keyed message the pill currently carries ("" = unkeyed)
 var _hint_timer := 18.0
 
 
@@ -770,7 +771,11 @@ func set_counter(found: int, total: int) -> void:
 		counter.text = str(found)
 
 
-func show_toast(text: String) -> void:
+func show_toast(text: String, key: String = "") -> void:
+	# M13: the optional key names the message so the onboarding engine can retire
+	# its own hint when the action it asked for happens ("faded on the action they
+	# ask for"). Ordinary toasts pass nothing and behave exactly as before.
+	_toast_key = key
 	toast.text = text
 	# M8: the fade animates the pill, not the bare label, so the plate never lingers
 	# opaque over the world while the text fades.
@@ -784,6 +789,25 @@ func show_toast(text: String) -> void:
 		_toast_tw.tween_callback(func() -> void: _toast_panel.modulate.a = 0.0)
 	else:
 		_toast_tw.tween_property(_toast_panel, "modulate:a", 0.0, 1.2)
+
+
+func toast_shows_key(key: String) -> bool:
+	## True while the named message is the one on the pill (mid-hold or mid-fade).
+	return _toast_key != "" and _toast_key == key and _toast_panel.modulate.a > 0.0
+
+
+func hide_toast() -> void:
+	## Retire the current pill now: the M13 beat it carries happened on screen.
+	_toast_key = ""
+	if _toast_tw != null and _toast_tw.is_valid():
+		_toast_tw.kill()
+	_toast_panel.modulate.a = 0.0
+
+
+func panel_open() -> bool:
+	## Any full panel up (journal, atlas, settings, pause): the onboarding hint
+	## engine waits for clear air rather than painting under a sheet.
+	return journal.visible or fullmap.visible or _settings_open or _pause_open
 
 
 func show_caption(key: String) -> void:
@@ -925,6 +949,16 @@ func _on_pad_gui(ev: InputEvent) -> void:
 		return x < half if move_left else x > pad.size.x - half
 	if ev is InputEventScreenTouch:
 		if ev.pressed:
+			# M13 funnel debug (touchlog only): which prompt pills are actually on the
+			# hit-test when a finger lands, and where. The mystery this answers: taps
+			# at the reported TEND point that reach `pad` instead of the pill.
+			if rit_btn != null:
+				var rr := rit_btn.get_global_rect()
+				print("TOUCHLOG pill rit=%d talk=%d act=%d mf=%d rect=%d,%d %dx%d" % [
+					int(rit_btn.visible), int(talk_btn != null and talk_btn.visible),
+					int(act_btn != null and act_btn.visible),
+					rit_btn.mouse_filter, int(rr.position.x), int(rr.position.y),
+					int(rr.size.x), int(rr.size.y)])
 			if in_move.call(ev.position.x) and joy_id == -1 and not _settings_open:
 				joy_id = ev.index
 				joy_center = ev.position
@@ -1944,7 +1978,13 @@ func set_ritual(on: bool, state: String) -> void:
 		return
 	# An open dialogue owns the anchor (NEXT); the pot's own sheet keeps its prompt up.
 	# M12b: so does the shelf sheet, and both hide the warmth prompt.
-	rit_btn.visible = (on or _rit_open) and not _dlg_open and not _shelf_open
+	var want: bool = (on or _rit_open) and not _dlg_open and not _shelf_open
+	# M13 funnel debug: one line per visibility CHANGE, --touchlog only, so the
+	# mystery of taps falling through a "visible" prompt says which flag hid it.
+	if _touch_log and want != rit_btn.visible:
+		print("TOUCHLOG rit vis=%d on=%d dlg=%d shelf=%d ritopen=%d" % [
+			int(want), int(on), int(_dlg_open), int(_shelf_open), int(_rit_open)])
+	rit_btn.visible = want
 	rit_btn.text = tr("ui.hud.look") if state == "done_today" else tr("ui.hud.tend")
 
 

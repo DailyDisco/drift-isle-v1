@@ -525,6 +525,10 @@ func _pt(c: Control) -> Vector2:
 func _report_points() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
+	# M13: two layout frames past _ready the title is provably on screen (the same
+	# settle rule TPOINT reports under), so TITLE frame timestamps the first
+	# rendered title frame for the boot measurement; the harness greps it.
+	print("TITLE frame t=%.2f" % (float(Time.get_ticks_msec()) / 1000.0))
 	var parts: Array[String] = []
 	for b in [btn_continue, btn_new, btn_settings, btn_credits, btn_quit]:
 		var p := _pt(b)

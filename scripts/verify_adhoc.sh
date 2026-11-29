@@ -21,6 +21,19 @@ if [ "$U" != "0" ]; then
 	exit 2
 fi
 adb -s "$S" shell am force-stop "$PKG"
+# Wireless adb idles out: the [3] clean APK build talks to no device for minutes, the
+# tablet drops the tcp transport, and [5] then fails `install` on a dead link (observed
+# twice, 11:12 and 11:47 - both runs corrupted downstream of that one line). A host:port
+# serial is wireless by shape, so keep the pipe warm with a 5 s heartbeat and reconnect
+# it if it still dies; USB serials are untouched.
+case "$S" in
+*:*) ( while :; do
+			adb -s "$S" shell echo . >/dev/null 2>&1 || adb connect "$S" >/dev/null 2>&1
+			sleep 5
+		done ) & KEEPALIVE=$!
+		trap 'kill $KEEPALIVE 2>/dev/null' EXIT
+		echo "  wireless keepalive armed for $S (pid $KEEPALIVE)" ;;
+esac
 # pm clear below deletes the whole app-private files/ dir, so EVERY save the game can write has
 # to leave the device first and come back at the end, whatever the run did. The live lane on this
 # build is save_player.json (SaveService.LANE_DEFAULT); the legacy profile save is save.json, and

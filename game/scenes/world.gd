@@ -387,6 +387,32 @@ const HARBOUR_LOOK_YAW := 4.294   # spawn heading: the bearing from the spawn to
 const SHAFT_NEAR := 46.0   # a find's light pillar stands this close to you, and no further
 
 var _deep_hint := 0.0
+# M13 onboarding. Three things live here: the funnel clock, the three funnel
+# flags, and the diegetic hint engine below. The clock is Godot's own tick
+# clock, which starts when the process starts: that is the clock the M13 bar
+# and docs/ONBOARDING-1.0.md count from, so no boot anchor is needed.
+# The engine fires on the ABSENCE of progress (nothing found, nobody met, no
+# ritual kept) - which is what separates it, in code, from the NEEDED_HINTS
+# engine above that answers a blocked affordance. One hint is on screen at a
+# time, it never blocks movement, the next one may not start before the last
+# one faded on its own, and each fires at most once per island.
+var _ob_find := false
+var _ob_res := false
+var _ob_rit := false
+var _ob_fresh_lane := false                     # lane held no progress at boot
+const ONBOARD_BEATS := ["walk", "talk", "pot"]  # the arrival beat, in order
+const ONBOARD_KEYS := {                          # the beat's one line, from the shipped catalog
+	"walk": "hint.onboard_walk",
+	"talk": "hint.onboard_talk",
+	"pot": "hint.onboard_pot",
+}
+var _ob_beat := 0                               # the next beat to consider
+var _ob_beat_seen := {}                         # beat -> t when it fired
+var _ob_cooldown := 0.0                         # seconds before the next beat may fire
+var _dev_ob := false                            # --ob: fast beats for the desktop proof
+var _dev_obdemo := false                        # --obdemo: drive the real funnel call sites
+var _obdemo_i := 0                              # next demo event (0 find, 1 resident, 2 ritual)
+var _obdemo_fade := {}                          # beat -> its hint was on screen (faded on the event)
 var _aurora_k := 0.0
 var _aurora_target := 0.0
 ## Phase 2 row 3: the noon dome is one sheet. On a harbour day frame the top band measures 79 against
@@ -713,6 +739,11 @@ func _ready() -> void:
 	if fresh:
 		print("FRESH save ignored by --fresh: this run cannot read the player's progress")
 	var loaded := false if fresh else SaveService.load_game()
+	# M13: read the funnel flags from the loaded save BEFORE anything else runs
+	# (dev finds, --meetall, the first frame), so a relaunch on a used lane prints
+	# nothing new (its events live in the save) and the onboarding hints stay
+	# silent for anyone not living their first five minutes.
+	_onboard_seed()
 	if loaded:
 		for id in SaveService.found:
 			if crystals.has(id):
@@ -1281,6 +1312,20 @@ func _ready() -> void:
 		# Aim the real gameplay camera at the moon: the night check needs a device frame
 		# that actually contains it, and on device the only camera is this rig.
 		_dev_aim_moon = true
+	if ua.has("--ob"):
+		# M13 desktop proof: the onboarding beats arm at 2/4/6 s instead of 12/40/100,
+		# so one headless boot can print OBNOTE lines and prove the engine end to end.
+		# The shipped beats are what the three device runs experience.
+		_dev_ob = true
+		print("AB ob=1 beats=2/4/6 verdict=obnote_lines")
+	if ua.has("--obdemo"):
+		# M13 desktop proof: drives the very call sites the touch paths use (a walk-up
+		# find, Maren's finish, today's soup) so one headless boot prints the three
+		# ONBOARD lines and retires each beat hint on its event. Same shape as --meetall
+		# and --ritualtest: exercise the shipped path, print a verdict, quit.
+		_dev_ob = true
+		_dev_obdemo = true
+		print("AB obdemo=1 verdict=onboard_lines")
 	if ua.has("--ending"):
 		# Dev only: fire the ending state on demand so the aurora frame can be tested from
 		# any camera, not only after a full summit walk.
@@ -1700,6 +1745,7 @@ func _on_content_body(body: Node3D, id: String) -> void:
 	# same shape as "NPC met". The capture harness gates on it; on a build without it the harness
 	# falls back to the PERF found= counter rising, so the before/after pair stays comparable.
 	print("FOUND %s total=%d/%d" % [id, SaveService.found_count(), SaveService.total_count()])
+	_onboard_found(id)
 	_vibrate("discover", 30)
 	player.grant(id)
 	if GEAR_IDS.has(id) or String(id).begins_with("stamina_"):
@@ -1818,6 +1864,9 @@ func _dev_find_id(id: String) -> void:
 	if SaveService.is_found(id) or Island.entry_by_id(id).is_empty():
 		return
 	SaveService.mark_found(id)
+	# The same funnel line a walk-up records: this path "never asked the player to
+	# be there", but the island really gained the find, so the funnel sees it too.
+	_onboard_found(id)
 	player.grant(id)
 	if GEAR_IDS.has(id) or id.begins_with("stamina_"):
 		SaveService.grant_ability(id)
@@ -3622,6 +3671,8 @@ func _process(delta: float) -> void:
 				int(player.swimming), int(player.blocked_deep), int(player.can_swim)])
 	_update_residents(delta)
 	_update_ritual(delta)
+	_onboard_step(delta)
+	_obdemo_step(delta)
 	_update_warmth(delta)
 	_update_gull(delta)
 	_warmthtest_step(delta)
@@ -4500,6 +4551,7 @@ func _finish_talk() -> void:
 		talk_res.mark.visible = false
 		talk_res.met = true
 		print("NPC met %s total=%d/%d" % [id, SaveService.met_count(), Island.RESIDENTS.size()])
+		_onboard("resident", id)
 		# M12: the atlas learns where the people live, on the same stamp the
 		# discoverables use; the boot loop in _build_residents re-learns them each run.
 		var mp: Vector3 = talk_res.node.global_position
@@ -4548,6 +4600,9 @@ func _meet_all() -> void:
 				float((e.tgt as Vector3).z), String(r.name),
 				String(e.res.get("region", "isle")))
 			print("NPC met %s total=%d/%d" % [String(r.id), SaveService.met_count(), Island.RESIDENTS.size()])
+			# Same funnel line the real dismissal path prints: the dev twin drives the
+			# real conversation, so it must announce the real event too.
+			_onboard("resident", String(r.id))
 	talk_res = saved
 	ui.close_dialogue()
 	# M12 acceptance: the atlas must answer "who lives where" after the fact. Every met
@@ -5076,6 +5131,137 @@ func _hint_need(need: String) -> void:
 		print("GATE survey short=%s at=%d%% need=%d%% lantern=%d" % [
 			worst, int(low * 100.0), int(SUMMIT_SURVEY * 100.0), int(player.has_lantern)])
 	print("GATE need=%s missing=1 at=%s" % [need, str(player.global_position)])
+
+
+# ---------------------------------------------------------------- M13 onboarding
+## Seconds since the process launched: Godot's tick clock starts with the
+## process, which is the clock every ONBOARD line and the M13 bar count on,
+## so all three lines share it by construction.
+func _ob_elapsed() -> float:
+	return float(Time.get_ticks_msec()) / 1000.0
+
+
+func _onboard(kind: String, id: String) -> void:
+	## The one place ONBOARD lines are printed: once per kind per lane (the flags
+	## start set from the loaded save, so an event already in the save prints
+	## nothing), on the shipped print channel, on the launch clock.
+	var seen := {"find": _ob_find, "resident": _ob_res, "ritual": _ob_rit}
+	if bool(seen[kind]):
+		return
+	if kind == "find":
+		_ob_find = true
+	elif kind == "resident":
+		_ob_res = true
+	else:
+		_ob_rit = true
+	print("ONBOARD %s=%s t=%.2f" % ["first_" + kind, id, _ob_elapsed()])
+	# "Faded on the action they ask for": the beat this event completes, if it is
+	# the hint on screen, retires now rather than sitting out its full hold.
+	var done_key: String = String({"find": ONBOARD_KEYS.walk, "resident": ONBOARD_KEYS.talk,
+		"ritual": ONBOARD_KEYS.pot}.get(kind, ""))
+	if done_key != "" and ui != null and ui.toast_shows_key(done_key):
+		ui.hide_toast()
+
+
+func _onboard_found(id: String) -> void:
+	_onboard("find", id)
+
+
+func _onboard_seed() -> void:
+	## Called once at boot with the loaded save in place: an event the island
+	## already holds is not this lane's first, and a lane with any progress is
+	## not living its first five minutes, so the hint engine stays silent there.
+	_ob_find = SaveService.found_count() > 0
+	_ob_res = SaveService.met_count() > 0
+	for rid in Rituals.all_ids():
+		if SaveService.ritual_count(String(rid)) > 0:
+			_ob_rit = true
+			break
+	_ob_fresh_lane = not (_ob_find or _ob_res or _ob_rit)
+
+
+func _onboard_step(delta: float) -> void:
+	if not _ob_fresh_lane or _ob_beat >= ONBOARD_BEATS.size():
+		return
+	if ui == null or player == null or ui.dialogue_open() or ui.ritual_open() or ui.panel_open():
+		return   # a hint behind a panel is a toast nobody read; wait for clear air
+	_ob_cooldown = maxf(0.0, _ob_cooldown - delta)
+	if _ob_cooldown > 0.0:
+		return
+	var t := _ob_elapsed()
+	# --ob shortens the waits to a few seconds for the headless proof line; the
+	# shipped beats carry the measured pacing (the spawn-to-dock walk is 20 m,
+	# about 5 s at walk speed, so 12 s is "still standing at the spawn").
+	var retires := {
+		"walk": _ob_find or _ob_res,        # they have started moving through the island
+		"talk": _ob_res,
+		"pot": _ob_rit,
+	}
+	var fires := {
+		"walk": not _ob_find and not _ob_res and t > (2.0 if _dev_ob else 12.0),
+		"talk": _ob_find and not _ob_res and t > (4.0 if _dev_ob else 40.0),
+		"pot": _ob_res and not _ob_rit
+				and SaveService.ritual_state(Rituals.SOUP_ID, day) == "available"
+				and t > (6.0 if _dev_ob else 100.0),
+	}
+	while _ob_beat < ONBOARD_BEATS.size():
+		var beat := String(ONBOARD_BEATS[_ob_beat])
+		if bool(retires[beat]):
+			_ob_beat += 1   # the event happened on its own; this beat can no longer ask
+			continue
+		if not bool(fires[beat]):
+			return          # still too early: stay parked on this beat, decide next frame
+		_ob_beat += 1
+		_ob_beat_seen[beat] = t
+		# Never two at once: the cooldown outlives the toast (2.2 s hold + 1.2 s
+		# fade), so a beat cannot stack on the one before it.
+		_ob_cooldown = 6.0
+		ui.show_toast(tr(String(ONBOARD_KEYS[beat])), String(ONBOARD_KEYS[beat]))
+		print("OBNOTE hint=%s t=%.2f" % [beat, t])
+		return
+
+
+func _obdemo_step(delta: float) -> void:
+	if not _dev_obdemo:
+		return
+	# Each event fires one second after its beat hint appears: inside the 2.2 s hold,
+	# which is exactly the moment the hint is supposed to retire on. Driving off
+	# OBNOTE's own timestamp instead of a wall beat keeps the sample honest.
+	var beats := ["walk", "talk", "pot"]
+	var now := _ob_elapsed()
+	while _obdemo_i < beats.size():
+		var beat := String(beats[_obdemo_i])
+		if not _ob_beat_seen.has(beat) or now < float(_ob_beat_seen[beat]) + 1.0:
+			return
+		_obdemo_fade[beat] = ui.toast_shows_key(String(ONBOARD_KEYS[beat]))
+		match _obdemo_i:
+			0:
+				_on_content_body(player, "hut")          # the walk-up discover handler
+			1:
+				var e = null
+				for r in residents:
+					if String(r.res.id) == "res_maren":
+						e = r
+				talk_res = e
+				talk_line = 0
+				var conv := _conversation(e.res)
+				talk_lines = conv.lines
+				talk_key = String(conv.key)
+				talk_step = conv.step
+				talk_finish = bool(conv.finish)
+				_finish_talk()                            # the real dismissal path
+			2:
+				_rit_finish()                             # the real ritual completion
+		_obdemo_i += 1
+	if now < float(_ob_beat_seen.get("pot", 0.0)) + 2.0:
+		return
+	print("OBDEMO fade=%d/%d/%d (1 = the beat was on screen and retired on its event)" % [
+		int(_obdemo_fade.get("walk", false)), int(_obdemo_fade.get("talk", false)),
+		int(_obdemo_fade.get("pot", false))])
+	var good: bool = _ob_find and _ob_res and _ob_rit
+	print("OBDEMO done flags=%d/%d/%d verdict=%s" % [
+		int(_ob_find), int(_ob_res), int(_ob_rit), "PASS" if good else "FAIL"])
+	get_tree().quit()
 
 
 func _lantern_wanted() -> bool:
@@ -5895,8 +6081,12 @@ func _update_ritual(delta: float) -> void:
 		var near2: bool = d <= RIT_REACH and not ui.dialogue_open()
 		if near2 != _rit_near:
 			_rit_near = near2
-			if near2:
-				print("RIT near pot dist=%.1f" % d)
+			# M13: both edges print. "RIT near pot" is the harness contract for "the pill
+			# just came up"; its twin "RIT far pot" says "the pill just went down", so a
+			# walker whose stride crossed the ring mid-step can tell it has walked off
+			# again (batch 12 tapped an already-vanished pill six times) and back up into
+			# it. The gate's [25] leg reads neither line, only RITPROMPT/RITPANEL.
+			print("RIT %s pot dist=%.1f" % ["near" if near2 else "far", d])
 		ui.set_ritual(_rit_near, String(_rit_state().state))
 		if _rit_near and not _rit_prompt_reported():
 			var pp4: Vector2 = ui.ritual_prompt_pt()
@@ -5994,6 +6184,7 @@ func _rit_finish() -> void:
 		return   # the service refused (already done today); it logged why
 	var count := SaveService.ritual_count(Rituals.SOUP_ID)
 	print("RITUAL done id=harbor_soup day=%d count=%d journal=1" % [day, count])
+	_onboard("ritual", Rituals.SOUP_ID)
 	_rit_phase = "choose"
 	_rit_stir = 0
 	ui.close_ritual()
@@ -6077,6 +6268,7 @@ func _rit5_finish(id: String) -> void:
 		return   # the service refused (already done today); it logged why
 	var count := SaveService.ritual_count(id)
 	print("RITUAL done id=%s day=%d count=%d journal=1" % [id, day, count])
+	_onboard("ritual", id)
 	_rit5_press[id] = 0
 	ui.close_ritual()
 	_rit5_update_props(id)

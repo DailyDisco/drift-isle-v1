@@ -1,5 +1,29 @@
 # Drift Isle: build status
 
+Updated: 2026-11-29, after M13 (onboarding and the first five minutes).
+
+**M13 complete (roadmap 1.0).** The first five minutes are measured, not assumed. Three
+fresh-lane real-touch runs from the title screen: first find 33.9-34.2 s (bar <= 60 s in
+all three), first resident 49.1-49.9 s (median bar 180 s), first ritual - Maren met, Pell's
+soup pot found by the engine's own lines, pick/stir/ladle completed - 114.7-119.0 s (median
+bar 300 s). `ONBOARD first_find|first_resident|first_ritual=<id> t=` ride one tick clock
+from process launch and print exactly once per fresh lane (`--obdemo`/`--ob` AB switches,
+`prim_ab.sh` arms `ob`/`obdemo`, base rows byte-identical). Boot: first title frame
+1.03-1.08 s (bar 3 s), empty-lane `WORLD READY` 7.36-7.71 s (bar 10 s), zero ANR lines.
+Three diegetic hints ship (`hint.onboard_walk/talk/pot`, EN+ES), one on screen at a time,
+fired only when the beat's progress is absent and retired on the action itself
+(`OBNOTE hint=` proof lines); no tutorial menu, no new content. Two additive diagnostics
+joined the tree: the pot prompt's exit edge (`RIT far pot`) and `--touchlog`-gated
+visibility/hit-test prints - both diagnosis, neither gameplay. The funnel harness
+(`onboard_runs.sh`, `audit_probe.sh pot_walk`) went through 16 attributed iterations; every
+miss was a harness bug (comma tap, camera-swipe, square-closing walk, grazing chord,
+24-step loop cap), and the island's shipped arrival carried the 60 s bar from batch 4 on.
+Gate: **185 PASS / 0 FAIL exit 0** (`docs/evidence/m13/gate-run.log`, sha `61c616d3...`,
+keepalive heartbeat added for wireless adb after two runs corrupted on dropped installs);
+saves md5-invariant through all sixteen batches plus the gate, with the 25 s post-restore
+re-check passing (`save_player.json` stable at `f3a44787...`). Full proof:
+`docs/evidence/m13/acceptance.md`. `Current milestone` is now **M14**.
+
 Updated: 2026-11-28, after M12b (the warmth pass).
 
 **M12b complete (roadmap 1.0).** The island feels lived in. Fifteen micro-interactions -

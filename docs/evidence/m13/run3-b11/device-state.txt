@@ -1,0 +1,14 @@
+captured 2026-11-29 09:21:40 -0600  device TABLET_IP:5555
+commit a4a0bbc-dirty
+low_power=0
+AC powered: true
+USB powered: false
+level: 60
+Capacity level: 3
+stayon_ac=15
+Physical size: 1840x2944
+Physical density: 340
+versionCode=3 minSdk=24 targetSdk=36
+versionName=0.2.1
+apk bytes=81910327
+save_player.json md5=f3a44787a2f1b3860440ec4a0ffc869e

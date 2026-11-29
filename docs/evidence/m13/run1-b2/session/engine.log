@@ -1,0 +1,19 @@
+--------- beginning of main
+11-29 01:34:33.111 I/godot   (17972): Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-29 01:34:33.164 I/godot   (17972): Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-29 01:34:33.336 I/godot   (17972): 
+11-29 01:34:33.773 I/godot   (17972): SETTINGS language=system
+11-29 01:34:33.773 I/godot   (17972): I18N en rows=817 locale=en fallback=en
+11-29 01:34:33.773 I/godot   (17972): I18N es rows=817 language=system active=en
+11-29 01:34:33.773 I/godot   (17972): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 01:34:33.773 I/godot   (17972): AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-29 01:34:33.773 I/godot   (17972): AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-29 01:34:33.774 I/godot   (17972): SETTINGS language=system
+11-29 01:34:33.774 I/godot   (17972): I18N en rows=817 locale=en fallback=en
+11-29 01:34:33.774 I/godot   (17972): I18N es rows=817 language=system active=en
+11-29 01:34:33.784 I/godot   (17972): TITLE fresh=1
+11-29 01:34:33.785 I/godot   (17972): TITLE boot lane=onboard1 continue=0 locale=en
+11-29 01:34:33.819 I/godot   (17972): TITLE frame t=0.79
+11-29 01:34:33.819 I/godot   (17972): TPOINT continue=1209,400 new=1472,759 settings=1472,915 credits=1472,1071 quit=1472,1228 scale=2.300
+11-29 01:34:56.302 I/godot   (17972): CONFIRM open=1 save_exists=1
+11-29 01:34:56.356 I/godot   (17972): CONFIRMPOINT keep=1472,841 go=1472,998

@@ -1,0 +1,7 @@
+onboard runs: 3 boot launches, then 3 x 6 min walks; player md5 f3a44787a2f1b3860440ec4a0ffc869e
+-- boot timings
+run1,first_frame_s=1.03,world_ready_s=7.36,process_start=yes,title_marker=yes
+run2,first_frame_s=1.03,world_ready_s=7.71,process_start=yes,title_marker=yes
+run3,first_frame_s=1.08,world_ready_s=7.57,process_start=yes,title_marker=yes
+player save md5 unchanged (f3a44787a2f1b3860440ec4a0ffc869e)
+dev_args cleared; docs/evidence/m13/boot.csv and docs/evidence/m13/run*/funnel.csv hold the numbers
