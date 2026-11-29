@@ -195,7 +195,8 @@ flowchart LR
   M13 --> M14
   M4 --> M15
   M14 --> M14b
-  M14b --> M14c
+  M14b --> M14b2
+  M14b2 --> M14c
   M14c --> M15
   M15 --> M16
 ```
@@ -223,7 +224,8 @@ record the decision before advancing past it. M13 requires M12, not the optional
 | M12b Warmth pass | Non-collectible interactions, readable keepsakes, a gull, letters | yes |
 | M13 Onboarding | A cold, unguided first five minutes | yes |
 | M14 Performance and thermal | 12.3% under 55 fps, no soak | yes |
-| M14b Graphics I: water, terrain, foliage | Bare billiard-table ground, square water lattice, neon shrub spheres | yes |
+| M14b Graphics I: water and shore | Square water lattice, broken foam, no wet sand | yes |
+| M14b2 Graphics I-b: ground and foliage | Cones for grass, magenta spheres for heather | yes |
 | M14c Graphics II: landmarks, characters, sky, UI | Naked box buildings, mannequin residents, clipped journal text | yes |
 | M15 Store and closed test | No installable, signed, listed build | yes (plus owner) |
 | M16 Production launch | Not shipped | yes (plus owner) |
@@ -1011,48 +1013,86 @@ stop when: two failed corrections, tablet unavailable, or turn 20.
 
 ---
 
-## M14b: Graphics I, water and ground
+## M14b: Graphics I, water and shore
 
-**Why.** The frames read as programmer art exactly where a player spends their time: the
-ground is flat pastel facets with no grain or paths, ground cover is cones and neon spheres,
-and the water shows a square lattice of blurred cells that washes into the sky at noon.
-`docs/GRAPHICS-1.0.md` ranks these two first because they cover most of the screen, cost the
-least, and prove the fill-rate budget before any new geometry lands.
+**Why.** The water shows a square lattice of blurred cells, broken shoreline foam, no wet sand,
+and at noon the sea washes into the sky. It is also the one term we measured: removing water
+outright was worth 3 to 4 fps at a fixed corner, and the frame contract is 2 fps short. So the
+water rework is the smallest change that also closes M14's open bar. Ground work is M14b2, kept
+in its own session so each half has its own device pass and its own frame numbers.
 
 **Work.**
 
-1. Water: replace the quantised hashes with one seamless 128x128 tileable noise texture for
-   foam and glints, add a wet-sand band above the waterline from the existing height texture,
-   and separate sea from sky by tuning the fog colour. No heightmap reshaping.
-2. Ground: three-blade wind-swayed grass tufts, muted multi-lobe heather and sage shrubs in
-   place of cones and magenta spheres, three to five lobe tree canopies, one batched
-   multiplied contact layer under rocks and shrubs, and low-frequency ground tone plus a path
-   mask in the terrain shader.
-3. Budget: grass at three to six triangles, shadow casting limited to trunks and primary
-   canopies, total primitives under 230k.
+1. Replace the quantised hashes with one seamless 128x128 tileable noise texture for foam and
+   glints. One texture fetch is cheaper on Mali-G615 than nested procedural trig.
+2. Add a damp wet-sand band above the waterline inside `WATER_SHADER`, using the existing
+   height texture; no heightmap reshaping.
+3. Separate the teal sea from the cream noon sky by tuning the fog light colour.
+4. Keep the existing FSR 0.70 and the distance-gated ripple; no post effects.
 
-**Out of scope.** Buildings, characters, clouds and HUD (M14c). No new post effects, no
-photoreal textures, no heightmap change, no save change.
+**Out of scope.** Ground, foliage, buildings, characters, clouds and HUD. No new post effects,
+no photoreal textures, no heightmap change, no save change.
 
 **Acceptance.**
 
-- [ ] Matched-camera before/after frames, harbour noon, dusk and night, plus hollow and moor
-      noon, from the same pose and hour.
+- [ ] Matched-camera before/after frames, harbour noon, dusk and night, from the same pose and
+      hour.
 - [ ] No square lattice; continuous foam; visible wet-sand band; sea distinct from sky at noon.
-- [ ] Grass and shrubs are meshes, not cones and spheres; rocks and shrubs are grounded.
 - [ ] `validate.sh` and `verify_adhoc.sh` exit 0.
-- [ ] Frame contract closed on the new art: both halves of the 30-minute soak at median >= 58,
-      primitives <= 230k, VRAM < 250 MB.
+- [ ] Frame contract: both halves of the 30-minute soak at median >= 58, primitives <= 230k,
+      VRAM < 250 MB. M14's open bar is closed here or it stays open and is reported.
 - [ ] `wade_arms.sh` shows no median or minimum regression against the pre-graphics build.
 - [ ] Player save md5 unchanged.
 
 **Paste as `/goal`.**
 
 ```
-/goal M14b of docs/ROADMAP-1.0.md: water, wet sand and ground, ranks 1 and 2 of docs/GRAPHICS-1.0.md.
-verify: matched-camera before/after frames at noon, dusk and night; no square water lattice; grounded foliage and rocks; both soak halves median >= 58; wade_arms no regression; gate EXIT=0; save md5 unchanged.
+/goal M14b of docs/ROADMAP-1.0.md: water and shore, rank 1 of docs/GRAPHICS-1.0.md.
+verify: matched-camera before/after frames at noon, dusk and night; no square water lattice; continuous foam; visible wet sand; sea distinct from sky; both soak halves median >= 58; wade_arms no regression; gate EXIT=0; save md5 unchanged.
 constraints: docs/GRAPHICS-1.0.md "What not to change". No post effects, no heightmap change.
-boundaries: no buildings, characters, clouds or HUD work; no new art packs.
+boundaries: no ground, foliage, buildings, characters, clouds or HUD work.
+stop when: two failed corrections, tablet unavailable, or turn 20.
+```
+
+---
+
+## M14b2: Graphics I-b, ground and foliage
+
+**Why.** The ground is a flat pastel billiard table: facets with visible diagonal seams, no
+paths, no grain, pyramid cones for grass, and bright magenta faceted spheres standing in for
+moor heather. This is rank 2 of `docs/GRAPHICS-1.0.md`, and it covers most of the screen, so it
+is its own session with its own frames and its own frame numbers.
+
+**Work.**
+
+1. Three-blade wind-swayed grass tufts and muted multi-lobe heather, sage and ochre shrubs in
+   place of cones and magenta spheres.
+2. Trees with three to five lobe canopies; shadow casting limited to trunk and primary lobe.
+3. One batched unlit/multiply contact layer under rocks and shrubs; no shadow pass.
+4. Low-frequency ground tone variation and a path mask in the terrain shader. No
+   `DIFFUSE_LAMBERT_WRAP`, no AgX.
+5. Budget: grass at three to six triangles, total primitives under 230k, `Island.height()`
+   unchanged.
+
+**Out of scope.** Water and shore (M14b). Buildings, characters, clouds, HUD (M14c). No
+heightmap change, no save change, no new art packs.
+
+**Acceptance.**
+
+- [ ] Matched-camera before/after frames at harbour noon, hollow noon, moor noon.
+- [ ] Grass and shrubs are meshes, not cones and spheres; heather is not saturated magenta.
+- [ ] Rocks and shrubs are grounded; no canopies clipping through walls.
+- [ ] `validate.sh` and `verify_adhoc.sh` exit 0.
+- [ ] Both soak halves still median >= 58, primitives <= 230k, VRAM < 250 MB.
+- [ ] Player save md5 unchanged.
+
+**Paste as `/goal`.**
+
+```
+/goal M14b2 of docs/ROADMAP-1.0.md: ground, grass and foliage, rank 2 of docs/GRAPHICS-1.0.md.
+verify: before/after frames for harbour, hollow and moor at noon; grass and shrubs are meshes; rocks grounded; both soak halves median >= 58; gate EXIT=0; save md5 unchanged.
+constraints: docs/GRAPHICS-1.0.md "What not to change". Keep Island.height() unchanged.
+boundaries: no water, buildings, characters, clouds or HUD work.
 stop when: two failed corrections, tablet unavailable, or turn 20.
 ```
 
