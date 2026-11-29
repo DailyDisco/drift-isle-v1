@@ -1,22 +1,26 @@
 # Drift Isle: build status
 
-Updated: 2026-11-28, M12b in progress (warmth pass): desktop proven, device gate waiting on a busy tablet.
+Updated: 2026-11-28, after M12b (the warmth pass).
 
-**M12b WIP (roadmap 1.0).** The warmth pass is written and desktop-proven: fifteen
-micro-interactions (sit/lean/ring/feed/light, three per region, validator-enforced ground and
-region), shelf inspect with a provenance line for all fourteen keepsakes, a harbour gull that
-lag-follows at 7 m with no mechanics, and ten letters that post to the hut door when an original
-story ends (additive `letter:<res>` / `.read` flags; door envelope vs kept shelf envelope restored
-before the first frame). `./scripts/validate.sh` is `VALIDATE OK` with the M12b rules; the
-harnesses are green headless: `--warmthtest done spots=15 bad=0 verdict=PASS` (gull `dist=7.3`),
-`--lettertest ... verdict=PASS` with ten `LETTER restore` and fourteen `KEEPSAKE restore` lines on
-relaunch. Evidence: `docs/evidence/m12b/` + `acceptance.md` (per-bar map). **Open:** the device
-gate never ran - `drift-omp-sequence --with-tablet` refused ~50 admissions 15:07-20:27
-(`DRIFT WAIT: game still running on tablet`; the player session was never touched, saves never
-read). Gate leg [27] (warmth verdict walk + real-thumb shelf READ across a process restart, lane
-`m12b`, desktop-emulated end to end) ships with this commit. Next session: idle tablet ->
-`DEVICE=TABLET_SERIAL ./scripts/verify_adhoc.sh` -> complete `acceptance.md`, cursor M13.
-Previous cursor state unchanged: `Current milestone: **M12b**`.
+**M12b complete (roadmap 1.0).** The island feels lived in. Fifteen micro-interactions -
+three per region across sit/lean/ring/feed/light, validator-enforced standable ground, own
+region, HUD verb and one-line text in EN+ES - one prompt pill, one gesture through the
+shipped `_animate` rig, no journal entry, no reward, no state. The hut shelf is readable:
+every keepsake row carries its provenance line, and provenance rides the save (fourteen
+`KEEPSAKE restore ... prov=` rows on relaunch). One harbour gull keeps company: a lagged
+point 7 m behind the player, no meter, no mechanics, never in the prompt contest
+(`GULL built`, follow `dist=7.3` after a cross-island teleport). Ten letters - one per
+original resident - post to the hut door when the story's LAST step settles (additive
+`letter:<res>` / `.read` flags), retire to the shelf when read, and restore to the right
+envelope before the first frame. Harnesses green headless (`--warmthtest` 15/15 + gull,
+`--lettertest` 10/10 delivered with ten restores); validator `VALIDATE OK` with the M12b
+rules. Gate: **186 PASS / 0 FAIL exit 0** (`docs/evidence/m12b/gate-verify_adhoc.log`,
+sha `4ecae3a62a06...`, 21:27-21:50), leg [27] proving the walk verdict on device and a real
+thumb LOOK -> sheet -> READ -> FINISH across a process restart; saves md5-restored with the
+25 s postcheck. Two honest failures on the first admitted run and their fixes are recorded in
+`docs/evidence/m12b/acceptance.md` (the [27] keepsake-count assertion was mine; the [23]
+discover-haptic logcat line was a pre-existing one-per-boot flake that passed on re-run).
+`Current milestone` is now **M13**.
 
 Updated: 2026-11-28, after M12 (people and rituals across five regions).
 

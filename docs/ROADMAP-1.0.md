@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M12b**.
+Current milestone: **M13**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -900,11 +900,11 @@ or systems outside the four additions above.
 
 **Acceptance.**
 
-- [ ] 15 micro-interactions, three per region, each with a prompt and a line.
-- [ ] The shelf inspect shows the provenance line for every keepsake.
-- [ ] The gull appears at the harbour and follows without mechanics.
-- [ ] All ten letters resolve to their story endings; delivered letters survive relaunch.
-- [ ] Validator green; gate exits 0; perf floor met.
+- [x] 15 micro-interactions, three per region, each with a prompt and a line.
+- [x] The shelf inspect shows the provenance line for every keepsake.
+- [x] The gull appears at the harbour and follows without mechanics.
+- [x] All ten letters resolve to their story endings; delivered letters survive relaunch.
+- [x] Validator green; gate exits 0; perf floor met.
 
 **Paste as `/goal`.**
 

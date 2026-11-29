@@ -1,0 +1,324 @@
+--------- beginning of main
+11-28 21:48:33.177 16657 16717 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-28 21:48:33.216 16657 16717 I godot   : Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-28 21:48:33.369 16657 16717 I godot   : 
+11-28 21:48:33.850 16657 16717 I godot   : SETTINGS language=system
+11-28 21:48:33.850 16657 16717 I godot   : I18N en rows=814 locale=en fallback=en
+11-28 21:48:33.850 16657 16717 I godot   : I18N es rows=814 language=system active=en
+11-28 21:48:33.850 16657 16717 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 21:48:33.851 16657 16717 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-28 21:48:33.851 16657 16717 I godot   : AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-28 21:48:33.862 16657 16717 I godot   : TITLE fresh=1
+11-28 21:48:33.862 16657 16717 I godot   : TITLE boot lane=m12b continue=0 locale=en
+11-28 21:48:33.862 16657 16717 I godot   : TITLE skip=1 lane=m12b
+11-28 21:48:34.178 16657 16717 I godot   : DEVARGS ["--warmthtest", "--fresh", "--lane", "m12b", "--hour", "12.0", "--skip-title", "--devprint"]
+11-28 21:48:34.178 16657 16717 I godot   : DEVARGS ["--warmthtest", "--fresh", "--lane", "m12b", "--hour", "12.0", "--skip-title", "--devprint"]
+11-28 21:48:34.178 16657 16717 I godot   : DEVARGS ["--warmthtest", "--fresh", "--lane", "m12b", "--hour", "12.0", "--skip-title", "--devprint"]
+11-28 21:48:34.179 16657 16717 I godot   : DEVARGS ["--warmthtest", "--fresh", "--lane", "m12b", "--hour", "12.0", "--skip-title", "--devprint"]
+11-28 21:48:34.179 16657 16717 I godot   : DEVARGS ["--warmthtest", "--fresh", "--lane", "m12b", "--hour", "12.0", "--skip-title", "--devprint"]
+11-28 21:48:34.179 16657 16717 I godot   : DEVARGS ["--warmthtest", "--fresh", "--lane", "m12b", "--hour", "12.0", "--skip-title", "--devprint"]
+11-28 21:48:35.945 16657 16717 I godot   : MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=SphereMesh h=1.10000002384186 seg=6 rings=4
+11-28 21:48:35.945 16657 16717 I godot   : MOOR landmarks=7 heather=281 tufts
+11-28 21:48:36.016 16657 16717 I godot   : MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-28 21:48:36.029 16657 16717 I godot   : MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=CylinderMesh h=1.10000002384186 seg=5 rings=1
+11-28 21:48:36.029 16657 16717 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-28 21:48:36.089 16657 16717 I godot   : MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-28 21:48:36.091 16657 16717 I godot   : MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-28 21:48:36.091 16657 16717 I godot   : LAKE landmarks=8 reeds=760 lily=120
+11-28 21:48:36.093 16657 16717 I godot   : PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-28 21:48:36.093 16657 16717 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-28 21:48:36.095 16657 16717 I godot   : HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-28 21:48:36.098 16657 16717 I godot   : WARMTH built=15 regions=15
+11-28 21:48:36.098 16657 16717 I godot   : GULL built at=(109.2058, 4.396883, 96.28099)
+11-28 21:48:36.253 16657 16717 I godot   : MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-28 21:48:36.275 16657 16717 I godot   : MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-28 21:48:36.275 16657 16717 I godot   : MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-28 21:48:36.275 16657 16717 I godot   : MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-28 21:48:36.275 16657 16717 I godot   : MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-28 21:48:36.297 16657 16717 I godot   : MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-28 21:48:36.297 16657 16717 I godot   : MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-28 21:48:36.297 16657 16717 I godot   : MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-28 21:48:36.297 16657 16717 I godot   : MM inst=5 shadow=1 inst_sum=2531 shadow_inst=381 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-28 21:48:36.319 16657 16717 I godot   : MM inst=5 shadow=1 inst_sum=2536 shadow_inst=386 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-28 21:48:36.319 16657 16717 I godot   : TREES broad=64 fir=50 willow=5
+11-28 21:48:36.325 16657 16717 I godot   : MM inst=90 shadow=0 inst_sum=2626 shadow_inst=386 mesh=SphereMesh h=1.20000004768372 seg=5 rings=3
+11-28 21:48:36.370 16657 16717 I godot   : MM inst=420 shadow=0 inst_sum=3046 shadow_inst=386 mesh=CylinderMesh h=0.68000000715256 seg=5 rings=1
+11-28 21:48:36.395 16657 16717 I godot   : MM inst=50 shadow=0 inst_sum=3096 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-28 21:48:36.420 16657 16717 I godot   : MM inst=50 shadow=0 inst_sum=3146 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-28 21:48:36.444 16657 16717 I godot   : MM inst=50 shadow=0 inst_sum=3196 shadow_inst=386 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-28 21:48:36.446 16657 16717 I godot   : MM inst=30 shadow=0 inst_sum=3226 shadow_inst=386 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-28 21:48:36.447 16657 16717 I godot   : MM inst=16 shadow=0 inst_sum=3242 shadow_inst=386 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-28 21:48:36.447 16657 16717 I godot   : MM inst=9 shadow=0 inst_sum=3251 shadow_inst=386 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-28 21:48:36.447 16657 16717 I godot   : MM inst=9 shadow=0 inst_sum=3260 shadow_inst=386 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-28 21:48:36.502 16657 16717 I godot   : MM inst=40 shadow=0 inst_sum=3300 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-28 21:48:36.512 16657 16717 I godot   : MM inst=24 shadow=0 inst_sum=3324 shadow_inst=386 mesh=SphereMesh h=2.0 seg=12 rings=7
+11-28 21:48:36.512 16657 16717 I godot   : MM inst=7 shadow=0 inst_sum=3331 shadow_inst=386 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-28 21:48:36.512 16657 16717 I godot   : MM inst=3 shadow=0 inst_sum=3334 shadow_inst=386 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-28 21:48:36.537 16657 16717 I godot   : DEVARGS ["--warmthtest", "--fresh", "--lane", "m12b", "--hour", "12.0", "--skip-title", "--devprint"]
+11-28 21:48:36.537 16657 16717 I godot   : AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-28 21:48:36.537 16657 16717 I godot   : AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-28 21:48:36.537 16657 16717 I godot   : AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-28 21:48:36.538 16657 16717 I godot   : AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-28 21:48:36.538 16657 16717 I godot   : DEVARGS ["--warmthtest", "--fresh", "--lane", "m12b", "--hour", "12.0", "--skip-title", "--devprint"]
+11-28 21:48:36.579 16657 16717 I godot   : ATLAS fit base_height=800 map=402
+11-28 21:48:36.581 16657 16717 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-28 21:48:36.583 16657 16717 I godot   : AB hudpass=1 controls=9
+11-28 21:48:36.589 16657 16717 I godot   : AUDMUS READY beds=1 loop=FORWARD
+11-28 21:48:36.591 16657 16717 I godot   : AUDMUS READY beds=2 loop=FORWARD
+11-28 21:48:36.594 16657 16717 I godot   : AUDMUS READY beds=3 loop=FORWARD
+11-28 21:48:36.594 16657 16717 I godot   : DEVARGS ["--warmthtest", "--fresh", "--lane", "m12b", "--hour", "12.0", "--skip-title", "--devprint"]
+11-28 21:48:36.594 16657 16717 I godot   : NEW new game from title lane=m12b (the old save stays on disk until this run first writes)
+11-28 21:48:36.594 16657 16717 I godot   : SAVE lane=m12b
+11-28 21:48:36.594 16657 16717 I godot   : FRESH save ignored by --fresh: this run cannot read the player's progress
+11-28 21:48:39.756 16657 16717 I godot   : AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-28 21:48:39.871 16657 16717 I godot   : PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-28 21:48:39.871 16657 16717 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-28 21:48:39.871 16657 16717 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-28 21:48:39.871 16657 16717 E godot   :    GDScript backtrace (most recent call first):
+11-28 21:48:39.871 16657 16717 E godot   :        [0] _ready (res://scenes/world.gd:930)
+11-28 21:48:39.871 16657 16717 I godot   : SCALING fsr 0.78
+11-28 21:48:39.871 16657 16717 I godot   : AB warmthtest=1 verdict=done_line
+11-28 21:48:39.873 16657 16717 I godot   : MOTION reduced=false k=1.0
+11-28 21:48:39.883 16657 16717 I godot   : NPCS built=14 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned,res_callum,res_rowan,res_mael,res_odla
+11-28 21:48:39.884 16657 16717 I godot   : STORIES residents=14 with_story=14 pending=14 keepsakes=0
+11-28 21:48:39.885 16657 16717 I godot   : RITPROP id=moor_peat_fire today=0 worn=0 day=1
+11-28 21:48:39.886 16657 16717 I godot   : RITPROP id=hollow_mill_loaf today=0 worn=0 day=1
+11-28 21:48:39.886 16657 16717 I godot   : RITPROP id=lake_dusk_count today=0 worn=0 day=1
+11-28 21:48:39.886 16657 16717 I godot   : RITPROP id=peak_observatory_log today=0 worn=0 day=1
+11-28 21:48:39.886 16657 16717 I godot   : RITUAL harbor_soup state=available day=1 count=0
+11-28 21:48:39.886 16657 16717 I godot   : RITPROP bowl=0 glow=0 worn=0 day=1
+11-28 21:48:39.886 16657 16717 I godot   : RITUAL moor_peat_fire state=available day=1 count=0
+11-28 21:48:39.887 16657 16717 I godot   : RITUAL hollow_mill_loaf state=available day=1 count=0
+11-28 21:48:39.887 16657 16717 I godot   : RITUAL lake_dusk_count state=available day=1 count=0
+11-28 21:48:39.887 16657 16717 I godot   : RITUAL peak_observatory_log state=available day=1 count=0
+11-28 21:48:39.887 16657 16717 I godot   : WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-28 21:48:39.887 16657 16717 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-28 21:48:40.043 16657 16717 I godot   : CLOCK pinned hour=12.00
+11-28 21:48:40.044 16657 16717 I godot   : KEEPSAKE add n=1 text=Maren's wick-trimmer, brass gone soft as cloth prov=-
+11-28 21:48:40.044 16657 16717 I godot   : FLAG set=letter:res_maren
+11-28 21:48:40.044 16657 16717 I godot   : LETTER delivered=res_maren at=hut-door
+11-28 21:48:40.044 16657 16717 I godot   : FLAG set=letter:res_osric
+11-28 21:48:40.044 16657 16717 I godot   : LETTER delivered=res_osric at=hut-door
+11-28 21:48:40.044 16657 16717 I godot   : WARMTHTEST step=seed ok=1 keeps=1 letters=2
+11-28 21:48:40.045 16657 16717 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-28 21:48:40.045 16657 16717 I godot   : REGION here=isle name=Drift Isle found=0/21
+11-28 21:48:40.045 16657 16717 I godot   : AUDMUS cur=day target=day hour=12.00
+11-28 21:48:40.045 16657 16717 I godot   : AUDCUE gull=1 bus=SFX
+11-28 21:48:40.136 16657 16717 I godot   : ACTPROMPT id=w_hut_door pt=1826,1219
+11-28 21:48:40.136 16657 16717 I godot   : ACT id=w_hut_door kind=lean
+11-28 21:48:40.136 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:40.138 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:40.138 16657 16717 I godot   : WARMTHTEST step=w_hut_door ok=1 kind=lean near=1 line=1
+11-28 21:48:40.139 16657 16717 I godot   : TALKPOINT 1843 1219 scale=2.300 size=310x276
+11-28 21:48:40.188 16657 16717 I godot   : FOUND hut total=1/125
+11-28 21:48:40.190 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:40.490 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:40.490 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:40.490 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:40.490 16657 16717 I godot   : ACTPROMPT id=w_harbour_bell pt=1826,1219
+11-28 21:48:40.490 16657 16717 I godot   : ACT id=w_harbour_bell kind=ring
+11-28 21:48:40.490 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:40.492 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:40.492 16657 16717 I godot   : WARMTHTEST step=w_harbour_bell ok=1 kind=ring near=1 line=1
+11-28 21:48:40.535 16657 16717 I godot   : FOUND bell total=2/125
+11-28 21:48:40.536 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:40.855 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:40.855 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:40.855 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:40.855 16657 16717 I godot   : ACTPROMPT id=w_windmill pt=1826,1219
+11-28 21:48:40.855 16657 16717 I godot   : ACT id=w_windmill kind=sit
+11-28 21:48:40.855 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:40.857 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:40.857 16657 16717 I godot   : WARMTHTEST step=w_windmill ok=1 kind=sit near=1 line=1
+11-28 21:48:40.858 16657 16717 I godot   : AUDCUE mill=1 bus=SFX
+11-28 21:48:40.907 16657 16717 I godot   : FOUND gloves total=3/125
+11-28 21:48:40.908 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:40.908 16657 16717 I godot   : PLAYER gloves=1
+11-28 21:48:40.908 16657 16717 I godot   : ABIL grant=gloves total=1
+11-28 21:48:40.908 16657 16717 I godot   : FOUND cliff_view total=4/125
+11-28 21:48:40.909 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:40.909 16657 16717 I godot   : FOUND windmill total=5/125
+11-28 21:48:40.910 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:41.139 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:41.223 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:41.223 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:41.223 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:41.223 16657 16717 I godot   : ACTPROMPT id=w_moor_circle pt=1826,1219
+11-28 21:48:41.223 16657 16717 I godot   : ACT id=w_moor_circle kind=sit
+11-28 21:48:41.223 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:41.225 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:41.225 16657 16717 I godot   : WARMTHTEST step=w_moor_circle ok=1 kind=sit near=1 line=1
+11-28 21:48:41.225 16657 16717 I godot   : ATLAS footer="Greydown Moor  -  0 of 22 found.  Heather upland behind a single pass. Colder, quieter, older."
+11-28 21:48:41.225 16657 16717 I godot   : REGION here=moor name=Greydown Moor found=0/22
+11-28 21:48:41.268 16657 16717 I godot   : FOUND moor_circle total=6/125
+11-28 21:48:41.270 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:41.589 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:41.589 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:41.589 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:41.589 16657 16717 I godot   : ACTPROMPT id=w_moor_splitstone pt=1826,1219
+11-28 21:48:41.589 16657 16717 I godot   : ACT id=w_moor_splitstone kind=lean
+11-28 21:48:41.589 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:41.591 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:41.591 16657 16717 I godot   : WARMTHTEST step=w_moor_splitstone ok=1 kind=lean near=1 line=1
+11-28 21:48:41.635 16657 16717 I godot   : FOUND moor_splitstone total=7/125
+11-28 21:48:41.636 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:41.907 16657 16717 I godot   : PERF fps=57 draw=118 prim=156970 vram=223.8 found=7 pos=110,6,-93 stam=100 climb=0 glide=0
+11-28 21:48:41.958 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:41.959 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:41.959 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:41.959 16657 16717 I godot   : ACTPROMPT id=w_moor_bell pt=1826,1219
+11-28 21:48:41.959 16657 16717 I godot   : ACT id=w_moor_bell kind=ring
+11-28 21:48:41.959 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:41.961 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:41.961 16657 16717 I godot   : WARMTHTEST step=w_moor_bell ok=1 kind=ring near=1 line=1
+11-28 21:48:42.002 16657 16717 I godot   : FOUND moor_bell total=8/125
+11-28 21:48:42.003 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:42.004 16657 16717 I godot   : FOUND moor_lochan total=9/125
+11-28 21:48:42.005 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:42.163 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:42.322 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:42.322 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:42.322 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:42.322 16657 16717 I godot   : ACTPROMPT id=w_hollow_bridge pt=1826,1219
+11-28 21:48:42.322 16657 16717 I godot   : ACT id=w_hollow_bridge kind=sit
+11-28 21:48:42.323 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:42.324 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:42.324 16657 16717 I godot   : WARMTHTEST step=w_hollow_bridge ok=1 kind=sit near=1 line=1
+11-28 21:48:42.325 16657 16717 I godot   : ATLAS footer="Wren Hollow  -  0 of 23 found.  A wet, wooded bowl: alder, bracken, and a tarn that never drains."
+11-28 21:48:42.325 16657 16717 I godot   : REGION here=hollow name=Wren Hollow found=0/23
+11-28 21:48:42.382 16657 16717 I godot   : FOUND hollow_cross total=10/125
+11-28 21:48:42.383 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:42.383 16657 16717 I godot   : FOUND hollow_bridge total=11/125
+11-28 21:48:42.384 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:42.406 16657 16717 I godot   : UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+11-28 21:48:42.622 16657 16717 I godot   : MARK near=26 of=109 r=46
+11-28 21:48:42.689 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:42.689 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:42.689 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:42.689 16657 16717 I godot   : ACTPROMPT id=w_hollow_kiln pt=1826,1219
+11-28 21:48:42.689 16657 16717 I godot   : ACT id=w_hollow_kiln kind=lean
+11-28 21:48:42.689 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:42.691 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:42.691 16657 16717 I godot   : WARMTHTEST step=w_hollow_kiln ok=1 kind=lean near=1 line=1
+11-28 21:48:42.735 16657 16717 I godot   : FOUND stamina_3 total=12/125
+11-28 21:48:42.736 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:42.736 16657 16717 I godot   : PLAYER flask=1 stamina_max=112
+11-28 21:48:42.736 16657 16717 I godot   : ABIL grant=stamina_3 total=2
+11-28 21:48:42.737 16657 16717 I godot   : FOUND hollow_kiln total=13/125
+11-28 21:48:42.737 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:43.058 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:43.058 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:43.058 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:43.058 16657 16717 I godot   : ACTPROMPT id=w_hollow_bell pt=1826,1219
+11-28 21:48:43.058 16657 16717 I godot   : ACT id=w_hollow_bell kind=ring
+11-28 21:48:43.058 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:43.060 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:43.060 16657 16717 I godot   : WARMTHTEST step=w_hollow_bell ok=1 kind=ring near=1 line=1
+11-28 21:48:43.102 16657 16717 I godot   : FOUND hollow_bell total=14/125
+11-28 21:48:43.104 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:43.104 16657 16717 I godot   : FOUND hollow_mill total=15/125
+11-28 21:48:43.105 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:43.175 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:43.423 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:43.423 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:43.423 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:43.423 16657 16717 I godot   : ACTPROMPT id=w_boathouse_step pt=1826,1219
+11-28 21:48:43.423 16657 16717 I godot   : ACT id=w_boathouse_step kind=sit
+11-28 21:48:43.423 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:43.425 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:43.425 16657 16717 I godot   : WARMTHTEST step=w_boathouse_step ok=1 kind=sit near=1 line=1
+11-28 21:48:43.425 16657 16717 I godot   : ATLAS footer="Lantern Lake  -  0 of 29 found.  Fresh water, reed channels, and everything on the island comes here to drink at dusk."
+11-28 21:48:43.426 16657 16717 I godot   : REGION here=lake name=Lantern Lake found=0/29
+11-28 21:48:43.468 16657 16717 I godot   : FOUND lake_stilt_walk total=16/125
+11-28 21:48:43.469 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:43.470 16657 16717 I godot   : FOUND lake_boathouse total=17/125
+11-28 21:48:43.471 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:43.788 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:43.789 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:43.789 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:43.789 16657 16717 I godot   : ACTPROMPT id=w_lake_lantern pt=1826,1219
+11-28 21:48:43.789 16657 16717 I godot   : ACT id=w_lake_lantern kind=light
+11-28 21:48:43.789 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:43.790 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:43.791 16657 16717 I godot   : WARMTHTEST step=w_lake_lantern ok=1 kind=light near=1 line=1
+11-28 21:48:43.835 16657 16717 I godot   : GATE need=night missing=1 at=(18.2, 6.960163, 82.8)
+11-28 21:48:43.922 16657 16717 I godot   : PERF fps=60 draw=235 prim=167082 vram=223.8 found=17 pos=18,6,83 stam=112 climb=0 glide=0
+11-28 21:48:44.157 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:44.157 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:44.157 16657 16717 I godot   : ACTPROMPT id=w_heron_bank pt=1826,1219
+11-28 21:48:44.157 16657 16717 I godot   : ACT id=w_heron_bank kind=feed
+11-28 21:48:44.157 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:44.159 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:44.159 16657 16717 I godot   : WARMTHTEST step=w_heron_bank ok=1 kind=feed near=1 line=1
+11-28 21:48:44.189 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:44.522 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:44.523 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:44.523 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:44.523 16657 16717 I godot   : ACTPROMPT id=w_north_bench pt=1826,1219
+11-28 21:48:44.523 16657 16717 I godot   : ACT id=w_north_bench kind=sit
+11-28 21:48:44.523 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:44.525 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:44.525 16657 16717 I godot   : WARMTHTEST step=w_north_bench ok=1 kind=sit near=1 line=1
+11-28 21:48:44.525 16657 16717 I godot   : ATLAS footer="Old Peak  -  0 of 30 found.  Sea caves, a dark way up, and the old observatory above the cloud."
+11-28 21:48:44.525 16657 16717 I godot   : REGION here=peak name=Old Peak found=0/30
+11-28 21:48:44.580 16657 16717 I godot   : FOUND peak_north_bench total=18/125
+11-28 21:48:44.581 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:44.582 16657 16717 I godot   : FOUND peak_kettle_ledge total=19/125
+11-28 21:48:44.582 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:44.583 16657 16717 I godot   : GATE need=lantern missing=1 at=(-67.52747, 17.80826, -57.55665)
+11-28 21:48:44.888 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:44.889 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:44.889 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:44.889 16657 16717 I godot   : ACTPROMPT id=w_wind_grass pt=1826,1219
+11-28 21:48:44.889 16657 16717 I godot   : ACT id=w_wind_grass kind=ring
+11-28 21:48:44.889 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:44.890 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:44.890 16657 16717 I godot   : WARMTHTEST step=w_wind_grass ok=1 kind=ring near=1 line=1
+11-28 21:48:44.935 16657 16717 I godot   : FOUND peak_wind_grass total=20/125
+11-28 21:48:44.936 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:44.937 16657 16717 I godot   : FOUND peak_razor_edge total=21/125
+11-28 21:48:44.937 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:45.122 16657 16717 I godot   : MARK near=9 of=109 r=46
+11-28 21:48:45.189 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:45.256 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:45.256 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:45.256 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:45.256 16657 16717 I godot   : ACTPROMPT id=w_thrush_rock pt=1826,1219
+11-28 21:48:45.256 16657 16717 I godot   : ACT id=w_thrush_rock kind=feed
+11-28 21:48:45.257 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:45.258 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:45.258 16657 16717 I godot   : WARMTHTEST step=w_thrush_rock ok=1 kind=feed near=1 line=1
+11-28 21:48:45.301 16657 16717 I godot   : FOUND lighthouse total=22/125
+11-28 21:48:45.302 16657 16717 I godot   : VIBRATE ms=30 reason=discover
+11-28 21:48:45.622 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:45.622 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:45.622 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:45.623 16657 16717 I godot   : ACTPROMPT id=shelf pt=1826,1219
+11-28 21:48:45.623 16657 16717 I godot   : SHELF open=1 keeps=1 letters=2
+11-28 21:48:45.629 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:45.629 16657 16717 I godot   : WARMTHTEST step=shelf ok=1 near=1 open=1 read_row=1 keeps=1 letters=2
+11-28 21:48:45.629 16657 16717 I godot   : FLAG set=letter:res_maren.read
+11-28 21:48:45.629 16657 16717 I godot   : LETTER read=res_maren kept=1
+11-28 21:48:45.629 16657 16717 I godot   : SHELF panel closed
+11-28 21:48:45.629 16657 16717 I godot   : AUDIO duck=1 base_db=0.00 duck_db=-6.00
+11-28 21:48:45.630 16657 16717 I godot   : VIBRATE ms=25 reason=talk
+11-28 21:48:45.630 16657 16717 I godot   : WARMTHTEST step=read ok=1 kept=1
+11-28 21:48:45.630 16657 16717 I godot   : ATLAS footer="Drift Isle  -  6 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-28 21:48:45.631 16657 16717 I godot   : REGION here=isle name=Drift Isle found=6/21
+11-28 21:48:45.907 16657 16717 I godot   : PERF fps=60 draw=218 prim=138926 vram=223.8 found=22 pos=91,4,83 stam=112 climb=0 glide=0
+11-28 21:48:46.174 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:47.175 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:47.639 16657 16717 I godot   : MARK near=4 of=109 r=46
+11-28 21:48:47.924 16657 16717 I godot   : PERF fps=60 draw=215 prim=136460 vram=223.8 found=22 pos=91,2,83 stam=112 climb=0 glide=0
+11-28 21:48:48.175 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:49.174 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:49.940 16657 16717 I godot   : PERF fps=60 draw=220 prim=136972 vram=223.8 found=22 pos=91,2,83 stam=112 climb=0 glide=0
+11-28 21:48:50.139 16657 16717 I godot   : MARK near=4 of=109 r=46
+11-28 21:48:50.175 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:51.177 16657 16717 I godot   : TALKPOINT 1846 1219 scale=2.300 size=317x276
+11-28 21:48:51.606 16657 16717 I godot   : WARMTHTEST step=gull ok=1 dist=7.3
+11-28 21:48:51.959 16657 16717 I godot   : PERF fps=60 draw=222 prim=137264 vram=223.8 found=22 pos=91,2,83 stam=112 climb=0 glide=0
+11-28 21:48:51.974 16657 16717 I godot   : TALK press dlg=true target=none
+11-28 21:48:51.974 16657 16717 I godot   : AUDIO duck=0 duck_db=-6.00 restored_db=0.00
+11-28 21:48:51.974 16657 16717 I godot   : RITUAL line retired
+11-28 21:48:51.989 16657 16717 I godot   : WARMTHTEST done spots=15 bad=0 verdict=PASS
