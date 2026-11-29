@@ -45,6 +45,11 @@ NO PRESSURE
 No combat. No currency. No streaks. No energy. Nothing expires. Put it down for a month and
 the island will still be exactly where you left it.
 
+TRY IT FIRST
+The harbour, the moor and the first ritual are free. One purchase unlocks the rest of the
+island: all five regions, all fourteen islanders, every ritual and every keepsake. No ads, no
+subscription, and nothing else to buy.
+
 Built for tablets first, and it plays on phones too.
 
 ## What's new (release 1.0)
@@ -64,8 +69,9 @@ Email: REPLACE_WITH_OWNER_EMAIL
 
 ## Notes for the owner
 
-- The description claims offline, no ads, no purchases. All true today because the app has no
-  internet permission. If D1 turns out to be "free with an unlock", the last line of the
-  description and the Data safety answers both change; edit them before submitting.
+- The free trial is the harbour, the moor and the first ritual. Keep that sentence in step with
+  what the build actually gates; it is a promise, not marketing.
+- Price the unlock once, and never change the wall position after launch without a note in
+  What's new.
 - Do not add the word "cozy" to the title; it is used heavily in tags and in the opening line,
   and Play dislikes keyword stuffing in the name.

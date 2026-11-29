@@ -12,13 +12,16 @@ re-check if the build changes.
 | Do you provide a way for users to request data deletion? | Not applicable; uninstalling or clearing app storage deletes the local save | saves are app-private files |
 | Is your app's data collection independently validated? | No | n/a |
 | Does your app use advertising or tracking? | No | no Play Services Ads, no identifiers |
+| Purchase history | **Collected by Google Play, not by the app** | the app receives only a signed entitlement; card data never reaches it |
 | Does your app target children? | No, but it is suitable for all ages | see content-rating.md |
 
 ## Notes that matter for review
 
 - The game writes a save file under the app's private storage, plus a `.bak` copy. Local files
-  that never leave the device are not "collection" under Play's definition, so the correct
-  answer is still none.
+  that never leave the device are not "collection" under Play's definition.
+- The one-time unlock goes through Google Play Billing. In the console, declare Purchase history
+  as collected and **not** shared, handled by Play; everything else stays "none". The app never
+  sees a name, an address or a card.
 - Haptics uses `VIBRATE`, which is not a data type.
 - If D1 adds any online feature later, this whole form changes. The app currently cannot make a
   network request at all, which is the strongest possible answer and worth keeping.
