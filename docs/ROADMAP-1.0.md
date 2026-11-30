@@ -2,7 +2,7 @@
 
 Status: executable plan, reconciled with the November 25 polish close-out (`docs/STATUS.md`).
 Owner: the project owner. Executor: one local agent session per milestone.
-Current milestone: **M15**.
+Current milestone: **M14e**.
 
 This file is the work order, not a vision document. Every milestone has a measurable exit, a
 budget, and a stop rule. A local `/goal` executor reads this file and runs exactly one milestone.
@@ -197,7 +197,8 @@ flowchart LR
   M14 --> M14b
   M14b --> M14c
   M14c --> M14d
-  M14d --> M15
+  M14d --> M14e
+  M14e --> M15
   M15 --> M16
 ```
 
@@ -227,6 +228,7 @@ record the decision before advancing past it. M13 requires M12, not the optional
 | M14b Graphics I: water, terrain, foliage | Bare billiard-table ground, square water lattice, neon shrub spheres | yes |
 | M14c Graphics II: landmarks and characters | Naked box buildings, mannequin residents | yes |
 | M14d Sky and UI polish | Faceted cloud blobs, overlapping buttons, clipped journal text | yes |
+| M14e Three visible defects | Grey contact slabs, a vertical sky streak, a gull lying flat | yes |
 | M15 Store and closed test | No installable, signed, listed build | yes (plus owner) |
 | M16 Production launch | Not shipped | yes (plus owner) |
 
@@ -1148,6 +1150,49 @@ or gameplay changes, no icon or store asset work.
 verify: panel and sky before/after frames; no overlapping buttons at LARGE size; journal not clipped; NEXT contrast >= 4.5:1; gate EXIT=0; soak halves >= 58; save md5 unchanged.
 constraints: docs/GRAPHICS-1.0.md "What not to change". No fullscreen post.
 boundaries: no geometry, landmark, character or water work; no store assets.
+stop when: two failed corrections, tablet unavailable, or turn 20.
+```
+
+---
+
+## M14e: Three visible defects
+
+**Why.** The launch media pass found three defects that are invisible in the milestone boards because
+those framed the landmarks: flat grey slabs lying on the ground (the contact layer drawn as opaque
+plates), a vertical white streak in the sky over the lake at dusk, and the gull companion lying flat
+on the sand at the harbour. All three are in the first frame a stranger sees.
+
+**Work.**
+
+1. Contact layer: the batched soft discs under rocks and shrubs read as opaque grey plates at noon.
+   There is a `--nocontact` switch and a `CONTACT discs=N` line, so A/B it first: if turning the
+   layer off removes the slabs, the layer's alpha or blend is wrong (it should be a soft darkening,
+   invisible on open sand); if the slabs survive, they are rock meshes, not the contact layer.
+2. Sky streak: over the lake at dusk a vertical white column appears. **Confirm what it is first:**
+   `shafts[]` is a deliberate per-find pillar that shows when you are near a discovery, so a pillar
+   near that camera is intended and not a defect. If it is the shaft, leave it and re-frame the
+   shot; if it is the moon or a glint doing this, fix the drawing so the moon reads as a disc.
+3. Gull at rest: the companion lies on its side on the sand. It needs a resting pose with folded
+   wings that reads as a bird at gameplay distance, and it must never intersect the ground.
+
+**Out of scope.** Anything already accepted in M14b to M14d. No new content, no post effects.
+
+**Acceptance.**
+
+- [ ] Matched frames: harbour noon (ground and contact layer), lake dusk (sky), gull close-up.
+- [ ] No grey plate visible on open ground at noon; contact reads as soft darkening only.
+- [ ] No vertical streak in the dusk sky; the moon reads as a disc.
+- [ ] The gull reads as a bird at gameplay distance and does not clip the ground.
+- [ ] `validate.sh` and `verify_adhoc.sh` exit 0; both soak halves median >= 58.
+- [ ] Player save md5 unchanged.
+
+**Paste as `/goal`.**
+
+```
+/goal M14e of docs/ROADMAP-1.0.md: three visible defects - contact slabs, sky streak, gull pose.
+verify: matched frames for harbour noon, lake dusk and the gull; no grey plates on open ground; no vertical sky streak; gull reads as a bird and does not clip the ground; gate EXIT=0; soak halves >= 58; save md5 unchanged.
+constraints: docs/GRAPHICS-1.0.md "What not to change". No post effects.
+boundaries: no new content, no work on already-accepted milestones.
 stop when: two failed corrections, tablet unavailable, or turn 20.
 ```
 
