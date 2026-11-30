@@ -123,7 +123,11 @@ adb -s "$S" shell am force-stop --user "$U" "$PKG"; adb -s "$S" shell pm clear -
 # checks ([5]-[9]) are world probes - joystick, stamina, counter, save-survival - and the
 # cold boot now lands on the title, which the dedicated [19] checks in its own right.
 adb -s "$S" shell "run-as $PKG sh -c 'mkdir -p files && echo \"--skip-title --devprint\" > files/dev_args.txt'" >/dev/null 2>&1
-adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; sleep 14
+adb -s "$S" shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1
+# Poll for the first PERF tick, up to 30 s past the old 14 s nap. A cold boot right after
+# pm clear rebuilds the Vulkan pipeline cache, so PERF can land late; sleeping a fixed 14
+# s then reading once reported fps=none on boots that had assembled the world just fine.
+for t in $(seq 1 22); do sleep 2; adb -s "$S" logcat -d -s godot:V 2>/dev/null | grep -q 'PERF fps=' && break; done
 adb -s "$S" logcat -d -s godot:V > "$L" 2>/dev/null
 grep -q 'WORLD READY' "$L" && note "PASS world assembled" || { note "FAIL no WORLD READY"; fail=1; }
 grep -q 'SCALING' "$L" && note "PASS mobile 3D scaling active" || note "note: scaling line absent"
@@ -648,6 +652,9 @@ for row in vol_master1 muted1 vol_music1 vol_amb3 vol_sfx4 vol_ui3; do
 		adb -s "$S" logcat -d -t 400 -s godot:V > "$L.46.step" 2>/dev/null
 		cat "$L.46.step" >> "$L.46b"
 		PT=$(grep -o "SPOTB $row=[0-9]*,[0-9]*" "$L.46.step" | tail -1 | grep -oE '[0-9]+,[0-9]+$')
+		if [ -z "$PT" ]; then
+			PT=$(grep -o "SPOTB $row=[0-9]*,[0-9]*" "$L.46b" | tail -1 | grep -oE '[0-9]+,[0-9]+$')
+		fi
 		[ -n "$PT" ] && break
 	done
 	if [ -z "$PT" ]; then note "FAIL [16d] bus row $row never scrolled into reach"; fail=1; continue; fi
