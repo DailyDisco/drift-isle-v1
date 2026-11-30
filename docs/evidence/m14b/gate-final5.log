@@ -1,0 +1,47 @@
+  wireless keepalive armed for TABLET_IP:5555 (pid 22200)
+  save rescue: save_audit.json     5375 bytes -> build/save-vault/pre-gate-save_audit.json (md5 774e06c5a2e8be2a8fd6e2f57e6a9aab)
+  save rescue: save_audit.json.bak     4727 bytes -> build/save-vault/pre-gate-save_audit.json.bak (md5 b71b738de4b391602e0dd21e095189e6)
+  save rescue: save_player.json     6361 bytes -> build/save-vault/pre-gate-save_player.json (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+  save rescue: save_player.json.bak     6361 bytes -> build/save-vault/pre-gate-save_player.json.bak (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+  save rescue: save_probe16d.json     2785 bytes -> build/save-vault/pre-gate-save_probe16d.json (md5 030c010c9dd33c8d0d76644410fb1516)
+  save rescue: save_soakpre.json     3787 bytes -> build/save-vault/pre-gate-save_soakpre.json (md5 feeced5125a3c11ff89bf767902601cd)
+  save rescue: save_soakpre.json.bak     3742 bytes -> build/save-vault/pre-gate-save_soakpre.json.bak (md5 3dbbde84ea9606f150361d51ce4f4e32)
+[1] content + script parse validation
+  PASS validate.sh
+[2] traversal: climb a cliff, then glide (desktop demo)
+  PASS climb gained 14.1 m (DEMO climb y0=10.2 y1=24.3)
+  PASS glide fall rate 2.42 m/s (free fall would be ~45)
+  PASS demo completed
+[3] clean APK build
+  PASS build  80M
+  PASS Android Auto Backup enabled in the built manifest
+[4] 16 KB page alignment
+  PASS zipalign -P 16
+[5] install + cold launch + perf
+  PASS install (user 0, after reconnect)
+  PASS world assembled
+  PASS mobile 3D scaling active
+  FAIL fps=none
+[6] touch joystick moves the player
+  FAIL no movement
+[7] stamina drains while running and refills at rest
+  PASS stamina drained to 64 while running, recovered to 100
+[8] discovery counter advances
+  PASS found=1
+[9] save survives force-stop (position + discovery)
+  11-29 23:42:53.123 22086 22145 I godot   : WORLD READY found=1 total=125 met=0 loaded=true hour=8.28 player=(94.27681, 2.395235, 103.1261)
+  PASS save restored
+[10] frame capture on device
+  PASS screenshot 1611247B
+[11] night sky on device: pinned clock, 100+ stars, moon in a cleared lane
+  PASS dev args reached the debug build
+  PASS translation catalog packaged on device (I18N en rows=817)
+  PASS clock pinned on device (CLOCK pinned hour=24.00)
+  PASS stars in view 650 of 2200 (engine count)
+  FRAMECHECK night stars=505 moon_area=741723 zenith=0.568916 horizon=0.50181 glow_k=0.88 clip=0.00378908 aur_px=-1 aur_share=-1 OK (night ramp + star blobs)
+  FRAMECHECK moon stars=505 moon_area=741723 zenith=0.568916 horizon=0.50181 glow_k=0.88 clip=0.00378908 aur_px=-1 aur_share=-1 OK (moon blob)
+[12] daytime no-regression: no star leakage, sky still brightens to the horizon
+  PASS day fps=60 with the new sky
+  FRAMECHECK day stars=9 sky_high=0.935421 sky_low=0.949683 surface=0.937988 dome_ramp=1.02 surf_over_sky=0.99 clip=0.0110265 horizon_px=1058 horizon_pct=57.5 fallback=0 OK (ramp + stars off)
+  PASS tablet panel is live (a drag moved the frame)
+[13] harbor residents: talk by touch, lines advance, journal lists them, save keeps them

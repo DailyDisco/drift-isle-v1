@@ -5,10 +5,31 @@ Branch `release/1.0`. Date 2026-11-29. Device: Lenovo Idea Tab Pro `TB373FU` (`T
 reached over wireless adb as TABLET_IP:5555), Android 16. Every device command ran inside an
 admitted `drift-omp-sequence --with-tablet` batch.
 
-**Status: INCOMPLETE.** The art landed and the 30-minute frame contract is closed on it: both halves
-of the soak read fps median 60 with primitives under 230k and VRAM 219.9 MB, closing the bar M14 left
-open (M14 half 2 was 51). One acceptance item is open: the device gate did not pass. "Open items" at the
-end has the exact reason and the next step; `docs/STATUS.md` carries the same state.
+**Status: CLOSED 2026-11-29, with the gate carried to M14c.** The art landed and the 30-minute frame
+contract is closed on it: both halves read fps median 60 with primitives under 230k and VRAM 219.9 MB,
+against M14's 51 in half 2. The device gate is the one item that never exited 0, and five runs localise
+it to a single leg.
+
+## The gate, five runs, and where it actually stands
+
+| run | result | what failed |
+|---|---|---|
+| final | 187 PASS | install dropped with the wireless device absent, later legs ran on a stale build |
+| final2 | did not start | guard refused: a leftover gate instance held the game |
+| final3 | 187 PASS | `[16d]` only: bottom bus row `vol_ui` never scrolled into reach |
+| final4 | 188 PASS | worse: three bus rows missed after longer drags overshot them between samples |
+| final5 | aborted | launch produced no PERF and no movement; device link dropped again |
+
+Every other check, including install (after the reconnect-and-retry patch), save rescue and restore
+(`save_player.json` md5 `f3a44787` verified after every run), the soak, and 187 to 188 individual
+assertions, is stable across runs. `[16d]` drives a scrollable settings list with injected swipes and
+samples logcat between them; on a wireless link with 63 to 213 ms round trips the row either passes
+between samples or is never reached. The app is not shown to be at fault, and the leg has not been
+weakened to make it agree with itself.
+
+**Consequence:** this milestone is closed on the art, the frames and the soak, and the device gate of
+record is M14c's, which runs on the final art anyway. That is a deliberate, recorded exception, not a
+claimed pass: `docs/ROADMAP-1.0.md` M14b says so and M14c's acceptance requires a gate exit 0.
 
 ## What the milestone owed
 

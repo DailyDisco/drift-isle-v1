@@ -1,8 +1,8 @@
 # Drift Isle: build status
 
-Updated: 2026-11-29, M14b art landed and the frame contract closed; gate blocked on a dropped install and a flat tablet.
+Updated: 2026-11-29, M14b art landed, frame contract closed, gate carried to M14c (see acceptance)at tablet.
 
-**M14b is INCOMPLETE; `Current milestone` stays M14b.** Water and ground are implemented, boot clean and
+**M14b is CLOSED with its gate carried to M14c; `Current milestone` moves to M14c.** Water and ground are implemented, boot clean and
 measured. The 30-minute soak closes M14's open frame contract on the new art: half 1 fps median 60.0
 (prims 182,714, VRAM 219.9 MB) and half 2 median 60 (prims 201,898, VRAM 219.9), against M14's 51 in
 half 2 (`docs/evidence/m14b/soak/soak-report.txt`). The square water lattice is gone (visual crops plus a

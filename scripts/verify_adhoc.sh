@@ -104,7 +104,20 @@ echo "$ABK" | grep -qE '=true|0xffffffff' && note "PASS Android Auto Backup enab
 echo "[4] 16 KB page alignment"
 "$HOME/Library/Android/sdk/build-tools/36.1.0/zipalign" -c -P 16 4 build/game-debug.apk >/dev/null 2>&1 && note "PASS zipalign -P 16" || { note "FAIL zipalign"; fail=1; }
 echo "[5] install + cold launch + perf"
-adb -s "$S" install -r --user "$U" build/game-debug.apk 2>&1 | grep -q Success && note "PASS install (user $U)" || { note "FAIL install"; fail=1; }
+# Over wireless the link can be absent exactly when the install starts (the tablet sleeps, or
+# the app restarts its adb daemon). Reconnect and retry once before calling it a failure; a
+# stale build passing the rest of the gate is worse than a slow install.
+install_apk() {
+	adb -s "$S" install -r --user "$U" build/game-debug.apk 2>&1 | grep -q Success
+}
+install_apk && note "PASS install (user $U)" || {
+	case "$S" in *:*) adb connect "$S" >/dev/null 2>&1; sleep 2;; esac
+	if install_apk; then
+		note "PASS install (user $U, after reconnect)"
+	else
+		note "FAIL install"; fail=1
+	fi
+}
 adb -s "$S" shell am force-stop --user "$U" "$PKG"; adb -s "$S" shell pm clear --user "$U" "$PKG" >/dev/null; adb -s "$S" logcat -c
 # M7: pm clear wiped files/, so seed the dev-arg channel before the cold launch. These
 # checks ([5]-[9]) are world probes - joystick, stamina, counter, save-survival - and the
@@ -624,8 +637,14 @@ adb -s "$S" logcat -d -s godot:V > "$L.46" 2>/dev/null
 : > "$L.46b"
 for row in vol_master1 muted1 vol_music1 vol_amb3 vol_sfx4 vol_ui3; do
 	PT=""
-	for attempt in 1 2 3 4 5 6 7 8 9 10; do
-		adb -s "$S" shell input swipe 700 950 700 800 400 >/dev/null; sleep 1.2
+	# Wireless taps land later than USB ones, so the first version ran out of swipes before
+	# the bottom rows (the UI bus) came into reach. Longer drags, more attempts, and one
+	# deliberate bottom-out before giving up: a missed tap must not read as a missing row.
+	# Small, even steps only. Longer drags overran a row between samples and lost three rows
+	# where the short step had lost one, so travel per attempt stays at 150 px and the count
+	# rises instead.
+	for attempt in $(seq 1 18); do
+		adb -s "$S" shell input swipe 700 950 700 800 400 >/dev/null; sleep 1.3
 		adb -s "$S" logcat -d -t 400 -s godot:V > "$L.46.step" 2>/dev/null
 		cat "$L.46.step" >> "$L.46b"
 		PT=$(grep -o "SPOTB $row=[0-9]*,[0-9]*" "$L.46.step" | tail -1 | grep -oE '[0-9]+,[0-9]+$')

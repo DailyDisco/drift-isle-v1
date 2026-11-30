@@ -1,0 +1,45 @@
+  wireless keepalive armed for TABLET_IP:5555 (pid 90340)
+  save rescue: save_audit.json     5375 bytes -> build/save-vault/pre-gate-save_audit.json (md5 774e06c5a2e8be2a8fd6e2f57e6a9aab)
+  save rescue: save_audit.json.bak     4727 bytes -> build/save-vault/pre-gate-save_audit.json.bak (md5 b71b738de4b391602e0dd21e095189e6)
+  save rescue: save_player.json     6361 bytes -> build/save-vault/pre-gate-save_player.json (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+  save rescue: save_player.json.bak     6361 bytes -> build/save-vault/pre-gate-save_player.json.bak (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+  save rescue: save_soakpre.json     3787 bytes -> build/save-vault/pre-gate-save_soakpre.json (md5 feeced5125a3c11ff89bf767902601cd)
+  save rescue: save_soakpre.json.bak     3742 bytes -> build/save-vault/pre-gate-save_soakpre.json.bak (md5 3dbbde84ea9606f150361d51ce4f4e32)
+[1] content + script parse validation
+  PASS validate.sh
+[2] traversal: climb a cliff, then glide (desktop demo)
+  PASS climb gained 14.1 m (DEMO climb y0=10.2 y1=24.3)
+  PASS glide fall rate 2.40 m/s (free fall would be ~45)
+  PASS demo completed
+[3] clean APK build
+  PASS build  80M
+  PASS Android Auto Backup enabled in the built manifest
+[4] 16 KB page alignment
+  PASS zipalign -P 16
+[5] install + cold launch + perf
+  FAIL install
+adb: device 'TABLET_IP:5555' not found
+adb: device 'TABLET_IP:5555' not found
+- waiting for device -
+  PASS world assembled
+  PASS mobile 3D scaling active
+  PASS fps=60
+[6] touch joystick moves the player
+  PASS moved -77,4,67 -> -88,5,85
+[7] stamina drains while running and refills at rest
+  FAIL stamina 113 -> 136
+[8] discovery counter advances
+  PASS found=52
+[9] save survives force-stop (position + discovery)
+  11-29 22:30:58.479 23054 23098 I godot   : WORLD READY found=52 total=125 met=2 loaded=true hour=27.70 player=(-83.28875, 4.641768, 77.38203)
+  PASS save restored
+[10] frame capture on device
+  PASS screenshot 2230663B
+[11] night sky on device: pinned clock, 100+ stars, moon in a cleared lane
+  PASS dev args reached the debug build
+  PASS translation catalog packaged on device (I18N en rows=817)
+  PASS clock pinned on device (CLOCK pinned hour=24.00)
+  PASS stars in view 650 of 2200 (engine count)
+  FRAMECHECK night stars=515 moon_area=745835 zenith=0.569274 horizon=0.494745 glow_k=0.87 clip=0.00378908 aur_px=-1 aur_share=-1 OK (night ramp + star blobs)
+  FRAMECHECK moon stars=515 moon_area=745835 zenith=0.569274 horizon=0.494745 glow_k=0.87 clip=0.00378908 aur_px=-1 aur_share=-1 OK (moon blob)
+[12] daytime no-regression: no star leakage, sky still brightens to the horizon
