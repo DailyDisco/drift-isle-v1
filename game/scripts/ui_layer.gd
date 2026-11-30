@@ -61,6 +61,10 @@ var clock: Label
 var counter: Label
 var counter_icon: TextureRect   # M10b: discovery-stamp glyph beside the count
 var _fu_row: HBoxContainer      # M10b: first-use label row above the thumb discs
+var _corner_hud: Control        # M14c: the top-right minimap panel, hidden behind modals
+var _talk_want := false         # M14c: cached prompt intents, see _set_corner_hud
+var _rit_want := false          # M14c: ditto
+var _act_want := false          # M14c: ditto
 var _journal_atlas: Button      # M10b: the atlas folded into journal navigation (row 0)
 var hint: Label
 var caption: Label            # M8: text for meaningful sound cues (captions setting)
@@ -362,6 +366,7 @@ func _build_hud() -> void:
 	panel.custom_minimum_size = Vector2(176, 176)
 	panel.add_theme_stylebox_override("panel", _hud_plate(16, true))
 	root.add_child(panel)
+	_corner_hud = panel   # M14c: the corner HUD helper hides it behind modals
 
 	var prev := Control.new()
 	prev.custom_minimum_size = Vector2(160, 160)
@@ -391,12 +396,14 @@ func _build_hud() -> void:
 	# it now), and the X that meant nothing at rest is gone. Buttons are parchment discs
 	# with ink icons; the first four labels ride above the discs until each has been used
 	# once (persisted flag), then fade. Classic text pills stay reachable behind
-	# --hudclassic for scripts/prim_ab.sh. 120 base px stays above 48 dp on the tablet, a
-	# 1280x720 window, and a 2400x1080 phone at any stretch.
+	# --hudclassic for scripts/prim_ab.sh. M14c rank 5: the shipped discs dropped to 96
+	# base px (about a fifth smaller), still above 48 dp on the tablet - 96 * 2.3 = 220.8
+	# panel px = 103.9 dp at 2.125 px/dp - while classic keeps its 120 px pills untouched.
 	cluster = HBoxContainer.new()
 	cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	# Four 120 px discs + 3x18 separation + the ~30 px right margin the shipped row had.
-	cluster.position = Vector2(-740 if classic_hud else -546, -190)
+	# M14c: four 96 px discs + 3x18 separation + the ~30 px right margin the shipped row
+	# had (4*96+54+30 = 468); classic keeps five 120 px pills + 30 (5*120+72+30 = 702 ~ 740).
+	cluster.position = Vector2(-740 if classic_hud else -468, -190)
 	cluster.add_theme_constant_override("separation", 18)
 	root.add_child(cluster)
 	var book_btn := _hud_btn(tr("ui.hud.journal"), "book")
@@ -446,7 +453,11 @@ func _build_hud() -> void:
 		# backdrop, and at night these labels float over dark water where bare ink dies.
 		var fu_row := HBoxContainer.new()
 		fu_row.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		fu_row.position = Vector2(-546, -236)
+		# M14c: labels shrank 96 -> 84 px with the discs. Pill pitch is 84+18 = 102 while
+		# the disc pitch is 96+18 = 114, so no single separation centres every word on its
+		# disc; centre the whole row (4*84+3*18 = 390 px) on the cluster (4*96+3*18 = 438),
+		# -468 + (438-390)/2 = -444, which leaves +18 px drift at the ends and 0 at middle.
+		fu_row.position = Vector2(-444, -236)
 		fu_row.add_theme_constant_override("separation", 18)
 		fu_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		for k in ["ui.hud.journal", "ui.hud.settings", "ui.hud.pause", "ui.hud.jump"]:
@@ -457,7 +468,7 @@ func _build_hud() -> void:
 			l.text = tr(k)
 			l.add_theme_font_size_override("font_size", 17)
 			l.add_theme_color_override("font_color", HUD_INK)
-			l.custom_minimum_size = Vector2(96, 0)
+			l.custom_minimum_size = Vector2(84, 0)   # M14c: matches the 96 px discs below
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			pill.add_child(l)
 			fu_row.add_child(pill)
@@ -614,12 +625,17 @@ func _build_hud() -> void:
 	# than joining it, so the other buttons never shift when a conversation becomes possible.
 	# Anchored in pixels above the thumb cluster rather than by viewport fraction: the HUD
 	# cluster itself is offset in pixels, so a fractional anchor lands on top of JOURNAL on a
-	# small window. The device gate taps it, so its centre is (W-560, H-270) by construction.
+	# small window. The device gate taps it, so its centre is (W-420, H-272) by construction
+	# (M14c: pill x -468 + half of the 96 px disc, y -320 + 48).
 	talk_btn = _hud_btn(tr("ui.hud.talk"), "talk")
 	talk_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	# M10b: the cluster narrowed from five controls to four (offset -546), so the talk
-	# pill slides in with it; it has always sat directly above the cluster's left edge.
-	talk_btn.position = Vector2(-546 if not classic_hud else -620, -330)
+	# M14c: the shipped cluster narrowed again with the 96 px discs (four of them + 3x18
+	# + the 30 px margin = 468), and the prompt disc sits on its left edge. The pill's
+	# bottom (-320 + 96 = -224) clears the cluster top (-190) by 34 px; the old -330 over
+	# 120 px discs put the bottom at -210, 20 px INSIDE the cluster - TEND overlapped
+	# JOURNAL. Classic keeps its -620 x and 120 px pills but rises to -340 (bottom -220,
+	# 30 px clear) for the same reason; the gate reads the tap coordinate from TALKPOINT.
+	talk_btn.position = Vector2(-468 if not classic_hud else -620, -320 if not classic_hud else -340)
 	talk_btn.visible = false
 	talk_btn.pressed.connect(func() -> void:
 		if world != null:
@@ -631,7 +647,8 @@ func _build_hud() -> void:
 	# same trusted spot. Same label-pill shape, so set_ritual can write real words.
 	rit_btn = _hud_btn(tr("ui.hud.tend"), "talk")
 	rit_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	rit_btn.position = Vector2(-546 if not classic_hud else -620, -330)
+	# M14c: same anchor as talk_btn - see its position comment for the pill/cluster math.
+	rit_btn.position = Vector2(-468 if not classic_hud else -620, -320 if not classic_hud else -340)
 	rit_btn.visible = false
 	rit_btn.pressed.connect(func() -> void:
 		if world != null:
@@ -644,7 +661,8 @@ func _build_hud() -> void:
 	# stack on each other's pixels.
 	act_btn = _hud_btn(tr("ui.hud.sit"), "talk")
 	act_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	act_btn.position = Vector2(-546 if not classic_hud else -620, -330)
+	# M14c: same anchor as talk_btn - see its position comment for the pill/cluster math.
+	act_btn.position = Vector2(-468 if not classic_hud else -620, -320 if not classic_hud else -340)
 	act_btn.visible = false
 	act_btn.pressed.connect(func() -> void:
 		if world != null:
@@ -807,7 +825,41 @@ func hide_toast() -> void:
 func panel_open() -> bool:
 	## Any full panel up (journal, atlas, settings, pause): the onboarding hint
 	## engine waits for clear air rather than painting under a sheet.
-	return journal.visible or fullmap.visible or _settings_open or _pause_open
+	return journal.visible or fullmap.visible or _settings_open or _pause_open or _shelf_open
+
+
+func _modal_up() -> bool:
+	# M14c rank 5: the corner HUD's own view of the modals. The shelf counts (it is a
+	# full sheet); a dialogue deliberately does NOT, because its NEXT rides the talk
+	# disc - hiding that would swallow the one control the conversation needs.
+	return journal.visible or fullmap.visible or _settings_open or _pause_open or _shelf_open
+
+
+func _set_corner_hud() -> void:
+	# M14c rank 5: an open modal should own the screen - the discs, the first-use words,
+	# the corner map and the prompt pills all step back while a sheet is up. Only
+	# .visible flips; positions stay valid, so the UPOINT loop in _process keeps
+	# reporting real tap coordinates (the gate reads journal= from the pre-modal line
+	# and taps the journal's ATLAS row from ATLASPOINT, both with the cluster hidden).
+	var up := _modal_up()
+	if cluster != null:
+		cluster.visible = not up
+	if _fu_row != null:
+		# Its own fade owns the resting state (modulate); a dismissed row stays hidden.
+		_fu_row.visible = not up and _fu_row.modulate.a > 0.0
+	if _corner_hud != null:
+		_corner_hud.visible = not up
+	# stam answers to its own stamina rule in _process; here it is only hidden, and the
+	# loop re-asserts it the frame the modal drops. The prompt pills carry their cached
+	# world intent, so closing a sheet brings back the one that belongs there.
+	if up and stam != null:
+		stam.visible = false
+	if talk_btn != null:
+		talk_btn.visible = _talk_want and not up
+	if rit_btn != null:
+		rit_btn.visible = _rit_want and not up
+	if act_btn != null:
+		act_btn.visible = _act_want and not up
 
 
 func show_caption(key: String) -> void:
@@ -1101,30 +1153,36 @@ func _btn(text: String) -> Button:
 	sbp.set_corner_radius_all(12)
 	sbp.set_content_margin_all(12)
 	b.add_theme_stylebox_override("pressed", sbp)
+	# M14c rank 5: every _btn caller is a dark-fill panel button (journal/atlas/settings/
+	# pause rows, CLOSE, the dialogue NEXT line), so the light parchment-cream font is
+	# the one right override here - the default theme colour was a dark ink that sat on
+	# the 0.1/0.16/0.18 fill at well under 2:1.
+	b.add_theme_color_override("font_color", Color(0.94, 0.89, 0.76))
 	return b
 
 
-## Small round icon button: 120 base px disc (M10b: parchment with ink glyphs; the icon
+## Small round icon button: 96 base px disc (M10b: parchment with ink glyphs; the icon
 ## renders 64 px inside it, so one size bump kept the glyph's share of the disc from
-## shrinking). Chosen size: at the tablet's stretch (~2.3x, density 340) that is ~112 dp,
-## at a 1280x720 window 56 dp, at 2400x1080 ~92 dp - above the 48 dp floor in all three.
-## --hudclassic returns the old dark text pill untouched.
+## shrinking). M14c rank 5: 120 -> 96 (about a fifth smaller). Chosen size: at the
+## tablet's stretch (~2.3x) that is 220.8 panel px = 103.9 dp at 2.125 px/dp, above the
+## gate's 48 dp floor; a 1280x720 window gives 48 dp exactly. --hudclassic returns the
+## old dark text pill untouched, 120 px and all.
 func _hud_btn(text: String, kind: String) -> Button:
 	if classic_hud:
 		return _round_btn(text)
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(120, 120)
+	b.custom_minimum_size = Vector2(96, 96)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(HUD_PARCH.r, HUD_PARCH.g, HUD_PARCH.b, 0.94)
-	sb.set_corner_radius_all(60)
+	sb.set_corner_radius_all(48)
 	sb.set_border_width_all(2)
 	sb.border_color = HUD_BORDER
 	b.add_theme_stylebox_override("normal", sb)
 	b.add_theme_stylebox_override("hover", sb)
 	var sbp := StyleBoxFlat.new()
 	sbp.bg_color = Color(0.86, 0.79, 0.63, 0.96)
-	sbp.set_corner_radius_all(60)
+	sbp.set_corner_radius_all(48)
 	sbp.set_border_width_all(2)
 	sbp.border_color = HUD_BORDER
 	b.add_theme_stylebox_override("pressed", sbp)
@@ -1769,6 +1827,11 @@ func _build_journal() -> void:
 	journal.visible = false
 	var scroll := ScrollContainer.new()
 	scroll.clip_contents = true   # entries must not paint under the CLOSE button
+	# M14c rank 5: horizontal scroll off, so the prose children get the panel width and
+	# the autowrap labels actually wrap instead of running off behind an x-scrollbar.
+	# Vertical stays: long region lists must still scroll, and the fit checks measure the
+	# panel against the viewport height.
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.custom_minimum_size = Vector2(640, 420)
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	box.add_child(scroll)
@@ -1923,7 +1986,10 @@ func set_talk(on: bool, who: String) -> void:
 	# the anchor; while the pot's sheet is up the talk pill yields (a dialogue still wins
 	# its own NEXT, which is why the guard is on _rit_open, not on dialogue state).
 	# M12b: the shelf sheet holds the same claim on the anchor.
-	talk_btn.visible = (on or _dlg_open) and not _rit_open and not _shelf_open
+	# M14c rank 5: the intent is cached so a closing sheet can restore the pill (see
+	# _set_corner_hud); a modal up hides the pill regardless of intent.
+	_talk_want = (on or _dlg_open) and not _rit_open and not _shelf_open
+	talk_btn.visible = _talk_want and not _modal_up()
 	if _dlg_open:
 		talk_btn.text = tr("ui.btn.next")
 	else:
@@ -1977,14 +2043,18 @@ func set_ritual(on: bool, state: String) -> void:
 	if rit_btn == null:
 		return
 	# An open dialogue owns the anchor (NEXT); the pot's own sheet keeps its prompt up.
-	# M12b: so does the shelf sheet, and both hide the warmth prompt.
+	# M12b: so does the shelf sheet, and both hide the warmth prompt. M14c rank 5: the
+	# intent is cached (see _set_corner_hud) so a modal closing re-shows the right pill,
+	# and any full modal hides it regardless of intent.
 	var want: bool = (on or _rit_open) and not _dlg_open and not _shelf_open
+	_rit_want = want   # M14c rank 5: cached for the modal hide/restore, see _set_corner_hud
+	var vis: bool = want and not _modal_up()
 	# M13 funnel debug: one line per visibility CHANGE, --touchlog only, so the
 	# mystery of taps falling through a "visible" prompt says which flag hid it.
-	if _touch_log and want != rit_btn.visible:
+	if _touch_log and vis != rit_btn.visible:
 		print("TOUCHLOG rit vis=%d on=%d dlg=%d shelf=%d ritopen=%d" % [
-			int(want), int(on), int(_dlg_open), int(_shelf_open), int(_rit_open)])
-	rit_btn.visible = want
+			int(vis), int(on), int(_dlg_open), int(_shelf_open), int(_rit_open)])
+	rit_btn.visible = vis
 	rit_btn.text = tr("ui.hud.look") if state == "done_today" else tr("ui.hud.tend")
 
 
@@ -2049,7 +2119,8 @@ func set_act(on: bool, verb_key: String) -> void:
 	## the anchor while it lives, exactly like set_ritual.
 	if act_btn == null:
 		return
-	act_btn.visible = on and not _dlg_open and not _rit_open and not _shelf_open
+	_act_want = on and not _dlg_open and not _rit_open and not _shelf_open   # M14c rank 5
+	act_btn.visible = _act_want and not _modal_up()
 	_act_verb = verb_key
 	act_btn.text = tr(verb_key)
 
@@ -2826,6 +2897,32 @@ func journal_report() -> void:
 		var rid := String(r.id)
 		parts.append("%s=%d/%d" % [rid, region_found(rid), Island.region_count(rid)])
 	print("JOURNAL regions %s rows=%d" % [" ".join(parts), Island.DISCOVERABLES.size()])
+	Callable(self, "_report_journal_fit").call_deferred()   # string guard: a method name, not prose
+
+
+func _report_journal_fit() -> void:
+	# M14c rank 5, one greppable acceptance line: with wrapping on, the journal must show
+	# no horizontal scrollbar and no prose row wider than the panel. Runs deferred from
+	# journal_report so the layout pass has sized everything. over counts the wrapped
+	# labels whose own minimum width still exceeds the visible box (the exact condition
+	# that used to force the x-scrollbar and clip the tail of the line).
+	if journal == null or not journal.visible or _journal_scroll == null:
+		return
+	var box_w := _journal_scroll.size.x
+	var over := 0
+	var rows := 0
+	var stack: Array = [journal_box]
+	while not stack.is_empty():
+		var nd: Node = stack.pop_back()
+		for ch in nd.get_children():
+			if ch is Label and (ch as Label).autowrap_mode != TextServer.AUTOWRAP_OFF:
+				rows += 1
+				if (ch as Control).get_combined_minimum_size().x > box_w + 1.0:
+					over += 1
+			stack.append(ch)
+	var hs := _journal_scroll.get_h_scroll_bar()
+	var hs_vis := hs != null and hs.visible
+	print("JOURNALFIT panel=%.0f rows=%d over=%d hscroll=%d" % [box_w, rows, over, int(hs_vis)])
 
 
 ## How many of a region's discoveries this save already knows. Counted here rather than in
@@ -2955,6 +3052,9 @@ func _input(ev: InputEvent) -> void:
 func _pad_update_modal() -> void:
 	if world != null and world.player != null:
 		world.player.ui_modal = _dlg_open or journal.visible or fullmap.visible or _settings_open or _pause_open or _shelf_open
+	# M14c rank 5: the corner HUD steps back behind modals on the same per-frame beat
+	# that already recomputes ui_modal, so no open/close path can be forgotten.
+	_set_corner_hud()
 
 func _pad_poll(delta: float) -> void:
 	if world == null or not world.pad_enabled:

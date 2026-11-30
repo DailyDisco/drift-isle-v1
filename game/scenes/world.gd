@@ -258,7 +258,7 @@ void fragment() {
 ## perfect circle up so a cluster reads as one soft mass instead of eight billiard balls.
 const CLOUD_SHADER := "
 shader_type spatial;
-render_mode blend_mix, cull_back, depth_draw_never, unshaded, fog_disabled;
+render_mode blend_mix, cull_disabled, depth_draw_never, unshaded, fog_disabled;
 uniform float time = 0.0;
 uniform float day_k = 1.0;
 uniform float alpha_k = 0.95;
@@ -270,49 +270,61 @@ uniform vec3 sun_v = vec3(0.0, 1.0, 0.0);
 uniform vec3 moon_v = vec3(0.0, 1.0, 0.0);
 uniform float moon_k = 0.0;
 uniform float moon_hole = 0.0;
-varying vec3 vp;
+varying vec2 qv;
 varying vec3 tint;
 varying float seed;
-float h31(vec3 p) { return fract(sin(dot(p, vec3(12.9898, 78.233, 37.719))) * 43758.5453); }
-float vnoise(vec3 p) {
-	vec3 i = floor(p);
-	vec3 f = fract(p);
+float h21(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float vnoise2(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
 	f = f * f * (3.0 - 2.0 * f);
-	float a = mix(mix(h31(i), h31(i + vec3(1.0, 0.0, 0.0)), f.x),
-	              mix(h31(i + vec3(0.0, 1.0, 0.0)), h31(i + vec3(1.0, 1.0, 0.0)), f.x), f.y);
-	float b = mix(mix(h31(i + vec3(0.0, 0.0, 1.0)), h31(i + vec3(1.0, 0.0, 1.0)), f.x),
-	              mix(h31(i + vec3(0.0, 1.0, 1.0)), h31(i + vec3(1.0, 1.0, 1.0)), f.x), f.y);
-	return mix(a, b, f.z);
+	float a = mix(h21(i), h21(i + vec2(1.0, 0.0)), f.x);
+	float b = mix(h21(i + vec2(0.0, 1.0)), h21(i + vec2(1.0, 1.0)), f.x);
+	return mix(a, b, f.y);
 }
 void vertex() {
-	vp = VERTEX;
+	// M14c rank 5: faceted puff clusters -> one soft card per cloud. The billboarding is
+	// the star field's proven manual one (INV_VIEW_MATRIX axes), but Y-only: the card's
+	// local X follows screen-right and its Y stays world-up, so cards never bank; the
+	// instance scale rides the column lengths. (4.7.2's render_mode billboard has no
+	// Y-only flavour - probed - so the trick lives here, as it does for the stars.)
+	qv = UV * 2.0 - vec2(1.0);
 	seed = INSTANCE_CUSTOM.r;
 	tint = COLOR.rgb;   // MultiMesh instance colours arrive through COLOR
-	VERTEX += NORMAL * (0.06 * sin(time * 0.5 + seed * 24.0 + VERTEX.y * 2.4));
+	vec3 center = (MODEL_MATRIX * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+	float sx = length(MODEL_MATRIX[0].xyz);
+	float sy = length(MODEL_MATRIX[1].xyz);
+	vec3 right = (INV_VIEW_MATRIX * vec4(1.0, 0.0, 0.0, 0.0)).xyz;
+	VERTEX = center + right * (VERTEX.x * sx) + vec3(0.0, 1.0, 0.0) * (VERTEX.y * sy);
 }
 void fragment() {
-	float mu = clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0);
-	vec3 nrm = normalize(NORMAL);
-	float n = vnoise(vp * 2.6 + vec3(seed * 9.0, seed * 5.0, time * 0.04)) * 0.7
-		  + vnoise(vp * 5.4 - vec3(seed * 7.0, seed * 3.0, time * 0.07)) * 0.3;
-	float a = (1.0 - exp(-mu * (4.2 + 1.6 * n))) * alpha_k;
-	a *= smoothstep(0.0, 0.20, mu);
-	// A clear lane towards the moon: puffs fade out inside roughly 12 degrees of it.
-	// Both vectors are view space here (VERTEX is the view-space fragment position), so
-	// this needs no matrices. Without the lane the moon hides behind the deck all night
-	// and reads as a shapeless glow instead of a moon. Daytime is untouched: moon_hole is
-	// driven by the same factor that raises the moon.
-	a *= 1.0 - moon_hole * smoothstep(0.955, 0.990, dot(normalize(VERTEX), normalize(moon_v)));
-	// Key light: the sun while it is up, the moon after it. A puff with no light source
-	// in the sky next to it reads as fog, so the puffs are shaded toward whichever is out.
+	float n = vnoise2(qv * vec2(2.2, 3.4) + vec2(seed * 9.0, time * 0.02)) * 0.62
+		  + vnoise2(qv * vec2(4.6, 7.0) - vec2(seed * 5.0, time * 0.035)) * 0.38;
+	// A circular mask in card space pushed about by the noise; the card's 2.2:1 flatness
+	// comes from the drift code's own y squash, so the puff reads as a wide cloud. The
+	// base radius (1.3) exceeds fade_end + max noise displacement (1.02 + 0.26) at every
+	// quad border point, so the mask is zero before the geometry edge: the boundary is a
+	// fade, never a straight line, and the noise can never reopen it at the border.
+	float ex = length(qv * 1.3) - n * 0.26;
+	float a = (1.0 - smoothstep(0.62, 1.02, ex)) * alpha_k;
+	// A clear lane towards the moon: cards fade out inside roughly the same cone the old
+	// puffs carved, measured properly in view space now (-VIEW is the camera-to-fragment
+	// ray). Without the lane the moon hides behind the deck all night and reads as a
+	// shapeless glow instead of a moon. Daytime is untouched: moon_hole is driven by the
+	// same factor that raises the moon.
+	a *= 1.0 - moon_hole * smoothstep(0.955, 0.990, dot(-VIEW, normalize(moon_v)));
+	// Key light: the sun while it is up, the moon after it. A card with no light source in
+	// the sky next to it reads as fog, so the face tilts toward whichever is out, and the
+	// belly stays cooler than the crown - the same read the shaded puffs gave. The card
+	// faces the camera, so its normal is the view +Z nudged by the screen offset.
+	vec3 nrm = normalize(vec3(qv.x * 0.35, qv.y * 0.6, 1.0));
 	float lam = max(dot(nrm, normalize(sun_v)), 0.0) * day_k
 			+ max(dot(nrm, normalize(moon_v)), 0.0) * moon_k;
-	float rim = pow(1.0 - mu, 2.2);
+	float up = smoothstep(-0.9, 0.9, qv.y);
 	vec3 lit = mix(night_tint, day_tint, day_k);
-	float up = smoothstep(-0.75, 0.85, vp.y);
-	vec3 col = tint * lit * mix(0.55, 1.0, up) * (0.62 + 0.62 * lam);
-	col += tint * sun_tint * rim * (0.10 + 0.55 * lam) * (0.25 + sunset_k);
-	col = mix(col, tint * sun_tint, sunset_k * (0.18 + 0.40 * up) * smoothstep(0.15, 0.9, mu));
+	vec3 col = tint * lit * mix(0.58, 1.0, up) * (0.66 + 0.56 * lam);
+	col += tint * sun_tint * pow(1.0 - clamp(ex, 0.0, 1.0), 3.0) * (0.10 + 0.50 * lam) * (0.25 + sunset_k);
+	col = mix(col, tint * sun_tint, sunset_k * (0.18 + 0.40 * up));
 	ALBEDO = col;
 	ALPHA = a;
 }
@@ -561,6 +573,7 @@ var _dev_deep := 0.0
 var _dev_at_anchor := ""  # dev teleport onto a discoverable's own crystal
 var _dev_meet_all := false
 var _dev_journal := false
+var _dev_footprints := false   # --footprints: print the loaded player point against the hero footprints
 var _dev_wade := false     # --wade: park at the --at point IN the wading band (see teleport block)
 var _dev_talk := false
 # M10 evidence rig (dev-only): force one shipped pose and photograph it the way a
@@ -859,6 +872,12 @@ func _ready() -> void:
 	if ua.has("--mapopen"):
 		ui.open_atlas()
 		print("DEBUG mapopen=1")
+	if ua.has("--footprints"):
+		# M14c: the carried-save coordinate probe. A loaded save's position must stay
+		# outside every remodeled building's footprint - collision footprints were the
+		# milestone's stated invariant, so this proves it from the shipped bounds instead
+		# of from a screenshot. One greppable line, run after the player is placed.
+		_dev_footprints = true
 	if ua.has("--savenow"):
 		# M7 harness: one full save on demand, so a title-screen test can start against a
 		# lane that really has bytes on disk without replaying a discovery.
@@ -1446,6 +1465,29 @@ func _ready() -> void:
 	if _dev_journal:
 		ui.open_journal()
 	print("WORLD READY found=%d total=%d met=%d loaded=%s hour=%.2f player=%s" % [SaveService.found_count(), SaveService.total_count(), SaveService.met_count(), str(loaded), _hour_of(fmod(world_time, Island.DAY_SECONDS) / Island.DAY_SECONDS), str(player.global_position)])
+	if _dev_footprints:
+		# The carried-save proof in one line: where the save put the player, what the
+		# ground there measures, and which (if any) hero building's wall rectangle
+		# encloses the point. The rectangles are the shipped collision envelopes at
+		# walk height plus the capsule's half-body (the mill wall 5.4 x 4.0, the hut box
+		# 6.0 x 4.6 turned by its own 0.6 rad, the windmill tower and the lighthouse
+		# plinth as circles r 2.0/5.2): M14c kept every one of them byte-identical, so a
+		# save coordinate that stood on open ground against the old build still does, and
+		# this line proves the loaded point really is outside instead of trusting that.
+		var pp: Vector3 = player.global_position
+		var inside := "none"
+		for fb in [["hollow_mill", 2.7 + 0.35, 2.0 + 0.35, 0.0], ["hut", 3.0 + 0.35, 2.3 + 0.35, 0.6]]:
+			if not anchors.has(fb[0]):
+				continue
+			var d := Vector2(pp.x, pp.z) - Vector2(anchors[fb[0]].x, anchors[fb[0]].z)
+			d = d.rotated(-float(fb[3]))
+			if absf(d.x) < float(fb[1]) and absf(d.y) < float(fb[2]):
+				inside = String(fb[0])
+		for fb in [["windmill", 2.0 + 0.35], ["lighthouse", 5.2 + 0.35]]:
+			if anchors.has(fb[0]) and Vector2(pp.x, pp.z).distance_to(
+					Vector2(anchors[fb[0]].x, anchors[fb[0]].z)) < float(fb[1]):
+				inside = String(fb[0])
+		print("FOOTPRINT player=%s terrain=%.2f inside=%s" % [str(pp), Island.height(pp.x, pp.z), inside])
 	var terr := get_node_or_null("terrain")
 	if terr != null:
 		print("TERRAIN aabb=%s surf=%d" % [str(terr.mesh.get_aabb()), terr.mesh.get_surface_count()])
@@ -2034,15 +2076,34 @@ func _build_content() -> void:
 			"Curios":
 				glow = Color(0.74, 0.98, 0.82)
 		var crystal_basis := Basis(Vector3.UP, 0.78) * Basis(Vector3.RIGHT, 0.62)
-		Art.mesh_node(Art.box(0.44 * big, 0.44 * big, 0.44 * big),
-			Art.mat(Color(1.0, 0.95, 0.65), 2.4, glow),
-			Transform3D(crystal_basis, Vector3(0, 0.78 * big, 0)), marker)
-		var shaft := Art.mesh_node(Art.cyl(0.3 * big, 0.3 * big, 5.0 * big, 6),
+		# M14c rank 3: the crystal's light now lives in a glowing cairn, not a floating
+		# translucent pillar. GRAPHICS-1.0 names the beacon cylinders as props that float;
+		# three stacked stone slabs (one merged ArrayMesh, still one draw, still the same
+		# distance-gated shafts[] node and the same transparent warm family) stand on the
+		# ground and the crystal nests in the cap stone instead of hovering at 0.78 m.
+		var cairn_st := SurfaceTool.new()
+		cairn_st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		for ci in 3:
+			var cw := (0.52 - float(ci) * 0.1) * big
+			var ch := (0.34 - float(ci) * 0.04) * big
+			var cy := (0.20 + float(ci) * 0.40) * big
+			# append_from carries the box's own correct winding, and its third argument
+			# places the slab (probed: 4.7.2's SurfaceTool has no set_global_transform):
+			# the three stones merge into the one surface without hand indices.
+			cairn_st.append_from(Art.box(1.0, 1.0, 1.0), false, Transform3D(
+				Basis(Vector3.UP, float(ci) * 1.1).scaled(Vector3(cw, ch, cw)),
+				Vector3(0.06 * float(ci - 1), cy, 0.04 * float(1 - ci))))
+		var cairn := cairn_st.commit()
+		cairn.custom_aabb = AABB(Vector3(-0.62, 0.0, -0.62) * big, Vector3(1.32, 1.3, 1.32) * big)
+		var shaft := Art.mesh_node(cairn,
 			Art.mat(Color(1.0, 0.97, 0.75), 0.9, glow, 0.16),
-			Transform3D(Basis.IDENTITY, Vector3(0, 2.5 * big, 0)), marker, false)
+			Transform3D(Basis.IDENTITY, Vector3.ZERO), marker, false)
 		shaft.visible = false   # the distance gate in _process decides; boot must not flash 125 pillars
 		shafts[String(e.id)] = shaft
 		marker.set_meta("shaft", shaft)
+		Art.mesh_node(Art.box(0.44 * big, 0.44 * big, 0.44 * big),
+			Art.mat(Color(1.0, 0.95, 0.65), 2.4, glow),
+			Transform3D(crystal_basis, Vector3(0, 0.62 * big, 0)), marker)
 		var area := Area3D.new()
 		var cs := CollisionShape3D.new()
 		var sh := SphereShape3D.new()
@@ -2322,10 +2383,30 @@ func _build_lighthouse(at: Vector3) -> void:
 	var n := Node3D.new()
 	n.position = at
 	add_child(n)
-	Art.mesh_node(Art.cyl(4.4, 5.2, 2.4, 12), Art.mat(Color(0.50, 0.48, 0.46)), Art.xform(Vector3(0, 1.0, 0)), n)
-	Art.mesh_node(Art.cyl(2.2, 2.9, 15.0, 12), Art.mat(Color(0.93, 0.92, 0.88)), Art.xform(Vector3(0, 9.6, 0)), n)
+	# M14c rank 3: the featureless cream tube became a tapered stone tower with its
+	# courses readable, a plinth, and a real lantern gallery. Same anchors and same
+	# lamp/beam nodes - only the silhouette grows stonework, so the discovery radius and
+	# the moor walk lines are byte-identical.
+	Art.ao_node(Art.cyl(4.4, 5.2, 2.4, 12), Color(0.50, 0.48, 0.46),
+		Art.xform(Vector3(0, 1.0, 0)), n, 0.0, 1.7)
+	Art.ao_node(Art.cyl(2.2, 2.9, 15.0, 12), Color(0.93, 0.92, 0.88),
+		Art.xform(Vector3(0, 9.6, 0)), n, 0.0, 8.5, true, 0.72)
+	# Two course bands at the heights where the tower narrows visibly: a ring of stone
+	# around the taper says "built, not poured", at two cylinders' cost.
+	for band_h in [6.2, 12.0]:
+		var rb: float = 2.9 - (float(band_h) - 2.1) / 15.0 * 0.7
+		Art.mesh_node(Art.cyl(rb + 0.12, rb + 0.14, 0.5, 12), Art.mat(Color(0.72, 0.70, 0.65)),
+			Art.xform(Vector3(0, band_h, 0)), n)
 	Art.mesh_node(Art.cyl(2.5, 2.5, 1.6, 12), Art.mat(Color(0.72, 0.25, 0.20)), Art.xform(Vector3(0, 12.4, 0)), n)
 	Art.mesh_node(Art.cyl(3.2, 3.2, 0.4, 12), Art.mat(Color(0.35, 0.32, 0.30)), Art.xform(Vector3(0, 17.3, 0)), n)
+	# The gallery: six balusters and a handrail round the lantern, so the deck reads as
+	# somewhere a keeper stands rather than a painted shelf.
+	for i in 6:
+		var a := float(i) / 6.0 * TAU
+		Art.mesh_node(Art.cyl(0.09, 0.09, 1.0, 5), Art.mat(Color(0.35, 0.32, 0.30)),
+			Art.xform(Vector3(cos(a) * 2.75, 18.05, sin(a) * 2.75)), n)
+	Art.mesh_node(Art.cyl(2.9, 2.9, 0.12, 12), Art.mat(Color(0.30, 0.28, 0.26)),
+		Art.xform(Vector3(0, 18.58, 0)), n)
 	Art.mesh_node(Art.box(2.8, 2.4, 2.8), Art.mat(Color(1.0, 0.9, 0.6), 1.5, Color(1.0, 0.85, 0.5)), Art.xform(Vector3(0, 18.7, 0)), n)
 	Art.mesh_node(Art.cone(2.5, 1.8, 8), Art.mat(Color(0.55, 0.25, 0.18)), Art.xform(Vector3(0, 20.8, 0)), n)
 	var lamp := OmniLight3D.new()
@@ -2411,7 +2492,6 @@ func _build_dock(at: Vector3) -> void:
 	add_child(n)
 	var dir := Vector3(at.x, 0.0, at.z).normalized()
 	n.look_at(at + dir * 10.0, Vector3.UP)
-	Art.mesh_node(Art.box(2.4, 0.3, 20.0), Art.mat(Color(0.60, 0.45, 0.30)), Art.xform(Vector3(0, 1.0, -10.0)), n)
 	# M9: the planks were a painting. The walkway had no collision at all, so a player
 	# who stepped toward the moored boat walked straight through the wood and kept going
 	# underwater - and a wood footstep could never be honest, because nothing raised a
@@ -2432,6 +2512,20 @@ func _build_dock(at: Vector3) -> void:
 	wcol.position = Vector3(0, 1.05, -10.0)
 	walk.add_child(wcol)
 	n.add_child(walk)
+	# M14c rank 3: the deck got planked. The one big box under the planks is the dark
+	# substructure; eight cross-boards carry the visible top face, set so their surface
+	# stays a hair BELOW the collision top (1.145 vs 1.15). A coplanar pair z-fights on
+	# the Mali and the walk surface proven by M9 must not move, so the deck's collision
+	# box, the ramp and the pilings below stay byte-identical while the wood reads as
+	# boards. The lighter keylines run along both gunwales.
+	Art.mesh_node(Art.box(2.4, 0.28, 20.0), Art.mat(Color(0.45, 0.33, 0.22)),
+		Art.xform(Vector3(0, 0.96, -10.0)), n)
+	for i in 8:
+		Art.mesh_node(Art.box(2.24, 0.06, 1.95), Art.mat(Color(0.60, 0.45, 0.30)),
+			Art.xform(Vector3(0, 1.125, -1.2 - float(i) * 2.3)), n, false)
+	for sx in [-1.16, 1.16]:
+		Art.mesh_node(Art.box(0.12, 0.06, 19.8), Art.mat(Color(0.66, 0.50, 0.34)),
+			Art.xform(Vector3(sx, 1.14, -10.0)), n, false)
 	# M9, second leg of the same truth: a plank you cannot board is still a painting.
 	# The walkway top is 1.15 m over the shore, and the deep rule turns the sea off its
 	# front end into a wall, so the only honest way onto the wood is a ramp. One sloped
@@ -2466,18 +2560,30 @@ func _build_dock(at: Vector3) -> void:
 	# height is taken from the sea level and not from the shore the dock is standing on.
 	# The mast alone also read as a stick; a hull with a sprit sail is the smallest shape that says
 	# "boat" against open water, and the harbour's far silhouette needed one.
+	# M14c rank 3: the box hull became a curved one - a tapered, keeled prism from three
+	# stacked planks (wide amidships, narrow at the waterline) plus raised bow and stern
+	# caps, all inside the same ~1.7 x 0.8 x 4.2 envelope the old box filled. The old white
+	# rectangle sail is a cream triangle on a short sprit, so the rig reads as furled canvas.
 	var boat := Node3D.new()
 	boat.position = Vector3(2.4, -at.y + 0.42, -11.0)
 	boat.rotate_y(0.4)
 	boat.rotate_z(0.035)   # riding at anchor, not parked on a showroom floor
 	n.add_child(boat)
-	Art.mesh_node(Art.box(1.7, 0.8, 4.2), Art.mat(Color(0.75, 0.35, 0.25)), Transform3D(Basis.IDENTITY, Vector3.ZERO), boat)
+	var hull := Art.mat(Color(0.75, 0.35, 0.25))
+	var hull_dark := Art.mat(Color(0.58, 0.27, 0.20))
+	Art.mesh_node(Art.box(0.55, 0.34, 3.9), hull_dark, Transform3D(Basis.IDENTITY, Vector3(0, -0.28, 0)), boat)
+	Art.mesh_node(Art.box(1.7, 0.44, 4.2), hull, Transform3D(Basis.IDENTITY, Vector3(0, 0.05, 0)), boat)
+	Art.mesh_node(Art.box(1.35, 0.26, 3.4), hull, Transform3D(Basis.IDENTITY, Vector3(0, 0.36, 0)), boat)
+	for sz in [-1.9, 1.9]:
+		# bow and stern caps, lifted on the sheer so the profile curves at both ends
+		Art.mesh_node(Art.box(0.9, 0.5, 0.6), hull,
+			Transform3D(Basis(Vector3.UP, 0.0), Vector3(0, 0.26 if sz < 0.0 else 0.3, sz)), boat)
 	Art.mesh_node(Art.cyl(0.07, 0.09, 2.6, 6), Art.mat(Color(0.85, 0.82, 0.75)), Transform3D(Basis.IDENTITY, Vector3(0, 1.5, 0)), boat)
-	# A small cream sail on that mast: 1.35 x 0.85 against a 2.6 m mast, so it reads as a moored
-	# boat's Canvas rather than a second vertical taking the eye from the dock. Cream (pillar 1) at
-	# the same value as the mast, so the two read as one rig.
-	Art.mesh_node(Art.box(0.06, 1.35, 0.85), Art.mat(Color(0.93, 0.88, 0.76)),
-		Transform3D(Basis(Vector3.UP, 0.0), Vector3(0.30, 1.62, 0.15)), boat)
+	# A small cream sail on that mast: furled against the mast as a wedge, not a loose
+	# rectangle standing where a sail should be. Cream (pillar 1) at the same value as
+	# the mast, so the two read as one rig.
+	Art.mesh_node(Art.cone(0.22, 1.35, 5), Art.mat(Color(0.93, 0.88, 0.76)),
+		Transform3D(Basis(Vector3(1, 0, 0), 0.24), Vector3(0.16, 1.55, 0.18)), boat)
 
 
 ## Maren's lamp. She has kept the harbour lamp lit every evening since before the player woke,
@@ -2829,8 +2935,11 @@ func _build_sky() -> void:
 
 	_build_star_field()
 
-	clouds_a = _build_clouds(40, 104.0, 460.0, 0.82)
-	clouds_b = _build_clouds(24, 196.0, 620.0, 0.52)
+	# M14c rank 5: the brief caps the visible sky at twelve to eighteen cards. Two decks
+	# still parallax for depth, but the counts dropped from 40+24 faceted puff-clusters
+	# (160 quads) to 18+12 soft cards, the far deck sparser and paler as before.
+	clouds_a = _build_clouds(18, 104.0, 460.0, 0.82)
+	clouds_b = _build_clouds(12, 196.0, 620.0, 0.52)
 	if clouds_a != null:
 		# GeometryInstance3D has no render_priority (that one is on Material); sorting_offset
 		# is the 3D knob, and getting it wrong aborts this function with a script error,
@@ -2887,30 +2996,31 @@ func _build_star_field() -> void:
 
 
 func _build_clouds(count: int, y0: float, span: float, alpha: float) -> MultiMeshInstance3D:
-	# Puffs are built in clusters of four so a cloud reads as one soft mass, not a
-	# floating faceted rock. Each cluster drifts together and keeps its own tint.
+	# M14c rank 5: one soft card per cloud instead of a cluster of four faceted puffs.
+	# The card is a wide quad (the shader's ellipse does the puffiness), billboarded in the
+	# vertex program, so a cloud is one instance instead of four and the whole deck costs
+	# fewer than the old puff field did. The drift code reads the same "data" meta rows.
 	var spots: Array = []
 	var data: Array = []
 	var tints := PackedColorArray()
 	var seeds := PackedColorArray()
 	var white := Color(1.0, 1.0, 1.0)
 	var shade := Color(0.80, 0.86, 0.95)
-	for c in int(count / 4.0):
+	for c in count:
 		var cx := _rng.randf_range(-span, span)
 		var cz := _rng.randf_range(-span, span)
 		var cy := y0 * _rng.randf_range(0.94, 1.08)
-		var base_yaw := _rng.randf() * TAU
 		var tint := white.lerp(shade, _rng.randf() * 0.7)
-		for k in 4:
-			var x := cx + _rng.randf_range(-26.0, 26.0)
-			var z := cz + _rng.randf_range(-26.0, 26.0)
-			var y := cy + _rng.randf_range(-5.0, 7.0)
-			var sc := _rng.randf_range(17.0, 34.0)
-			spots.append({pos = Vector3(x, y, z), s = sc, yaw = base_yaw + _rng.randf_range(-0.3, 0.3)})
-			data.append({x = x, y = y, z = z, s = sc, yaw = base_yaw})
-			tints.append(tint.darkened(0.06 * float(k)))
-			seeds.append(Color(_rng.randf(), 0.0, 0.0, 1.0))
-	var mmi := _multi_mesh(Art.sph(1.0, 12, 7), _cloud_mat(alpha), spots, 0.0, false, false, tints, seeds)
+		var sc := _rng.randf_range(52.0, 96.0)   # card width in metres; height is 0.42 of it
+		spots.append({pos = Vector3(cx, cy, cz), s = sc, yaw = 0.0})
+		data.append({x = cx, y = cy, z = cz, s = sc, yaw = 0.0})
+		tints.append(tint)
+		seeds.append(Color(_rng.randf(), 0.0, 0.0, 1.0))
+	var card := QuadMesh.new()
+	# Square mesh: the 2.2:1 card shape comes from the drift code's own y squash (0.46),
+	# which every cloud already runs through, so no second flattening rides the mesh.
+	card.size = Vector2(1.0, 1.0)
+	var mmi := _multi_mesh(card, _cloud_mat(alpha), spots, 0.0, false, false, tints, seeds)
 	mmi.set_meta("data", data)
 	mmi.custom_aabb = AABB(Vector3(-span * 2.0, y0 - 60.0, -span * 2.0), Vector3(span * 4.0, 240.0, span * 4.0))
 	return mmi
@@ -3717,8 +3827,12 @@ func _make_base_map() -> Image:
 			c = Color(clampf(c.r * shade, 0.0, 1.0), clampf(c.g * shade, 0.0, 1.0), clampf(c.b * shade, 0.0, 1.0))
 			img.set_pixel(px, py, c.lerp(paper, 0.22 if classic else 0.42))
 	if not classic:
-		var ink := Color(0.34, 0.24, 0.14)
-		var coast := Color(0.23, 0.15, 0.08)
+		# M14c rank 5: the ink darkened. The old (0.34, 0.24, 0.14) over a 0.42 paper wash
+		# was the "cream-on-cream contours" the frame review named on the corner minimap,
+		# where the map is only 160 px and a half-strength line vanishes entirely. Same
+		# 3 m contour grammar, just a darker pen.
+		var ink := Color(0.22, 0.14, 0.07)
+		var coast := Color(0.15, 0.09, 0.04)
 		for py in n:
 			for px in n:
 				var h0 := hh[py * n + px]
@@ -4449,29 +4563,95 @@ func _build_residents() -> void:
 		Island.RESIDENTS.size(), stories, pending, _keepsakes])
 
 
+## M14c rank 4: the mannequin became a person. Rounded proportions (a flared tunic cone
+## instead of a straight cup, shoulder spheres, sculpted boot cuffs), a simple friendly
+## face - two oval eye beads and a cheek tint, placed on the head's own front (+Z, the way
+## _update_residents turns them), never anime eyes - and a mix-and-match wardrobe picked
+## deterministically from the resident id, so the 14 residents carry hats, hoods, aprons
+## and vests in combinations that never repeat a look by accident. The floating yellow
+## orb is retired: the "unmet" mark is now a clean proximity cue, a flat warm ring on the
+## ground under the resident that fades with distance (see _update_residents). Ids,
+## positions, schedules, earshot rules and the meta("mark") key are all unchanged.
 func _make_villager(r: Dictionary) -> Node3D:
 	var n := Node3D.new()
 	var shirt := Color(float(r.shirt[0]), float(r.shirt[1]), float(r.shirt[2]))
 	var hat := Color(float(r.hat[0]), float(r.hat[1]), float(r.hat[2]))
 	var skin := Color(0.91, 0.76, 0.62)
 	var dark := Color(0.22, 0.18, 0.15)
+	# A stable 0..1 pick per resident from the id's own characters: no rng, so two boots
+	# of the same save draw the same wardrobe, and the gate's frames stay reproducible.
+	var seed_i := 0
+	for ch in String(r.id).to_utf8_buffer():
+		seed_i = (seed_i * 31 + int(ch)) % 9973
+	var wardrobe := seed_i % 4
+	var leg_dark := Art.mat(dark.darkened(0.04))
 	for lx in [-0.15, 0.15]:
-		Art.mesh_node(Art.cyl(0.13, 0.15, 0.55, 8), Art.mat(dark),
+		# legs plus a boot cuff: the cuff box is what reads as footwear at gameplay size
+		Art.mesh_node(Art.cyl(0.13, 0.15, 0.55, 8), leg_dark,
 			Art.xform(Vector3(lx, 0.28, 0.0)), n)
-	Art.mesh_node(Art.cyl(0.30, 0.37, 0.78, 10), Art.mat(shirt),
-		Art.xform(Vector3(0.0, 0.95, 0.0)), n)
+		Art.mesh_node(Art.box(0.20, 0.12, 0.30), Art.mat(dark.darkened(0.15)),
+			Art.xform(Vector3(lx, 0.06, 0.04)), n)
+	# The tunic: a flared cone-cylinder, wider at the hem than the shoulders, which is the
+	# single silhouette change that stops the figure reading as a shop dummy.
+	Art.mesh_node(Art.cyl(0.30, 0.46, 0.80, 10), Art.mat(shirt),
+		Art.xform(Vector3(0.0, 0.96, 0.0)), n)
 	for lx in [-0.40, 0.40]:
 		Art.mesh_node(Art.cyl(0.085, 0.085, 0.62, 7), Art.mat(shirt.darkened(0.12)),
 			Art.xform(Vector3(lx, 0.98, 0.0), 0.0, 1.0, Vector3(0.0, 0.0, lx * 0.18)), n)
+		# shoulder caps round the arm joins off
+		Art.mesh_node(Art.sph(0.105, 6, 4), Art.mat(shirt),
+			Art.xform(Vector3(lx * 0.92, 1.26, 0.0)), n)
+	# Wardrobe, one extra garment per resident from the deterministic pick.
+	match wardrobe:
+		0:
+			# an apron: a lighter panel on the tunic's front
+			Art.mesh_node(Art.box(0.42, 0.55, 0.05), Art.mat(shirt.lightened(0.28)),
+				Art.xform(Vector3(0.0, 0.85, 0.34)), n)
+		1:
+			# a vest: two front panels and a back panel over the shoulders
+			Art.mesh_node(Art.box(0.60, 0.42, 0.06), Art.mat(hat.lightened(0.10)),
+				Art.xform(Vector3(0.0, 1.05, 0.31)), n)
+			Art.mesh_node(Art.box(0.60, 0.42, 0.06), Art.mat(hat.lightened(0.10)),
+				Art.xform(Vector3(0.0, 1.05, -0.31)), n)
+		2:
+			# a satchel: a flap at the hip with a strap across the chest
+			Art.mesh_node(Art.box(0.26, 0.22, 0.14), Art.mat(Color(0.48, 0.33, 0.20)),
+				Art.xform(Vector3(0.36, 0.78, 0.18), -0.5), n)
+			Art.mesh_node(Art.box(0.08, 0.62, 0.04), Art.mat(Color(0.40, 0.28, 0.17)),
+				Art.xform(Vector3(0.14, 1.06, 0.28), 0.0, 1.0, Vector3(0.0, 0.0, -0.55)), n)
+		_:
+			# a scarf with a short tail down one shoulder
+			Art.mesh_node(Art.cyl(0.30, 0.30, 0.14, 10), Art.mat(hat.lightened(0.22)),
+				Art.xform(Vector3(0.0, 1.33, 0.0)), n)
+			Art.mesh_node(Art.box(0.14, 0.40, 0.05), Art.mat(hat.lightened(0.22)),
+				Art.xform(Vector3(-0.22, 1.10, 0.22), 0.0, 1.0, Vector3(0.18, 0.0, 0.12)), n)
 	Art.mesh_node(Art.sph(0.26, 10, 7), Art.mat(skin), Art.xform(Vector3(0.0, 1.48, 0.0)), n)
-	Art.mesh_node(Art.cyl(0.42, 0.42, 0.05, 12), Art.mat(hat),
-		Art.xform(Vector3(0.0, 1.66, 0.0)), n)
-	Art.mesh_node(Art.cone(0.28, 0.34, 10), Art.mat(hat.darkened(0.12)),
-		Art.xform(Vector3(0.0, 1.85, 0.0)), n)
-	# The "before you are met" mark: warm, small, and clearly not a discovery crystal.
-	var mark := Art.mesh_node(Art.sph(0.13, 8, 6),
-		Art.mat(Color(1.0, 0.88, 0.55), 2.6, Color(1.0, 0.8, 0.4)),
-		Art.xform(Vector3(0.0, 2.35, 0.0)), n, false)
+	# The face: two oval eye beads angled to face front and a soft cheek tint under each.
+	# Two ovals and a tint is the whole ask - the art direction rules out anime eyes.
+	for lx in [-0.085, 0.085]:
+		Art.mesh_node(Art.sph(0.028, 6, 4), Art.mat(dark),
+			Art.xform(Vector3(lx, 1.52, 0.225), 0.0, 1.0, Vector3(0.75, 1.35, 0.6)), n)
+		Art.mesh_node(Art.sph(0.045, 6, 4), Art.mat(Color(0.93, 0.62, 0.55)),
+			Art.xform(Vector3(lx * 1.5, 1.43, 0.205), 0.0, 1.0, Vector3(1.0, 0.7, 0.45)), n)
+	# Headwear: the same four-way pick decides hat or hood; brimmed hats keep the old
+	# disc-and-cone read, hoods are a tilted sphere shell.
+	if wardrobe == 1:
+		Art.mesh_node(Art.sph(0.30, 8, 6), Art.mat(hat),
+			Art.xform(Vector3(0.0, 1.54, -0.03), 0.0, 1.0, Vector3(1.05, 0.95, 1.1)), n)
+	else:
+		Art.mesh_node(Art.cyl(0.42, 0.42, 0.05, 12), Art.mat(hat),
+			Art.xform(Vector3(0.0, 1.66, 0.0)), n)
+		Art.mesh_node(Art.cone(0.28, 0.34, 10), Art.mat(hat.darkened(0.12)),
+			Art.xform(Vector3(0.0, 1.85, 0.0)), n)
+	# M14c rank 4: the "you have not met them yet" mark is a ring on the ground, not a
+	# lamp in the air. The same meta key, the same visible toggles; _update_residents
+	# slides its alpha with the earshot distance instead of bobbing an orb.
+	var ring_mat := Art.mat(Color(1.0, 0.88, 0.55), 2.2, Color(1.0, 0.8, 0.4), 0.55)
+	var ring := Art.mesh_node(Art.cyl(0.62, 0.62, 0.03, 14), ring_mat,
+		Art.xform(Vector3(0.0, 0.035, 0.0)), n, false)
+	var mark := Node3D.new()
+	mark.add_child(ring)
+	n.add_child(mark)
 	n.set_meta("mark", mark)
 	return n
 
@@ -4509,8 +4689,15 @@ func _update_residents(delta: float) -> void:
 			node.rotation.y = lerp_angle(node.rotation.y, atan2(step.x, step.y), 6.0 * delta)
 		np.y = lerpf(np.y, float(e.ty), 4.0 * delta) + 0.05 * motion_k * sin(world_time * 1.7 + float(e.phase))
 		node.position = np
-		e.mark.position.y = 2.35 + 0.10 * motion_k * sin(world_time * 2.4 + float(e.phase))
 		var d := player.global_position.distance_to(np)
+		# M14c rank 4: the unmet mark is the ground ring, and its job is proximity, not
+		# position. It breathes wider the further the player is (a "come here" pulse) and
+		# tightens as they arrive; visibility itself still belongs to the met state.
+		if e.node.has_meta("mark"):
+			var mk: Node3D = e.node.get_meta("mark")
+			var pulse := 1.0 + 0.18 * motion_k * sin(world_time * 2.2 + float(e.phase)) \
+				+ clampf((d - 4.2) * 0.02, 0.0, 0.25)
+			mk.scale = Vector3(pulse, 1.0, pulse)
 		# Turn to whoever is talking to them; otherwise drift on a slow idle sway.
 		if d < 9.0:
 			var want := atan2(player.global_position.x - np.x, player.global_position.z - np.z)
@@ -5292,10 +5479,39 @@ func _build_hollow() -> void:
 			printerr("HOLLOW missing anchor %s" % id)
 			return
 	# The mill: a wall, a wheel pit, a sluice, and the race still carrying water to nothing.
+	# M14c rank 3: the blank grey box got the GRAPHICS-10 treatment - a gabled roof with
+	# eaves, exposed timber framing on the stone, a darker plinth line and two warm recessed
+	# windows. Everything is placed on the SAME wall bounds (5.4 x 3.0 x 4.0 around the
+	# anchor), so no saved coordinate that used to be outside a wall is inside one now.
 	var m: Vector3 = anchors.hollow_mill
-	Art.mesh_node(Art.box(5.4, 3.0, 4.0), stone, Art.xform(m + Vector3(0, 1.5, 0)), self)
-	Art.mesh_node(Art.box(5.8, 0.35, 4.4), stone_dark,
-		Art.xform(m + Vector3(0, 3.2, 0), 0.0, 1.0, Vector3(0.0, 0.0, 0.10)), self)
+	Art.ao_node(Art.box(5.4, 3.0, 4.0), Color(0.47, 0.47, 0.44),
+		Art.xform(m + Vector3(0, 1.5, 0)), self, -1.5, 0.6)
+	Art.mesh_node(Art.box(5.8, 0.4, 4.4), stone_dark,
+		Art.xform(m + Vector3(0, 0.2, 0)), self)
+	# The gable: two slabs meeting at a ridge that stands proud of the walls on every side,
+	# which is what the overhang (the eaves) actually is. The old tilted single slab read
+	# as a fallen lid.
+	var roofwood := Art.mat(Color(0.48, 0.30, 0.20))
+	for sx in [-1.0, 1.0]:
+		Art.mesh_node(Art.box(3.5, 0.24, 5.0), roofwood,
+			Transform3D(Basis(Vector3.UP, 1.5708) * Basis(Vector3.RIGHT, sx * 0.62),
+				m + Vector3(sx * 1.42, 3.92, 0)), self)
+	Art.mesh_node(Art.box(0.3, 0.3, 5.2), wood_old, Art.xform(m + Vector3(0, 4.62, 0)), self)
+	# Timber framing: four corner posts and a mid-height tie beam, the two members a
+	# storybook mill always shows. Same cached wood, four draws' worth of silhouette.
+	for sx in [-2.62, 2.62]:
+		for sz in [-1.92, 1.92]:
+			Art.mesh_node(Art.box(0.2, 3.0, 0.2), wood_old,
+				Art.xform(m + Vector3(sx, 1.5, sz)), self)
+	Art.mesh_node(Art.box(5.5, 0.18, 0.18), wood_old, Art.xform(m + Vector3(0, 2.1, 2.02)), self)
+	# Warm recessed windows: a dark reveal box behind, the glowing pane a hand's width in
+	# front of it, so the light sits INSIDE the wall instead of painted on its face.
+	for sx in [-1.6, 1.6]:
+		Art.mesh_node(Art.box(0.9, 0.8, 0.14), wood_old,
+			Art.xform(m + Vector3(sx, 1.9, 1.97)), self)
+		Art.mesh_node(Art.box(0.62, 0.52, 0.1),
+			Art.mat(Color(1.0, 0.85, 0.5), 1.4, Color(1.0, 0.8, 0.45)),
+			Art.xform(m + Vector3(sx, 1.9, 2.05)), self)
 	Art.mesh_node(Art.box(1.2, 2.0, 0.3), wood, Art.xform(m + Vector3(-1.1, 1.0, 2.06)), self)
 	Art.mesh_node(Art.box(1.6, 0.28, 0.4), stone_dark, Art.xform(m + Vector3(-1.1, 2.15, 2.06)), self)
 	# The wheel stands off the road side, turned through 90 degrees so its face is visible from the
@@ -6845,13 +7061,21 @@ func _build_gull() -> void:
 	_gull_wing_l = Node3D.new()
 	_gull_wing_l.position = Vector3(-0.16, 0.06, 0)
 	gull.add_child(_gull_wing_l)
-	Art.mesh_node(Art.box(0.72, 0.035, 0.30), body, Art.xform(Vector3(-0.36, 0, 0)), _gull_wing_l)
-	Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip, Art.xform(Vector3(-0.66, 0, -0.02)), _gull_wing_l)
+	# M14c rank 3: the stiff T-cross became an arched wing - the same two boxes, but the
+	# outer panel droops and sweeps back from a shoulder pivot, so the beat in _update_gull
+	# arcs the whole wing instead of tilting a plank. The wing nodes, names and beat code
+	# are untouched; only the rest pose and the panel angles moved.
+	Art.mesh_node(Art.box(0.72, 0.035, 0.30), body,
+		Transform3D(Basis(Vector3.UP, -0.35), Vector3(-0.36, -0.05, 0)), _gull_wing_l)
+	Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip,
+		Transform3D(Basis(Vector3.UP, -0.55) * Basis(Vector3.RIGHT, -0.3), Vector3(-0.70, -0.13, -0.06)), _gull_wing_l)
 	_gull_wing_r = Node3D.new()
 	_gull_wing_r.position = Vector3(0.16, 0.06, 0)
 	gull.add_child(_gull_wing_r)
-	Art.mesh_node(Art.box(0.72, 0.035, 0.30), body, Art.xform(Vector3(0.36, 0, 0)), _gull_wing_r)
-	Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip, Art.xform(Vector3(0.66, 0, -0.02)), _gull_wing_r)
+	Art.mesh_node(Art.box(0.72, 0.035, 0.30), body,
+		Transform3D(Basis(Vector3.UP, 0.35), Vector3(0.36, -0.05, 0)), _gull_wing_r)
+	Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip,
+		Transform3D(Basis(Vector3.UP, 0.55) * Basis(Vector3.RIGHT, 0.3), Vector3(0.70, -0.13, -0.06)), _gull_wing_r)
 	print("GULL built at=%s" % str(gull.position))
 
 

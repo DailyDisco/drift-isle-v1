@@ -125,6 +125,9 @@ const STRUCTURAL_PREFIX := [
 	# M14b: graphics harness lines. PATH reports the path-mask build; WAVENOISE the water
 	# noise tile; CONTACT the batched contact layer; COVER the ground-cover counts.
 	"PATH ", "WAVENOISE ", "CONTACT ", "COVER ",
+	# M14c: the carried-save coordinate probe's verdict line, and the journal wrap-fit
+	# line (plus the deferred method-name literal that schedules it).
+	"FOOTPRINT ", "JOURNALFIT ", "_report_journal_fit",
 ]
 
 static func _chars_in(s: String, allowed: String) -> bool:

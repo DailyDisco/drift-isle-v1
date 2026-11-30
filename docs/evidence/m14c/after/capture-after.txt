@@ -1,0 +1,2 @@
+1041ee5
+side=after at 1041ee5-dirty via run_desktop.sh SNAPSHOT (desktop frames, 1280x720)
