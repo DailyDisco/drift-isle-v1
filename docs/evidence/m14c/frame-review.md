@@ -24,6 +24,25 @@ So the ground and landmark work has grown foliage across that sightline. Two con
 The same check should be applied to `board-moor-lighthouse.png` and `board-harbour-dock.png`
 before either is used as acceptance evidence.
 
+## Second finding: the before set is shifted by one scene
+
+Reading the boards rather than trusting the file names:
+
+| board | BEFORE actually shows | AFTER actually shows | usable? |
+|---|---|---|---|
+| `harbour-dock` | the **Field Journal** panel | the new planked dock with pilings and a curved boat | no, before is the wrong scene |
+| `moor-lighthouse` | the **harbour dock** and boat | the lighthouse tower close up | no, before is the wrong scene |
+| `hollow-mill` | open ground near a pale column | a wall of canopies | no, after does not show the mill |
+
+So the before-frame set was written under names that do not match its content. The likely cause:
+the harness grew new shots (dock, mill, lighthouse, the three panels) after the before set was
+captured, and the names came from the new list while the files came from the old one. The after
+set is self-consistent: the dock board's AFTER genuinely shows planking, pilings and a red
+curved-hull boat, which is rank 3 working.
+
+**Consequence: no board in this folder is valid acceptance evidence yet.** Both sides must be
+re-shot in one pass from the current harness, then montaged again. That is one batch, not two.
+
 ## What is already good in these pairs
 
 - The harbour noon, dusk and night trio reads correctly: the parchment HUD, the water band and
