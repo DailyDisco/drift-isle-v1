@@ -27,6 +27,13 @@ samples logcat between them; on a wireless link with 63 to 213 ms round trips th
 between samples or is never reached. The app is not shown to be at fault, and the leg has not been
 weakened to make it agree with itself.
 
+**Hypothesis for `[16d]` (2026-11-30, untested):** the bottom audio row is not flaky, it is
+*clipped*. The settings sheet lists twelve M8 rows above five audio rows, and the thumb cluster
+sits over the lower right of the panel; a row that the engine never reports (no `SPOTB`) cannot be
+reached by any amount of scrolling. If that is true, `[16d]` is a layout defect, and M14d's
+acceptance now requires the sheet to fit with every bus row reported and tappable. The five runs
+above stay as recorded: the leg has not been weakened, and M14c's gate is still the one of record.
+
 **Consequence:** this milestone is closed on the art, the frames and the soak, and the device gate of
 record is M14c's, which runs on the final art anyway. That is a deliberate, recorded exception, not a
 claimed pass: `docs/ROADMAP-1.0.md` M14b says so and M14c's acceptance requires a gate exit 0.

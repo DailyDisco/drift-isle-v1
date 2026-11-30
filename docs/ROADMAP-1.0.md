@@ -1132,6 +1132,9 @@ or gameplay changes, no icon or store asset work.
 - [ ] No overlapping buttons at default and LARGE text size; `NEXT` contrast >= 4.5:1 on sand.
 - [ ] Journal has no clipped line and no horizontal scrollbar in any entry.
 - [ ] Touch targets >= 48 dp; corner HUD hidden while a modal is open.
+- [ ] The settings sheet fits: scrolled to its end, every row including the five audio bus rows
+      is reported by the engine and reachable by a tap, with nothing hidden behind the thumb
+      cluster. This is what makes gate leg `[16d]` pass instead of flaking.
 - [ ] `validate.sh` and `verify_adhoc.sh` exit 0; both soak halves median >= 58.
 - [ ] Player save md5 unchanged.
 
