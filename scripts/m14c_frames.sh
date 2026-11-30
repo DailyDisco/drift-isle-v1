@@ -30,6 +30,11 @@ run_shot() {
 		./scripts/run_desktop.sh > "build/m14c_$name.log" 2>&1
 	if grep -q "SHOT=build/shot.png" "build/m14c_$name.log"; then
 		cp build/shot.png "$DEST/$name.png"
+		# Sidecar: the pose this frame was actually shot at. The 2026-11-30 review found the
+		# before set named from a newer list than it was captured from, so a pair can look right
+		# and be two different scenes. montage_pairs.sh compares these and refuses a mismatch.
+		printf '%s\n' "$extra" > "$DEST/$name.args"
+		echo "$name|$extra" >> "$DEST/manifest.txt"
 		echo "SHOT $name.$SIDE $(md5 -q "$DEST/$name.png")"
 	else
 		echo "SHOT $name.$SIDE FAILED"; FAIL=1
@@ -50,6 +55,9 @@ run_shot harbour-dock "--hour 12.0 --at 121.0,110.0 --face 122.0,96.0"
 # Rank 4 wants a face you can read: the player stands in Maren's earshot and the camera rig holds
 # the gameplay framing, so this is what a player sees when they walk up to a resident.
 run_shot resident-noon "--hour 12.0 --npc 0"
+# ...and the close-up itself: --posecloseup pulls the same gameplay rig to portrait distance, so
+# the pair proves the face, scarf and hat up close rather than at conversational range.
+run_shot resident-closeup "--hour 12.0 --npc 0 --posecloseup"
 # Rank 5's three panels.
 run_shot panel-journal "--hour 12.0 --at 104,98 --meetall --journal"
 run_shot panel-dialogue "--hour 12.0 --npc 0 --talk"

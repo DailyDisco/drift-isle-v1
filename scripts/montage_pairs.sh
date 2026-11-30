@@ -36,6 +36,18 @@ for before in "$B"/*.png; do
 		missing=$((missing + 1))
 		continue
 	fi
+	# Pose sidecars: a pair is only a comparison if both halves were shot with the same arguments.
+	# Without this check the 2026-11-30 run paired a journal panel with a dock and called it a board.
+	BA="$B/$name.args"; AA="$A/$name.args"
+	if [ -f "$BA" ] && [ -f "$AA" ]; then
+		if ! cmp -s "$BA" "$AA"; then
+			echo "MISMATCH $name: before='$(cat "$BA")' after='$(cat "$AA")'" | tee -a "$INDEX"
+			missing=$((missing + 1))
+			continue
+		fi
+	elif [ -f "$BA" ] || [ -f "$AA" ]; then
+		echo "NO-SIDECAR $name: only one side recorded its pose, pairing unverified" | tee -a "$INDEX"
+	fi
 	# Equal heights, labels underneath, a 12 px gutter, and a hairline between the halves so the
 	# seam is obvious when the two builds differ only in small props.
 	magick \
