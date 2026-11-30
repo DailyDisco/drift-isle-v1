@@ -1,0 +1,21 @@
+harbour-noon|--hour 12.0 --at 104,98 --face 118,105
+harbour-dusk|--hour 19.3 --at 104,98 --face 118,105
+harbour-night|--hour 23.0 --at 104,98 --face 118,105
+harbour-dusk|--hour 19.3 --at 104,98 --face 118,105
+hollow-noon|--hour 12.0 --at -62,66 --face -2,96
+moor-noon|--hour 12.0 --at 95,-71 --face 95,-95
+harbour-night|--hour 23.0 --at 104,98 --face 118,105
+hollow-noon|--hour 12.0 --at -62,66 --face -2,96
+moor-noon|--hour 12.0 --at 95,-71 --face 95,-95
+hollow-mill|--hour 12.0 --at -76.4,47.5 --face -76.8,60.0
+moor-lighthouse|--hour 12.0 --at -25.0,-73.0 --face -25.0,-92.0
+harbour-dock|--hour 12.0 --at 121.0,110.0 --face 122.0,96.0
+resident-noon|--hour 12.0 --npc 0
+resident-closeup|--hour 12.0 --npc 0 --posecloseup
+hollow-mill|--hour 12.0 --at -73.0,66.0 --face -76.8,60.0
+hollow-mill|--hour 12.0 --at -73.0,66.0 --face -76.8,60.0
+resident-closeup|--hour 12.0 --npc 0 --posecloseup
+moor-lighthouse|--hour 12.0 --at -25.0,-73.0 --face -25.0,-92.0
+panel-journal|--hour 12.0 --at 104,98 --meetall --journal
+panel-dialogue|--hour 12.0 --npc 0 --talk
+panel-minimap|--hour 12.0 --at 104,98 --mapopen

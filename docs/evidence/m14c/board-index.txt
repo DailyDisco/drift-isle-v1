@@ -6,9 +6,9 @@ PAIR hollow-mill -> board-hollow-mill.png
 PAIR hollow-noon -> board-hollow-noon.png
 PAIR moor-lighthouse -> board-moor-lighthouse.png
 PAIR moor-noon -> board-moor-noon.png
-MISSING after: panel-dialogue
-MISSING after: panel-journal
-MISSING after: panel-minimap
+PAIR panel-dialogue -> board-panel-dialogue.png
+PAIR panel-journal -> board-panel-journal.png
+PAIR panel-minimap -> board-panel-minimap.png
 PAIR resident-closeup -> board-resident-closeup.png
 PAIR resident-noon -> board-resident-noon.png
-M14c: 10 pair(s) built, 3 before-frame(s) without an after
+M14c: 13 pair(s) built, 0 before-frame(s) without an after

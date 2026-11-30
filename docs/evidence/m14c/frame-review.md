@@ -50,8 +50,28 @@ re-shot in one pass from the current harness, then montaged again. That is one b
 - `resident-closeup` now exists, which the earlier harness lacked; the face and wardrobe work is
   what rank 4 needs to show.
 
-## Next step
+## Resolution (later the same day)
 
-Re-shoot the mill, lighthouse and dock after-frames at those same coordinates, and if the canopy
-still blocks the mill, treat it as a fix (thin the cluster) rather than a new camera angle. A
-camera moved to hide a regression is how a milestone passes without improving.
+Both sides were re-shot in one pass from the current harness, then montaged again. Every board in
+this folder now carries a `.args` sidecar on both halves and `montage_pairs.sh` refuses mismatched
+pairs, so the one-shifted-set failure cannot recur silently.
+
+- **hollow-mill.** The road pose `--at -76.4,47.5` sits inside the sage clumps in BOTH builds
+  (measured against `before/1041ee5`: the same canopy wall), so it could not frame the mill on
+  either side. The pose moved to the tarn-side clearing (`--at -73.0,66.0 --face -76.8,60.0`),
+  which the pre-art build shows as open sightline onto the mill's road face: the pair compares
+  the mill, not the shrubs. Both halves show the building; the after half shows gabled roof,
+  framing, plinth, warm window and the wheel on its pit.
+- **moor-lighthouse.** The committed after frame had been copied from the wrong capture (bracken,
+  no tower) despite an identical `FACE` sidecar. Re-shot: the after half now shows the tapered
+  shaft, course band and plinth; the before half the cream tube.
+- **harbour-dock.** Re-shot on both sides from the same pose; the before half is the yellow-plank
+  dock, the after half planking, pilings and the curved-hull boat.
+- **resident-closeup.** The rig aimed 4.7 m above the resident's head (the orbit target adds its
+  own anchor lift). Dropped the target below the feet and fixed the pitch; the pair now reads
+  face-on: before is the white-ball mannequin under a cone hat, after shows the two oval eyes,
+  cheek tint, scarf and satchel flap at portrait distance.
+- **The three panels** have after frames (journal, dialogue, minimap). Rank 5's fixes are M14d's
+  contract; these frames are the before-state evidence M14d starts from. The before-side `.args`
+  were derived from the capture manifest (the panels predate the sidecar mechanism); the harness
+  runs one pose set for both sides, so the manifest line IS the pose.

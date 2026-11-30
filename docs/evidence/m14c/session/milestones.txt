@@ -1,0 +1,9 @@
+session start epoch 1796030985
+ONBOARD lines: ONBOARD first_find=dock t=28.05 ONBOARD first_resident=res_odla t=320.09 
+OBNOTE lines : OBNOTE hint=walk t=12.01 OBNOTE hint=talk t=40.01 OBNOTE hint=pot t=320.10 
+first FOUND   : 11-30 03:29:48.377 I/godot   (15543): FOUND dock total=1/125
+first NPC open: 11-30 03:34:28.355 I/godot   (15543): NPC open res_odla lines=4 step=res_odla/blossom_count ready=1
+first NPC met : 11-30 03:34:40.419 I/godot   (15543): NPC met res_odla total=1/14
+distinct met  : 1 res_odla 
+found total   : found=31
+wall minutes  : 30
