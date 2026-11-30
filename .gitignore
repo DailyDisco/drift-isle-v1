@@ -15,3 +15,14 @@ scripts/tablet-save-backup*.json
 # rule's nose: the convention is every clip, not just the harbour takes. Frames (jpg) and logs
 # (txt/csv/log) stay tracked, because those are what a reader re-checks a finding against.
 docs/evidence/**/*.mp4
+
+# M15: the upload key never enters history or a public remote. Created by the owner, kept on
+# one machine, backed up outside the repo. Play's own signing key is separate and never stored here.
+keystore/
+*.jks
+*.keystore
+*.p12
+*.pepk
+# Local Android credentials and any adb key material that ends up beside the project.
+local.properties
+.adbkey/
