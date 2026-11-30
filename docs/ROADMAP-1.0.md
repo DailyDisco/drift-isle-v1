@@ -1099,10 +1099,10 @@ current bounds.
 **Paste as `/goal`.**
 
 ```
-/goal M14c of docs/ROADMAP-1.0.md: landmarks, characters, sky and UI, ranks 3 to 5 of docs/GRAPHICS-1.0.md.
-verify: before/after frames for hollow, moor, harbour day/dusk/night and the three panels; no clipping; journal not clipped; soak halves median >= 58; saves load at their coordinates; gate EXIT=0.
+/goal M14c of docs/ROADMAP-1.0.md: landmarks and characters, ranks 3 and 4 of docs/GRAPHICS-1.0.md.
+verify: before/after frames for hollow mill, moor lighthouse, harbour dock, and a resident close-up; no wall or body clipping; soak halves median >= 58; gate EXIT=0; saves load at their coordinates.
 constraints: docs/GRAPHICS-1.0.md "What not to change". Keep collision footprints and interaction anchors.
-boundaries: no water or terrain work, no post effects, no save or gameplay changes.
+boundaries: no water or terrain work, no sky or UI work (that is M14d), no post effects, no save or gameplay changes.
 stop when: two failed corrections, tablet unavailable, or turn 20.
 ```
 
