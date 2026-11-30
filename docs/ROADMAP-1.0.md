@@ -196,7 +196,8 @@ flowchart LR
   M4 --> M15
   M14 --> M14b
   M14b --> M14c
-  M14c --> M15
+  M14c --> M14d
+  M14d --> M15
   M15 --> M16
 ```
 
@@ -224,7 +225,8 @@ record the decision before advancing past it. M13 requires M12, not the optional
 | M13 Onboarding | A cold, unguided first five minutes | yes |
 | M14 Performance and thermal | 12.3% under 55 fps, no soak | yes |
 | M14b Graphics I: water, terrain, foliage | Bare billiard-table ground, square water lattice, neon shrub spheres | yes |
-| M14c Graphics II: landmarks, characters, sky, UI | Naked box buildings, mannequin residents, clipped journal text | yes |
+| M14c Graphics II: landmarks and characters | Naked box buildings, mannequin residents | yes |
+| M14d Sky and UI polish | Faceted cloud blobs, overlapping buttons, clipped journal text | yes |
 | M15 Store and closed test | No installable, signed, listed build | yes (plus owner) |
 | M16 Production launch | Not shipped | yes (plus owner) |
 
@@ -1075,12 +1077,12 @@ rank 3 to 5 of `docs/GRAPHICS-1.0.md`.
 3. Characters: rounded proportions, flared tunics, sculpted boots and satchels, a simple face
    with two oval eyes and a cheek tint, distinct hats, hoods, aprons and vests across the 14
    residents, and a clean proximity cue instead of the floating orb.
-4. Sky and UI: soft pastel cloud cards, HUD buttons about 20 percent smaller but never below
-   48 dp, `TEND`/`NEXT` overlaps fixed, corner buttons hidden behind modals, journal text
-   wrapped, darker minimap ink.
+4. Rank 5 (cloud cards, HUD sizing, button overlaps, journal wrap, minimap ink) is M14d, split
+   off so this session lands sooner. Nothing above depends on it.
 
-**Out of scope.** Water, terrain and foliage (M14b). No new post effects, no save or gameplay
-changes. Collision footprints and interaction anchors must match current bounds.
+**Out of scope.** Water, terrain and foliage (M14b). Sky and UI polish (M14d). No new post
+effects, no save or gameplay changes. Collision footprints and interaction anchors must match
+current bounds.
 
 **Acceptance.**
 
@@ -1101,6 +1103,45 @@ changes. Collision footprints and interaction anchors must match current bounds.
 verify: before/after frames for hollow, moor, harbour day/dusk/night and the three panels; no clipping; journal not clipped; soak halves median >= 58; saves load at their coordinates; gate EXIT=0.
 constraints: docs/GRAPHICS-1.0.md "What not to change". Keep collision footprints and interaction anchors.
 boundaries: no water or terrain work, no post effects, no save or gameplay changes.
+stop when: two failed corrections, tablet unavailable, or turn 20.
+```
+
+---
+
+## M14d: Sky and UI polish
+
+**Why.** Rank 5 of `docs/GRAPHICS-1.0.md`: the clouds are faceted ellipsoids, the HUD buttons
+overlap (`TEND` on `JOURNAL`), `NEXT` goes white-on-sand, the journal clips its lines behind a
+horizontal scrollbar, and the minimap contours are cream-on-cream. All of it is visible in
+every screenshot, and none of it touches geometry, so it needs its own short session.
+
+**Work.**
+
+1. Soft-edged pastel cloud cards tinted by hour, twelve to eighteen at most, no fullscreen post.
+2. HUD buttons about 20 percent smaller but never below 48 dp; `TEND`/`NEXT` overlaps fixed;
+   corner buttons hidden behind open modals.
+3. Journal text wrapped instead of scrolled; no horizontal scrollbar at LARGE text size.
+4. Minimap ink darker so contours read on parchment; discovery dots and the north tick stay.
+
+**Out of scope.** Any geometry, landmark, character or water work. No new post effects, no save
+or gameplay changes, no icon or store asset work.
+
+**Acceptance.**
+
+- [ ] Matched-camera panel frames for journal, dialogue and minimap, before and after.
+- [ ] No overlapping buttons at default and LARGE text size; `NEXT` contrast >= 4.5:1 on sand.
+- [ ] Journal has no clipped line and no horizontal scrollbar in any entry.
+- [ ] Touch targets >= 48 dp; corner HUD hidden while a modal is open.
+- [ ] `validate.sh` and `verify_adhoc.sh` exit 0; both soak halves median >= 58.
+- [ ] Player save md5 unchanged.
+
+**Paste as `/goal`.**
+
+```
+/goal M14d of docs/ROADMAP-1.0.md: sky and UI polish, rank 5 of docs/GRAPHICS-1.0.md.
+verify: panel and sky before/after frames; no overlapping buttons at LARGE size; journal not clipped; NEXT contrast >= 4.5:1; gate EXIT=0; soak halves >= 58; save md5 unchanged.
+constraints: docs/GRAPHICS-1.0.md "What not to change". No fullscreen post.
+boundaries: no geometry, landmark, character or water work; no store assets.
 stop when: two failed corrections, tablet unavailable, or turn 20.
 ```
 
