@@ -2231,16 +2231,30 @@ func _paint_shelf() -> void:
 	_shelf_center.mouse_filter = Control.MOUSE_FILTER_STOP   # a modal sheet, like journal
 	var keeps: Array = _shelf_rows.get("keeps", [])
 	var letters: Array = _shelf_rows.get("letters", [])
+	# A player who finishes every story has ten keepsakes and ten letters: the rows do not
+	# fit a tablet sheet, and an unbounded panel pushed its title off the top and its CLOSE
+	# button off the bottom. The rows live in a scroll bounded by the viewport, with CLOSE
+	# pinned below it, so the sheet is closable and the title readable at any save depth.
+	var sc := ScrollContainer.new()
+	sc.clip_contents = true
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size = Vector2(660, get_viewport().get_visible_rect().size.y * 0.62)
+	sc.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	box.add_child(sc)
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 14)
+	sc.add_child(body)
 	var head := Label.new()
 	head.text = tr("ui.shelf.keepsakes")
 	head.add_theme_font_size_override("font_size", 26)
 	head.add_theme_color_override("font_color", Color(0.45, 0.26, 0.08))
-	box.add_child(head)
+	body.add_child(head)
 	if keeps.is_empty():
 		var none := Label.new()
 		none.text = tr("ui.shelf.empty")
 		none.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		box.add_child(none)
+		body.add_child(none)
 	for row in keeps:
 		var k: Dictionary = row
 		var nm := Label.new()
@@ -2248,23 +2262,23 @@ func _paint_shelf() -> void:
 		nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		nm.add_theme_font_size_override("font_size", 24)
 		nm.add_theme_color_override("font_color", Color(0.16, 0.12, 0.08))
-		box.add_child(nm)
+		body.add_child(nm)
 		var pr := Label.new()
 		pr.text = "    " + tr(String(k.get("prov", "")))
 		pr.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		pr.add_theme_font_size_override("font_size", 21)
 		pr.add_theme_color_override("font_color", Color(0.35, 0.30, 0.24))
-		box.add_child(pr)
+		body.add_child(pr)
 	var lhead := Label.new()
 	lhead.text = tr("ui.shelf.letters")
 	lhead.add_theme_font_size_override("font_size", 26)
 	lhead.add_theme_color_override("font_color", Color(0.45, 0.26, 0.08))
-	box.add_child(lhead)
+	body.add_child(lhead)
 	if letters.is_empty():
 		var nlet := Label.new()
 		nlet.text = tr("ui.shelf.no_letters")
 		nlet.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		box.add_child(nlet)
+		body.add_child(nlet)
 	for row in letters:
 		var l: Dictionary = row
 		var b := _btn(tr(String(l.get("header", ""))))
@@ -2273,7 +2287,7 @@ func _paint_shelf() -> void:
 			if world != null:
 				world.on_letter_read(lkey))
 		_shelf_buttons["read_" + lkey] = b
-		box.add_child(b)
+		body.add_child(b)
 	_shelf_close = _btn(tr("ui.btn.close"))
 	_shelf_close.pressed.connect(close_shelf)
 	box.add_child(_shelf_close)

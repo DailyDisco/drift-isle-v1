@@ -16,8 +16,9 @@ Console entries themselves stay with the owner, as does anything that touches th
 
 ## Facts this pack is built from (2026-11-29)
 
-- Package `com.craftdigital.driftisle`; version name 0.2.1, code 3 in the current build; the
-  shipping build is 1.0 with a code above any uploaded version.
+- Package `com.craftdigital.driftisle`; the 1.0 candidate is version name 1.0, code 100 in
+  `game/export_presets.cfg` (above any version uploaded so far; raise it again only if a
+  build with this code is ever uploaded).
 - `minSdk 24`, `targetSdk 36`, Godot 4.7.2, Mobile renderer, FSR at 0.70.
 - Permissions in the built manifest: **`VIBRATE` only**. 1.0 stays that way: no billing, no
   internet, nothing to restore.
@@ -26,6 +27,28 @@ Console entries themselves stay with the owner, as does anything that touches th
 - Languages: English and Spanish in-game.
 - Verified on Lenovo Idea Tab Pro (TB373FU, Mali-G615, 2944x1840). Phone support is a smoke
   check, not a tuned layout.
+
+## Capture status (2026-11-30, version code 100)
+
+Tablet frames are in `build/store/tablet/` (ignored; move the finals under
+`docs/evidence/store/` with the version code in the name).
+
+| slot | file | state |
+|---|---|---|
+| 1 harbour noon | `1-harbour-noon.png` | done |
+| 2 journal | `2-journal.png` | done |
+| 3 dialogue | `3-dialogue.png` | done, Maren's line and name readable; the speaker stands behind the lamp post |
+| 4 soup pot | `4-pot.png` | partial: pot and TEND prompt, no steam (needs the ritual running for a mid-stir frame) |
+| 5 atlas | `5-atlas.png` | done |
+| 6 shelf | `6-shelf.png` | done on the build with the M14 scroll fix; ten keepsakes and provenance lines |
+| 7 lake dusk | `7-lake-dusk.png` | done |
+| 8 peak night | `8-peak-night.png` | partial: needs a re-shoot under the arch, the pass stood outside it and the sky is hidden |
+| feature graphic | `feature-graphic-1024x500.png` | done (harbour at dusk, lighthouse lit) |
+| foreground / dusk | `fg-harbour-dusk.png` | done; lighthouse top is just outside the frame |
+| settings | `6-settings.png` | done; accessibility rows read at thumbnail size but it is not one of the eight |
+
+Phone shots (four, 1080x2400 portrait) are **not captured**: no phone has been connected
+to this machine yet. The 2400x1080 layout is still only a smoke check.
 
 ## Owner decisions
 
