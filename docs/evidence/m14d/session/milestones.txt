@@ -1,0 +1,9 @@
+session start epoch 1796043837
+ONBOARD lines: ONBOARD first_find=dock t=27.77 ONBOARD first_resident=res_osric t=149.71 
+OBNOTE lines : OBNOTE hint=walk t=12.01 OBNOTE hint=talk t=40.00 OBNOTE hint=pot t=149.72 
+first FOUND   : 11-30 07:04:00.785 I/godot   (20489): FOUND dock total=1/125
+first NPC open: 11-30 07:05:53.774 I/godot   (20489): NPC open res_osric lines=4 step=res_osric/timber_tally ready=1
+first NPC met : 11-30 07:06:02.732 I/godot   (20489): NPC met res_osric total=1/14
+distinct met  : 2 res_callum res_osric 
+found total   : found=21
+wall minutes  : 30

@@ -1,0 +1,7 @@
+sky-day|--hour 12.0 --at 104,98 --face 118,105
+sky-dusk|--hour 18.9 --at 104,98 --face 118,105
+panel-journal|--hour 12.0 --at 104,98 --meetall --journal
+panel-dialogue|--hour 12.0 --npc 0 --talk
+panel-minimap|--hour 12.0 --at 104,98 --mapopen
+hud-default|--hour 12.0 --npc 0
+hud-large|--hour 12.0 --npc 0 --textscale 1.18

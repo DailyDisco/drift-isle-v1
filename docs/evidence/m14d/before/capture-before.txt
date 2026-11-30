@@ -1,0 +1,2 @@
+ec32df1
+side=before at ec32df1 via run_desktop.sh SNAPSHOT (desktop frames, 1280x720)

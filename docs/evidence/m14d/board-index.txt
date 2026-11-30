@@ -1,0 +1,8 @@
+PAIR hud-default -> board-hud-default.png
+PAIR hud-large -> board-hud-large.png
+PAIR panel-dialogue -> board-panel-dialogue.png
+PAIR panel-journal -> board-panel-journal.png
+PAIR panel-minimap -> board-panel-minimap.png
+PAIR sky-day -> board-sky-day.png
+PAIR sky-dusk -> board-sky-dusk.png
+M14d: 7 pair(s) built, 0 before-frame(s) without an after

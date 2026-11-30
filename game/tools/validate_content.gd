@@ -95,7 +95,7 @@ const STRUCTURAL_PREFIX := [
 	"DEVAT ", "DEVDEEP ", "DEVFOUND ", "DEBUG ", "SURVEY ", "SCALING ", "TERRAIN ",
 	"NPCS ", "STORIES ", "KEEPSAKE ", "ENDING ", "AURORA ", "FEELTEST ", "FT ", "TWOTALK ",
 	"ATPOS ", "MOTION ", "SPOT ", "PROMPT ", "JOURNAL ", "VIGNETTE ", "ABILITIES ",
-	"GLOW ", "FOUND ", "HARBOURLAMP ", "DEVARGS ", "VIEWPORT ", " | ",
+	"GLOW ", "FOUND ", "HARBOURLAMP ", "DEVARGS ", "VIEWPORT ", " | ", "HUDFIT ",
 	# M10: pose evidence rig lines (POSE covers POSE armed and POSEFRAME).
 	"POSE",
 	"found_discovery:", "night_and_at:", "ability:", "found_count_in_region:",

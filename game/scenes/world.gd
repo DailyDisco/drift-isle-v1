@@ -2938,8 +2938,11 @@ func _build_sky() -> void:
 	# M14c rank 5: the brief caps the visible sky at twelve to eighteen cards. Two decks
 	# still parallax for depth, but the counts dropped from 40+24 faceted puff-clusters
 	# (160 quads) to 18+12 soft cards, the far deck sparser and paler as before.
-	clouds_a = _build_clouds(18, 104.0, 460.0, 0.82)
-	clouds_b = _build_clouds(12, 196.0, 620.0, 0.52)
+	clouds_a = _build_clouds(18, 104.0, 460.0, 0.72)
+	# M14d (rank 5, docs/UI-SPEC-M14d.md 6): the two decks' peak opacities sit inside the
+	# spec band 0.55..0.75. 0.82 read as a solid sheet at noon; the far deck's 0.52 was
+	# below the band, so both land at 0.72/0.60. Counts (18/12), heights and drift stay.
+	clouds_b = _build_clouds(12, 196.0, 620.0, 0.60)
 	if clouds_a != null:
 		# GeometryInstance3D has no render_priority (that one is on Material); sorting_offset
 		# is the 3D knob, and getting it wrong aborts this function with a script error,

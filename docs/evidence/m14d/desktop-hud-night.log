@@ -1,0 +1,187 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Metal 4.0 - Forward Mobile - Using Device #0: Apple - Apple M1 Max (Apple7)
+
+SETTINGS language=system
+I18N en rows=817 locale=en fallback=en
+I18N es rows=817 language=system active=en
+AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+TITLE fresh=1
+TITLE boot lane=m14dnight continue=0 locale=en
+TITLE skip=1 lane=m14dnight
+PATH edges=9 width=2.4m
+AB wetband mesh 5238/42384 vertices tinted | all colour calls 5238/42384 at build time | tinted vertex bbox x[-142..148] z[-145..133] | probe: none
+WAVENOISE tile=128x128 seamless=1 mipmaps=1
+MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+MOOR landmarks=7 heather=281 tufts
+MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+LAKE landmarks=8 reeds=760 lily=120
+PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+HARBOURLAMP at=(113.0, 2.328227, 90.0)
+WARMTH built=15 regions=15
+GULL built at=(109.2058, 4.396883, 96.28099)
+MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+MM inst=3 shadow=1 inst_sum=2529 shadow_inst=379 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+MM inst=3 shadow=1 inst_sum=2532 shadow_inst=382 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+TREES broad=64 fir=50 willow=3
+MM inst=90 shadow=0 inst_sum=2622 shadow_inst=382 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+MM inst=420 shadow=0 inst_sum=3042 shadow_inst=382 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+MM inst=140 shadow=0 inst_sum=3182 shadow_inst=382 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+COVER rocks=90 tufts=420 shrubs=140
+MM inst=50 shadow=0 inst_sum=3232 shadow_inst=382 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+MM inst=50 shadow=0 inst_sum=3282 shadow_inst=382 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+MM inst=50 shadow=0 inst_sum=3332 shadow_inst=382 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+MM inst=30 shadow=0 inst_sum=3362 shadow_inst=382 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+MM inst=16 shadow=0 inst_sum=3378 shadow_inst=382 mesh=CylinderMesh h=0.5 seg=6 rings=1
+MM inst=9 shadow=0 inst_sum=3387 shadow_inst=382 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+MM inst=9 shadow=0 inst_sum=3396 shadow_inst=382 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+MM inst=1692 shadow=0 inst_sum=5088 shadow_inst=382 mesh=QuadMesh h=<null> seg=<null> rings=<null>
+CONTACT discs=1692 draws=1 layer=1
+MM inst=18 shadow=0 inst_sum=5106 shadow_inst=382 mesh=QuadMesh h=<null> seg=<null> rings=<null>
+MM inst=12 shadow=0 inst_sum=5118 shadow_inst=382 mesh=QuadMesh h=<null> seg=<null> rings=<null>
+MM inst=7 shadow=0 inst_sum=5125 shadow_inst=382 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+MM inst=3 shadow=0 inst_sum=5128 shadow_inst=382 mesh=CylinderMesh h=1.5 seg=5 rings=1
+AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+AB hudfit=1 HUDFIT overlap/offscreen audit line follows after layout settles
+ATLAS fit base_height=720 map=322
+ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+AB hudpass=1 controls=9
+AUDMUS READY beds=1 loop=FORWARD
+AUDMUS READY beds=2 loop=FORWARD
+AUDMUS READY beds=3 loop=FORWARD
+NEW new game from title lane=m14dnight (the old save stays on disk until this run first writes)
+SAVE lane=m14dnight
+FRESH save ignored by --fresh: this run cannot read the player's progress
+AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+SHOTDELAY at=12.0
+MOTION reduced=false k=1.0
+ERROR: Can't add child '@MeshInstance3D@1279' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1300' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1320' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1340' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1360' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1380' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1401' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1422' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1443' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1463' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1484' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1505' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1525' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+ERROR: Can't add child '@MeshInstance3D@1545' to '', already has a parent ''.
+   at: add_child (scene/main/node.cpp:1717)
+   GDScript backtrace (most recent call first):
+       [0] _make_villager (res://scenes/world.gd:4692)
+       [1] _build_residents (res://scenes/world.gd:4574)
+       [2] _ready (res://scenes/world.gd:1434)
+NPCS built=14 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned,res_callum,res_rowan,res_mael,res_odla
+STORIES residents=14 with_story=14 pending=14 keepsakes=0
+RITPROP id=moor_peat_fire today=0 worn=0 day=1
+RITPROP id=hollow_mill_loaf today=0 worn=0 day=1
+RITPROP id=lake_dusk_count today=0 worn=0 day=1
+RITPROP id=peak_observatory_log today=0 worn=0 day=1
+RITUAL harbor_soup state=available day=1 count=0
+RITPROP bowl=0 glow=0 worn=0 day=1
+RITUAL moor_peat_fire state=available day=1 count=0
+RITUAL hollow_mill_loaf state=available day=1 count=0
+RITUAL lake_dusk_count state=available day=1 count=0
+RITUAL peak_observatory_log state=available day=1 count=0
+DEVAT player=(104.0, 2.8, 98.0)
+WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 98.0)
+TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+FOUND dock total=1/125
+ONBOARD first_find=dock t=5.02
+VIBRATE ms=30 reason=discover
+CLOCK pinned hour=23.00
+NPC near res_maren dist=2.6
+ATLAS footer="Drift Isle  -  1 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+REGION here=isle name=Drift Isle found=1/21
+TALKPOINT 851 399 scale=1.000 size=110x110
+TALKPOINT 863 399 scale=1.000 size=135x110
+UPOINT journal=851,571 atlas=-1,-1 jump=1205,571 settings=969,571 pause=1087,571 scale=1.000
+HUDFIT rects=8 bad=0 win=1280x720
+journal=796,516,110x110 settings=914,516,110x110 pause=1032,516,110x110 jump=1150,516,110x110 word_journal=790,464,104x44 word_settings=912,464,104x44 word_pause=1034,464,104x44 word_jump=1156,464,104x44
+SHOTSAVED ~/Library/Application Support/Godot/app_userdata/Drift Isle/shot.png err=0
+OBNOTE hint=talk t=40.00

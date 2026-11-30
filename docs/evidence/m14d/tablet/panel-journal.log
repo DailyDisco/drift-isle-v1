@@ -1,0 +1,315 @@
+--------- beginning of main
+11-30 07:58:41.480 14569 14617 I godot   : Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+11-30 07:58:41.532 14569 14617 I godot   : Vulkan 1.3.247 - Forward Mobile - Using Device #0: ARM - Mali-G615 MC5
+11-30 07:58:41.701 14569 14617 I godot   : 
+11-30 07:58:42.163 14569 14617 I godot   : SETTINGS language=system
+11-30 07:58:42.163 14569 14617 I godot   : I18N en rows=817 locale=en fallback=en
+11-30 07:58:42.163 14569 14617 I godot   : I18N es rows=817 language=system active=en
+11-30 07:58:42.163 14569 14617 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-30 07:58:42.164 14569 14617 I godot   : AUDIO INIT buses=5 order=Master,Music,Ambience,SFX,UI
+11-30 07:58:42.164 14569 14617 I godot   : AUDIO why=boot master=100% music=100% amb=100% sfx=100% ui=100% mute=0 db_master=0.00 db_music=0.00 db_amb=0.00 db_sfx=0.00 db_ui=0.00
+11-30 07:58:42.176 14569 14617 I godot   : TITLE fresh=1
+11-30 07:58:42.176 14569 14617 I godot   : TITLE boot lane=m14dpanel-journal continue=0 locale=en
+11-30 07:58:42.176 14569 14617 I godot   : TITLE skip=1 lane=m14dpanel-journal
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:42.526 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:43.345 14569 14617 I godot   : PATH edges=9 width=2.4m
+11-30 07:58:44.906 14569 14617 I godot   : AB wetband mesh 5238/42384 vertices tinted | all colour calls 5238/42384 at build time | tinted vertex bbox x[-142..148] z[-145..133] | probe: none
+11-30 07:58:45.242 14569 14617 I godot   : WAVENOISE tile=128x128 seamless=1 mipmaps=1
+11-30 07:58:45.344 14569 14617 I godot   : MM inst=281 shadow=0 inst_sum=281 shadow_inst=0 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+11-30 07:58:45.345 14569 14617 I godot   : MOOR landmarks=7 heather=281 tufts
+11-30 07:58:45.424 14569 14617 I godot   : MM inst=148 shadow=1 inst_sum=429 shadow_inst=148 mesh=SphereMesh h=3.0 seg=7 rings=5
+11-30 07:58:45.438 14569 14617 I godot   : MM inst=761 shadow=0 inst_sum=1190 shadow_inst=148 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+11-30 07:58:45.439 14569 14617 I godot   : HOLLOW landmarks=9 bracken=761 tufts alder=148 crowns
+11-30 07:58:45.502 14569 14617 I godot   : MM inst=760 shadow=0 inst_sum=1950 shadow_inst=148 mesh=CylinderMesh h=1.5 seg=4 rings=1
+11-30 07:58:45.504 14569 14617 I godot   : MM inst=120 shadow=0 inst_sum=2070 shadow_inst=148 mesh=CylinderMesh h=0.05000000074506 seg=7 rings=1
+11-30 07:58:45.504 14569 14617 I godot   : LAKE landmarks=8 reeds=760 lily=120
+11-30 07:58:45.506 14569 14617 I godot   : PEAK landmarks=8 cave_roof=1 observatory=1 lamps=3
+11-30 07:58:45.507 14569 14617 I godot   : REGIONS isle=21 moor=22 hollow=23 lake=29 peak=30
+11-30 07:58:45.509 14569 14617 I godot   : HARBOURLAMP at=(113.0, 2.328227, 90.0)
+11-30 07:58:45.512 14569 14617 I godot   : WARMTH built=15 regions=15
+11-30 07:58:45.512 14569 14617 I godot   : GULL built at=(109.2058, 4.396883, 96.28099)
+11-30 07:58:45.670 14569 14617 I godot   : MM inst=64 shadow=1 inst_sum=2134 shadow_inst=212 mesh=CylinderMesh h=3.0 seg=6 rings=1
+11-30 07:58:45.693 14569 14617 I godot   : MM inst=64 shadow=1 inst_sum=2198 shadow_inst=276 mesh=SphereMesh h=2.90000009536743 seg=7 rings=4
+11-30 07:58:45.693 14569 14617 I godot   : MM inst=64 shadow=0 inst_sum=2262 shadow_inst=276 mesh=SphereMesh h=2.09999990463257 seg=6 rings=4
+11-30 07:58:45.693 14569 14617 I godot   : MM inst=64 shadow=0 inst_sum=2326 shadow_inst=276 mesh=SphereMesh h=1.39999997615814 seg=5 rings=3
+11-30 07:58:45.693 14569 14617 I godot   : MM inst=50 shadow=1 inst_sum=2376 shadow_inst=326 mesh=CylinderMesh h=2.59999990463257 seg=6 rings=1
+11-30 07:58:45.716 14569 14617 I godot   : MM inst=50 shadow=1 inst_sum=2426 shadow_inst=376 mesh=CylinderMesh h=3.20000004768372 seg=7 rings=1
+11-30 07:58:45.716 14569 14617 I godot   : MM inst=50 shadow=0 inst_sum=2476 shadow_inst=376 mesh=CylinderMesh h=2.90000009536743 seg=7 rings=1
+11-30 07:58:45.716 14569 14617 I godot   : MM inst=50 shadow=0 inst_sum=2526 shadow_inst=376 mesh=CylinderMesh h=2.5 seg=7 rings=1
+11-30 07:58:45.716 14569 14617 I godot   : MM inst=3 shadow=1 inst_sum=2529 shadow_inst=379 mesh=CylinderMesh h=1.70000004768372 seg=7 rings=1
+11-30 07:58:45.738 14569 14617 I godot   : MM inst=3 shadow=1 inst_sum=2532 shadow_inst=382 mesh=SphereMesh h=1.70000004768372 seg=8 rings=5
+11-30 07:58:45.738 14569 14617 I godot   : TREES broad=64 fir=50 willow=3
+11-30 07:58:45.744 14569 14617 I godot   : MM inst=90 shadow=0 inst_sum=2622 shadow_inst=382 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+11-30 07:58:45.791 14569 14617 I godot   : MM inst=420 shadow=0 inst_sum=3042 shadow_inst=382 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+11-30 07:58:45.822 14569 14617 I godot   : MM inst=140 shadow=0 inst_sum=3182 shadow_inst=382 mesh=ArrayMesh h=<null> seg=<null> rings=<null>
+11-30 07:58:45.822 14569 14617 I godot   : COVER rocks=90 tufts=420 shrubs=140
+11-30 07:58:45.847 14569 14617 I godot   : MM inst=50 shadow=0 inst_sum=3232 shadow_inst=382 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-30 07:58:45.872 14569 14617 I godot   : MM inst=50 shadow=0 inst_sum=3282 shadow_inst=382 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-30 07:58:45.898 14569 14617 I godot   : MM inst=50 shadow=0 inst_sum=3332 shadow_inst=382 mesh=SphereMesh h=0.18000000715256 seg=6 rings=3
+11-30 07:58:45.900 14569 14617 I godot   : MM inst=30 shadow=0 inst_sum=3362 shadow_inst=382 mesh=BoxMesh h=<null> seg=<null> rings=<null>
+11-30 07:58:45.900 14569 14617 I godot   : MM inst=16 shadow=0 inst_sum=3378 shadow_inst=382 mesh=CylinderMesh h=0.5 seg=6 rings=1
+11-30 07:58:45.900 14569 14617 I godot   : MM inst=9 shadow=0 inst_sum=3387 shadow_inst=382 mesh=CylinderMesh h=1.79999995231628 seg=5 rings=1
+11-30 07:58:45.901 14569 14617 I godot   : MM inst=9 shadow=0 inst_sum=3396 shadow_inst=382 mesh=SphereMesh h=0.63999998569489 seg=7 rings=5
+11-30 07:58:45.935 14569 14617 I godot   : MM inst=1692 shadow=0 inst_sum=5088 shadow_inst=382 mesh=QuadMesh h=<null> seg=<null> rings=<null>
+11-30 07:58:45.935 14569 14617 I godot   : CONTACT discs=1692 draws=1 layer=1
+11-30 07:58:45.971 14569 14617 I godot   : MM inst=18 shadow=0 inst_sum=5106 shadow_inst=382 mesh=QuadMesh h=<null> seg=<null> rings=<null>
+11-30 07:58:45.980 14569 14617 I godot   : MM inst=12 shadow=0 inst_sum=5118 shadow_inst=382 mesh=QuadMesh h=<null> seg=<null> rings=<null>
+11-30 07:58:45.981 14569 14617 I godot   : MM inst=7 shadow=0 inst_sum=5125 shadow_inst=382 mesh=SphereMesh h=0.83999997377396 seg=5 rings=3
+11-30 07:58:45.981 14569 14617 I godot   : MM inst=3 shadow=0 inst_sum=5128 shadow_inst=382 mesh=CylinderMesh h=1.5 seg=5 rings=1
+11-30 07:58:46.008 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:46.008 14569 14617 I godot   : AB feel=1 coyote=0.10 deadzone=0.12 run_thr=0.75
+11-30 07:58:46.008 14569 14617 I godot   : AB pad=1 LS=move RS=look A=jump/glide X=run Y=talk LB=journal RB=atlas Start=settings B=back dpad+AB=menus
+11-30 07:58:46.008 14569 14617 I godot   : AB glyph=1 prompts follow last device; family from pad name (sony->PS, else Xbox)
+11-30 07:58:46.008 14569 14617 I godot   : AB hudclassic=0 0=round icon buttons + stamina ring, 1=classic text pills + band
+11-30 07:58:46.008 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:46.051 14569 14617 I godot   : ATLAS fit base_height=800 map=402
+11-30 07:58:46.053 14569 14617 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-30 07:58:46.056 14569 14617 I godot   : AB hudpass=1 controls=9
+11-30 07:58:46.061 14569 14617 I godot   : AUDMUS READY beds=1 loop=FORWARD
+11-30 07:58:46.064 14569 14617 I godot   : AUDMUS READY beds=2 loop=FORWARD
+11-30 07:58:46.066 14569 14617 I godot   : AUDMUS READY beds=3 loop=FORWARD
+11-30 07:58:46.066 14569 14617 I godot   : DEVARGS ["--hour", "12.0", "--meetall", "--journal", "--fresh", "--lane", "m14dpanel-journal", "--skip-title", "--devprint"]
+11-30 07:58:46.066 14569 14617 I godot   : NEW new game from title lane=m14dpanel-journal (the old save stays on disk until this run first writes)
+11-30 07:58:46.067 14569 14617 I godot   : SAVE lane=m14dpanel-journal
+11-30 07:58:46.067 14569 14617 I godot   : FRESH save ignored by --fresh: this run cannot read the player's progress
+11-30 07:58:49.445 14569 14617 I godot   : AB mapclassic=0 0=parchment wash + ink contours, 1=old relief bake
+11-30 07:58:49.447 14569 14617 I godot   : DEBUG journal=1
+11-30 07:58:49.560 14569 14617 I godot   : PROGRESS abil=0 swim=0 lantern=0 climb=0 glide=0 mapped isle=0% moor=0% hollow=0% lake=0% peak=0%
+11-30 07:58:49.560 14569 14617 E godot   : WARNING: FSR1 3D scaling is only available when using the Forward+ renderer.
+11-30 07:58:49.560 14569 14617 E godot   :    at: viewport_set_scaling_3d_mode (servers/rendering/renderer_viewport.cpp:1028)
+11-30 07:58:49.560 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.560 14569 14617 E godot   :        [0] _ready (res://scenes/world.gd:1059)
+11-30 07:58:49.560 14569 14617 I godot   : SCALING fsr 0.70
+11-30 07:58:49.562 14569 14617 I godot   : MOTION reduced=false k=1.0
+11-30 07:58:49.564 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1279' to '', already has a parent ''.
+11-30 07:58:49.564 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.564 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.564 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.564 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.564 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.566 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1300' to '', already has a parent ''.
+11-30 07:58:49.566 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.566 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.566 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.566 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.566 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.567 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1320' to '', already has a parent ''.
+11-30 07:58:49.567 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.567 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.567 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.567 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.567 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.568 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1340' to '', already has a parent ''.
+11-30 07:58:49.568 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.568 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.568 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.568 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.568 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.569 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1360' to '', already has a parent ''.
+11-30 07:58:49.569 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.569 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.569 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.569 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.569 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.571 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1380' to '', already has a parent ''.
+11-30 07:58:49.571 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.571 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.571 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.571 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.571 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.572 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1401' to '', already has a parent ''.
+11-30 07:58:49.572 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.572 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.572 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.572 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.572 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.573 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1422' to '', already has a parent ''.
+11-30 07:58:49.573 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.573 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.573 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.573 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.573 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.575 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1443' to '', already has a parent ''.
+11-30 07:58:49.575 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.575 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.575 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.575 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.575 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.576 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1463' to '', already has a parent ''.
+11-30 07:58:49.576 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.576 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.576 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.576 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.576 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.577 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1484' to '', already has a parent ''.
+11-30 07:58:49.577 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.577 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.577 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.577 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.577 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.578 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1505' to '', already has a parent ''.
+11-30 07:58:49.578 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.578 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.578 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.578 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.578 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.580 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1525' to '', already has a parent ''.
+11-30 07:58:49.580 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.580 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.580 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.580 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.580 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.581 14569 14617 E godot   : ERROR: Can't add child '@MeshInstance3D@1545' to '', already has a parent ''.
+11-30 07:58:49.581 14569 14617 E godot   :    at: add_child (scene/main/node.cpp:1717)
+11-30 07:58:49.581 14569 14617 E godot   :    GDScript backtrace (most recent call first):
+11-30 07:58:49.581 14569 14617 E godot   :        [0] _make_villager (res://scenes/world.gd:4692)
+11-30 07:58:49.581 14569 14617 E godot   :        [1] _build_residents (res://scenes/world.gd:4574)
+11-30 07:58:49.581 14569 14617 E godot   :        [2] _ready (res://scenes/world.gd:1434)
+11-30 07:58:49.581 14569 14617 I godot   : NPCS built=14 ids=res_maren,res_osric,res_pell,res_bram,res_nettle,res_tamsin,res_bryn,res_elspeth,res_moira,res_ned,res_callum,res_rowan,res_mael,res_odla
+11-30 07:58:49.581 14569 14617 I godot   : STORIES residents=14 with_story=14 pending=14 keepsakes=0
+11-30 07:58:49.581 14569 14617 I godot   : NPC open res_maren lines=5 step=res_maren/harbor_light ready=1
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_maren 2/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_maren 3/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_maren 4/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_maren 5/5
+11-30 07:58:49.581 14569 14617 I godot   : QUEST step=res_maren/harbor_light total=1
+11-30 07:58:49.581 14569 14617 I godot   : NPC met res_maren total=1/14
+11-30 07:58:49.581 14569 14617 I godot   : ONBOARD first_resident=res_maren t=8.19
+11-30 07:58:49.581 14569 14617 I godot   : NPC open res_osric lines=4 step=res_osric/timber_tally ready=1
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_osric 2/4
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_osric 3/4
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_osric 4/4
+11-30 07:58:49.581 14569 14617 I godot   : QUEST step=res_osric/timber_tally total=2
+11-30 07:58:49.581 14569 14617 I godot   : NPC met res_osric total=2/14
+11-30 07:58:49.581 14569 14617 I godot   : NPC open res_pell lines=5 step=res_pell/pot_always_on ready=1
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_pell 2/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_pell 3/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_pell 4/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_pell 5/5
+11-30 07:58:49.581 14569 14617 I godot   : QUEST step=res_pell/pot_always_on total=3
+11-30 07:58:49.581 14569 14617 I godot   : NPC met res_pell total=3/14
+11-30 07:58:49.581 14569 14617 I godot   : NPC open res_bram lines=5 step=res_bram/hands_on_rock ready=1
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_bram 2/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_bram 3/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_bram 4/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_bram 5/5
+11-30 07:58:49.581 14569 14617 I godot   : QUEST step=res_bram/hands_on_rock total=4
+11-30 07:58:49.581 14569 14617 I godot   : NPC met res_bram total=4/14
+11-30 07:58:49.581 14569 14617 I godot   : NPC open res_nettle lines=5 step=res_nettle/reading_the_air ready=1
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_nettle 2/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_nettle 3/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_nettle 4/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_nettle 5/5
+11-30 07:58:49.581 14569 14617 I godot   : QUEST step=res_nettle/reading_the_air total=5
+11-30 07:58:49.581 14569 14617 I godot   : NPC met res_nettle total=5/14
+11-30 07:58:49.581 14569 14617 I godot   : NPC open res_tamsin lines=5 step=res_tamsin/dockside ready=1
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_tamsin 2/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_tamsin 3/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_tamsin 4/5
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_tamsin 5/5
+11-30 07:58:49.581 14569 14617 I godot   : QUEST step=res_tamsin/dockside total=6
+11-30 07:58:49.581 14569 14617 I godot   : NPC met res_tamsin total=6/14
+11-30 07:58:49.581 14569 14617 I godot   : NPC open res_bryn lines=5 step=res_bryn/rim_lamp ready=1
+11-30 07:58:49.581 14569 14617 I godot   : NPC line res_bryn 2/5
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_bryn 3/5
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_bryn 4/5
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_bryn 5/5
+11-30 07:58:49.582 14569 14617 I godot   : QUEST step=res_bryn/rim_lamp total=7
+11-30 07:58:49.582 14569 14617 I godot   : NPC met res_bryn total=7/14
+11-30 07:58:49.582 14569 14617 I godot   : NPC open res_elspeth lines=4 step=res_elspeth/chart_table ready=1
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_elspeth 2/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_elspeth 3/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_elspeth 4/4
+11-30 07:58:49.582 14569 14617 I godot   : QUEST step=res_elspeth/chart_table total=8
+11-30 07:58:49.582 14569 14617 I godot   : NPC met res_elspeth total=8/14
+11-30 07:58:49.582 14569 14617 I godot   : NPC open res_moira lines=4 step=res_moira/wherry ready=1
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_moira 2/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_moira 3/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_moira 4/4
+11-30 07:58:49.582 14569 14617 I godot   : QUEST step=res_moira/wherry total=9
+11-30 07:58:49.582 14569 14617 I godot   : NPC met res_moira total=9/14
+11-30 07:58:49.582 14569 14617 I godot   : NPC open res_ned lines=4 step=res_ned/observatory ready=1
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_ned 2/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_ned 3/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_ned 4/4
+11-30 07:58:49.582 14569 14617 I godot   : QUEST step=res_ned/observatory total=10
+11-30 07:58:49.582 14569 14617 I godot   : NPC met res_ned total=10/14
+11-30 07:58:49.582 14569 14617 I godot   : NPC open res_callum lines=4 step=res_callum/flock_day ready=1
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_callum 2/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_callum 3/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_callum 4/4
+11-30 07:58:49.582 14569 14617 I godot   : QUEST step=res_callum/flock_day total=11
+11-30 07:58:49.582 14569 14617 I godot   : NPC met res_callum total=11/14
+11-30 07:58:49.582 14569 14617 I godot   : NPC open res_rowan lines=4 step=res_rowan/cut_line ready=1
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_rowan 2/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_rowan 3/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_rowan 4/4
+11-30 07:58:49.582 14569 14617 I godot   : QUEST step=res_rowan/cut_line total=12
+11-30 07:58:49.582 14569 14617 I godot   : NPC met res_rowan total=12/14
+11-30 07:58:49.582 14569 14617 I godot   : NPC open res_mael lines=4 step=res_mael/first_loaf ready=1
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_mael 2/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_mael 3/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_mael 4/4
+11-30 07:58:49.582 14569 14617 I godot   : QUEST step=res_mael/first_loaf total=13
+11-30 07:58:49.582 14569 14617 I godot   : NPC met res_mael total=13/14
+11-30 07:58:49.582 14569 14617 I godot   : NPC open res_odla lines=4 step=res_odla/blossom_count ready=1
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_odla 2/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_odla 3/4
+11-30 07:58:49.582 14569 14617 I godot   : NPC line res_odla 4/4
+11-30 07:58:49.582 14569 14617 I godot   : QUEST step=res_odla/blossom_count total=14
+11-30 07:58:49.582 14569 14617 I godot   : NPC met res_odla total=14/14
+11-30 07:58:49.582 14569 14617 I godot   : ATLASCENSUS landmarks=14 isle=6 moor=2 hollow=2 lake=2 peak=2
+11-30 07:58:49.584 14569 14617 I godot   : RITPROP id=moor_peat_fire today=0 worn=0 day=1
+11-30 07:58:49.584 14569 14617 I godot   : RITPROP id=hollow_mill_loaf today=0 worn=0 day=1
+11-30 07:58:49.584 14569 14617 I godot   : RITPROP id=lake_dusk_count today=0 worn=0 day=1
+11-30 07:58:49.585 14569 14617 I godot   : RITPROP id=peak_observatory_log today=0 worn=0 day=1
+11-30 07:58:49.585 14569 14617 I godot   : RITUAL harbor_soup state=available day=1 count=0
+11-30 07:58:49.585 14569 14617 I godot   : RITPROP bowl=0 glow=0 worn=0 day=1
+11-30 07:58:49.585 14569 14617 I godot   : RITUAL moor_peat_fire state=available day=1 count=0
+11-30 07:58:49.585 14569 14617 I godot   : RITUAL hollow_mill_loaf state=available day=1 count=0
+11-30 07:58:49.585 14569 14617 I godot   : RITUAL lake_dusk_count state=available day=1 count=0
+11-30 07:58:49.585 14569 14617 I godot   : RITUAL peak_observatory_log state=available day=1 count=0
+11-30 07:58:49.588 14569 14617 I godot   : JOURNALTODAY harbor_soup=available count=0 moor_peat_fire=available:0 hollow_mill_loaf=available:0 lake_dusk_count=available:0 peak_observatory_log=available:0
+11-30 07:58:49.653 14569 14617 I godot   : JOURNAL residents listed=14 met=14
+11-30 07:58:49.653 14569 14617 I godot   : JOURNAL regions isle=0/21 moor=0/22 hollow=0/23 lake=0/29 peak=0/30 rows=125
+11-30 07:58:49.653 14569 14617 I godot   : FLAG set=hud_labels_seen
+11-30 07:58:49.654 14569 14617 I godot   : WORLD READY found=0 total=125 met=14 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+11-30 07:58:49.654 14569 14617 I godot   : TERRAIN aabb=[P: (-170.0, -9.010951, -170.0), S: (340.0, 57.93705, 340.0)] surf=1
+11-30 07:58:49.738 14569 14617 I godot   : JOURNALFIT panel=886 rows=163 over=0 hscroll=0
+11-30 07:58:49.855 14569 14617 I godot   : CLOCK pinned hour=12.00
+11-30 07:58:49.856 14569 14617 I godot   : ATLAS footer="Drift Isle  -  0 of 21 found.  Lighthouse, harbour, and the peak that watches both."
+11-30 07:58:49.856 14569 14617 I godot   : REGION here=isle name=Drift Isle found=0/21
+11-30 07:58:49.856 14569 14617 I godot   : AUDMUS cur=day target=day hour=12.00
+11-30 07:58:49.857 14569 14617 I godot   : AUDCUE gull=1 bus=SFX
+11-30 07:58:49.933 14569 14617 I godot   : ATLASPOINT journal_atlas=1462,508
+11-30 07:58:51.731 14569 14617 I godot   : PERF fps=60 draw=202 prim=126624 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:58:52.227 14569 14617 I godot   : UPOINT journal=1957,1497 atlas=-1,-1 jump=2771,1497 settings=2228,1497 pause=2500,1497 scale=2.300
+11-30 07:58:52.393 14569 14617 I godot   : MARK near=4 of=109 r=46
+11-30 07:58:53.744 14569 14617 I godot   : PERF fps=60 draw=201 prim=124326 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:58:54.893 14569 14617 I godot   : MARK near=4 of=109 r=46
+11-30 07:58:55.761 14569 14617 I godot   : PERF fps=60 draw=202 prim=124386 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:58:57.393 14569 14617 I godot   : MARK near=4 of=109 r=46
+11-30 07:58:57.777 14569 14617 I godot   : PERF fps=60 draw=206 prim=124612 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:58:59.795 14569 14617 I godot   : PERF fps=60 draw=210 prim=124892 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:58:59.893 14569 14617 I godot   : MARK near=4 of=109 r=46
+11-30 07:59:01.811 14569 14617 I godot   : PERF fps=60 draw=211 prim=124952 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:59:02.393 14569 14617 I godot   : MARK near=4 of=109 r=46
+11-30 07:59:03.829 14569 14617 I godot   : PERF fps=60 draw=211 prim=124952 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:59:04.893 14569 14617 I godot   : MARK near=4 of=109 r=46
+11-30 07:59:05.843 14569 14617 I godot   : PERF fps=60 draw=211 prim=124952 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:59:07.393 14569 14617 I godot   : MARK near=4 of=109 r=46
+11-30 07:59:07.862 14569 14617 I godot   : PERF fps=60 draw=209 prim=124748 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:59:09.877 14569 14617 I godot   : PERF fps=60 draw=209 prim=124748 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:59:09.892 14569 14617 I godot   : MARK near=4 of=109 r=46
+11-30 07:59:11.898 14569 14617 I godot   : PERF fps=60 draw=210 prim=124760 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0
+11-30 07:59:12.438 14569 14617 I godot   : MARK near=4 of=109 r=46
+11-30 07:59:13.889 14569 14617 I godot   : PERF fps=61 draw=210 prim=124760 vram=218.6 found=0 pos=104,2,88 stam=100 climb=0 glide=0

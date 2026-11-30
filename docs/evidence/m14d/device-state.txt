@@ -1,0 +1,14 @@
+captured 2026-11-30 07:03:24 -0600  device TABLET_SERIAL
+commit ec32df1-dirty
+low_power=0
+AC powered: false
+USB powered: true
+level: 57
+Capacity level: 3
+stayon_ac=15
+Physical size: 1840x2944
+Physical density: 340
+versionCode=3 minSdk=24 targetSdk=36
+versionName=0.2.1
+apk bytes=81931323
+save_player.json md5=487b6576e92235153253d29f4b56177d

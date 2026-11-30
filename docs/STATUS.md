@@ -1,6 +1,27 @@
 # Drift Isle: build status
 
-Updated: 2026-11-30, M14c art landed, gate exit 0, `Current milestone` moves to M14d (see acceptance)at tablet.
+Updated: 2026-11-30, M14d closed (sky and UI polish), gate exit 0, `Current milestone` moves to M15.
+
+**M14d is CLOSED.** Rank 5 of `docs/GRAPHICS-1.0.md`, from the measured numbers in
+`docs/UI-SPEC-M14d.md`. The thumb discs rose 96 -> 110 base px (96 was 41.7 dp on the tablet,
+under the 48 dp floor), with the gaps reclaimed so the cluster grew only 16 px wide and the
+bottom edge did not move; the first-use word row is now text-sized and pinned to the cluster's
+right margin growing inward, which kills the recorded JUMP-pill clip at LARGE text; the
+TALK/TEND/ACT prompt discs clear the cluster by 40 px and the word row by 20 px, so the old
+`TEND`-on-`JOURNAL` overlap is gone; the clock/counter plate hides behind modals alongside the
+minimap, discs and pills; cloud deck opacities moved into the spec band (0.82/0.52 ->
+0.72/0.60), card shader, counts, heights and drift untouched, no post of any kind. Journal
+prose wrap, the darker contour pen and cream-on-dark-`_btn` `NEXT` were already shipped by
+M14c and are now measured rather than assumed. New instrument: `--hudfit` prints `HUDFIT rects=N
+bad=M` plus one line per overlap or off-screen rect (`scripts/prim_ab.sh` arm `hudfit`) -
+`bad=0` at default, LARGE, night, and on the tablet at both text sizes. Device batch (vault ->
+build -> soak -> gate -> rank-5 frames -> vault re-check) exit 0: gate **182 PASS, 0 FAIL**,
+`[16d]` passed every leg first run (the clipped-sheet hypothesis is dead), soak halves median
+**60 / 60** with prims 159,780 / 137,004 and VRAM peak 201.2 MB, `JOURNALFIT ... over=0
+hscroll=0` on the tablet, `save_player.json` md5 `487b6576...` unchanged and `VAULT INTACT`.
+Contrast clears 4.5:1 on every sampled pair (`NEXT` 5.66 desktop / 5.03 tablet, worst text pair
+4.65). 7 sidecar-matched before/after board pairs plus 6 tablet frames:
+`docs/evidence/m14d/`, full proof `docs/evidence/m14d/acceptance.md`.
 
 **M14c is CLOSED.** Ranks 3 and 4 of `docs/GRAPHICS-1.0.md`: the mill has a gabled roof with eaves,
 framing, plinths, a warm window and a wheel on its pit (the first roof pass crossed above the ridge

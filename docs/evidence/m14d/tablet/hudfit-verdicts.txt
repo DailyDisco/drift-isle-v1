@@ -1,0 +1,1 @@
+11-30 07:58:49.738 14569 14617 I godot   : JOURNALFIT panel=886 rows=163 over=0 hscroll=0

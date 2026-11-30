@@ -62,6 +62,7 @@ var counter: Label
 var counter_icon: TextureRect   # M10b: discovery-stamp glyph beside the count
 var _fu_row: HBoxContainer      # M10b: first-use label row above the thumb discs
 var _corner_hud: Control        # M14c: the top-right minimap panel, hidden behind modals
+var _info_panel: PanelContainer # M14d: the top-left clock/counter plate, hidden behind modals too
 var _talk_want := false         # M14c: cached prompt intents, see _set_corner_hud
 var _rit_want := false          # M14c: ditto
 var _act_want := false          # M14c: ditto
@@ -153,6 +154,7 @@ var _hud_pass := false       # --hudpass: let a look drag that starts on a HUD b
 var _mouse_guard := false    # --mouseguard: on the tablet Godot synthesises one mouse event per
                              # touch; while armed NO mouse event may touch the pad slots at all
 var _walk_logged := false    # --touchlog: one walk assertion line per joystick press cycle
+var _hud_fit := false        # --hudfit (M14d): report thumb-cluster overlaps/offscreen once
 
 func setup(w) -> void:
 	world = w
@@ -170,6 +172,9 @@ func setup(w) -> void:
 	# two matched runs). The opt-out arms are what prim_ab.sh's `notouchfix` A/Bs back to.
 	_hud_pass = not ("--nohudpass" in _args)
 	_mouse_guard = not ("--nomouseguard" in _args)
+	_hud_fit = "--hudfit" in _args
+	if _hud_fit:
+		print("AB hudfit=1 HUDFIT overlap/offscreen audit line follows after layout settles")
 	if not _hud_pass:
 		print("AB nohudpass=1 pre-fix button path (accept_event eats the look drag)")
 	if not _mouse_guard:
@@ -218,10 +223,11 @@ func _hud_plate(radius: int, ink_border: bool) -> StyleBoxFlat:
 
 func _hud_pass_apply() -> void:
 	# The owner's report: "I can't look around while walking at the same time". The camera half of the
-	# pad starts at 45% of the panel width, and on the real panel the thumb cluster covers 1332x345 px
-	# of it (the game's own UPOINT line: journal=1656,1575 atlas=1973,1575 settings=2290,1575
-	# jump=2642,1575 at scale 2.300 on 2944x1840), with the atlas preview another block in the
-	# top-right corner. Every one of those Controls stops input, so a look drag that begins under the
+	# pad starts at 45% of the panel width, and on the real panel the thumb cluster covers a wide
+	# block bottom-right (M14c measured 1332x345 px at the old 5-pill row; M14d's four 110 px discs
+	# + 3x8 + 20 px margin are 484 authored px wide, ~1113 panel px at scale 2.300), with the atlas
+	# preview another block in the top-right corner. Every one of those Controls stops input, so a
+	# look drag that begins under the
 	# right thumb never reaches `pad` and the camera does not move while the joystick finger is held.
 	# PASS keeps the tap (the button still fires on press+release inside itself) and lets the same
 	# touch continue down to `pad`, so steering and tapping stop being mutually exclusive.
@@ -396,15 +402,18 @@ func _build_hud() -> void:
 	# it now), and the X that meant nothing at rest is gone. Buttons are parchment discs
 	# with ink icons; the first four labels ride above the discs until each has been used
 	# once (persisted flag), then fade. Classic text pills stay reachable behind
-	# --hudclassic for scripts/prim_ab.sh. M14c rank 5: the shipped discs dropped to 96
-	# base px (about a fifth smaller), still above 48 dp on the tablet - 96 * 2.3 = 220.8
-	# panel px = 103.9 dp at 2.125 px/dp - while classic keeps its 120 px pills untouched.
+	# --hudclassic for scripts/prim_ab.sh. M14d (rank 5): the shipped discs rise 96 -> 110
+	# base px. 96 was 41.7 dp on the tablet (96 x 2.300 / 2.125), under the 48 dp floor the
+	# spec sets at 110.4 authored px; the "20 percent smaller" brief cannot also apply to a
+	# disc that is already too small, and docs/UI-SPEC-M14d.md resolves the conflict: 110 px,
+	# then reclaim the gaps so the cluster footprint does not grow (18 px separation -> 8).
 	cluster = HBoxContainer.new()
 	cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	# M14c: four 96 px discs + 3x18 separation + the ~30 px right margin the shipped row
-	# had (4*96+54+30 = 468); classic keeps five 120 px pills + 30 (5*120+72+30 = 702 ~ 740).
-	cluster.position = Vector2(-740 if classic_hud else -468, -190)
-	cluster.add_theme_constant_override("separation", 18)
+	# M14d: four 110 px discs + 3x8 separation + a 20 px right margin (4*110+24+20 = 484);
+	# classic keeps five 120 px pills + 30 (5*120+72+30 = 702 ~ 740). The bottom edge stays
+	# at 94 px off the screen bottom as before (y = -(94 + 110)).
+	cluster.position = Vector2(-740 if classic_hud else -484, -190 if classic_hud else -204)
+	cluster.add_theme_constant_override("separation", 18 if classic_hud else 8)
 	root.add_child(cluster)
 	var book_btn := _hud_btn(tr("ui.hud.journal"), "book")
 	book_btn.pressed.connect(_toggle_journal)
@@ -453,11 +462,15 @@ func _build_hud() -> void:
 		# backdrop, and at night these labels float over dark water where bare ink dies.
 		var fu_row := HBoxContainer.new()
 		fu_row.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-		# M14c: labels shrank 96 -> 84 px with the discs. Pill pitch is 84+18 = 102 while
-		# the disc pitch is 96+18 = 114, so no single separation centres every word on its
-		# disc; centre the whole row (4*84+3*18 = 390 px) on the cluster (4*96+3*18 = 438),
-		# -468 + (438-390)/2 = -444, which leaves +18 px drift at the ends and 0 at middle.
-		fu_row.position = Vector2(-444, -236)
+		# M14d: the row hangs from the cluster's right margin and its bottom sits 8 px above the
+		# disc tops (disc top = -204, so bottom = -212). GROW_DIRECTION_BEGIN pins those two
+		# edges: a locale or the LARGE text size lengthens a word leftward/upward instead of
+		# shoving JUMP off the screen edge (the before-frame defect) or dropping a pill under
+		# its disc. Pill pitch (own width + 18) always keeps neighbours apart. The 84 px label
+		# minimum stays so a short word still centres near its disc.
+		fu_row.position = Vector2(-20, -212)
+		fu_row.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+		fu_row.grow_vertical = Control.GROW_DIRECTION_BEGIN
 		fu_row.add_theme_constant_override("separation", 18)
 		fu_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		for k in ["ui.hud.journal", "ui.hud.settings", "ui.hud.pause", "ui.hud.jump"]:
@@ -468,7 +481,7 @@ func _build_hud() -> void:
 			l.text = tr(k)
 			l.add_theme_font_size_override("font_size", 17)
 			l.add_theme_color_override("font_color", HUD_INK)
-			l.custom_minimum_size = Vector2(84, 0)   # M14c: matches the 96 px discs below
+			l.custom_minimum_size = Vector2(84, 0)   # centres a short word near its disc (M14d)
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			pill.add_child(l)
 			fu_row.add_child(pill)
@@ -505,6 +518,7 @@ func _build_hud() -> void:
 	info_panel.position = Vector2(16, 12)
 	info_panel.add_theme_stylebox_override("panel", _hud_plate(14, true))
 	root.add_child(info_panel)
+	_info_panel = info_panel   # M14d: the corner HUD rule hides it behind modals as well
 	var info := VBoxContainer.new()
 	info_panel.add_child(info)
 	clock = Label.new()
@@ -629,13 +643,15 @@ func _build_hud() -> void:
 	# (M14c: pill x -468 + half of the 96 px disc, y -320 + 48).
 	talk_btn = _hud_btn(tr("ui.hud.talk"), "talk")
 	talk_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	# M14c: the shipped cluster narrowed again with the 96 px discs (four of them + 3x18
-	# + the 30 px margin = 468), and the prompt disc sits on its left edge. The pill's
-	# bottom (-320 + 96 = -224) clears the cluster top (-190) by 34 px; the old -330 over
-	# 120 px discs put the bottom at -210, 20 px INSIDE the cluster - TEND overlapped
-	# JOURNAL. Classic keeps its -620 x and 120 px pills but rises to -340 (bottom -220,
-	# 30 px clear) for the same reason; the gate reads the tap coordinate from TALKPOINT.
-	talk_btn.position = Vector2(-468 if not classic_hud else -620, -320 if not classic_hud else -340)
+	# M14d: the cluster is four 110 px discs + 3x8 + 20 px margin = 484 wide, and the prompt
+	# disc sits on its left edge again. Stacking math in the authored space: cluster top is
+	# -204, the first-use row occupies -244..-201, so the prompt disc's 110 px body runs
+	# -356..-246, clearing the row by 2 px above and the cluster by 52 below. (M14c had -320
+	# over 96 px discs, bottom -224, 34 px clear of the -190 top; the old -330 over 120 px
+	# discs put the bottom at -210, 20 px INSIDE the cluster - TEND overlapped JOURNAL.)
+	# Classic keeps its -620 x and 120 px pills at -340. The gate reads the tap coordinate
+	# from TALKPOINT, never from these numbers.
+	talk_btn.position = Vector2(-484 if not classic_hud else -620, -376 if not classic_hud else -340)
 	talk_btn.visible = false
 	talk_btn.pressed.connect(func() -> void:
 		if world != null:
@@ -648,7 +664,7 @@ func _build_hud() -> void:
 	rit_btn = _hud_btn(tr("ui.hud.tend"), "talk")
 	rit_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	# M14c: same anchor as talk_btn - see its position comment for the pill/cluster math.
-	rit_btn.position = Vector2(-468 if not classic_hud else -620, -320 if not classic_hud else -340)
+	rit_btn.position = Vector2(-484 if not classic_hud else -620, -376 if not classic_hud else -340)
 	rit_btn.visible = false
 	rit_btn.pressed.connect(func() -> void:
 		if world != null:
@@ -662,7 +678,7 @@ func _build_hud() -> void:
 	act_btn = _hud_btn(tr("ui.hud.sit"), "talk")
 	act_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
 	# M14c: same anchor as talk_btn - see its position comment for the pill/cluster math.
-	act_btn.position = Vector2(-468 if not classic_hud else -620, -320 if not classic_hud else -340)
+	act_btn.position = Vector2(-484 if not classic_hud else -620, -376 if not classic_hud else -340)
 	act_btn.visible = false
 	act_btn.pressed.connect(func() -> void:
 		if world != null:
@@ -836,14 +852,17 @@ func _modal_up() -> bool:
 
 
 func _set_corner_hud() -> void:
-	# M14c rank 5: an open modal should own the screen - the discs, the first-use words,
-	# the corner map and the prompt pills all step back while a sheet is up. Only
+	# M14c rank 5, widened by M14d: an open modal should own the screen - the discs, the
+	# first-use words, the corner map, the clock/counter plate and the prompt pills all step
+	# back while a sheet is up. Only
 	# .visible flips; positions stay valid, so the UPOINT loop in _process keeps
 	# reporting real tap coordinates (the gate reads journal= from the pre-modal line
 	# and taps the journal's ATLAS row from ATLASPOINT, both with the cluster hidden).
 	var up := _modal_up()
 	if cluster != null:
 		cluster.visible = not up
+	if _info_panel != null:
+		_info_panel.visible = not up
 	if _fu_row != null:
 		# Its own fade owns the resting state (modulate); a dismissed row stays hidden.
 		_fu_row.visible = not up and _fu_row.modulate.a > 0.0
@@ -959,6 +978,8 @@ func _process(delta: float) -> void:
 			print("UPOINT journal=%d,%d atlas=%d,%d jump=%d,%d settings=%d,%d pause=%d,%d scale=%.3f" % [
 				int(jp.x), int(jp.y), int(ap.x), int(ap.y), int(mp.x), int(mp.y),
 				int(sp.x), int(sp.y), int(pp.x), int(pp.y), _ui_scale()])
+			if _hud_fit:
+				_hud_fit_report()
 
 	if talk_btn != null and talk_btn.visible:
 		_talk_pt_t -= delta
@@ -1161,28 +1182,27 @@ func _btn(text: String) -> Button:
 	return b
 
 
-## Small round icon button: 96 base px disc (M10b: parchment with ink glyphs; the icon
-## renders 64 px inside it, so one size bump kept the glyph's share of the disc from
-## shrinking). M14c rank 5: 120 -> 96 (about a fifth smaller). Chosen size: at the
-## tablet's stretch (~2.3x) that is 220.8 panel px = 103.9 dp at 2.125 px/dp, above the
-## gate's 48 dp floor; a 1280x720 window gives 48 dp exactly. --hudclassic returns the
-## old dark text pill untouched, 120 px and all.
+## Small round icon button: 110 base px disc (M10b: parchment with ink glyphs; the icon
+## renders 64 px inside it). M14d (rank 5): 96 -> 110. The spec's 48 dp floor is 110.4
+## authored px on the tablet (scale 2.300, 2.125 px/dp), so 96 measured 41.7 dp and was
+## below it; 110 px is 47.7 dp authored, 55.6 dp panel-measured at the min axis. The old
+## 120 px pill row stays untouched behind --hudclassic for scripts/prim_ab.sh.
 func _hud_btn(text: String, kind: String) -> Button:
 	if classic_hud:
 		return _round_btn(text)
 	var b := Button.new()
 	b.focus_mode = Control.FOCUS_NONE
-	b.custom_minimum_size = Vector2(96, 96)
+	b.custom_minimum_size = Vector2(110, 110)
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(HUD_PARCH.r, HUD_PARCH.g, HUD_PARCH.b, 0.94)
-	sb.set_corner_radius_all(48)
+	sb.set_corner_radius_all(55)
 	sb.set_border_width_all(2)
 	sb.border_color = HUD_BORDER
 	b.add_theme_stylebox_override("normal", sb)
 	b.add_theme_stylebox_override("hover", sb)
 	var sbp := StyleBoxFlat.new()
 	sbp.bg_color = Color(0.86, 0.79, 0.63, 0.96)
-	sbp.set_corner_radius_all(48)
+	sbp.set_corner_radius_all(55)
 	sbp.set_border_width_all(2)
 	sbp.border_color = HUD_BORDER
 	b.add_theme_stylebox_override("pressed", sbp)
@@ -1772,6 +1792,46 @@ func _ui_scale() -> float:
 	if base.x > 0.0 and base.y > 0.0 and win.x > 0 and win.y > 0:
 		return minf(float(win.x) / base.x, float(win.y) / base.y)
 	return 1.0
+
+
+func _hud_fit_report() -> void:
+	# M14d acceptance instrument: "no overlapping buttons at default and LARGE text size"
+	# must be measurable, not eyeballed. Reports, in window px, every visible HUD control's
+	# rect, every visible pair whose rects intersect by more than 4 px^2, and any rect that
+	# leaves the viewport. The frames show the same thing; this line is what a harness greps.
+	var winsize := get_viewport().get_visible_rect().size   # authored base space, like the rects
+	var names := ["journal", "settings", "pause", "jump"]
+	var ctrls: Array = [hud_journal, hud_settings, hud_pause, hud_jump]
+	for i in [talk_btn, rit_btn, act_btn]:
+		if i != null and i.visible:
+			names.append(String(i.get_meta("hud_label")))
+			ctrls.append(i)
+	if _fu_row != null and _fu_row.visible:
+		for p in _fu_row.get_children():
+			var lab := (p as PanelContainer).get_child(0) as Label
+			names.append("word_" + String(lab.text).to_lower())
+			ctrls.append(p)
+	var rects: Array = []
+	var parts := PackedStringArray()
+	for c in ctrls:
+		var r: Rect2 = (c as Control).get_global_rect()
+		rects.append(r)
+		parts.append("%s=%d,%d,%dx%d" % [names[rects.size() - 1], int(r.position.x), int(r.position.y),
+			int(r.size.x), int(r.size.y)])
+	var bad := 0
+	for i in rects.size():
+		for j in range(i + 1, rects.size()):
+			var inter: Rect2 = (rects[i] as Rect2).intersection(rects[j] as Rect2)
+			if not inter.has_area() or inter.get_area() <= 4.0:
+				continue
+			bad += 1
+			print("HUDFIT OVERLAP %s/%s area=%.0f" % [names[i], names[j], inter.get_area()])
+		var r2: Rect2 = rects[i]
+		if r2.position.x < -0.5 or r2.position.y < -0.5 or r2.end.x > winsize.x + 0.5 or r2.end.y > winsize.y + 0.5:
+			bad += 1
+			print("HUDFIT OFFSCREEN %s win=%dx%d" % [names[i], winsize.x, winsize.y])
+	print("HUDFIT rects=%d bad=%d win=%dx%d" % [rects.size(), bad, winsize.x, winsize.y])
+	print(" ".join(parts))
 
 
 func _screen_pt(ctl: Control) -> Vector2:
@@ -2684,7 +2744,7 @@ func apply_settings() -> void:
 		# Right-handed play puts movement under the right thumb, so the action cluster has to
 		# get out of that half and sit bottom-left instead.
 		cluster.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT if not _right_hand else Control.PRESET_BOTTOM_LEFT)
-		cluster.position = cluster_anchor_left if not _right_hand else Vector2(40.0, -190.0)
+		cluster.position = cluster_anchor_left if not _right_hand else Vector2(40.0, -204.0 if not classic_hud else -190.0)
 	if pad != null:
 		pad.queue_redraw()
 	if hint != null:
