@@ -1117,6 +1117,9 @@ every screenshot, and none of it touches geometry, so it needs its own short ses
 
 **Work.**
 
+0. Start from `docs/UI-SPEC-M14d.md`: it carries the measured numbers (48 dp = 110 px authored,
+   the 96 px discs that must grow, the 1.12:1 cream-on-parchment pair, the clipped sheet fix) and
+   the exact verification for each item below.
 1. Soft-edged pastel cloud cards tinted by hour, twelve to eighteen at most, no fullscreen post.
 2. HUD buttons about 20 percent smaller but never below 48 dp; `TEND`/`NEXT` overlaps fixed;
    corner buttons hidden behind open modals.
