@@ -186,13 +186,17 @@ void fragment() {
 	float foam = shore * smoothstep(0.30, 0.85, fnoise);
 	foam += crest * (1.0 - shore) * 0.22 * detail;
 	foam = clamp(foam, 0.0, 0.85);
+	col = mix(col, vec3(0.93, 0.97, 0.97), foam);
 	// M14b wet sand, shader half: the FIRST metre of water over the beach is a film, not a
 	// sheet, so it carries the sand's own darkened tone back into the colour ramp. The band is
-	// read from the existing height texture (0..1.1 m of water) - the heightmap itself is
-	// untouched. The terrain half of the band is the vertex tint shipped by wet_band.
-	float damp = 1.0 - smoothstep(0.05, 1.1, wd);
-	col = mix(col, col * vec3(0.80, 0.71, 0.58) + vec3(0.05, 0.04, 0.03), damp * 0.45);
-	col = mix(col, vec3(0.93, 0.97, 0.97), foam);
+	// read from the existing height texture (0..1.25 m of water) - the heightmap itself is
+	// untouched. The terrain half of the band is the vertex tint shipped by wet_band, which the
+	// M14 pass measured as about two grey levels of headroom; this film is the half that reads.
+	// It goes AFTER the foam on purpose: the shipped order painted a wet band and then mixed
+	// foam white over the same pixels at the waterline, which is why the first M14b frames showed
+	// a clean foam line and no damp sand at all.
+	float damp = 1.0 - smoothstep(0.03, 1.25, wd);
+	col = mix(col, vec3(0.74, 0.65, 0.50), damp * 0.55);
 	col *= mix(vec3(0.20, 0.26, 0.40), vec3(1.0), day_k);
 	ALBEDO = col;
 	// Keep the glints coarse: tight specular on a big flat plane sparkles into dots.
@@ -706,7 +710,7 @@ func _ready() -> void:
 		# Row 5's wet sand: same early read as --tergrad, because the shore colour is baked into
 		# vertices while the terrain builds. The arithmetic weight printed 0.99 while the sand stayed
 		# dry, so it is not proof: this run also reports the height and slope the park it was cropped
-		# at really has (the band's window needs h<1.15 and s<0.30), and after the build it reports
+		# at really has (the band's window needs h<1.9 and s<0.60), and after the build it reports
 		# where the tint actually landed.
 		wet_band = true
 		var wa := _dev_args()
@@ -715,7 +719,7 @@ func _ready() -> void:
 			var wp := wa[wai + 1].split(",")
 			if wp.size() >= 2:
 				wet_probe = Vector3(float(wp[0]), 0.0, float(wp[1]))
-				print("AB wetband probe=(%.0f,%.0f) h=%.2f s=%.2f (band tints h<1.9, gate s<0.30)"
+				print("AB wetband probe=(%.0f,%.0f) h=%.2f s=%.2f (band tints h<1.9, gate s<0.60)"
 					  % [wet_probe.x, wet_probe.z, Island.height(wet_probe.x, wet_probe.z),
 						 Island.slope(wet_probe.x, wet_probe.z)])
 		else:
@@ -1621,7 +1625,12 @@ func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color
 		wet_calls += 1
 		if wet_in_build:
 			wet_mesh += 1
-		var wet := (1.0 - smoothstep(0.6, 1.9, h)) * (1.0 - clampf(s / 0.30, 0.0, 1.0))
+		# M14b: the slope gate was 0.30 and that is steeper than the harbour beach the camera stands on
+		# (the wading park at -66,131 probes s=0.33), so the band shipped, tinted 2,310 vertices and
+		# left the beach in every gameplay frame untouched: the nearest tinted vertex carried 0.02 of
+		# its weight. A beach is a slope; 0.60 keeps the band off cliff faces and still covers the sand
+		# the player walks on. Proven on the same build through the --wetband probe line.
+		var wet := (1.0 - smoothstep(0.6, 1.9, h)) * (1.0 - clampf(s / 0.60, 0.0, 1.0))
 		if wet > 0.05:
 			wet_tinted += 1
 			if wet_in_build:
@@ -1865,10 +1874,10 @@ func _bush_mesh(r: float) -> ArrayMesh:
 const CONTACT_SHADER := "
 shader_type spatial;
 render_mode unshaded, blend_mix, depth_draw_never, cull_disabled;
-uniform float shade = 0.32;
+uniform float shade = 0.18;
 void fragment() {
 	float d = length(UV - vec2(0.5)) * 2.0;
-	float a = (1.0 - smoothstep(0.25, 1.0, d)) * shade;
+	float a = (1.0 - smoothstep(0.15, 1.0, d)) * shade;
 	if (a <= 0.004)
 	{
 		discard;
@@ -2716,18 +2725,18 @@ func _build_foliage() -> void:
 	# y_add 0.0: the boulder mesh's lowest lobe vertices sit below zero by design, so the rock
 	# embeds in the ground instead of standing on it (the review's floating boulders).
 	_multi_mesh(_bush_mesh(0.6), Art.mat(Color(0.50, 0.48, 0.47)), rock_spots, 0.0, false)
-	_contact_add(rock_spots, 1.0)
+	_contact_add(rock_spots, 0.9)
 	# Grass: three-blade tufts, six triangles each, wind-swayed with the per-instance value
 	# break. The pyramid cone this replaces was the "poked into the lawn" artifact.
 	var tuft_spots := _scatter_spots(TUFT_COUNT, 2.0, 14.0, 0.85, 2.0)
 	_multi_mesh(_blade_tuft_mesh(0.68, 0.62), _foliage_mat(Color(0.36, 0.56, 0.30), 0.24, 0.04, 1.0),
 			tuft_spots, 0.02, false, true)
-	_contact_add(tuft_spots, 0.55)
+	_contact_add(tuft_spots, 0.5)
 	# Sage shrubs: the multi-lobe bush mesh, muted, low, grounded.
 	var sage_spots := _scatter_spots(SHRUB_COUNT, 1.6, 12.0, 0.75, 3.0)
 	_multi_mesh(_bush_mesh(0.45), _foliage_mat(Color(0.52, 0.58, 0.42), 0.05, 0.04, 1.0),
 			sage_spots, 0.0, false, true)
-	_contact_add(sage_spots, 1.15)
+	_contact_add(sage_spots, 0.9)
 	print("COVER rocks=%d tufts=%d shrubs=%d" % [rock_spots.size(), tuft_spots.size(), sage_spots.size()])
 	var flower_cols := [Color(0.85, 0.30, 0.32), Color(0.95, 0.85, 0.35), Color(0.92, 0.92, 0.95)]
 	for v in 3:
@@ -5067,9 +5076,9 @@ func _build_moor() -> void:
 		if h < 1.5 or Island.slope(x, z) > 1.1:
 			continue
 		tufts.append({pos = Vector3(x, h, z), s = 0.7 + float(i % 5) * 0.16, yaw = a})
-	_multi_mesh(_bush_mesh(0.55), _foliage_mat(Color(0.42, 0.31, 0.46), 0.05, 0.03, 1.0),
+	_multi_mesh(_bush_mesh(0.55), _foliage_mat(Color(0.58, 0.44, 0.52), 0.05, 0.03, 1.0),
 			tufts, 0.0, false, true)
-	_contact_add(tufts, 1.1)
+	_contact_add(tufts, 0.8)
 	print("MOOR landmarks=%d heather=%d tufts" % [7, tufts.size()])
 
 
@@ -5421,9 +5430,9 @@ func _build_hollow() -> void:
 		if h < 0.9 or Island.slope(x, z) > 1.2:
 			continue
 		tufts.append({pos = Vector3(x, h, z), s = 0.7 + float(i % 5) * 0.18, yaw = a})
-	_multi_mesh(_blade_tuft_mesh(1.1, 0.8), bracken,
+	_multi_mesh(_blade_tuft_mesh(0.75, 1.0), bracken,
 			tufts, 0.02, false, true)
-	_contact_add(tufts, 0.55)
+	_contact_add(tufts, 0.5)
 	print("HOLLOW landmarks=%d bracken=%d tufts alder=%d crowns" % [9, tufts.size(), carr.size()])
 
 

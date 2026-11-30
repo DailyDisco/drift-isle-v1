@@ -1,0 +1,350 @@
+== soak: 30 min, lane soak, TABLET_IP:5555, 2026-11-29 18:31:09 ==
+build 6d046fc-dirty, apk 81918963 bytes md5 65ee893e27591429cbf2b85f994340f4
+[1] save vault
+  vault: save_audit.json 5375 bytes, md5 774e06c5a2e8be2a8fd6e2f57e6a9aab (device md5 matches)
+  vault: save_audit.json.bak 4727 bytes, md5 b71b738de4b391602e0dd21e095189e6 (device md5 matches)
+  vault: save_player.json 6361 bytes, md5 f3a44787a2f1b3860440ec4a0ffc869e (device md5 matches)
+  vault: save_player.json.bak 6361 bytes, md5 f3a44787a2f1b3860440ec4a0ffc869e (device md5 matches)
+  vault: save_soakpre.json 3787 bytes, md5 feeced5125a3c11ff89bf767902601cd (device md5 matches)
+  vault: save_soakpre.json.bak 3742 bytes, md5 3dbbde84ea9606f150361d51ce4f4e32 (device md5 matches)
+VAULT OK build/save-vault/m14-soak-20261129-183109 (6 file(s))
+[2] thermal sampling every 60 s
+[3] 30-minute scripted play in lane soak
+phase session: lane=soak save md5 f3a44787a2f1b3860440ec4a0ffc869e
+-- session: 1800s more play, no recording
+  creep_talky: reacting to res_odla at 18:36:53
+  creep_talky met res_odla
+  creep_talky: reacting to res_moira at 18:38:09
+  creep_talky: res_moira pill stale 5s, stepping toward the voice
+  creep_talky: res_moira pill stale 9s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:38:25
+  creep_talky: res_moira pill stale 21s, stepping toward the voice
+  creep_talky: res_moira pill stale 25s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:38:42
+  creep_talky: res_moira pill stale 38s, stepping toward the voice
+  creep_talky: res_moira pill stale 42s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:38:59
+  creep_talky: res_moira pill stale 56s, stepping toward the voice
+  creep_talky: res_moira pill stale 60s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:39:17
+  creep_talky: res_moira pill stale 73s, stepping toward the voice
+  creep_talky: res_moira pill stale 77s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:39:34
+  creep_talky: res_moira pill stale 90s, stepping toward the voice
+  creep_talky: res_moira pill stale 94s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:39:51
+  creep_talky: res_moira pill stale 107s, stepping toward the voice
+  creep_talky: res_moira pill stale 111s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:40:08
+  creep_talky: res_moira pill stale 125s, stepping toward the voice
+  creep_talky: res_moira pill stale 129s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:40:26
+  creep_talky: res_moira pill stale 142s, stepping toward the voice
+  creep_talky: res_moira pill stale 146s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:40:43
+  creep_talky: res_moira pill stale 160s, stepping toward the voice
+  creep_talky: res_moira pill stale 164s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:41:01
+  creep_talky: res_moira pill stale 178s, stepping toward the voice
+  creep_talky: res_moira pill stale 182s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:41:19
+  creep_talky: res_moira pill stale 196s, stepping toward the voice
+  creep_talky: res_moira pill stale 200s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:41:37
+  creep_talky: res_moira pill stale 214s, stepping toward the voice
+  creep_talky: res_moira pill stale 218s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:41:56
+  creep_talky: res_moira pill stale 232s, stepping toward the voice
+  creep_talky: res_moira pill stale 237s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:42:15
+  creep_talky: res_moira pill stale 251s, stepping toward the voice
+  creep_talky: res_moira pill stale 256s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_moira at 18:42:33
+  creep_talky: res_moira pill stale 270s, stepping toward the voice
+  creep_talky: res_moira pill stale 274s, stepping toward the voice
+  creep_talky: res_moira pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:42:52
+  creep_talky: res_mael pill stale 7s, stepping toward the voice
+  creep_talky: res_mael pill stale 11s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:43:11
+  creep_talky: res_mael pill stale 26s, stepping toward the voice
+  creep_talky: res_mael pill stale 30s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:43:30
+  creep_talky: res_mael pill stale 45s, stepping toward the voice
+  creep_talky: res_mael pill stale 50s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:43:49
+  creep_talky: res_mael pill stale 64s, stepping toward the voice
+  creep_talky: res_mael pill stale 70s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:44:10
+  creep_talky: res_mael pill stale 85s, stepping toward the voice
+  creep_talky: res_mael pill stale 90s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:44:30
+  creep_talky: res_mael pill stale 104s, stepping toward the voice
+  creep_talky: res_mael pill stale 109s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:44:50
+  creep_talky: res_mael pill stale 125s, stepping toward the voice
+  creep_talky: res_mael pill stale 129s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:45:09
+  creep_talky: res_mael pill stale 144s, stepping toward the voice
+  creep_talky: res_mael pill stale 149s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:45:29
+  creep_talky: res_mael pill stale 164s, stepping toward the voice
+  creep_talky: res_mael pill stale 169s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:45:49
+  creep_talky: res_mael pill stale 185s, stepping toward the voice
+  creep_talky: res_mael pill stale 189s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:46:11
+  creep_talky: res_mael pill stale 206s, stepping toward the voice
+  creep_talky: res_mael pill stale 211s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:46:32
+  creep_talky: res_mael pill stale 227s, stepping toward the voice
+  creep_talky: res_mael pill stale 232s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:46:52
+  creep_talky: res_mael pill stale 248s, stepping toward the voice
+  creep_talky: res_mael pill stale 252s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:47:13
+  creep_talky: res_mael pill stale 268s, stepping toward the voice
+  creep_talky: res_mael pill stale 273s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:47:34
+  creep_talky: res_mael pill stale 289s, stepping toward the voice
+  creep_talky: res_mael pill stale 294s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:47:55
+  creep_talky: res_mael pill stale 310s, stepping toward the voice
+  creep_talky: res_mael pill stale 315s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:48:16
+  creep_talky: res_mael pill stale 331s, stepping toward the voice
+  creep_talky: res_mael pill stale 336s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:48:37
+  creep_talky: res_mael pill stale 352s, stepping toward the voice
+  creep_talky: res_mael pill stale 358s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:48:59
+  creep_talky: res_mael pill stale 375s, stepping toward the voice
+  creep_talky: res_mael pill stale 380s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:49:21
+  creep_talky: res_mael pill stale 396s, stepping toward the voice
+  creep_talky: res_mael pill stale 402s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:49:42
+  creep_talky: res_mael pill stale 418s, stepping toward the voice
+  creep_talky: res_mael pill stale 424s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:50:05
+  creep_talky: res_mael pill stale 440s, stepping toward the voice
+  creep_talky: res_mael pill stale 445s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:50:27
+  creep_talky: res_mael pill stale 462s, stepping toward the voice
+  creep_talky: res_mael pill stale 468s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:50:49
+  creep_talky: res_mael pill stale 484s, stepping toward the voice
+  creep_talky: res_mael pill stale 490s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:51:11
+  creep_talky: res_mael pill stale 507s, stepping toward the voice
+  creep_talky: res_mael pill stale 512s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:51:34
+  creep_talky: res_mael pill stale 529s, stepping toward the voice
+  creep_talky: res_mael pill stale 535s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:51:56
+  creep_talky: res_mael pill stale 552s, stepping toward the voice
+  creep_talky: res_mael pill stale 558s, stepping toward the voice
+  creep_talky: tap unacknowledged, re-waking panel
+  creep_talky: pot sheet popped under the thumb, closing it
+  creep_talky: tap unacknowledged, re-waking panel
+  creep_talky: pot sheet popped under the thumb, closing it
+  creep_talky: tap unacknowledged, re-waking panel
+  creep_talky: pot sheet popped under the thumb, closing it
+  creep_talky: tap unacknowledged, re-waking panel
+  creep_talky: pot sheet popped under the thumb, closing it
+  creep_talky: tap unacknowledged, re-waking panel
+  creep_talky: pot sheet popped under the thumb, closing it
+  creep_talky: reacting to res_mael at 18:53:26
+  creep_talky: res_mael pill stale 9s, stepping toward the voice
+  creep_talky: res_mael pill stale 15s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:53:50
+  creep_talky: res_mael pill stale 33s, stepping toward the voice
+  creep_talky: res_mael pill stale 39s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:54:14
+  creep_talky: res_mael pill stale 57s, stepping toward the voice
+  creep_talky: res_mael pill stale 63s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:54:38
+  creep_talky: res_mael pill stale 81s, stepping toward the voice
+  creep_talky: res_mael pill stale 87s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:55:03
+  creep_talky: res_mael pill stale 106s, stepping toward the voice
+  creep_talky: res_mael pill stale 112s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:55:27
+  creep_talky: res_mael pill stale 130s, stepping toward the voice
+  creep_talky: res_mael pill stale 136s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:55:52
+  creep_talky: res_mael pill stale 155s, stepping toward the voice
+  creep_talky: res_mael pill stale 161s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:56:16
+  creep_talky: res_mael pill stale 179s, stepping toward the voice
+  creep_talky: res_mael pill stale 185s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:56:41
+  creep_talky: res_mael pill stale 204s, stepping toward the voice
+  creep_talky: res_mael pill stale 209s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:57:05
+  creep_talky: res_mael pill stale 228s, stepping toward the voice
+  creep_talky: res_mael pill stale 234s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:57:30
+  creep_talky: res_mael pill stale 254s, stepping toward the voice
+  creep_talky: res_mael pill stale 260s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:57:56
+  creep_talky: res_mael pill stale 280s, stepping toward the voice
+  creep_talky: res_mael pill stale 286s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:58:23
+  creep_talky: res_mael pill stale 307s, stepping toward the voice
+  creep_talky: res_mael pill stale 313s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:58:49
+  creep_talky: res_mael pill stale 332s, stepping toward the voice
+  creep_talky: res_mael pill stale 338s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:59:15
+  creep_talky: res_mael pill stale 358s, stepping toward the voice
+  creep_talky: res_mael pill stale 364s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 18:59:40
+  creep_talky: res_mael pill stale 384s, stepping toward the voice
+  creep_talky: res_mael pill stale 390s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 19:00:06
+  creep_talky: res_mael pill stale 410s, stepping toward the voice
+  creep_talky: res_mael pill stale 416s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 19:00:33
+  creep_talky: res_mael pill stale 436s, stepping toward the voice
+  creep_talky: res_mael pill stale 443s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 19:00:59
+  creep_talky: res_mael pill stale 462s, stepping toward the voice
+  creep_talky: res_mael pill stale 469s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 19:01:26
+  creep_talky: res_mael pill stale 489s, stepping toward the voice
+  creep_talky: res_mael pill stale 496s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+  creep_talky: reacting to res_mael at 19:01:52
+  creep_talky: res_mael pill stale 516s, stepping toward the voice
+  creep_talky: res_mael pill stale 523s, stepping toward the voice
+  creep_talky: res_mael pill gone 3x, keep walking
+./scripts/audit_probe.sh: line 541: 14801 Terminated: 15          ( adb -s "$S" logcat -v time -s godot:V > "$OUT/session/engine.log" 2> /dev/null )
+session start epoch 1795998717
+ONBOARD lines: ONBOARD first_find=dock t=37.60 ONBOARD first_resident=res_odla t=350.44 
+OBNOTE lines : OBNOTE hint=walk t=12.01 OBNOTE hint=talk t=40.01 OBNOTE hint=pot t=350.45 
+first FOUND   : 11-29 18:32:00.740 I/godot   (27335): FOUND dock total=1/125
+first NPC open: 11-29 18:36:59.926 I/godot   (27335): NPC open res_odla lines=4 step=res_odla/blossom_count ready=1
+first NPC met : 11-29 18:37:13.580 I/godot   (27335): NPC met res_odla total=1/14
+distinct met  : 1 res_odla 
+found total   : found=29
+wall minutes  : 30
+  11-29 18:31:29.775 I/godot   (27335): WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+  11-29 18:31:33.533 I/godot   (27335): UPOINT journal=1826,1541 atlas=-1,-1 jump=2778,1541 settings=2143,1541 pause=2461,1541 scale=2.300
+  player save md5 unchanged (f3a44787a2f1b3860440ec4a0ffc869e)
+phase session done
+  harness exit 0
+[4] crash and ANR
+  crash buffer FATAL EXCEPTION lines: 0; ANR/FATAL logcat lines: 0; engine script errors: 5
+[5] save vault re-check
+  LITTER save_soak.json was not on the device when the vault was taken
+  LITTER save_soak.json.bak was not on the device when the vault was taken
+VAULT DRIFT build/save-vault/m14-soak-20261129-183109 - restore before launching the game (scripts/save_vault.sh restore build/save-vault/m14-soak-20261129-183109)
+  vault drifted: restoring the verified bytes
+  restored save_audit.json (md5 774e06c5a2e8be2a8fd6e2f57e6a9aab)
+  restored save_audit.json.bak (md5 b71b738de4b391602e0dd21e095189e6)
+  restored save_player.json (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+  restored save_player.json.bak (md5 f3a44787a2f1b3860440ec4a0ffc869e)
+  restored save_soakpre.json (md5 feeced5125a3c11ff89bf767902601cd)
+  restored save_soakpre.json.bak (md5 3dbbde84ea9606f150361d51ce4f4e32)
+  removed test-created save_soak.json (absent when the vault was taken)
+  removed test-created save_soak.json.bak (absent when the vault was taken)
+VAULT INTACT build/save-vault/m14-soak-20261129-183109 (every save* md5 matches, no new save* files)
+[6] frame report
+  docs/evidence/m14b/session/engine.log: 911 samples over 1839 s, 63 under-55 (report-only)
+  
+  bucket  window       n   fps p5/med/min   under-55   prim med   draw med/max   vram peak
+   0       0:00- 0:05   149    59/ 60/ 56       0.0%     133342    168/ 263       217.2
+   1       0:05- 0:10   149    51/ 60/ 47      11.4%     212012    333/ 611       219.9
+   2       0:10- 0:15   148    56/ 60/ 54       1.4%     189908    265/ 426       219.9
+   3       0:15- 0:20   149    57/ 60/ 54       1.3%     196372    337/ 427       219.9
+   4       0:20- 0:25   148    48/ 60/ 45      20.9%     220025    427/ 637       219.9
+   5       0:25- 0:30   148    58/ 60/ 51       1.4%     194388    209/ 442       219.9
+   6       0:30- 0:35    20    48/ 55/ 48      45.0%     207405    437/ 598       219.9
+  
+  half 1  0-15 min: PASS
+    report-only      fps p5 55, min 47, max 61, under-55 4.3%, draw 234/611
+    fps median          60.0  >= 58     PASS
+    prims median      182714  <= 230k   PASS
+    VRAM peak          219.9  < 250 MB  PASS
+  half 2  15-30 min: PASS
+    report-only      fps p5 53, min 45, max 61, under-55 7.9%, draw 322/637
+    fps median            60  >= 58     PASS
+    prims median      201898  <= 230k   PASS
+    VRAM peak          219.9  < 250 MB  PASS
+  tail: 20 samples past 1800 s were not judged (outside the 30-minute contract)
+  
+  whole run: fps p5 53 / median 60 / min 45, under-55 6.9%, prim median 194388, draw 278/637, VRAM peak 219.9 MB (not a gate, for the record)
+  thermal            32 samples, 32 with a temperature status
+    battery          37% -> 24% (-13), max battery temp 33.1 C, powered: battery
+    worst status     2 MODERATE (NPU 82.425), reached at 18:31:13
+    hottest sensor   NPU 83.2 C
+    sustained severe longest run at SEVERE or worse: 0 samples (limit 5, sampler 60 s)
+    series written   docs/evidence/m14b/soak/thermal-series.tsv (32 samples)
+  
+  VERDICT PASS
+[7] size estimate
+[8] leave the profile launchable
+  files/dev_args.txt cleared and verified absent; the next launch is the player's own game
+evidence: docs/evidence/m14b/soak/soak-report.txt, docs/evidence/m14b/soak/dumps.txt, docs/evidence/m14b/session/engine.log, docs/evidence/m14b/soak/crash.log
+SOAK DONE (exit 0)

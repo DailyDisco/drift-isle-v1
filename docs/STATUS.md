@@ -1,6 +1,25 @@
 # Drift Isle: build status
 
-Updated: 2026-11-29, M14 in progress (frame contract unmet; cause narrowed, cursor stays M14).
+Updated: 2026-11-29, M14b art landed and the frame contract closed; gate blocked on a dropped install and a flat tablet.
+
+**M14b is INCOMPLETE; `Current milestone` stays M14b.** Water and ground are implemented, boot clean and
+measured. The 30-minute soak closes M14's open frame contract on the new art: half 1 fps median 60.0
+(prims 182,714, VRAM 219.9 MB) and half 2 median 60 (prims 201,898, VRAM 219.9), against M14's 51 in
+half 2 (`docs/evidence/m14b/soak/soak-report.txt`). The square water lattice is gone (visual crops plus a
+3.4x drop in the far-sea periodic peak/median, 198.9 -> 58.8), foam is continuous, sea and sky separate
+at noon, and the ground cover is meshes with one batched contact layer (`CONTACT discs=1692 draws=1`).
+Two acceptance items are open. The device gate FAILED: 186 PASS, 3 FAIL, exit 1, all three from a dropped
+wireless-adb install at `[5]` (the later sections ran on the batch's APK), so the gate is not evidence
+for this tree (`docs/evidence/m14b/gate-run.log`). The wet-sand band ships and is measured (slope gate
+widened 0.30 -> 0.60; 5,238 vertices tinted, nearest 2 m at colour 0.77/0.70/0.52) but is not visible at
+the milestone's five matched poses, where the sand rim is a few pixels tall. The wade arms pass on run 1
+(base 60/55 against the baseline 60/56) and runs 2-3 are invalidated by the tablet reaching 20% battery:
+both arms fell about 15 fps together. The tablet was unplugged for the whole batch, 37% -> ~13% at the
+gate, so a charged-device re-run of `scripts/m14b_batch.sh` is the next step. Saves stayed md5-verified
+throughout (`save_player.json` `f3a44787...`, vault intact). Full proof:
+`docs/evidence/m14b/acceptance.md`.
+
+**M14's frame contract is now closed by M14b's art**; the M14 entry below is kept as history.
 
 **M14 is NOT complete; `Current milestone` stays M14.** Two 30-minute soaks ran on `05f745b` (game code
 byte-identical to the M13 gate commit). Run 1 was invalid as a reading (unplugged at 21%->13%, throttled

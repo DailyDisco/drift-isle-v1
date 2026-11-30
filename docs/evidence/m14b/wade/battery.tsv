@@ -1,0 +1,6 @@
+run1	base	 level: 22  temperature: 329  Capacity level: 3 	 level: 21  temperature: 329  Capacity level: 3 
+run1	wateroff	 level: 21  temperature: 329  Capacity level: 3 	 level: 21  temperature: 329  Capacity level: 3 
+run2	base	 level: 21  temperature: 329  Capacity level: 3 	 level: 20  temperature: 327  Capacity level: 3 
+run2	wateroff	 level: 20  temperature: 327  Capacity level: 3 	 level: 20  temperature: 327  Capacity level: 3 
+run3	base	 level: 20  temperature: 327  Capacity level: 3 	 level: 20  temperature: 327  Capacity level: 3 
+run3	wateroff	 level: 20  temperature: 327  Capacity level: 3 	 level: 19  temperature: 309  Capacity level: 2 

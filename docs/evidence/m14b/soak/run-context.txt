@@ -1,0 +1,8 @@
+log docs/evidence/m14b/soak/soak-run.log
+soak start 2026-11-29 18:31:09 -0600
+build 6d046fc-dirty
+apk bytes=81918963 md5=65ee893e27591429cbf2b85f994340f4
+lane=soak minutes=30 device=TABLET_IP:5555
+player save md5 before=f3a44787a2f1b3860440ec4a0ffc869e
+soak end 2026-11-29 19:02:16 -0600
+player save md5 after=f3a44787a2f1b3860440ec4a0ffc869e

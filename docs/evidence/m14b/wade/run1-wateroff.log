@@ -1,0 +1,5 @@
+== prim/draw attribution, lane m14wade, 120s per config ==
+  wateroff   fps 60/59  draw 73/76  prim 98636/98852  vram 217.2  n=53
+player save md5 pre=f3a44787a2f1b3860440ec4a0ffc869e post=f3a44787a2f1b3860440ec4a0ffc869e
+table: docs/evidence/m14b/wade/run1-wateroff/ab/attribution.tsv
+AB DONE

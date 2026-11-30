@@ -1,0 +1,6 @@
+# Wade-arm provenance, taken 20261129-190615
+build 6d046fc-dirty
+spot at=-66,131 face=-83,167 hour=12 lane=m14wade
+arms base vs --wateroff, 3 repeats each, 120s per run, order base-first then alternating
+probe AB wade=1 depth=0.60
+player save md5 unchanged (f3a44787a2f1b3860440ec4a0ffc869e)

@@ -1,0 +1,5 @@
+== prim/draw attribution, lane m14wade, 45s per config ==
+  base       fps 60/57  draw 74/77  prim 107086/107302  vram 217.2  n=16
+player save md5 pre=f3a44787a2f1b3860440ec4a0ffc869e post=f3a44787a2f1b3860440ec4a0ffc869e
+table: docs/evidence/m14b/wade/probe/ab/attribution.tsv
+AB DONE
