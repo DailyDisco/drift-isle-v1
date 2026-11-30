@@ -1,0 +1,2 @@
+EXTRA=--skip-title --shot --shotdelay 12 --fresh --lane m14elane --hour 12.0 --at -90,-95 --face -80,-70
+via scripts/run_desktop.sh SNAPSHOT (desktop frames, 1280x720)

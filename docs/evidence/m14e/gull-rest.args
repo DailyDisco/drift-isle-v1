@@ -1,0 +1,2 @@
+EXTRA=--skip-title --shot --shotdelay 13 --fresh --lane m14elane --hour 12.0 --at 104,98 --face 118,105
+via scripts/run_desktop.sh SNAPSHOT (desktop frames, 1280x720); 13 s lets the 2.5 s stillness timer and the fold lerp finish

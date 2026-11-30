@@ -1,0 +1,13 @@
+M14e frames (desktop, 1280x720, run_desktop.sh SNAPSHOT; before/ + after/ are paired by name,
+solo proof frames sit loose in the folder root as <name>.png with a .args sidecar).
+
+- before/* captured from the stashed pre-fix tree (git stash of the M14e patch) at the FINAL rig,
+  because the first captures were taken mid camera-settle and paired a dialogue banner onto the
+  before side only. Sidecar pose: EXTRA line minus --skip-title/--shot/--shotdelay/--fresh/--lane.
+- after/harbour-noon, after/lake-dusk: shotdelay 13, matched rigs.
+- after/gull-harbour: shotdelay 7 (the walk-in has already folded and perched the bird by the
+  cap); gull-rest.png: shotdelay 13 (stillness timer 2.5 s + fold lerp done) - the close-up
+  proof; gull-flight.png: --runwalk at 18 s keeps the stillness timer at zero, so it shows the
+  spread-wing flight pose with the M14d beat.
+- moon-disc.png (23:00, --lookmoon) proves the moon reads as a disc; peak.png (noon summit view)
+  proves the plateau keeps its snow cap; night-lake.png is the dusk streak camera at night.

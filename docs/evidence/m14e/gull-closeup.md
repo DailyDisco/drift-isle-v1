@@ -29,3 +29,13 @@ the rest aspect is still 2.02 against a 1.94 baseline, so the fold has not happe
    scale one sphere to `(1.25, 0.85, 0.85)` and add a tail cone behind.
 3. Level the beak: rotate it to about 0.15 rad down instead of pointing at the floor.
 4. Then re-measure: aspect under 1.55 and fill over 0.50 in the same crop.
+
+## Resolution (v6, the shipped rig)
+
+The detached slates were the fold still being tuned; the note above was written mid-iteration.
+The shipped fold (`_update_gull`, `gull-rest.png`) lies each panel along the back with
+yaw +-PI/2, tips (primaries) continuing past the tail, body on a 0.10 rad nose-up tilt with a tail
+wedge behind. At the harbour noon rig the perched bird reads head, body, folded wings, primaries
+and tail; nothing reaches below `Island.height + 0.22`, and the parts stop casting shadows
+(`slab-attribution.md`). Flight is unchanged: at `_gull_rest = 0` every panel transform equals the
+build transform.

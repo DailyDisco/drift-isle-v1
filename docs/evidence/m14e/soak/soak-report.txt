@@ -1,0 +1,32 @@
+docs/evidence/m14e/session/engine.log: 902 samples over 1824 s, 3 under-55 (report-only)
+
+bucket  window       n   fps p5/med/min   under-55   prim med   draw med/max   vram peak
+ 0       0:00- 0:05   149    59/ 60/ 58       0.0%     122770    202/ 315       198.6
+ 1       0:05- 0:10   149    59/ 60/ 56       0.0%     195972    227/ 524       201.2
+ 2       0:10- 0:15   149    56/ 60/ 55       0.0%     166916    176/ 312       201.2
+ 3       0:15- 0:20   148    56/ 60/ 54       1.4%     123112    117/ 216       201.2
+ 4       0:20- 0:25   147    57/ 60/ 56       0.0%     122550    133/ 215       201.2
+ 5       0:25- 0:30   149    56/ 60/ 54       0.7%     123106    143/ 218       201.2
+ 6       0:30- 0:35    11    58/ 60/ 58       0.0%     123022    141/ 153       201.2
+
+half 1  0-15 min: PASS
+  report-only      fps p5 58, min 55, max 61, under-55 0.0%, draw 198/524
+  fps median            60  >= 58     PASS
+  prims median      161362  <= 230k   PASS
+  VRAM peak          201.2  < 250 MB  PASS
+half 2  15-30 min: PASS
+  report-only      fps p5 57, min 54, max 61, under-55 0.7%, draw 133/218
+  fps median          60.0  >= 58     PASS
+  prims median      122878  <= 230k   PASS
+  VRAM peak          201.2  < 250 MB  PASS
+tail: 11 samples past 1800 s were not judged (outside the 30-minute contract)
+
+whole run: fps p5 57 / median 60 / min 54, under-55 0.3%, prim median 125148, draw 154/524, VRAM peak 201.2 MB (not a gate, for the record)
+thermal            32 samples, 32 with a temperature status
+  battery          16% -> 16% (+0), max battery temp 32.5 C, powered: usb
+  worst status     3 SEVERE (CPU 87.41), reached at 14:06:40
+  hottest sensor   NPU 82.4 C
+  sustained severe longest run at SEVERE or worse: 1 samples (limit 5, sampler 60 s)
+  series written   docs/evidence/m14e/soak/thermal-series.tsv (32 samples)
+
+VERDICT PASS
