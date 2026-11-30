@@ -8,6 +8,14 @@ Evidence chain from the M14e session, plus the shader read that explains it:
 
 That rules out water, fog, sky objects and mesh-based discovery shafts. It points at `SKY_SHADER`.
 
+## Confidence
+
+The seam is real: `atan(z, x)` does wrap at ±π and both the milky way and the aurora sample noise
+across it, so a world-fixed line at that meridian is a genuine defect and must be fixed either way.
+But it does **not** explain the column seen dead centre over the lake at 19:18 while facing +Z: the
+seam sits at azimuth ±π, which in that shot is off to the side. Treat the seam as a separate bug and
+let the shader bisect name the column. Do not close the column on this note alone.
+
 ## Cause
 
 `game/scenes/world.gd`, `SKY_SHADER`:
