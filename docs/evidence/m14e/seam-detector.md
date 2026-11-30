@@ -1,6 +1,7 @@
 # Seam detector, and its verdict on the dusk frame
 
-`build/m14e_seam_scan.py shot.png` prints the strongest narrow vertical discontinuity in the sky
+`build/m14e_seam_scan.py shot.png` (a probe script: `build/` is gitignored on purpose, so it
+lives with the other throwaway probes) prints the strongest narrow vertical discontinuity in the sky
 band, excluding the HUD and the minimap. A seam is a one-column spike that decays within a few
 columns; wide bands and star pixels do not qualify.
 
