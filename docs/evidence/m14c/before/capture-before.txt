@@ -1,0 +1,2 @@
+1fc7835
+side=before at 1fc7835 via run_desktop.sh SNAPSHOT (desktop frames, 1280x720)
