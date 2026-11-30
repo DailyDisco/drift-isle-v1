@@ -10,6 +10,10 @@ after	harbour-dusk	0524dec16855a814885bab77183fd4a7	388393
 after	harbour-night	f0a425b8a517db56bf17f212417d8b33	381420
 after	hollow-noon	9ad4a427e0ab1e8c11eca7675b607a02	355230
 after	moor-noon	cf65f4b74b7d02b7e75845eff87bd133	295023
-# supplementary wet-sand A/B on the shipped build: same pose, hour 12.0, at -66,131 face -83,167
+# supplementary wet-sand A/B on the shipped build: same pose, hour 12.0
+#   wetband/{wet,dry}: at -66,131 face -83,167, the wading beach (band muted by the water plane)
+#   wetband/{beach-wet,beach-dry}: at 12,119 face 26,130, a dry beach vantage beside the dock
 wetband	wet	db662fe7a0218042210135a42069d64b	360142
 wetband	dry	42c83ec8f1473c4b5316e200c5ff2aea	361222
+wetband	beach-wet	953ed508d72fa259e92d1020b8ecb4d7	443845
+wetband	beach-dry	297c1ba7406d5aeb229c67b6b2835c64	442797

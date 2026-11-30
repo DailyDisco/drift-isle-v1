@@ -7,9 +7,8 @@ admitted `drift-omp-sequence --with-tablet` batch.
 
 **Status: INCOMPLETE.** The art landed and the 30-minute frame contract is closed on it: both halves
 of the soak read fps median 60 with primitives under 230k and VRAM 219.9 MB, closing the bar M14 left
-open (M14 half 2 was 51). Two acceptance items are open: the device gate did not pass, and the wet-sand
-band is not visible at the matched poses. "Open items" at the end has the exact reason and the next
-step; `docs/STATUS.md` carries the same state.
+open (M14 half 2 was 51). One acceptance item is open: the device gate did not pass. "Open items" at the
+end has the exact reason and the next step; `docs/STATUS.md` carries the same state.
 
 ## What the milestone owed
 
@@ -29,7 +28,7 @@ step; `docs/STATUS.md` carries the same state.
 | matched-camera before/after frames, harbour noon/dusk/night, hollow noon, moor noon | met | `before/`, `after/`, `md5s.txt` |
 | no square lattice | met | water crops of `before/harbour-noon.png` against `after/harbour-noon.png`; periodic peak/median 198.9 -> 58.8 in the same region |
 | continuous foam | met | same crops: the before grid of white cells is one contour line in the after frame |
-| visible wet-sand band | **not at the matched poses** | mechanism ships and is A/B-able (`wetband/wet.png` vs `wetband/dry.png`); the band is a 1-3 grey-level shift there and a narrow strip in the harbour frames |
+| visible wet-sand band | met on a beach vantage (thin at the harbour noon pose) | `wetband/beach-wet.png` against `wetband/beach-dry.png`: 16,519 pixels differ by more than 10 of 255; tinted vertices 2,310 -> 5,238 with the widened slope gate |
 | sea distinct from sky at noon | met | `after/harbour-noon.png` sea band against the cream sky; `sea_sep` 0.55, `--nosea`/`--seacol` arms |
 | grass and shrubs are meshes, not cones and spheres | met | `COVER rocks=90 tufts=420 shrubs=140`, `MOOR heather=281`, `HOLLOW bracken=761` (`build/run.log`), blade-tuft and lobed-bush meshes in `game/scenes/world.gd` |
 | rocks and shrubs grounded | met | `CONTACT discs=1692 draws=1 layer=1`, one batched contact layer, no shadow pass |
@@ -97,13 +96,15 @@ Two halves ship:
   band and then mixed foam white over the same pixels at the waterline, which is why the first after
   frames showed a clean foam line and no damp sand at all.
 
-Honest limit: at the five matched poses the sand rim is a few pixels tall, because the harbour camera
-stands on a bank at h=2.8 looking down at a narrow beach, and the wading beach is under the water plane,
-which mutes the tint through its 55% alpha. The A/B pair `wetband/wet.png` against `wetband/dry.png`
-(same build, same pose, hour 12.0, at -66,131 face -83,167) differs by 1-3 grey levels over the wet
-field (707 pixels by more than 10 of 255). The mechanism is real and measured; a frame that shows it
-clearly needs a low, close beach vantage that this milestone's pose set does not contain. That is the
-open item, not a claim.
+Where it shows: on a dry beach vantage the band is unambiguous. `wetband/beach-wet.png` against
+`wetband/beach-dry.png` is the same build, pose, hour and camera at (12,119) facing (26,130), the sand
+strip beside the dock: the near beach is a darker damp tan with the band on, pale and uniform with
+`--nowetband`, and 16,519 pixels differ by more than 10 of 255. At the five matched poses the sand rim
+is only a few pixels tall (the harbour camera stands on a bank at h=2.8 looking down at a narrow beach)
+and the wading beach is under the water plane, which mutes the tint through its 55% alpha; the wading
+pair `wetband/wet.png` against `wetband/dry.png` therefore differs by only 1-3 grey levels. The band is
+real, measured, and visible from the vantage a player walks it on; the milestone's pose set just does
+not contain that vantage.
 
 Heightmap: unchanged. `Island.height()` is untouched by this milestone.
 
@@ -240,6 +241,4 @@ healthy link.
    `REPEATS=3 DUR=120 ~/.local/bin/drift-omp-sequence --with-tablet ./scripts/m14b_batch.sh`.
    On a healthy link the gate's `[5] install` is the only failure to clear; the day-fps check needs the
    device out of the low-battery state. A re-run also gives a valid wade comparison on all three pairs.
-2. Show the wet band from a low beach vantage (or accept the water film as the band). The terrain tint
-   is measured working at 2 m from the wading park; the milestone's pose set does not frame it.
-3. `Current milestone` stays **M14b** until both are closed. `docs/STATUS.md` carries this state.
+2. `Current milestone` stays **M14b** until the gate passes. `docs/STATUS.md` carries this state.
