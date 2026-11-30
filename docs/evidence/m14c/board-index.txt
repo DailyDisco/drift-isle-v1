@@ -1,0 +1,14 @@
+PAIR harbour-dock -> board-harbour-dock.png
+PAIR harbour-dusk -> board-harbour-dusk.png
+PAIR harbour-night -> board-harbour-night.png
+PAIR harbour-noon -> board-harbour-noon.png
+PAIR hollow-mill -> board-hollow-mill.png
+PAIR hollow-noon -> board-hollow-noon.png
+PAIR moor-lighthouse -> board-moor-lighthouse.png
+PAIR moor-noon -> board-moor-noon.png
+MISSING after: panel-dialogue
+MISSING after: panel-journal
+MISSING after: panel-minimap
+PAIR resident-closeup -> board-resident-closeup.png
+PAIR resident-noon -> board-resident-noon.png
+M14c: 10 pair(s) built, 3 before-frame(s) without an after

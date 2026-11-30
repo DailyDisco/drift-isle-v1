@@ -1,0 +1,38 @@
+# M14c frame review, 2026-11-30
+
+Produced with `scripts/montage_pairs.sh docs/evidence/m14c M14c`, which pairs `before/` and
+`after/` by file name and labels both halves. Ten pairs built; the three panel scenes have no
+after-frame yet because rank 5 moved to M14d.
+
+## The finding: the mill camera is inside the new foliage
+
+`board-hollow-mill.png` is the one to look at. Both halves were shot by the same harness with the
+same arguments (`--at -76.4,47.5 --face -76.8,60.0`), yet:
+
+- BEFORE shows the mill approach from open ground.
+- AFTER is a wall of canopies with the mill nowhere in frame.
+
+So the ground and landmark work has grown foliage across that sightline. Two consequences:
+
+1. **The after-frame is invalid as evidence.** It does not show the mill, so it cannot prove the
+   mill improved. It has to be re-shot, either from a camera that is clear of the canopies or
+   after thinning them at that spot.
+2. **It is also a player-facing regression, not just a camera problem.** `--at -76.4,47.5` is
+   standable ground; if a player standing there sees only canopy, the hollow's hero building is
+   hidden from its own approach. That is the kind of thing ranks 2 and 3 were supposed to avoid.
+
+The same check should be applied to `board-moor-lighthouse.png` and `board-harbour-dock.png`
+before either is used as acceptance evidence.
+
+## What is already good in these pairs
+
+- The harbour noon, dusk and night trio reads correctly: the parchment HUD, the water band and
+  the sky separation are visibly different from the earlier build, with the same framing.
+- `resident-closeup` now exists, which the earlier harness lacked; the face and wardrobe work is
+  what rank 4 needs to show.
+
+## Next step
+
+Re-shoot the mill, lighthouse and dock after-frames at those same coordinates, and if the canopy
+still blocks the mill, treat it as a fix (thin the cluster) rather than a new camera angle. A
+camera moved to hide a regression is how a milestone passes without improving.
