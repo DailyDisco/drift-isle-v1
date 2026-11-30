@@ -614,7 +614,14 @@ var _bell_swing := {}               # M12b: spot id -> seconds of ring animation
 var gull: Node3D = null             # M12b: the harbour gull; follows, never blocks
 var _gull_wing_l: Node3D = null
 var _gull_wing_r: Node3D = null
+var _gull_panel_l: MeshInstance3D = null   # M14e: the fold animates the panels themselves
+var _gull_panel_r: MeshInstance3D = null
+var _gull_tip_l: MeshInstance3D = null
+var _gull_tip_r: MeshInstance3D = null
 var _gull_t := 0.0
+var _gull_rest := 0.0          # M14e: 0 = keeps company in the air, 1 = folded wings on the sand
+var _gull_still := 0.0         # how long the player has stood within reach of the gull
+var _gull_last_pp := Vector3.INF
 var _talk_guard := -999999
 # M11 (docs/SLICE-OF-LIFE.md): the daily layer. The pot's node set, the session-local
 # step inside an available day's panel (choose|stir|ladle), and the dev switches. The
@@ -1652,7 +1659,17 @@ func _terrain_color(h: float, s: float, x: float = 0.0, z: float = 0.0) -> Color
 	var c := Color(0.90, 0.82, 0.60).lerp(grass, smoothstep(0.9, 2.7, h))
 	c = c.lerp(Color(0.50, 0.47, 0.45), smoothstep(0.55, 0.95, s))          # cliffs go rocky
 	c = c.lerp(Color(0.30, 0.34, 0.31), smoothstep(13.0, 19.5, h) * (1.0 - smoothstep(0.75, 1.05, s)))
-	c = c.lerp(Color(0.93, 0.95, 0.97), smoothstep(20.0, 24.5, h))          # snow on the peak
+	# M14e defect 2: the snowline was height-only, so the near-vertical flank of the peak
+	# carried the full weight of the same (0.93, 0.95, 0.97) as the walkable plateau. At
+	# dusk the low sun lit that flank edge-on from the lake and it read as a vertical
+	# white pillar standing in the sky (ray-march: the streak column hits the flank at
+	# 213-225 m, slope 0.67-0.96; hiding the directional light in a probe run removed it).
+	# Snow now sits where snow sits:
+	# the weight fades out over cliff slope, so the flanks stay the dusk-toned rock of
+	# the line above and the plateau keeps its cap. The gate is the same cliff ramp the
+	# rock lerp uses, so the two never fight over a face.
+	c = c.lerp(Color(0.93, 0.95, 0.97),
+		smoothstep(20.0, 24.5, h) * (1.0 - smoothstep(0.55, 0.95, s)))      # snow sits on the peak's flats
 	# Phase 2 row 5: the wet band, a height band because this colour is baked per vertex and the
 	# terrain mesh steps 3.09 m (res 110 over 340 m) - a band thinner than one step samples a single
 	# vertex and scallops instead of lining. The window is measured, not guessed. It started at
@@ -7110,7 +7127,8 @@ func _build_warmth() -> void:
 
 ## The harbour gull: one companion that keeps you company at a distance. No meter, no
 ## mechanics, no prompt, no collision — it follows a lagged point behind you and bobs
-## on a wing-beat. It never blocks anything because it is nothing a tap can reach.
+## on a wing-beat; stand still and it folds its wings and lands beside you. It never
+## blocks anything because it is nothing a tap can reach.
 func _build_gull() -> void:
 	if not anchors.has("dock"):
 		print("FAIL gull has no dock anchor; skipped")
@@ -7122,29 +7140,42 @@ func _build_gull() -> void:
 	var d: Vector3 = anchors["dock"]
 	gull.position = Vector3(d.x - 6.0, maxf(Island.height(d.x - 6.0, d.z), 0.0) + 2.0, d.z)
 	add_child(gull)
+	# M14e defect 1/3: a 40 cm bird throwing a hard black silhouette onto open sand is
+	# one of the grey plates the media pass called out (shadowoff A/B: the plate under
+	# the gull lifts with the shadow pass), so its parts stop casting. The rest pose
+	# sits on the ground line, which is where its contact reads from now on.
+	# M14e defect 3 (docs/evidence/m14e/gull-rig-note.md): the deflated ellipse with
+	# two boards became a bird - a longer, taller body on a 0.10 rad nose-up tilt and
+	# a tail wedge behind, so the silhouette has a head and a tail at play distance.
+	var frame := Node3D.new()
+	frame.rotation.x = -0.10
+	gull.add_child(frame)
 	Art.mesh_node(Art.sph(0.24, 8, 6), body, Art.xform(Vector3(0, 0, 0), 0.0, 1.0,
-		Vector3(1.5, 0.8, 0.9)), gull)
-	Art.mesh_node(Art.sph(0.11, 6, 5), body, Art.xform(Vector3(0, 0.14, 0.30)), gull)
+		Vector3(1.35, 0.85, 0.95)), frame, false)
+	Art.mesh_node(Art.sph(0.11, 6, 5), body, Art.xform(Vector3(0, 0.14, 0.30)), frame, false)
 	Art.mesh_node(Art.cone(0.045, 0.16, 6), Art.mat(Color(0.85, 0.62, 0.25)),
-		Art.xform(Vector3(0, 0.13, 0.44), 1.5708, 1.0, Vector3.ONE), gull)
+		Art.xform(Vector3(0, 0.13, 0.44), 1.5708, 1.0, Vector3.ONE), frame, false)
+	Art.mesh_node(Art.cone(0.09, 0.24, 5), body,
+		Transform3D(Basis.from_euler(Vector3(-1.5708, 0.0, 0.0))
+			.scaled(Vector3(1.0, 1.0, 0.55)), Vector3(0, 0.04, -0.40)), frame, false)
 	_gull_wing_l = Node3D.new()
 	_gull_wing_l.position = Vector3(-0.16, 0.06, 0)
 	gull.add_child(_gull_wing_l)
 	# M14c rank 3: the stiff T-cross became an arched wing - the same two boxes, but the
 	# outer panel droops and sweeps back from a shoulder pivot, so the beat in _update_gull
-	# arcs the whole wing instead of tilting a plank. The wing nodes, names and beat code
-	# are untouched; only the rest pose and the panel angles moved.
-	Art.mesh_node(Art.box(0.72, 0.035, 0.30), body,
-		Transform3D(Basis(Vector3.UP, -0.35), Vector3(-0.36, -0.05, 0)), _gull_wing_l)
-	Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip,
-		Transform3D(Basis(Vector3.UP, -0.55) * Basis(Vector3.RIGHT, -0.3), Vector3(-0.70, -0.13, -0.06)), _gull_wing_l)
+	# arcs the whole wing instead of tilting a plank. M14e: the same two boxes fold into a
+	# perched pose; _update_gull drives each panel's own transform (see the fold comment).
+	_gull_panel_l = Art.mesh_node(Art.box(0.72, 0.035, 0.30), body,
+		Transform3D(Basis(Vector3.UP, -0.35), Vector3(-0.36, -0.05, 0)), _gull_wing_l, false)
+	_gull_tip_l = Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip,
+		Transform3D(Basis(Vector3.UP, -0.55) * Basis(Vector3.RIGHT, -0.3), Vector3(-0.70, -0.13, -0.06)), _gull_wing_l, false)
 	_gull_wing_r = Node3D.new()
 	_gull_wing_r.position = Vector3(0.16, 0.06, 0)
 	gull.add_child(_gull_wing_r)
-	Art.mesh_node(Art.box(0.72, 0.035, 0.30), body,
-		Transform3D(Basis(Vector3.UP, 0.35), Vector3(0.36, -0.05, 0)), _gull_wing_r)
-	Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip,
-		Transform3D(Basis(Vector3.UP, 0.55) * Basis(Vector3.RIGHT, 0.3), Vector3(0.70, -0.13, -0.06)), _gull_wing_r)
+	_gull_panel_r = Art.mesh_node(Art.box(0.72, 0.035, 0.30), body,
+		Transform3D(Basis(Vector3.UP, 0.35), Vector3(0.36, -0.05, 0)), _gull_wing_r, false)
+	_gull_tip_r = Art.mesh_node(Art.box(0.20, 0.03, 0.22), tip,
+		Transform3D(Basis(Vector3.UP, 0.55) * Basis(Vector3.RIGHT, 0.3), Vector3(0.70, -0.13, -0.06)), _gull_wing_r, false)
 	print("GULL built at=%s" % str(gull.position))
 
 
@@ -7158,15 +7189,51 @@ func _update_gull(delta: float) -> void:
 	var back := Vector3(-sin(yaw), 0.0, -cos(yaw)) * 7.0
 	var want := player.global_position + back
 	var ground := maxf(Island.height(want.x, want.z), 0.0)
-	want.y = ground + 1.6 + 0.35 * sin(_gull_t * 2.2)
+	# M14e defect 3: the bird was a glider only - it never landed, and its bob dipped a
+	# hard-edged box wing through the sand. Standing still folds the wings and sets it
+	# down on the ground line; the flight path gains a floor so the wings can never
+	# reach below it again.
+	var moved := player.global_position.distance_to(_gull_last_pp)
+	_gull_last_pp = player.global_position
+	var near := gull.global_position.distance_to(player.global_position) < 14.0
+	if moved < 0.05 * delta and near:
+		_gull_still += delta
+	else:
+		_gull_still = 0.0
+	_gull_rest = clampf(_gull_rest + (1.0 if _gull_still > 2.5 else -1.0) * delta * 1.4, 0.0, 1.0)
+	var rest_y := ground + 0.22
+	var fly_y := ground + 1.6 + 0.35 * sin(_gull_t * 2.2)
+	want.y = lerpf(fly_y, rest_y, _gull_rest)
 	gull.position = gull.position.lerp(want, minf(1.0, 1.1 * delta * motion_k))
+	var gnow := maxf(Island.height(gull.global_position.x, gull.global_position.z), 0.0)
+	if gull.global_position.y < gnow + 0.22:
+		gull.position.y = gnow + 0.22
 	var flat := Vector2(want.x - gull.position.x, want.z - gull.position.z)
 	if flat.length() > 0.2:
 		gull.rotation.y = lerp_angle(gull.rotation.y, atan2(flat.x, flat.y), 5.0 * delta)
-	var beat := 0.55 * sin(_gull_t * 7.5)
+	var beat := 0.55 * sin(_gull_t * 7.5) * (1.0 - _gull_rest)
 	if _gull_wing_l != null:
 		_gull_wing_l.rotation.z = beat
 		_gull_wing_r.rotation.z = -beat
+	if _gull_panel_l != null:
+		# Fold: a perched gull lies its wings along the back, long axis aft, tips past the
+		# tail. Yaw +-PI/2 turns each panel's 0.72 m axis from across the body to straight
+		# aft (Basis(UP, PI/2) maps X to -Z) and lays its 0.30 m chord across the back.
+		# The wing pivots sit at x +-0.16, so local x keeps the resting wings outboard of
+		# the body crown (world |x| ~ 0.2 against a 0.228 half-width) - the fold was tried
+		# flush first and roofed the back into one white blob. The tips continue the line
+		# past the tail as primaries. At r = 0 every panel transform equals its build
+		# transform, so the spread wings and beat in flight are exactly what M14d built;
+		# the body envelope above is the redrafted one.
+		var r := _gull_rest
+		_gull_panel_l.position = Vector3(lerpf(-0.36, -0.15, r), lerpf(-0.05, 0.13, r), lerpf(0.0, -0.06, r))
+		_gull_panel_l.rotation.y = lerpf(-0.35, 1.5708, r)
+		_gull_panel_r.position = Vector3(lerpf(0.36, 0.15, r), lerpf(-0.05, 0.13, r), lerpf(0.0, -0.06, r))
+		_gull_panel_r.rotation.y = lerpf(0.35, -1.5708, r)
+		_gull_tip_l.position = Vector3(lerpf(-0.70, -0.01, r), lerpf(-0.13, 0.11, r), lerpf(-0.06, -0.52, r))
+		_gull_tip_l.rotation.y = lerpf(-0.55, 1.5708, r)
+		_gull_tip_r.position = Vector3(lerpf(0.70, 0.01, r), lerpf(-0.13, 0.11, r), lerpf(-0.06, -0.52, r))
+		_gull_tip_r.rotation.y = lerpf(0.55, -1.5708, r)
 
 
 ## The shelf sheet: keepsakes with their provenance, letters with a READ row. Built
