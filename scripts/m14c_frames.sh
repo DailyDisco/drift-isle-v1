@@ -49,7 +49,11 @@ run_shot hollow-noon "--hour 12.0 --at -62,66 --face -2,96"
 run_shot moor-noon "--hour 12.0 --at 95,-71 --face 95,-95"
 # Rank 3's hero silhouettes need their own framings: the wide region poses are M14b's ground
 # poses and point away from the buildings they now have to prove.
-run_shot hollow-mill "--hour 12.0 --at -76.4,47.5 --face -76.8,60.0"
+# The road pose (-76.4,47.5) sits inside the sage clumps in BOTH builds (measured 2026-11-30:
+# before/1041ee5 shows the same canopy wall), so it proves nothing about the mill. The tarn-side
+# clearing shows the mill's road face and its wheel in the pre-art build, so the pair there
+# compares the mill, not the shrubs.
+run_shot hollow-mill "--hour 12.0 --at -73.0,66.0 --face -76.8,60.0"
 run_shot moor-lighthouse "--hour 12.0 --at -25.0,-73.0 --face -25.0,-92.0"
 run_shot harbour-dock "--hour 12.0 --at 121.0,110.0 --face 122.0,96.0"
 # Rank 4 wants a face you can read: the player stands in Maren's earshot and the camera rig holds

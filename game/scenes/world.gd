@@ -4079,6 +4079,8 @@ func _process(delta: float) -> void:
 		# angle with the character centred, so all seven pose frames share a viewpoint
 		# and the face still catches the sun. The rig, not a second camera, so the
 		# frame is framed exactly as a player sees it (wall pullback included).
+		# --posecloseup with it pulls that rig to portrait distance (face, scarf, hat,
+		# rim light) - the M14c resident close-up through the shipped camera.
 		rig.hold()
 		var pry := 2.45
 		rig.yaw = pry
@@ -4100,10 +4102,44 @@ func _process(delta: float) -> void:
 			var rp: Vector3 = residents[_dev_npc].node.global_position
 			player.global_position = rp + Vector3(0.0, 0.0, 2.4)
 			rig.face_dir((rp - player.global_position))
+			if _dev_closeup:
+				# Portrait distance through the same gameplay rig, aimed at the resident:
+				# face, hat and wardrobe read the way they do when a thumb walks up.
+				rig.pitch = 0.10
+				rig.dist = 2.2
 		elif _dev_at_anchor != "" and anchors.has(_dev_at_anchor):
 			var ap: Vector3 = anchors[_dev_at_anchor]
 			player.global_position = ap + Vector3(0.0, 0.6, 0.0)
 			print("DEVAT %s=%s" % [_dev_at_anchor, str(ap)])
+	if _dev_closeup and _dev_pose == "" and _dev_tp <= 0.0 and is_inf(_dev_face.x) \
+		and _dev_npc >= 0 and _dev_npc < residents.size():
+		# The earshot staging above lasts under a second; the shot fires later, so the
+		# portrait pull has to survive the staging window. And the target has to change:
+		# a rig held 2.2 m behind the player photographs the player's hat, not the face
+		# rank 4 is about. The rig orbits the RESIDENT instead, on the far side of the
+		# conversation, looking back along the line the two stand on - so the frame is
+		# the resident's face at portrait distance through the shipped rig, with the
+		# player off the near side of the camera rather than in the way.
+		rig.hold()
+		var node: Node3D = residents[_dev_npc].node
+		var rp: Vector3 = node.global_position
+		# The residents turn to face their next post as they wander, so the shot has to
+		# turn the subject to the camera itself: this is the pose a conversation puts
+		# them in anyway (the proximity rule stops them beside the player).
+		node.rotation.y = atan2(player.global_position.x - rp.x, player.global_position.z - rp.z)
+		# face_dir aims the camera ALONG its argument and parks the rig opposite, so
+		# pointing AT the resident puts the camera between the two, an arm's length in
+		# front of the player - the over-the-shoulder shot a conversation actually gets,
+		# with the resident's face centred and the player's head low in the foreground.
+		rig.face_dir(rp - player.global_position)
+		# The rig adds its own +1.5 anchor lift on top of target, and parks the camera
+		# dist*cos(pitch) out at anchor.y + dist*sin(pitch) + 1.2: aiming "head height"
+		# put the camera 4.7 m up looking at the sky above the resident. Dropping the
+		# orbit target below the feet lands the aim point on the chest instead, which
+		# frames the face with the default calm pitch.
+		rig.pitch = 0.25
+		rig.dist = 2.2
+		rig.target = rp - Vector3(0.0, 0.9, 0.0)
 	if _dev_travel_dest != "" and not _dev_travel_done:
 		# Dev only, end to end: stand the player at a found table, then let the atlas's own
 		# travel button do the walking. The handler a thumb would press is the one that moves
@@ -5490,13 +5526,43 @@ func _build_hollow() -> void:
 		Art.xform(m + Vector3(0, 0.2, 0)), self)
 	# The gable: two slabs meeting at a ridge that stands proud of the walls on every side,
 	# which is what the overhang (the eaves) actually is. The old tilted single slab read
-	# as a fallen lid.
+	# as a fallen lid, and the first pass at these two crossed above the ridge and drew an
+	# X over the roof: both mirrored panels spanned the WHOLE depth (the Ry(90) basis put
+	# the 3.5 m slope on Z and the 5.0 m width on X), each one rising toward a different
+	# side, so neither stopped at the centerline. The geometry now says what it means:
+	# a ridge along X (the long wall), each panel covering its own half of the depth from
+	# eave (z +-2.3, y 3.0) to ridge (z 0, y 3.0 + rise), rotated about X so the maths is
+	# readable, and both panels 5.8 m long so the eaves overhang the gable ends too.
 	var roofwood := Art.mat(Color(0.48, 0.30, 0.20))
-	for sx in [-1.0, 1.0]:
-		Art.mesh_node(Art.box(3.5, 0.24, 5.0), roofwood,
-			Transform3D(Basis(Vector3.UP, 1.5708) * Basis(Vector3.RIGHT, sx * 0.62),
-				m + Vector3(sx * 1.42, 3.92, 0)), self)
-	Art.mesh_node(Art.box(0.3, 0.3, 5.2), wood_old, Art.xform(m + Vector3(0, 4.62, 0)), self)
+	var rise := 1.5
+	var half_run := 2.3
+	var tilt := atan2(rise, half_run)
+	var slope := sqrt(half_run * half_run + rise * rise) + 0.15
+	for sz in [-1.0, 1.0]:
+		Art.mesh_node(Art.box(5.8, 0.24, slope), roofwood,
+			Transform3D(Basis(Vector3.RIGHT, sz * tilt),
+				m + Vector3(0, 3.0 + rise * 0.5, sz * half_run * 0.5)), self)
+	Art.mesh_node(Art.box(6.0, 0.3, 0.3), wood_old, Art.xform(m + Vector3(0, 3.0 + rise, 0)), self)
+	# The gable ends: one triangle per side, so the roof encloses the loft instead of leaving
+	# a V-shaped slot open to the weather. Flat stone, same wall tone, facing out along X.
+	# SurfaceTool rather than a raw ArrayMesh because a hand-written vertex list has no
+	# normals, and an unlit-looking black wall would be worse than the open slot.
+	for sx in [-2.9, 2.9]:
+		var st := SurfaceTool.new()
+		st.begin(Mesh.PRIMITIVE_TRIANGLES)
+		var apex := Vector3(sx, 3.0 + rise - 0.12, 0.0)
+		var a := Vector3(sx, 3.0, -2.4)
+		var b := Vector3(sx, 3.0, 2.4)
+		# Wound so the face normal points away from the building on both ends.
+		if sx > 0.0:
+			st.add_vertex(a); st.add_vertex(b); st.add_vertex(apex)
+		else:
+			st.add_vertex(b); st.add_vertex(a); st.add_vertex(apex)
+		st.generate_normals()
+		var gable_end := MeshInstance3D.new()
+		gable_end.mesh = st.commit()
+		gable_end.material_override = Art.mat(Color(0.52, 0.50, 0.47))
+		add_child(gable_end)
 	# Timber framing: four corner posts and a mid-height tie beam, the two members a
 	# storybook mill always shows. Same cached wood, four draws' worth of silhouette.
 	for sx in [-2.62, 2.62]:
