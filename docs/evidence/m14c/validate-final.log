@@ -1,0 +1,4 @@
+validate_content: 125 entries (isle 21, moor 22, hollow 23, lake 29, peak 30), 14 residents, 0 errors
+WORLD READY found=0 total=125 met=0 loaded=false hour=8.00 player=(104.0, 2.8, 88.0)
+BOOT OK (sky shader compiled, world assembled on lane validate)
+VALIDATE OK

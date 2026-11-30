@@ -1,0 +1,24 @@
+== M14c batch 20261130-043037, vault build/save-vault/m14c-batch-20261130-043037, device TABLET_SERIAL ==
+  vault: save_player.json 6409 bytes, md5 487b6576e92235153253d29f4b56177d (device md5 matches)
+  vault: save_player.json.bak 6409 bytes, md5 487b6576e92235153253d29f4b56177d (device md5 matches)
+VAULT OK build/save-vault/m14c-batch-20261130-043037 (2 file(s))
+== [2] build + install the M14c APK (no pm clear) ==
+  installed  80M md5 9bd8c463b8aea8c98d593347723102b3
+== [3] the 30-minute soak ==
+  VERDICT PASS
+  [7] size estimate
+  [8] leave the profile launchable
+    files/dev_args.txt cleared and verified absent; the next launch is the player's own game
+  evidence: docs/evidence/m14c/soak/soak-report.txt, docs/evidence/m14c/soak/dumps.txt, docs/evidence/m14c/session/engine.log, docs/evidence/m14c/soak/crash.log
+  SOAK DONE (exit 0)
+  soak exit 0
+== [4] the device gate (pm clear) ==
+    dev_args cleared at gate end; the next normal launch is the player's own game
+  
+  AD-HOC VERIFICATION PASSED
+  gate exit 0 (full log docs/evidence/m14c/gate-run.log)
+== [5] carried-save coordinate probe (real save copied into a disposable lane) ==
+  FOOTPRINT player=(28.00237, 5.447306, -19.25409) terrain=5.44 inside=none
+== [6] vault re-check ==
+VAULT INTACT build/save-vault/m14c-batch-20261130-043037 (every save* md5 matches, no new save* files)
+M14C BATCH DONE (exit 0)

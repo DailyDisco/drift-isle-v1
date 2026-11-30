@@ -1,4 +1,4 @@
-build/game-debug.apk: 81928719 bytes on disk (81.9 MB), 204 entries, 85.9 MB uncompressed
+build/game-debug.apk: 81929439 bytes on disk (81.9 MB), 204 entries, 85.9 MB uncompressed
 group          compressed   unpacked
 arm64 libs         77.56 MB     77.56 MB
 dex                 2.35 MB      6.09 MB

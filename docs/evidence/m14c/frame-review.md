@@ -71,6 +71,11 @@ pairs, so the one-shifted-set failure cannot recur silently.
   own anchor lift). Dropped the target below the feet and fixed the pitch; the pair now reads
   face-on: before is the white-ball mannequin under a cone hat, after shows the two oval eyes,
   cheek tint, scarf and satchel flap at portrait distance.
+- **hollow-noon.** The after half carries sage lobes in the foreground that the before half lacks
+  at the same coordinates. Scatter counts are identical on both trees (`SHRUB_COUNT 140`), so
+  placement moved between builds, not density; `[INFERENCE]` the seeded stream re-rolled through
+  the art pass. The mill still reads on the horizon with AO and contact shadows; the mill's proof
+  pair is `board-hollow-mill.png`, shot at the tarn-side clearing pose.
 - **The three panels** have after frames (journal, dialogue, minimap). Rank 5's fixes are M14d's
   contract; these frames are the before-state evidence M14d starts from. The before-side `.args`
   were derived from the capture manifest (the panels predate the sidecar mechanism); the harness

@@ -1,6 +1,25 @@
 # Drift Isle: build status
 
-Updated: 2026-11-29, M14b art landed, frame contract closed, gate carried to M14c (see acceptance)at tablet.
+Updated: 2026-11-30, M14c art landed, gate exit 0, `Current milestone` moves to M14d (see acceptance)at tablet.
+
+**M14c is CLOSED.** Ranks 3 and 4 of `docs/GRAPHICS-1.0.md`: the mill has a gabled roof with eaves,
+framing, plinths, a warm window and a wheel on its pit (the first roof pass crossed above the ridge
+in an X; `bb9dcae` makes each panel cover its own half-depth and closes the gable ends); the
+lighthouse is tapered stonework with a course band and plinth; the dock is planked with pilings and
+a curved-hull boat; the 14 residents have faces (two oval eyes, cheek tint), sculpted boots,
+satchels and distinct wardrobe pieces, and the close-up rig now frames the face instead of the sky
+above it. 13 sidecar-matched before/after board pairs (`docs/evidence/m14c/`, `frame-review.md`
+records how the shifted before-set and one wrong-copy frame were caught and re-shot). Device gate
+of record exit 0: **181 PASS, 0 FAIL** on the committed tree, after two gate-instrument fixes the
+run itself exposed (`c072612`: cold-boot PERF poll; `[16d]` SPOTB flush fallback - assertions
+unchanged, and all three previously-failing legs now pass three for three). Soak PASS both halves
+(median 60 / 60, prims 190,790 / 191,916 <= 230k, VRAM 201.2 MB). Carried-save coordinate probe:
+`FOOTPRINT player=(28.00, 5.45, -19.25) terrain=5.44 inside=none`; collision shapes and hero
+anchors byte-identical to the before-tree. `save_player.json` md5 `487b6576...` unchanged across
+all three batches, vault re-checked intact. Two acceptance lines transferred to M14d with their
+before-frames (rank 5 journal/HUD items), as the roadmap split says. The art raised draw median
+156 -> 239 and prims ~183k -> ~191k: M14d watches the frame contract. Full proof:
+`docs/evidence/m14c/acceptance.md`.
 
 **M14b is CLOSED with its gate carried to M14c; `Current milestone` moves to M14c.** Water and ground are implemented, boot clean and
 measured. The 30-minute soak closes M14's open frame contract on the new art: half 1 fps median 60.0
