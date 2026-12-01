@@ -202,7 +202,7 @@ flowchart LR
   M15 --> M16
 ```
 
-M0 must land before any other milestone. Run in number order on `release/1.0`; the graph
+M0 must land before any other milestone. Run in number order on `main`; the graph
 shows prerequisites, not permission to run concurrent goals. If the owner drops M3 or M12b,
 record the decision before advancing past it. M13 requires M12, not the optional warmth pass.
 
