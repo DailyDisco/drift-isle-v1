@@ -107,14 +107,14 @@ Do not let the executor invent credentials, create a Play account, spend money, 
 
 ## Replay from the start
 
-The tag `m0-baseline` is a lightweight tag on commit `9206fe3`, the commit where M0 closed. At that commit the roadmap reads `Current milestone: M1`. The tree before M0 is its parent, `0aec9c1`, where the roadmap reads `M0`.
+The tag `m0-baseline` is a lightweight tag on commit `062c83a`, the commit where M0 closed. At that commit the roadmap reads `Current milestone: M1`. The tree before M0 is its parent, `a96091d`, where the roadmap reads `M0`.
 
 ```sh
 git cat-file -p m0-baseline     # the M0 completion commit and its message
 git show m0-baseline^:docs/ROADMAP-1.0.md | head -6
 ```
 
-To replay the whole sequence, check out `0aec9c1` in your own clone and run the M0 goal. To replay from M1 onward, check out the `m0-baseline` tag. The M14d tree is tagged `qwen-flash-next-bpw4.0`, and the later milestone commits are on `main`.
+To replay the whole sequence, check out `a96091d` in your own clone and run the M0 goal. To replay from M1 onward, check out the `m0-baseline` tag. The M14d tree is tagged `qwen-flash-next-bpw4.0`, and the later milestone commits are on `main`.
 
 ## Honest caveats
 

@@ -1,0 +1,224 @@
+development	public	subject
+7425923	123171f	Drift Isle: playable cozy island slice on Android tablet
+4ed935e	c7e8fe8	docs: status, agent rules, screenshots
+423c24b	055fd53	fix: save 0.5s after a discovery so a kill can't lose it; track .import files; record verification
+2e801e5	758273d	feat: stamina climb/glide gear, art pass on water, sky and materials
+a133714	bacdb34	feat: soft cloud puffs, real night sky, moon lane, 2200 billboards
+d18f9ea	6edfee4	build: refuse to export an APK from a tree that fails validate.sh
+cd3cb5e	c87e23a	feat: five harbor residents with dialogue, journal and saves; fix the star field that never drew
+9773a3c	0faade7	feat: settings and accessibility, saved once and applied under your finger
+daf8679	6346757	feat: Greydown Moor, a second region with 20 authored discoveries
+971688b	2836c67	docs: harbour fps measured with all content in the build, no optimisation needed
+50da6ed	0300c54	docs+build: store listing copy, fresh screenshots, version 0.2
+52586c3	206a8ce	build: AAB packaging works end to end; version 0.2 verified on the tablet
+d7e18b1	f7287dc	feat: Wren Hollow, a third region, and the atlas stops borrowing blurbs
+654019f	6e5a376	docs: item 9 spec, and the next-steps list matches the build
+6cc92e7	e373b29	docs: known-gaps and store-prep lines match the build
+4f10082	02f2130	fix: the mill agrees with its own text, and the atlas stopped borrowing blurbs
+b570807	43825b7	docs: handoff for the three-region build, plus the frames that run produced
+02f355e	69ae099	docs: evidence frames from the green three-region run
+7f5c0ba	a12ece4	build: measure bloom instead of arguing about it, and the answer is no
+638ceec	3037809	docs: evidence frames from the run that certified the glow measurement build
+e51f532	36c571f	build: the daytime fps gate enforces the number the contract names
+045e492	56cde34	docs: frames and handoff regenerated from the 55-gate green run
+ff01f9d	c6ce68e	docs: the AAB on disk was built before the third region existed
+2b6ee94	1e46bd5	feat: swim and lantern as earned gear, plus the survey rule the summit will use
+b4e351c	5b562d6	feat: Lantern Lake and Old Peak, 125 finds, ten residents, and a stricter validator
+4a1ce4c	a68e5c4	feat: story steps that complete, persist, and pay out; keepsakes on the hut shelf
+57bdcc0	ef4edb3	feat: the aurora ending, the survey gate both ways, and the two new regions' landmarks
+35f35ed	a8831db	feat: the ending now shows the player the aurora, and a frame can prove it
+3a825fb	f2d80c7	build: save lanes - a test run and the player must never share save.json
+3057923	978e26b	build: the device gate rescues the tablet save before pm clear and restores it after
+a8c609f	e55be1e	feat: the harbour five carry real stories now, and the validator says so
+590ef8b	c4f6881	feat: map tables move you; the atlas answers to a thumb (worker B, finished)
+c4e87c6	bf630e3	feat: Item 9 lands - authored trees with a spine, in bounded placement
+b5cdca6	dca8c70	build: the device gate reads the island that exists now
+63b3736	6f6030f	docs: tablet evidence frames from the passing gate run at dca8c70
+58b4cdc	7587bc0	build: never track the rescued tablet save copy
+9898622	25f6ce4	dev: --shotdelay aims the engine screenshot inside the ending's held view
+9813214	f803f5e	build: aurora frame-gate reads true pixel scale; the tablet curtain is proven
+a150031	40f7419	feat: harbour first five minutes - warm light, one beacon, a lamp with a keeper
+2d49938	09007a3	test: harbour before/after evidence from a clean f803f5e worktree
+952b31b	a6989a7	docs: quality audit stopped at preflight - harbour art pass fails the day-frame gate
+fcdc80a	915e365	docs: the day-frame regression also fails on the desktop renderer
+756cc41	fa121be	fix: day sky authored as pastels, not near-white linear
+d65a9aa	40caa8f	test: gate rescues the live save lane, day check caps clipping
+60624f5	e7efb05	test: audit harness dispatches every requested phase
+4285046	123d67a	test: cold-start probe times a real boot; audit phase results recorded
+2d7d13f	afebc15	docs: first-run boot misses the Play Families 10 s requirement
+dd33fca	878500d	chore: keep audit evidence text-only, as the repo already required
+383d509	f4b61ea	docs: 15-minute first-run audit results; free roam does not hold the frame contract
+252d545	035bf1e	chore: polish brief, and the two safety holes it depends on
+c45cac6	088177a	docs: tablet-verifiable look-pass checklist, one row per art rule
+f80964d	6617099	feat: prim_ab.sh, the instrument that says where the frame budget goes Phase 1 of the polish brief refuses a look change that has not been measured, so before cutting anything this asks the engine itself what each system costs: same build, same pinned noon, same scripted --demo walk, one system hidden per run, medians of the real PERF line. Whatever drops when a system disappears is what that system was charging.
+c8c44f3	4d4b1a4	fix: prim_ab.sh route guard matched a marker the engine never prints The first real run aborted with "only 0 DEMO_ markers" on a route that was walking happily: world.gd:2133-2152 prints "DEMO climb start", "DEMO glide start" and "DEMO DONE", with a space, and the guard grepped for "DEMO_" because the doc comment above the function wrote DEMO_* loosely. Comment trusted over code, same mistake the audit log already recorded once. Now matched on "DEMO ", two markers minimum, and a DEMOFAIL line aborts immediately with its own message instead of being scored as a short route.
+5ee9ad7	d1204c4	docs: polish baseline session evidence from the TB373FU
+cb1f48f	651a862	perf: shadow pass aimed instead of sprayed - primitives -51.5% on the TB373FU
+2807cac	a13f1a9	docs: Phase 1 final session and gate evidence, with the two misses kept in view
+917f4f2	22a9bfc	docs: device state at the final session boundary
+c7df71b	2d321bb	perf: draw calls attributed and cut 3 reverted; HUD found holding 62% of VRAM
+96c7764	a564401	docs: the world node carries 430 children - the draw-call merge is bigger than the layer census implied
+403c952	f39e08d	docs: owner amendment to Acceptance - draw calls report-only, Phase 1 session is the perf floor, bounded culling try first
+32b3ff0	84478e3	perf: canopy cell culling measured and reverted - fewer primitives, worse dips
+5e03002	8a02ddf	fix: the dip is at Lantern Cove, not "region #12" - place attribution from the PERF position
+5dd722e	58fe242	fix: session_stats exits cleanly when its report is piped into head
+cb6abbc	a484cf7	perf: standing at the cove is cheap, so the dips are movement - and the hour is now an axis
+8f5e487	83d70bd	tools: the measurement tools get checks that run without the tablet
+b94e413	9bf42f8	perf: the dips track the coastline, not anything the engine bills
+63b5224	c64a5af	perf: parked at the worst coordinate the water is not expensive either
+57ccd9b	f64c298	perf: the dips are a state, not a place, and the state is not sufficient either
+383eb7d	2f780e9	docs: Phase 2 work order, cheapest to reverse first, each row with its measurement
+cd536f8	48fca48	evidence: the water A/B in the wading state, and the replay paging correction
+1573dbf	bd40150	docs: the corrected amendment - draw calls report-only, a confirm session before a miss counts
+5788769	b39dd50	feat: Phase 2 row 1 - the rim light lands, the tonemap is measured and stays Filmic
+a9a9bea	3952a25	look: a full-screen vignette costs 12 to 33 points of frame rate, and the day gate's box moves with the FOV
+17142a9	892a42b	look: the noon sky levers buy nothing at the spawn framing, and validate.sh could not see a broken shader
+391215d	4258574	the day gate now samples sky geometry, and it says FOV 56 was never the problem
+d2d8507	a306f6a	the clean verify run passes, and it disproves what I said about step 15
+a082016	a89d78a	row 4 measured: five storybook material terms, one attribution row per family, all free at the station
+2495010	aaae1d0	docs: the 1.0 plan, design bar and 17-milestone roadmap
+4e9f740	5bd9121	docs: ideas from other cozy games, and the warmth shortlist
+97f362d	6401585	docs: split the warmth pass out of M12, and unstale M0
+32d6fc5	c9ba26b	docs: a root plan entry point
+8dbf35d	1a9f6b5	docs: PLAN.md reads state from the roadmap
+f5274dd	389ae87	docs: show the omp --goal invocation
+a9af72f	7e9b117	row 4 decided on the look: two of the five material terms ship, and the three that do not have their numbers
+e628f7a	1a4cdb0	perf: the shipped look misses the floor with fewer primitives in the frame
+58ef720	d362350	perf: row 4's floor is not established, and the session instrument is why
+e45ceb0	45b218a	docs: record the collector tooling's ad-hoc checks next to the questions it answers
+ca79e4d	738d382	ops: a session's protocol log now lives inside its own evidence dir
+a62a0e2	6656be3	docs(polish): row 5 opens with the water inventory and its parked cost
+1c2df09	1630007	docs(polish): row 5 crops convict the sea-line, the checkerboard, and the missing wet sand
+e5304a5	19c7cf7	perf(row 5): three default-off water and shore switches, each with its own proof line
+6c0ef44	c60c402	row 5: the sea-line was the box clamp, and the wet-band switch did nothing yet
+3dcfbd6	2540e47	row 5: the wet-band switch now reports what it actually tinted
+22c223f	e482dc4	evidence: three captures that between them falsify the wet band's reach, and the measurement that says so
+dbc3482	8c9f0cc	row 5: the sea-line merge ships, and the wet band is measured to have nowhere to go
+ad781d3	978ef28	docs: owner round 2 - the verify_adhoc hazard note was stale, foam_k and both look items declined
+d2de5d0	c4095de	docs: owner round 3 - Phase 3 opens; the stale row 4/5 not-started lines corrected; rocks shadows deferred to milestone 2
+32e21e2	08f6095	docs: add root AGENTS.md with shared Drift Isle rules
+cd2e944	2f0a87c	phase 3 row 1: the pad's second finger was stolen twice - mouse-emulation phantom and Button accept_event; both fixed on armed, measured switches
+9ce1e3b	ffa55a0	docs: note the mid-turn AGENTS.md commit (08f6095) so the next session does not treat it as foreign
+b3aa423	34a74dd	phase 3 row 1 PASS: touchfix ships by default (priced free, two matched A/B runs), tap-under-walk measured 3/3, opt-out arms re-create the old failure
+7ee4639	af17b87	phase 3 row 2 PASS: feel ships by default (coyote 0.10, deadzone 0.12 rescaled, run 0.75), --feeltest measures all three on the engine clock, priced free
+d23cd80	7ee53f7	phase 3 row 3 PASS: gamepad ships by default through runtime InputMap + manual focus caret; --padtest 13/13 on tablet, priced free, mapping table in STATUS
+80e88e4	8ad7936	phase 3 row 4 PASS: prompts follow the last device with per-family glyphs (sony->PS, else Xbox); padtest 16/16 on tablet, priced free; Phase 3 items all closed
+f2eefb0	3bb2d31	Phase 3 exit gate PASS: verify_adhoc EXIT 0 (73/0) at 8ad7936, save md5 re-verified by the suite itself; Phase 3 closed
+179aad3	7a88f67	docs: re-captured tablet screenshots from the Phase 3 exit gate run (verify_adhoc.sh outputs of the current build; framing unchanged from the committed versions)
+e2dcd2d	4da262a	phase 4 item 1: HUD video-memory breakdown measured - HUD holds 0.0MB hidden / 0.6MB freed (old 132.8MB finding does not reproduce); engine exposes video|texture|buffer only (probed); spawn 139.4 = 70.5 tex + 9.5 buf + 59.4 buffers
+f631bbd	022d008	report: Phase 4 section opened - item 1 (VRAM breakdown) closed, item 2 named
+ce9e825	8342cff	vramreport harness: walk recursion fixed (property-list entries can lack a class key; sp["class"] aborted it mid-tree); walk now finds exactly the two 384² atlas textures on a clean run; deltas unchanged
+a93bdfc	2b15813	vramreport: runner now records the save-invariant line inside the log file; MANIFEST documents per-run save results for the item 1 runs (one run re-used the tablet-free label)
+fbd1283	29cf2d8	phase 4 item 2: HUD restyle ships - four round drawn-icon buttons (measured 120 base px, 56-130 dp across the three-aspect check), stamina ring on the jump button, clock/hint on dark pills lifting sampled contrast to 6.0-11.1:1 day and night; --hudclassic back-arm priced free; run_desktop SNAPSHOT stale-shot purge fixed
+efe6b64	c81b13f	phase 4 item 3: the atlas is a chart on paper, the journal a page - and the minimap finally draws what is under the fog
+904f12a	032296a	phase 4 item 4: the before/after board - eight shots, baseline fa121be vs HEAD, desktop frames with a tracked regenerator
+81fa311	206fc76	board_shots: unglue the tracked-clean guard from the comment line
+317388a	1518c47	wade-parked route arm: the instrument that was missing since row 5
+cf419f5	58baaf7	close-out session pair: floor miss confirmed on two same-build walks
+bc78cf8	b124ca6	wade-park attribution: shore-facing wading is the cheap-to-price proxy
+aa041dc	970bef4	water shader: drop the dead arms mix() was forcing the shipped build to pay
+3be0b4c	8b10f6e	close-out corrections, logged with numbers: two attempts, confirmed miss stands
+89fdc72	0a5d8a4	report: Phase 4 item 5 close-out — cold start pass, floor miss confirmed, two corrections logged with numbers, owner decision requested
+5303288	e8ef172	STATUS: Phase 4 close-out facts - cold start pass, floor miss stands, gate in flight
+5069964	fa298ab	gate FAIL root cause: item-3's --journal snapshot hook opened the journal before --meetall
+ab07961	ca17fdb	report: journal-hook gate regression — root cause, headless repro, fix, and lesson
+9f5d404	3554454	final gate: verify_adhoc.sh EXIT 0 (73 PASS / 0 FAIL) at the journal-hook fix build
+22e3c16	59f35f6	board after-side refreshed at the shipped close-out commit; gate PASS recorded in STATUS/REPORT
+6016a99	42fbe71	owner floor decision 2026-11-25: under-55 clause withdrawn, hard gates are median/prim/VRAM, open question recorded both-sided
+6bef9ba	436d23e	STATUS: floor decision recorded, goal closed, 'settle the under-55 metric' added as next-goal candidate with method
+68b9a3f	9bef9b5	report: wording - primitive medians, not primaries
+0aec9c1	a96091d	docs: reconcile the Drift Isle 1.0 roadmap before M0
+9206fe3	062c83a	M0: baseline, reconciliation, and the 1.0 contract
+b686f87	9d259db	feat: M1 save integrity - atomic writes, .bak recovery, quarantine, schema refusal
+c8b20e4	a19d08c	feat: M2 string extraction - one catalog, tr() display sites, string guard
+f259e88	65437cc	feat: M3 Spanish locale switching - ES catalog, language setting, live refresh (device proof pending)
+b7772da	ca00122	docs: M3 translation audit - EN byte-frozen vs a19d08c, ES complete, device status log
+5284cd1	5376504	feat: M3 device gate PASSED - ES text-fit fixes, device evidence, milestone advance
+66f368d	0b475fd	feat: M4 release engineering and CI - ci.sh device-free gate, release-signed AAB path verified (throwaway key), version.sh+CHANGELOG, RELEASE.md, milestone advance to M5
+9c35d2f	31ba052	feat: M5 touch verification PASSED - held-stick second-finger Talk proven (desktop --twotalk + real tablet injection + gate check [13b]), walk/look/jump regressions held, TALK pill 48 dp, device gate 94 PASS exit 0, milestone advance to M6
+9499886	a9a4ad1	feat: M6 controller release checks PASSED - padtest covers camera settings/invert-Y/dialogue with caret-confirmed serialized presses (42/42 desktop+tablet, 8fps-proof), self-taken focus+glyph frames, settings panel tail trim for the 8-row tablet fit, gate [14] 7-value apply/persist/reset, device gate 103 PASS exit 0, physical BT controller honestly deferred to M15, milestone advance to M7
+0854b34	88de24a	docs: advance the roadmap cursor to M7
+d96da45	bad2f2a	feat: M7 UI shell PASSED - title/pause/credits/confirm with decline-writes-nothing md5 proof, pause-saves+clock-freeze+exact CONTINUE resume, haptics on pause/discover/talk with OFF honored, locale/haptics rows apply+persist+fully repaint in ES (AJUSTES/CERRAR), kbd/pad/touch navigate all three input paths, title boot default with --skip-title harness discipline, TPOINT/SETPOINT physical-pixel taps (scale 2.300), device gate 123 PASS exit 0, frames archived, saves md5-verified, milestone advance to M8
+1a3e638	8d66cf7	feat: M8 accessibility, layout, contrast - gate PASSED, perf item recorded as a miss
+f12ffa8	f2bbaa0	docs: advance the roadmap cursor to M9 and record the M8 perf miss in M14
+e735c55	36f9e14	docs: start M10 in its own worktree so it runs beside M9
+5cdfcde	8de4887	feat: M10 character, pose rig, beveled rocks and hero-prop detail (code)
+e384df6	bfb924f	fix: board_shots captures the world, not the title screen
+6550c51	cc2ab90	feat: M10 character, pose rig, rocks and props PASSED - evidence, STATUS, cursor M11
+25f18ac	dcf71ed	docs: water A/B result and the M10 leftovers
+fcc1613	664a1e9	docs: add M10b, the HUD rebuild, and point the cursor at it
+896ac5b	7ee0118	feat: M10b HUD rebuild PASSED - evidence, STATUS, cursor M11
+37e34a3	ebc0262	docs: tablet screenshots from the M10b gate
+3d12284	aa9b2bb	fix(i18n): HUD buttons read SETTINGS and PAUSE
+87032f8	52cbe45	fix(gate): clear dev_args when the device gate ends
+1234269	08fffc0	wip: carry the M9 audio director onto release/1.0
+b3f48c7	d8363db	wip: carry the M11 slice-of-life work onto release/1.0
+3e6011f	1409847	docs: resume M9 before M11
+4a62572	7c5c58d	feat: M9 audio director PASSED - buses, mix, footsteps, evidence, cursor M11
+7b2d68b	7a27f90	feat: M11 slice-of-life PASSED - daily rituals, soup pot, journal Today, cursor M12
+44524a4	08878f0	docs: the M13 beat sheet and ONBOARD instrumentation contract
+dd40f43	76a07a8	wip: carry the M12 people-and-rituals work, interrupted mid-probe
+5db063d	39efdeb	feat: M12 people-and-rituals PASSED - probe meets 2, evidence, STATUS, cursor M12b
+b750f30	c4eba7d	test: the M13 onboarding harness
+535a52f	caff5b3	wip: carry the M12b warmth pass - desktop proven, device gate never admitted
+897ba2c	fdf9f65	docs: record the M12b tablet-admission wait through 20:27 - gate still PENDING
+a4a0bbc	feb3876	feat: M12b warmth pass PASSED - 186/0 gate, leg [27] on device, evidence, cursor M13
+05f745b	23d7b88	feat: M13 onboarding PASSED - 185/0 gate, first find 34 s, cursor M14
+b12adbb	a3acbc9	wip: carry the M14 soak and wade tooling
+8b68da8	d24119b	wip: carry the M14 soak and wade tooling
+e697256	d67ad24	test: cover the M14 batch runner's vault, status and exit paths
+baab42f	5a27182	feat: write the soak thermal series from soak_stats
+0c22cd8	7efa2e0	docs: place the M14 soak miss in the south-west corner, not in the build
+02dce4d	0ad288b	docs: M14 acceptance states the frame contract is unmet and where
+ae02fc4	3e59b4e	docs: the slow M14 cell is slow under a sweeping camera, not in a fixed view
+14c6404	880b66f	docs: record the M14 frame-contract gap and mirror its soak evidence
+9168187	aecfa2a	feat: M14 measurement and fix, and the graphics plan as the current step
+b6e5979	5f8df54	docs: the fixed-build soak - half 2 up 6 fps to 56, still short of 58
+caa07d4	4bb1c61	docs: split graphics I into water and ground sessions
+f2f4f56	48f838a	docs: one M14b session again, water and ground together
+ee95fde	eec9c8e	docs: the M15 store pack
+7da99a6	8e95703	docs: D1 decided - free to try, one-time unlock
+dfae3aa	0c31bfb	docs: 1.0 ships free and complete; paid content only after it
+6d046fc	bf7397f	wip: M14b water done, ground in progress - handed to the hosted lane
+e988cc4	ea15acd	feat: M14b water and ground art, the frame contract closed; gate blocked on a dropped install
+b9191d4	236701e	docs: M14b wet-sand band proven on a beach vantage; the device gate is the one open item
+1fc7835	8a161b2	feat: M14b closed on art and soak; the gate of record moves to M14c
+1041ee5	3f5de0a	wip: M14c harness and before-frames planned on the hosted lane
+73e85b6	1873937	wip: M14c landmarks and characters in progress - rank 5 split out
+a1f07d1	3f63aea	docs: split sky and UI polish into M14d
+88184ff	1c67e5c	docs: M14c objective names ranks 3 and 4, not 5
+ceafe96	466a431	docs: [16d] is probably a clipped settings sheet, not a flaky scroll
+ca4eebd	2541581	chore: keep upload-key material out of history before any remote
+765721d	379e7a7	feat: pre-work M14d - measured UI spec and a contrast checker
+a0f4048	18effea	feat: before/after board tool, and the occlusion it caught
+7818213	a85b161	docs: the M14c before set is shifted by one scene
+2d5a8d1	a301559	fix: frames record their pose, boards refuse mismatched pairs
+e552434	378a4c0	docs: the game on the Pixel 9a, and the one phone-layout defect
+1f0048e	cb02197	docs: the mill camera sits inside the tree ring; shrubs are what blocks it
+bb9dcae	c2381c2	fix: the mill roof meets at a ridge; the close-up rig finds the face
+c072612	357a025	test: the gate reads its own instruments honestly
+0c53653	8e2adf6	docs: M14c before/after boards, both sides re-shot with pose sidecars
+5ca627b	fca9290	docs: M14c closed, gate exit 0; Current milestone moves to M14d
+eeda96b	fc05afd	docs: gate-captured settings and pause screenshots from the exit-0 run
+ec32df1	81c2881	docs: gate-captured tablet screenshots from the exit-0 run
+e2737f0	13b480b	feat: M14d sky and UI polish closed on rank 5; the cursor moves to M15
+1a009ad	b90b672	docs: M14e, the three media-pass defects, with confirm-first steps
+7e16875	530f442	docs: the sky streak is an atan branch cut in the milky way and aurora
+ad9f985	2002971	docs: the X post, and a confidence caveat on the seam note
+0304c75	9360813	docs: the A/B prints go to build/run.log, not the probe log
+55dce02	947e628	docs: the dusk column is a discovery pillar, not a sky defect
+ee717e3	a41d310	docs: why the gull reads as a blob, with the rig numbers
+e00bf0e	18c4672	tools: a numeric sky seam detector, and its verdict on the dusk frame
+213e94d	c108c15	docs: note that the seam detector is a throwaway probe
+278a78f	a30ef62	docs: gull silhouette baseline and target ratios
+4e054c8	2a1953c	docs: the gull close-up shows detached wings and no waist
+5ea14ae	11d9c75	docs: the tablet is wireless, so the gate must be told the address serial
+c9b5477	2d9a322	docs: copy-pasteable seam fix for the milky way and the aurora
+40ea3f3	7ebc0e0	docs: close M14e on a clean gate, and point the roadmap at M15
+f13a2f5	3ddebc1	fix(world): the gull perched and folded, the snowline gated by slope
+34e6182	6c39679	docs: the M14e frames, notes and sidecars
+776908b	d264292	test(m14e): the device contract in one admitted batch
+341ced9	01d1b42	docs: refresh the tablet screenshots the gate re-captured
+2a842b8	6f7e9da	fix(ui): bound the keepsake shelf sheet and bump the store candidate
+edb5061	169ebe4	chore(store): record the M15 capture scripts, run notes and icon
+714e3f7	0063760	docs: a README, release notes and a local Qwen recipe for 1.0

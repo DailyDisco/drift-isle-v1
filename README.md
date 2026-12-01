@@ -66,6 +66,10 @@ The plan is three documents:
 
 The working method, the local model configuration, and the commands to reproduce it are in [docs/RUN-WITH-QWEN.md](docs/RUN-WITH-QWEN.md).
 
+## About this history
+
+This repository carries the development history up to 1.0, with personal details (email, device serial, network addresses, local paths) replaced and two device logs cut down to the game's own lines. Commit ids quoted in the docs refer to the development history; [docs/commit-map.tsv](docs/commit-map.tsv) maps each one to its commit here.
+
 ## License
 
 Copyright 2026 DailyDisco. All rights reserved.
