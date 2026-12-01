@@ -1,6 +1,6 @@
 # Drift Isle
 
-> **This repository is an experiment.** The question: what can a local model do with just a plan from Claude? Claude wrote the plan ([PLAN.md](PLAN.md), [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md) and [docs/DESIGN-1.0.md](docs/DESIGN-1.0.md)). `Qwen3.8-Flash-Next`, running locally, then executed it one milestone at a time with `/goal` in omp, taking a playable prototype (the 77 commits before the plan commit `aaae1d0`) to the `v1.0.0` release. The details are in [How it was made](#how-it-was-made).
+> **This repository is an experiment.** The question: what can a local model do with just a plan from Claude? Claude Opus wrote the plans, and `Qwen3.8-Flash-Next`, running locally, built the whole game from them, from the first commit to the `v1.0.0` release. The details are in [How it was made](#how-it-was-made).
 
 Drift Isle is a quiet island you visit for ten to thirty minutes at a time. You arrive as a stranger, walk, climb, glide, swim and carry a lantern across five regions, meet the people who live there, and leave, eventually, as a regular. It is a cozy exploration and slice-of-life game for Android tablets, built in Godot 4.7.2. Nothing can hurt you: there is no combat, no death, no fail screen, no timer and no currency. The island keeps its own time, and the save file records a stay rather than a score.
 
@@ -60,11 +60,13 @@ The scripts honour these environment variables:
 
 The executor was `Qwen3.8-Flash-Next` at EXL3 4.18 bpw (`4.18bpw_h6_ng8`), tensor parallel across four RTX 3090s.
 
-The plan is three documents:
+Claude Opus wrote two plans, and Qwen executed both:
 
-- [PLAN.md](PLAN.md): the entry point, the order of work, and the first goal.
-- [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md): the milestone sequence, acceptance bars, standing rules and stop rules.
-- [docs/DESIGN-1.0.md](docs/DESIGN-1.0.md): the cozy design bar every content decision is measured against.
+- [.hermes/plans/2026-11-18_192058-cozy-exploration-game-plan.md](.hermes/plans/2026-11-18_192058-cozy-exploration-game-plan.md): the build plan. Qwen built the playable game from it, one phase at a time.
+- The 1.0 plan, which Qwen followed one milestone at a time up to the release:
+  - [PLAN.md](PLAN.md): the entry point, the order of work, and the first goal.
+  - [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md): the milestone sequence, acceptance bars, standing rules and stop rules.
+  - [docs/DESIGN-1.0.md](docs/DESIGN-1.0.md): the cozy design bar every content decision is measured against.
 
 The working method, the local model configuration, and the commands to reproduce it are in [docs/RUN-WITH-QWEN.md](docs/RUN-WITH-QWEN.md).
 
