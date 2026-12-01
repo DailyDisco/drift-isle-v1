@@ -1,5 +1,7 @@
 # Drift Isle
 
+> **This repository is an experiment.** The question: what can a local model do with just a plan from Claude? Claude wrote the plan ([PLAN.md](PLAN.md), [docs/ROADMAP-1.0.md](docs/ROADMAP-1.0.md) and [docs/DESIGN-1.0.md](docs/DESIGN-1.0.md)). `Qwen3.8-Flash-Next`, running locally, then executed it one milestone at a time with `/goal` in omp, taking a playable prototype (the 77 commits before the plan commit `aaae1d0`) to the `v1.0.0` release. The details are in [How it was made](#how-it-was-made).
+
 Drift Isle is a quiet island you visit for ten to thirty minutes at a time. You arrive as a stranger, walk, climb, glide, swim and carry a lantern across five regions, meet the people who live there, and leave, eventually, as a regular. It is a cozy exploration and slice-of-life game for Android tablets, built in Godot 4.7.2. Nothing can hurt you: there is no combat, no death, no fail screen, no timer and no currency. The island keeps its own time, and the save file records a stay rather than a score.
 
 | | |
